@@ -810,7 +810,8 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
 
     expect(nextItems).toHaveLength(1);
     expect(nextItems[0]?.title).toBe('Silver Palace');
-    expect(nextItems[0]?.isInternal).toBe(false);
+    expect(nextItems[0]?.isInternal).toBe(true);
+    expect(nextItems[0]?.href).toBe('/silver-palace');
     expect(nextItems[0]?.launchWindow).toBe('Dec 14, 2026');
 
     expect(plannedItems.length).toBeGreaterThan(20);

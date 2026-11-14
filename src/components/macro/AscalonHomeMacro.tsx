@@ -583,8 +583,8 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
               </Link>
 
               {/* Card 2: NEXT UPCOMING WIKI */}
-              <a
-                href="#strategy-wikis"
+              <Link
+                href={nextWiki?.isInternal ? nextWiki.href : '/silver-palace'}
                 className="group flex items-center gap-3 rounded-lg border border-amber-500/50 bg-gradient-to-br from-[#1f1912] to-[#131a2d] px-3.5 py-2.5 hover:border-amber-400 hover:bg-[#1b2238] transition-colors active:scale-[0.99]"
               >
                 <img
@@ -605,10 +605,10 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
                     {nextWiki?.title || 'Silver Palace'}
                   </div>
                   <div className="text-[11.5px] text-[#e8eff8] truncate">
-                    UE5 Open-World · Roadmap Queue →
+                    14 CBT Units · Pre-Launch Wiki →
                   </div>
                 </div>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -1256,7 +1256,13 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
                     <span className="text-[11.5px] font-bold text-amber-200">
                       {nextWiki?.platform || 'Console / PC · Mobile'} · High Global Traffic Pick
                     </span>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Link
+                        href={nextWiki?.isInternal ? nextWiki.href : '/silver-palace'}
+                        className="inline-flex items-center gap-1 rounded-lg bg-amber-400 hover:bg-amber-300 px-3 py-1.5 text-[12px] font-black text-slate-950 transition-colors"
+                      >
+                        <span>Open Pre-Launch Wiki →</span>
+                      </Link>
                       <button
                         type="button"
                         disabled={nextVoted || nextPending}
@@ -1422,7 +1428,7 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
                   </div>
                 );
 
-                return status === 'live' ? (
+                return w.isInternal ? (
                   <Link key={`${wikiKey}-${idx}`} href={w.href}>
                     {content}
                   </Link>
@@ -1782,6 +1788,15 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
                 )}
 
                 <div className="flex items-center gap-2">
+                  {activeWikiPlan.isInternal && planStatus !== 'live' && (
+                    <Link
+                      href={activeWikiPlan.href}
+                      onClick={() => setActiveWikiPlan(null)}
+                      className="rounded-lg bg-amber-400 hover:bg-amber-300 px-3 py-1.5 text-[12px] font-black text-slate-950 transition-colors"
+                    >
+                      Open {activeWikiPlan.title} Pre-Launch Wiki →
+                    </Link>
+                  )}
                   <Link
                     href="/starsavior"
                     onClick={() => setActiveWikiPlan(null)}
@@ -1812,6 +1827,9 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
             <Link href="/starsavior" className="text-[#93c5fd] hover:underline">
               Star Savior Strategy Wiki
+            </Link>
+            <Link href="/silver-palace" className="text-amber-300 hover:underline">
+              Silver Palace Wiki (Dec 14)
             </Link>
             <Link href="/starsavior/tier-list" className="text-[#93c5fd] hover:underline">
               Star Savior Tier List

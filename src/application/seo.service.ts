@@ -4,6 +4,7 @@ import type {
   ArcanaEntity,
   StarSaviorGuideArticle,
 } from '@/domain/schemas';
+import type { SilverPalaceCharacterEntity } from '@/domain/silver-palace.schemas';
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ascalon.fun').replace(
   /\/$/,
@@ -593,6 +594,176 @@ export function buildGuideJsonLd(guide: StarSaviorGuideArticle): Record<string, 
         author: { '@id': `${SITE_URL}/#organization` },
         publisher: { '@id': `${SITE_URL}/#organization` },
         about: { '@id': `${SITE_URL}/starsavior#videogame` },
+      },
+    ],
+  };
+}
+
+/* ============================================================================
+ * Silver Palace Pre-Launch Wiki SEO & Schema.org JSON-LD Builders
+ * ============================================================================ */
+
+export const SILVER_PALACE_PORTAL_FAQS: ReadonlyArray<{ q: string; a: string }> = [
+  {
+    q: 'When is the Silver Palace global release date?',
+    a: 'Silver Palace launches simultaneously worldwide on December 14, 2026 across PC (Official Launcher & Epic Games Store), PlayStation 5, iOS, and Android.',
+  },
+  {
+    q: 'How does the Silver Palace gacha pity system (Revelations) work?',
+    a: 'In the Dichotomy Closed Beta test, featured Character Revelation banners had a 0.8% base 5-Star drop rate (approx. 1.8% consolidated) with a 100-pull hard ceiling and a guaranteed 4-Star every 10 pulls. Motive weapon banners used an 80-pull ceiling with a 50/50 rule.',
+  },
+  {
+    q: 'What are the Silver Palace pre-registration rewards?',
+    a: 'Passing 15M and 20M global pre-registrations unlocked Ounce x80,000 and The Science of All Things: Volume III x10. Higher goals up to 35M and 5M social followers unlock a free 4-Star Character plus up to 20 Simulation Shots.',
+  },
+  {
+    q: 'How do Parry and Dodge prompts differ in Silver Palace combat?',
+    a: 'Yellow Circle prompts signal parriable enemy strikes that trigger deflect counters and surge enemy Stun gauges, whereas Red Circle prompts signal unparriable attacks requiring a timed Perfect Dodge.',
+  },
+];
+
+export function buildSilverPalacePortalJsonLd(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildPublisherReference(),
+      {
+        '@type': 'VideoGame',
+        '@id': `${SITE_URL}/silver-palace#videogame`,
+        name: 'Silver Palace',
+        alternateName: ['白銀の城'],
+        description:
+          'Unreal Engine 5 Victorian detective open-world action RPG set in Silvernia, featuring zero-cooldown 4-unit switching, parry-counter combat, Mind Lens deductions, and simultaneous December 14, 2026 global release.',
+        genre: ['Open-World Action RPG', 'Detective Adventure RPG', 'Gacha RPG'],
+        gamePlatform: ['PC', 'PlayStation 5', 'iOS', 'Android'],
+        operatingSystem: 'Windows, PlayStation 5, iOS, Android',
+        applicationCategory: 'GameApplication',
+        datePublished: '2026-12-14',
+        image: resolveAbsoluteUrl('/banners/silver-palace/hero_silvernia.webp'),
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/PreOrder',
+        },
+      },
+      buildBreadcrumbNode([
+        { name: 'Ascalon.fun Home', path: '/' },
+        { name: 'Silver Palace Wiki', path: '/silver-palace' },
+      ]),
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE_URL}/silver-palace#faq`,
+        mainEntity: SILVER_PALACE_PORTAL_FAQS.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
+      },
+    ],
+  };
+}
+
+export function buildSilverPalaceHubJsonLd(input: {
+  title: string;
+  description: string;
+  path: string;
+  breadcrumbLabel: string;
+  image: string;
+}): Record<string, unknown> {
+  const url = resolveAbsoluteUrl(input.path);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildPublisherReference(),
+      buildBreadcrumbNode([
+        { name: 'Ascalon.fun Home', path: '/' },
+        { name: 'Silver Palace Wiki', path: '/silver-palace' },
+        { name: input.breadcrumbLabel, path: input.path },
+      ]),
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: input.title,
+        description: truncateMetaDescription(input.description, 220),
+        primaryImageOfPage: resolveAbsoluteUrl(input.image),
+        inLanguage: 'en',
+        dateModified: SITE_LASTMOD_ISO,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${SITE_URL}/silver-palace#videogame` },
+      },
+    ],
+  };
+}
+
+export function buildSilverPalaceCharacterMetadata(
+  character: SilverPalaceCharacterEntity
+): Metadata {
+  const title = `${character.name} Build & Role — ${character.rarity} ${character.element} (${character.role}) | Silver Palace`;
+  return buildPageMetadata({
+    title,
+    absoluteTitle: true,
+    description: `${character.name} (${character.codenameOrTitle}) in Silver Palace: ${character.rarity} ${character.element} ${character.role} for ${character.faction}. ${character.summary}`,
+    path: `/silver-palace/characters/${character.slug}`,
+    ogImage: '/banners/silver-palace/combat_parry.webp',
+    ogImageAlt: `${character.name} Silver Palace Character Guide`,
+    type: 'article',
+    keywords: [
+      `Silver Palace ${character.name}`,
+      `${character.name} build`,
+      `Silver Palace ${character.element}`,
+      `Silver Palace ${character.role}`,
+    ],
+  });
+}
+
+export function buildSilverPalaceCharacterJsonLd(
+  character: SilverPalaceCharacterEntity
+): Record<string, unknown> {
+  const path = `/silver-palace/characters/${character.slug}`;
+  const url = resolveAbsoluteUrl(path);
+  const image = resolveAbsoluteUrl('/banners/silver-palace/combat_parry.webp');
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildPublisherReference(),
+      buildBreadcrumbNode([
+        { name: 'Ascalon.fun Home', path: '/' },
+        { name: 'Silver Palace Wiki', path: '/silver-palace' },
+        { name: 'Characters (14)', path: '/silver-palace/characters' },
+        { name: character.name, path },
+      ]),
+      {
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        headline: `${character.name} — ${character.rarity} ${character.element} ${character.role} (Silver Palace)`,
+        description: truncateMetaDescription(character.summary, 220),
+        url,
+        image: [image],
+        inLanguage: 'en',
+        datePublished: SITE_LASTMOD_ISO,
+        dateModified: SITE_LASTMOD_ISO,
+        author: { '@id': `${SITE_URL}/#organization` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        about: {
+          '@type': 'Person',
+          name: character.name,
+          description: character.summary,
+          additionalProperty: [
+            { '@type': 'PropertyValue', name: 'Rarity', value: character.rarity },
+            { '@type': 'PropertyValue', name: 'Reactor Attribute', value: character.element },
+            { '@type': 'PropertyValue', name: 'Combat Style', value: character.role },
+            { '@type': 'PropertyValue', name: 'Faction', value: character.faction },
+            { '@type': 'PropertyValue', name: 'Status', value: character.verifiedPhase },
+          ],
+        },
+        isPartOf: { '@id': `${SITE_URL}/silver-palace#videogame` },
       },
     ],
   };

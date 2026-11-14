@@ -7,6 +7,10 @@ import type {
   CastVoteResult,
   AnalyticsSummary,
 } from './schemas';
+import type {
+  SilverPalaceCharacterEntity,
+  SilverPalaceWikiDataset,
+} from './silver-palace.schemas';
 
 export interface IWikiRepository {
   getGameWikiDataset(gameSlug: string): Promise<GameWikiDataset>;
@@ -40,4 +44,10 @@ export interface IAnalyticsRepository {
   }): Promise<{ ok: boolean; countedUnique: boolean }>;
   getSummary(days: number): Promise<AnalyticsSummary>;
   resetMemoryFallback(): void;
+}
+
+export interface ISilverPalaceRepository {
+  getDataset(): SilverPalaceWikiDataset;
+  getCharacterBySlug(slug: string): SilverPalaceCharacterEntity | undefined;
+  getAllCharacterSlugs(): ReadonlyArray<string>;
 }

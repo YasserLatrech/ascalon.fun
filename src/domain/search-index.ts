@@ -4,11 +4,75 @@ import type {
   HomePortalData,
   StarSaviorGuideArticle,
 } from './schemas';
+import type { SilverPalaceWikiDataset } from './silver-palace.schemas';
+
+export function buildSilverPalaceSearchItems(
+  spDataset: SilverPalaceWikiDataset
+): GlobalSearchItem[] {
+  const items: GlobalSearchItem[] = [
+    {
+      id: 'hub:silver-palace',
+      category: 'Silver Palace',
+      title: 'Silver Palace Pre-Launch Strategy Wiki (Dec 14, 2026)',
+      subtitle: `${spDataset.characters.length} CBT Characters · 7 Reactor Attributes · Pre-Registration Tracker`,
+      badge: 'WIKI #2',
+      href: '/silver-palace',
+      iconUrl: spDataset.meta.iconUrl,
+      keywords: 'silver palace wiki dec 14 elementa silvernia release countdown pre-registration',
+    },
+    {
+      id: 'hub:silver-palace-characters',
+      category: 'Silver Palace',
+      title: `Silver Palace Characters Roster (${spDataset.characters.length} CBT Units)`,
+      subtitle: 'Filter 5-Star & 4-Star Resonators across 7 Attributes & 5 Combat Styles',
+      badge: `${spDataset.characters.length} UNITS`,
+      href: '/silver-palace/characters',
+      iconUrl: spDataset.meta.iconUrl,
+      keywords: 'silver palace characters detective cinderella gratia firtho lorin rex tier roster',
+    },
+    {
+      id: 'hub:silver-palace-combat',
+      category: 'Silver Palace',
+      title: 'Silver Palace Combat Mechanics, Parry & Mind Lens Guide',
+      subtitle: 'Yellow-Circle Parry, Red-Circle Dodge, QTE Executions & Silverium Pegasus',
+      badge: 'MECHANICS',
+      href: '/silver-palace/combat-mechanics',
+      iconUrl: spDataset.meta.iconUrl,
+      keywords: 'silver palace parry dodge qte mind lens tactical assault pegasus combat guide',
+    },
+    {
+      id: 'hub:silver-palace-reroll',
+      category: 'Silver Palace',
+      title: 'Silver Palace Pre-Launch Gacha Pity, Pre-Reg & PC/Mobile Specs',
+      subtitle: 'Simulation Shots, 100-Pull Character Pity & 20M+ Pre-Registration Rewards',
+      badge: 'PRE-LAUNCH',
+      href: '/silver-palace/reroll-pre-launch',
+      iconUrl: spDataset.meta.iconUrl,
+      keywords: 'silver palace reroll gacha pity simulation shots ounce specs requirements',
+    },
+  ];
+
+  for (const c of spDataset.characters) {
+    items.push({
+      id: `sp-char:${c.slug}`,
+      category: 'Silver Palace',
+      title: `${c.name} (Silver Palace)`,
+      subtitle: `${c.rarity} · ${c.element} · ${c.role} · ${c.faction}`,
+      badge: c.cbtTier === 'Priority Target' ? 'PRIORITY' : c.rarity,
+      href: `/silver-palace/characters/${c.slug}`,
+      iconUrl: spDataset.meta.iconUrl,
+      keywords: `${c.name} ${c.codenameOrTitle} ${c.element} ${c.role} ${c.faction} silver palace`.toLowerCase(),
+    });
+  }
+
+  return items;
+}
 
 export function buildGlobalSearchIndex(
   dataset: GameWikiDataset,
   guides: ReadonlyArray<StarSaviorGuideArticle>,
-  portalData: HomePortalData
+  portalData: HomePortalData,
+  silverPalaceDataset?: SilverPalaceWikiDataset
 ): GlobalSearchItem[] {
   const items: GlobalSearchItem[] = [
     {
@@ -121,13 +185,17 @@ export function buildGlobalSearchIndex(
     items.push({
       id: `roadmap:${w.id ?? w.title}`,
       category: 'Upcoming',
-      title: `${w.title}${w.wikiStatus === 'next' ? ' Strategy Wiki (Up Next)' : ''}`,
+      title: `${w.title}${w.wikiStatus === 'next' ? ' Pre-Launch Wiki (Wiki #2)' : ''}`,
       subtitle: `${statusLabel} · ${w.launchWindow || 'Planned'} · ${w.platform}`,
-      badge: w.wikiStatus === 'next' ? 'NEXT WIKI' : 'ROADMAP',
-      href: '/#strategy-wikis',
+      badge: w.wikiStatus === 'next' ? 'WIKI #2' : 'ROADMAP',
+      href: w.isInternal ? w.href : '/#strategy-wikis',
       iconUrl: w.iconUrl,
       keywords: `${w.title} ${w.titleJa} ${w.publisher || ''} ${statusLabel} next wiki roadmap upcoming`.toLowerCase(),
     });
+  }
+
+  if (silverPalaceDataset) {
+    items.push(...buildSilverPalaceSearchItems(silverPalaceDataset));
   }
 
   for (const u of portalData.upcomingGames) {

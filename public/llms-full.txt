@@ -291,3 +291,25 @@ Prioritize SS/SSS reroll Saviors such as Carmen: Eternal Promise, Amora, or Bunn
 - [General Discussion & Strategy Q&A Bulletin Board](https://ascalon.fun/starsavior/guides/general-board) (Community): Ask party-building questions, share Rescue Journey SG-Rank Archive tips, and discuss 1st Anniversary banners with fellow English Commanders.
 - [Friend ID & Lv.50 Support Arcana Recruitment Board](https://ascalon.fun/starsavior/guides/friend-board) (Community): Share your Commander UID and your pinned Support Arcana (e.g., Lv.50 Death for the Flowers, The Indomitable Masterpiece, or Customized Training to Cover Weaknes
 - [Guild Recruitment & Competitive Cosmo Gate Alliance Board](https://ascalon.fun/starsavior/guides/guild-board) (Community): Recruit active members for your Rescue Corps Guild or find an English-speaking guild for daily check-in rewards, Guild Defense, and Cosmo Gate theorycrafting.
+
+
+## Silver Palace Pre-Launch Wiki (Wiki #2 · Dec 14, 2026 Global Launch)
+- Hub Overview: https://ascalon.fun/silver-palace (Release Countdown, 20M+ Pre-Registration Rewards, 7 Reactor Attributes, Factions & FAQ)
+- Playable CBT Roster (14 Units): https://ascalon.fun/silver-palace/characters
+- Combat Mechanics, Parry & Mind Lens Guide: https://ascalon.fun/silver-palace/combat-mechanics
+- Revelations Gacha Pity & System Specs: https://ascalon.fun/silver-palace/reroll-pre-launch
+- Silver Palace Individual Dossiers:
+  - https://ascalon.fun/silver-palace/characters/detective (The Detective - Hugin / Munin | 5-Star | Gravitas | Striker DPS)
+  - https://ascalon.fun/silver-palace/characters/cinderella (Cinderella | 5-Star | Ignis | Striker DPS)
+  - https://ascalon.fun/silver-palace/characters/gratia (Gratia | 5-Star | Glacies | Survival & Healing)
+  - https://ascalon.fun/silver-palace/characters/rex (Rex | 5-Star | Fulmen | Resonance DPS)
+  - https://ascalon.fun/silver-palace/characters/cynthia-ii (Cynthia II | 5-Star | Alba | Combat Support)
+  - https://ascalon.fun/silver-palace/characters/red-rose (Red Rose | 5-Star | Ignis | Combat Support)
+  - https://ascalon.fun/silver-palace/characters/lorin (Lorin | 4-Star | Fulmen | Break Suppressor)
+  - https://ascalon.fun/silver-palace/characters/firtho (Firtho | 4-Star | Radiatio | Survival & Healing)
+  - https://ascalon.fun/silver-palace/characters/alf (Alf | 4-Star | Ignis | Break Suppressor)
+  - https://ascalon.fun/silver-palace/characters/grimm (Grimm | 4-Star | Fulmen | Combat Support)
+  - https://ascalon.fun/silver-palace/characters/bentham (Bentham | 4-Star | Glacies | Resonance DPS)
+  - https://ascalon.fun/silver-palace/characters/argos (Argos | 4-Star | Glacies | Combat Support)
+  - https://ascalon.fun/silver-palace/characters/gucia (Gucia | 4-Star | Alba | Combat Support)
+  - https://ascalon.fun/silver-palace/characters/captain-kaboom (Captain Kaboom | 4-Star | Radiatio | Break Suppressor)

@@ -684,7 +684,13 @@ export interface AnalyticsSummary {
   topReferrers: AnalyticsReferrerRank[];
 }
 
-export type GlobalSearchCategory = 'Hub' | 'Savior' | 'Arcana' | 'Guide' | 'Upcoming';
+export type GlobalSearchCategory =
+  | 'Hub'
+  | 'Savior'
+  | 'Arcana'
+  | 'Silver Palace'
+  | 'Guide'
+  | 'Upcoming';
 
 export interface GlobalSearchItem {
   id: string;

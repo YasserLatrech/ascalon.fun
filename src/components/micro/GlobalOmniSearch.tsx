@@ -31,6 +31,7 @@ const CATEGORY_TABS: ReadonlyArray<{ key: 'ALL' | GlobalSearchCategory; label: s
   { key: 'ALL', label: 'All' },
   { key: 'Savior', label: 'Saviors (59)' },
   { key: 'Arcana', label: 'Arcana (85)' },
+  { key: 'Silver Palace', label: 'Silver Palace (14)' },
   { key: 'Guide', label: 'Guides' },
   { key: 'Upcoming', label: 'Upcoming Games' },
 ];

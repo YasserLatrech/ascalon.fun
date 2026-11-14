@@ -11,7 +11,10 @@
 
 ## Wiki Expansion Roadmap
 - **Active Live Wiki (1)**: [Star Savior English Strategy Wiki](https://ascalon.fun/starsavior) — Complete Patch v2.4 database (59 Saviors, 85 Arcana cards, Tier List, Reroll Guide, Event Checker, 86 Strategy Guides).
-- **Next Wiki (#2 — Up Next)**: **Silver Palace** (Elementa / Silver Studio) — Simultaneous Global English Launch scheduled for **December 14, 2026** (PC, PS5, iOS, Android).
+- **Next Wiki (#2 — Pre-Launch Hub Live)**: [Silver Palace English Strategy Wiki](https://ascalon.fun/silver-palace) (Elementa / Silver Studio) — Simultaneous Global English Launch scheduled for **December 14, 2026** (PC, PS5, iOS, Android).
+  - [Characters Roster (14 CBT Units)](https://ascalon.fun/silver-palace/characters)
+  - [Combat Mechanics, Parry & Mind Lens Guide](https://ascalon.fun/silver-palace/combat-mechanics)
+  - [Gacha Pity, 20M+ Pre-Registration & System Specs](https://ascalon.fun/silver-palace/reroll-pre-launch)
 - **Planned Expansion Queue**: ANANTA (Jan 15, 2027 Global), Azur Promilia, Honkai: Nexus Anima, Limit Zero Breakers, and community-voted upcoming titles ranked on [Ascalon.fun](https://ascalon.fun/#strategy-wikis).
 
 ## Star Savior Complete English Strategy Wiki (Patch v2.4)
