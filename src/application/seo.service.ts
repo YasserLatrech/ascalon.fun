@@ -12,7 +12,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ascalon.fu
 );
 
 export const SITE_NAME = 'Ascalon.fun';
-export const SITE_LASTMOD_ISO = '2026-11-19T12:15:00.000Z';
+export const SITE_LASTMOD_ISO = '2026-11-22T09:10:00.000Z';
 
 export const MIN_INDEXABLE_GUIDE_UNIQUE_WORDS = 130;
 
@@ -452,6 +452,7 @@ const TIER_SORT_WEIGHT: Record<string, number> = {
 };
 
 const CHARACTER_SEARCH_ALIASES: Record<string, readonly string[]> = {
+  guile: ['Gille', 'Guile'],
   'bunny-charles': ['Bunny Charles', 'Bunnygirl Charlotte'],
   'bride-carmen': ['Bride Carmen', 'Carmen: Eternal Promise'],
   'dress-asherah': ['Dress Asherah', 'Asherah: Waltz of Starlight'],
@@ -459,10 +460,21 @@ const CHARACTER_SEARCH_ALIASES: Record<string, readonly string[]> = {
   'bunny-frey': ['Bunny Frey', 'Frey: Noble Princess'],
   'bride-epindel': ['Bride Epindel', 'Epindel: Blessing of the Stars'],
   'bunny-claire': ['Bunny Claire', 'Bunnygirl Claire'],
+  'bunny-scarlet': ['Bunny Scarlet', 'Bunnygirl Scarlet'],
   frey: ['Frey', 'Fei'],
   emily: ['Emily', 'Emilly'],
   haidee: ['Haidee', 'Haydee'],
   lacy: ['Lacy', 'Racy'],
+};
+
+const CHARACTER_PRIMARY_ALIAS: Record<string, string> = {
+  guile: 'Gille',
+  'bunny-charles': 'Bunny Charles',
+  'bride-carmen': 'Bride Carmen',
+  'dress-asherah': 'Dress Asherah',
+  'swimsuit-smile': 'Swimsuit Smile',
+  'bunny-frey': 'Bunny Frey',
+  'bunny-scarlet': 'Bunny Scarlet',
 };
 
 const GUIDE_SPECIFIC_FAQS: Record<string, ReadonlyArray<{ q: string; a: string }>> = {
@@ -498,6 +510,16 @@ const GUIDE_SPECIFIC_FAQS: Record<string, ReadonlyArray<{ q: string; a: string }
     {
       q: 'Who are the bosses in Cosmo Gate Season P8 (Nov 19–26, 2026)?',
       a: 'Cosmo Gate Season P8 features Immortal King Mogulus (bring Barriers like Carmen: Eternal Promise or Emilly), Beast of the Baskervilles (stack 2+ buffs on DPS and bring cleanse against Bleed), and Manifestation of Divergence (use high single-hit nukers like Amora or Witch of Favoritism). Best Star Challenge EX score-efficiency stages are 2, 5, 8, 11, 14, and 17.',
+    },
+  ],
+  'dress-lacy-release-build': [
+    {
+      q: 'When do Dress Lacy and Dress Carnelia release in Star Savior?',
+      a: 'Limited Sun Assassin Dress Lacy launches on December 3, 2026 (Thu) in Week 1 of the New Year event (with full skill details expected Dec 2), followed by non-Limited Moon Striker Dress Carnelia on December 17, 2026 (Thu).',
+    },
+    {
+      q: 'Should I pull Witch of Favoritism or save for Limited Dress Lacy?',
+      a: 'Secure 1 base copy of SSS Witch of Favoritism first (while claiming free SSR Guile / Gille and 70 free anniversary PU tickets), skip the Bunnygirl Scarlet rerun, and save Starlight Gems or 200 carry-over mileage for Limited Dress Lacy on Dec 3 (2.0% non-Cosmic featured rate).',
     },
   ],
   'event-choice-checker': [
@@ -664,24 +686,36 @@ export function buildStarSaviorHubJsonLd(opts: {
 
 export function buildCharacterMetadata(character: CharacterEntity): Metadata {
   const displayTier = character.staticData?.appMediaTier || character.overallTier;
-  const rerollTier = character.staticData?.appMediaRerollTier || character.rerollTier;
-  const cv = character.staticData?.profile?.cv;
-  const cvFragment = cv ? `, CV: ${cv}` : '';
-  const description = `${character.name} (${character.rarity} ${character.element} ${character.role}${cvFragment}) build in Star Savior: ${displayTier} Overall / ${rerollTier} Reroll tier, best PvE & PvP gear sets, Rescue Journey Arcana deck, skills & Lv.200 stats.`;
+  const primaryAlias = CHARACTER_PRIMARY_ALIAS[character.slug];
+  const titleName =
+    primaryAlias && `${character.name} (${primaryAlias}) Build, Best Arcana & Tier — Star Savior`.length <= 66
+      ? `${character.name} (${primaryAlias})`
+      : character.name;
+  const aliasFragment = primaryAlias ? ` (aka ${primaryAlias})` : '';
+  const description = `${character.name}${aliasFragment} (${displayTier} ${character.rarity} ${character.element} ${character.role}) Star Savior build: best PvE/PvP gear sets, Arcana deck, skill priority & Lv.200 stats.`;
   const ogImage = character.staticData?.illustUrl || character.imageUrl;
 
   return buildPageMetadata({
-    title: `${character.name} Build, Tier & Best Arcana — Star Savior Wiki`,
+    title: `${titleName} Build, Best Arcana & Tier — Star Savior`,
+    absoluteTitle: true,
     description,
     path: `/starsavior/characters/${character.slug}`,
     ogImage,
-    ogImageAlt: `${character.name} (${character.rarity} ${character.element} ${character.role}) — Star Savior`,
+    ogImageAlt: `${titleName} (${character.rarity} ${character.element} ${character.role}) — Star Savior`,
     type: 'article',
     keywords: [
       character.name,
       `${character.name} Star Savior`,
       `${character.name} build`,
       `${character.name} best Arcana`,
+      ...(primaryAlias
+        ? [
+            primaryAlias,
+            `${primaryAlias} Star Savior`,
+            `${primaryAlias} build`,
+            `Star Savior ${primaryAlias} build`,
+          ]
+        : []),
       'Star Savior tier list',
       'Star Savior characters',
     ],
@@ -693,6 +727,8 @@ export function buildCharacterJsonLd(character: CharacterEntity): Record<string,
   const url = resolveAbsoluteUrl(path);
   const displayTier = character.staticData?.appMediaTier || character.overallTier;
   const rerollTier = character.staticData?.appMediaRerollTier || character.rerollTier;
+  const primaryAlias = CHARACTER_PRIMARY_ALIAS[character.slug];
+  const displayName = primaryAlias ? `${character.name} (${primaryAlias})` : character.name;
   const image = resolveAbsoluteUrl(character.staticData?.illustUrl || character.imageUrl);
 
   const properties: Array<Record<string, unknown>> = [
@@ -722,16 +758,16 @@ export function buildCharacterJsonLd(character: CharacterEntity): Record<string,
 
   const characterFaqs: ReadonlyArray<{ q: string; a: string }> = [
     {
-      q: `What tier is ${character.name} in Star Savior?`,
-      a: `${character.name} (${character.rarity} ${character.element} ${character.role}) is ranked ${displayTier} Tier Overall and ${rerollTier} Tier for Reroll in Star Savior Patch v2.4.`,
+      q: `What tier is ${displayName} in Star Savior?`,
+      a: `${displayName} (${character.rarity} ${character.element} ${character.role}) is ranked ${displayTier} Tier Overall and ${rerollTier} Tier for Reroll in Star Savior Patch v2.4.`,
     },
     {
-      q: `What are ${character.name}'s max Lv.200 stats in Star Savior?`,
-      a: `At Lv.200, ${character.name} has ${character.baseStats.atk} ATK, ${character.baseStats.hp} HP, ${character.baseStats.def} DEF, and ${character.baseStats.spd} SPD.`,
+      q: `What are ${displayName}'s max Lv.200 stats in Star Savior?`,
+      a: `At Lv.200, ${displayName} has ${character.baseStats.atk} ATK, ${character.baseStats.hp} HP, ${character.baseStats.def} DEF, and ${character.baseStats.spd} SPD.`,
     },
     {
-      q: `What are the best Arcana cards and build priority for ${character.name}?`,
-      a: `Top recommended Arcana synergies for ${character.name} include ${topArcanaNames}${character.recommendedDupes ? `, with recommended Limit Break investment at ${character.recommendedDupes}` : ''}.`,
+      q: `What are the best Arcana cards and build priority for ${displayName}?`,
+      a: `Top recommended Arcana synergies for ${displayName} include ${topArcanaNames}${character.recommendedDupes ? `, with recommended Limit Break investment at ${character.recommendedDupes}` : ''}.`,
     },
   ];
 
@@ -743,13 +779,13 @@ export function buildCharacterJsonLd(character: CharacterEntity): Record<string,
         { name: 'Ascalon.fun Home', path: '/' },
         { name: 'Star Savior Wiki', path: '/starsavior' },
         { name: 'All 59 Characters', path: '/starsavior/characters' },
-        { name: character.name, path },
+        { name: displayName, path },
       ]),
       {
         '@type': 'Article',
         '@id': `${url}#article`,
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        headline: `${character.name} Build, Skills, Best Arcana & Tier Evaluation — Star Savior`,
+        headline: `${displayName} Build, Skills, Best Arcana & Tier Evaluation — Star Savior`,
         description: truncateMetaDescription(character.summary, 220),
         url,
         image: [image],
@@ -786,18 +822,26 @@ export function buildCharacterJsonLd(character: CharacterEntity): Record<string,
 }
 
 export function buildGuideMetadata(guide: StarSaviorGuideArticle): Metadata {
+  const CUSTOM_GUIDE_TITLES: Record<string, string> = {
+    'promo-codes': 'Star Savior Codes (Nov 2026): 4 Active · 3,120 Gems | Ascalon',
+    'dress-lacy-release-build': 'Dress Lacy Release Date, Kit & Pull Guide (Dec 3) — Star Savior',
+    'which-gacha-to-pull': 'Star Savior Banner Priority (Nov 2026) — Who to Pull? | Ascalon',
+    'cosmo-gate': 'Cosmo Gate P8 Boss Guide (Mogulus / Baskervilles) — Star Savior',
+    '1st-anniversary-gacha': '1st Anniv Banner Guide: Witch of Favoritism & Guile (Gille)',
+  };
+  const customTitle = CUSTOM_GUIDE_TITLES[guide.slug];
   const hasGamePrefix = /star\s*savior/i.test(guide.title);
   const cleanTitle =
-    guide.slug === 'promo-codes'
-      ? 'Star Savior Promo & Coupon Codes (Nov 2026) — Active List & Redeem Guide'
-      : hasGamePrefix
+    customTitle ||
+    (hasGamePrefix
       ? `${guide.title} — Strategy Wiki`
-      : `${guide.title} — Star Savior Wiki`;
+      : `${guide.title} — Star Savior Wiki`);
   const ogImage =
     guide.eyecatchSrc || guide.buttonBannerSrc || '/banners/starsavior/eyecatch/rank_chars.webp';
 
   return buildPageMetadata({
     title: cleanTitle,
+    absoluteTitle: Boolean(customTitle),
     description: guide.lead,
     path: `/starsavior/guides/${guide.slug}`,
     ogImage,
@@ -819,6 +863,13 @@ export function buildGuideMetadata(guide: StarSaviorGuideArticle): Metadata {
           ]
         : guide.slug === 'cosmo-gate'
         ? ['Star Savior Cosmo Gate P8', 'Immortal King Mogulus', 'Beast of the Baskervilles']
+        : guide.slug === 'dress-lacy-release-build'
+        ? [
+            'Star Savior Dress Lacy',
+            'Dress Lacy release date',
+            'Dress Lacy build',
+            'Dress Carnelia Star Savior',
+          ]
         : []),
     ],
   });

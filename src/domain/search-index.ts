@@ -73,18 +73,29 @@ export function buildGlobalSearchIndex(
     },
   ];
 
+  const CHAR_ALIAS_KEYWORDS: Record<string, string> = {
+    guile: 'gille',
+    'bunny-charles': 'bunny charles',
+    'bride-carmen': 'bride carmen',
+    'dress-asherah': 'dress asherah',
+    'swimsuit-smile': 'swimsuit smile',
+    'bunny-frey': 'bunny frey',
+    'bunny-scarlet': 'bunny scarlet',
+  };
+
   for (const c of dataset.characters) {
     const tier = c.staticData?.appMediaTier || c.overallTier;
     const cv = c.staticData?.profile?.cv || '';
+    const extraAlias = CHAR_ALIAS_KEYWORDS[c.slug] || '';
     items.push({
       id: `char:${c.slug}`,
       category: 'Savior',
-      title: c.name,
+      title: extraAlias && c.slug === 'guile' ? `${c.name} (Gille)` : c.name,
       subtitle: `${c.rarity} ${c.element} ${c.role}${cv ? ` · CV: ${cv}` : ''}`,
       badge: `${tier} Tier`,
       href: `/starsavior/characters/${c.slug}`,
       iconUrl: c.imageUrl,
-      keywords: `${c.name} ${c.slug} ${c.rarity} ${c.element} ${c.role} ${tier} ${cv} build gear skills`.toLowerCase(),
+      keywords: `${c.name} ${extraAlias} ${c.slug} ${c.rarity} ${c.element} ${c.role} ${tier} ${cv} build gear skills`.toLowerCase(),
     });
   }
 
