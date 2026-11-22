@@ -13,12 +13,13 @@ import { JsonLd } from '@/components/micro/JsonLd';
 
 export const revalidate = 300;
 
-const PAGE_TITLE = 'Star Savior Tier List (Nov 2026 · v2.4) — All 59 Saviors Ranked';
+const PAGE_TITLE = 'Star Savior Tier List (Nov 2026 · v2.4) — All 59 Ranked';
 const PAGE_DESC =
-  'Updated Nov 2026 Star Savior Tier List (Patch v2.4): all 59 SSR & SR Saviors ranked SSS–C. SSS Tier 0 led by Witch of Favoritism, Amora, Professor M & Carmen.';
+  'Nov 2026 Star Savior Tier List (v2.4): all 59 Saviors ranked SSS–C. Tier 0 led by Witch of Favoritism, Amora, Professor M, Carmen & Guile (Gille).';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
+  title: `${PAGE_TITLE} | Ascalon`,
+  absoluteTitle: true,
   description: PAGE_DESC,
   path: '/starsavior/tier-list',
   ogImage: '/banners/starsavior/eyecatch/rank_chars.webp',
@@ -28,6 +29,8 @@ export const metadata: Metadata = buildPageMetadata({
     'Star Savior tier list',
     'Star Savior strongest character',
     'Star Savior best characters',
+    'Witch of Favoritism Star Savior',
+    'Guile Gille Star Savior',
     'Amora Star Savior',
     'Professor M Star Savior',
   ],

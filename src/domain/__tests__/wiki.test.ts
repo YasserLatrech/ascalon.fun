@@ -739,6 +739,10 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(guileHits[0]?.title).toContain('Guile');
     expect(guileHits[0]?.category).toBe('Savior');
 
+    const gilleHits = queryGlobalSearchIndex(searchItems, 'Gille', 5);
+    expect(gilleHits.length).toBeGreaterThanOrEqual(1);
+    expect(gilleHits[0]?.href).toBe('/starsavior/characters/guile');
+
     const codeHits = queryGlobalSearchIndex(searchItems, 'coupon codes', 5);
     expect(codeHits.some((item) => item.href === '/starsavior/guides/promo-codes')).toBe(true);
 
@@ -1097,7 +1101,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     const robotsSrc = fs.readFileSync(path.join(rootDir, 'src/app/robots.ts'), 'utf8');
     expect(robotsSrc).not.toContain('host:');
 
-    // Content freshness & Nov 19 2026 live parity checks
+    // Content freshness & Nov 22 2026 live parity + CTR/First-Mover SEO checks
     const patchGuide = getStarSaviorGuideBySlug('patch-notes');
     expect(patchGuide?.updatedAt).toBe('Nov 19, 2026');
     expect(JSON.stringify(patchGuide)).toContain('Overload Cube');
@@ -1114,18 +1118,49 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(JSON.stringify(cosmoGuide)).toContain('Beast of the Baskervilles');
     expect(JSON.stringify(cosmoGuide)).toContain('Manifestation of Divergence');
 
+    const dressLacyGuide = getStarSaviorGuideBySlug('dress-lacy-release-build');
+    expect(dressLacyGuide?.updatedAt).toBe('Nov 22, 2026');
+    expect(indexableSlugs.has('dress-lacy-release-build')).toBe(true);
+    expect(JSON.stringify(dressLacyGuide)).toContain('Dec 3, 2026');
+    expect(JSON.stringify(dressLacyGuide)).toContain('Dress Carnelia');
+    const dressLacyLd = serializeJsonLd(buildGuideJsonLd(dressLacyGuide!));
+    expect(dressLacyLd).toContain('"@type":"FAQPage"');
+
     const whichGacha = JSON.stringify(getStarSaviorGuideBySlug('which-gacha-to-pull'));
     expect(whichGacha).not.toContain('before Nov 13');
     expect(whichGacha).toContain('Updated through Gwen');
     expect(whichGacha).toContain('Bunnygirl Scarlet');
 
-    expect(APPMEDIA_HOME_PORTAL_DATA.updatedAt).toBe('2026-11-19');
+    expect(APPMEDIA_HOME_PORTAL_DATA.updatedAt).toBe('2026-11-22');
+
+    // Gille alias & zero-truncation CTR title checks
+    const guileChar = STAR_SAVIOR_CHARACTERS_SEED.find((c) => c.slug === 'guile')!;
+    const guileEntity = { id: 99, ...guileChar, score: Number(guileChar.score) };
+    const guileMeta = buildCharacterMetadata(guileEntity);
+    const guileTitle =
+      typeof guileMeta.title === 'object' && guileMeta.title && 'absolute' in guileMeta.title
+        ? String(guileMeta.title.absolute)
+        : String(guileMeta.title);
+    expect(guileTitle).toContain('Gille');
+    expect(guileTitle.length).toBeLessThanOrEqual(66);
+    expect(serializeJsonLd(buildCharacterJsonLd(guileEntity))).toContain('Gille');
+
+    const promoMeta = buildGuideMetadata(getStarSaviorGuideBySlug('promo-codes')!);
+    const promoTitle =
+      typeof promoMeta.title === 'object' && promoMeta.title && 'absolute' in promoMeta.title
+        ? String(promoMeta.title.absolute)
+        : String(promoMeta.title);
+    expect(promoTitle).toContain('3,120 Gems');
+    expect(promoTitle.length).toBeLessThanOrEqual(66);
 
     const llmsTxt = fs.readFileSync(path.join(rootDir, 'public/llms.txt'), 'utf8');
     expect(llmsTxt).toContain('26THXCAPTAIN1ST');
+    expect(llmsTxt).toContain('Gille');
+    expect(llmsTxt).toContain('Dress Lacy');
     expect(llmsTxt).toContain('Cosmo Gate');
     expect(llmsFull).toContain('26THXCAPTAIN1ST');
     expect(llmsFull).toContain('Immortal King Mogulus');
+    expect(llmsFull).toContain('dress-lacy-release-build');
 
     // Clean UTF-8 XML sitemap generator without legacy app/sitemap.ts route conflict
     expect(fs.existsSync(path.join(rootDir, 'src/app/sitemap.ts'))).toBe(false);
@@ -1136,7 +1171,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       STAR_SAVIOR_CHARACTERS_SEED.map((c) => c.slug),
       indexable.map((g) => g.slug)
     );
-    expect(sitemapEntries.length).toBe(104);
+    expect(sitemapEntries.length).toBe(105);
 
     const xml = renderSitemapXml(sitemapEntries);
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
@@ -1147,8 +1182,9 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(xml).toContain('<loc>https://ascalon.fun/</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/starsavior/tier-list</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/starsavior/guides/cosmo-gate</loc>');
-    expect(xml).toContain('<lastmod>2026-11-19</lastmod>');
-    expect([...xml.matchAll(/<loc>/g)].length).toBe(104);
+    expect(xml).toContain('<loc>https://ascalon.fun/starsavior/guides/dress-lacy-release-build</loc>');
+    expect(xml).toContain('<lastmod>2026-11-22</lastmod>');
+    expect([...xml.matchAll(/<loc>/g)].length).toBe(105);
 
     const escapedXml = renderSitemapXml([
       { loc: 'https://ascalon.fun/a&b?x=1', lastmod: '2026-11-19' },
