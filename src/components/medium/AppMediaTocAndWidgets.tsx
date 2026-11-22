@@ -78,14 +78,26 @@ const LATEST_UPDATE_TABS = [
   {
     key: 'livestream',
     tabLabel: '1st Anniv Live!',
-    title: '1st Anniversary Live: SSS Witch of Favoritism, FREE Guile & 70 Free PU Tickets (~Dec 4)!',
+    title: '1st Anniversary Live: SSS Witch of Favoritism, FREE Guile (Gille) & 70 Free PU Tickets (~Dec 4)!',
     badge: 'RECOMMENDED',
     description:
-      '1st Anniversary Pickup banners are LIVE until Dec 4, 04:00 JST! Claim FREE Chaos Caster Guile (Day 1 Login) + FREE Power SSR Arcana "Endless Dance" (Sector 6) + 70 free anniversary PU tickets from the 7-day Special Login Bonus (~Dec 3).',
+      '1st Anniversary Pickup banners are LIVE until Dec 4, 04:00 JST! Claim FREE Chaos Caster Guile (Gille) on Day 1 Login + FREE Power SSR Arcana "Endless Dance" (Sector 6) + 70 free anniversary PU tickets from the 7-day Special Login Bonus (~Dec 3).',
     links: [
       { label: 'Should You Pull 1st Anniversary Gacha?', href: '/starsavior/guides/1st-anniversary-gacha' },
       { label: 'Witch of Favoritism Build & Evaluation', href: '/starsavior/characters/witch-of-favoritism' },
-      { label: 'Guile Build & Evaluation', href: '/starsavior/characters/guile' },
+      { label: 'Guile (Gille) Build & Evaluation', href: '/starsavior/characters/guile' },
+    ],
+  },
+  {
+    key: 'dress-lacy',
+    tabLabel: 'Dec 3: Dress Lacy!',
+    title: 'Upcoming Dec 3 Limited: Sun Assassin Dress Lacy & Dec 17 Dress Carnelia Prep!',
+    badge: 'UPCOMING · DEC 3',
+    description:
+      'Limited Sun Assassin Dress Lacy (only the 2nd Limited Savior after Carmen: Eternal Promise, 2.0% featured rate!) launches Dec 3 alongside 300 free New Year pulls, followed by Moon Striker Dress Carnelia on Dec 17.',
+    links: [
+      { label: 'Dress Lacy & Dress Carnelia Release & Pull Prep', href: '/starsavior/guides/dress-lacy-release-build' },
+      { label: 'Active Gacha Priority Comparison (Save or Pull?)', href: '/starsavior/guides/which-gacha-to-pull' },
     ],
   },
   {

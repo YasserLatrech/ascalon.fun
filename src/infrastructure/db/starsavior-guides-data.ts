@@ -329,9 +329,9 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'promo-codes',
     title: 'Active Promo & Coupon Codes List and How to Redeem',
     category: 'Strategy',
-    updatedAt: 'Nov 19, 2026',
+    updatedAt: 'Nov 22, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_060.webp',
-    lead: 'All 4 verified active Star Savior coupon codes (updated Nov 19, 2026): redeem 26THXCAPTAIN1ST, GIFTREADYANNIV1ST, ENDOFTHEJOURNEY, and TOGETHER1STANNIV for 3,120 Starlight Gems, 20 Focused Tickets & 300 Anniversary Coins.',
+    lead: 'All 4 active Star Savior codes (Nov 2026): 26THXCAPTAIN1ST, GIFTREADYANNIV1ST, ENDOFTHEJOURNEY & TOGETHER1STANNIV for 3,120 Gems + 20 Tickets.',
     sections: [
       {
         id: 'active-codes',
@@ -375,11 +375,78 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     ],
   },
   {
-    slug: '1st-anniversary-gacha',
-    title: 'Should You Pull on the 1st Anniversary Gacha? Witch of Favoritism & Guile Priority',
+    slug: 'dress-lacy-release-build',
+    title: 'Dress Lacy & Dress Carnelia Release Dates, Kit Preview & Pull Prep (Dec 2026)',
     category: 'Gacha',
-    updatedAt: 'Nov 19, 2026',
-    lead: 'Complete AppMedia pull & Limit Break priority guide for the 1st Anniversary Observation banners: SSS Order Striker Witch of Favoritism, FREE Chaos Caster Guile, Endless Dance, and Faded Dream (~Dec 4, 04:00 JST).',
+    updatedAt: 'Nov 22, 2026',
+    lead: 'Complete prep guide for Limited Sun Assassin Dress Lacy (Dec 3) and Moon Striker Dress Carnelia (Dec 17): 2.0% Limited rates, livestream kit preview, Break Armor cutscenes, and 300 free New Year pulls.',
+    sections: [
+      {
+        id: 'december-schedule',
+        heading: 'Confirmed December 2026 Release Schedule (New Year Event)',
+        paragraphs: [
+          'Confirmed during the official Star Savior 1st Anniversary broadcast and Developer Notes, the December New Year event introduces only the second Limited SSR Savior in the game — Sun Assassin Dress Lacy — followed two weeks later by Moon Striker Dress Carnelia and 300 free New Year event pulls:',
+        ],
+        table: {
+          headers: ['Release Date (JST)', 'Featured Savior / Event', 'Attribute / Class', 'Pool & Pull Priority'],
+          rows: [
+            [
+              'Dec 3, 2026 (Thu)',
+              'Dress Lacy + Limited SSR Arcana',
+              'Sun / Assassin',
+              'LIMITED (2nd Limited after Carmen: Eternal Promise!) — 2.0% featured rate (non-Cosmic); top priority to save gems for',
+            ],
+            [
+              'Dec 17, 2026 (Thu)',
+              'Dress Carnelia + Paired SSR Arcana',
+              'Moon / Striker',
+              'Non-Limited (joins Standard pool ~Feb 2027); high-tempo resource-spending DPS — lower urgency than Dress Lacy',
+            ],
+            [
+              'Dec 24, 2026 (Thu)',
+              'Orbital Search Squad Event Rerun',
+              '1-Week Rerun (Roberta PU expected)',
+              'Great rerun window if you missed Roberta or her SSR Arcana',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'dress-lacy-kit',
+        heading: 'Dress Lacy (Dec 3 Limited Sun Assassin) — Confirmed Kit Traits & Expectations',
+        paragraphs: [
+          'Dress Lacy is a Limited Sun-attribute Assassin arriving in Week 1 of the December New Year event (full skill multipliers expected on Dec 2). Because she is Sun-attribute rather than Cosmic (Order/Chaos), her banner is expected to carry the generous 2.0% featured SSR rate just like Carmen: Eternal Promise rather than the tighter 1.0% Cosmic pickup rate.',
+        ],
+        bullets: [
+          'Team-Wide Offensive Buff + Self-Stacking Scaling: Official livestream previews confirm Dress Lacy buffs the entire squad while stacking a unique self-buff that escalates her own output over time — described as combining the team-amplifying utility of SSS Bunnygirl Charlotte (same Sun Assassin role) with Emilly\'s escalating skill-usage scaling.',
+          'Paired Limited SSR Arcana: Like Carmen: Eternal Promise, Dress Lacy\'s paired Arcana is expected to be Limited as well, so budget Starlight Gems or 200 carry-over Focused Observation Records to cover both unit and card if her Arcana unlocks a signature potential.',
+          'Break Armor Destruction Cutscene Confirmed: Both Dress Lacy and Dress Carnelia are officially confirmed to receive Break Armor Destruction cutscenes.',
+        ],
+      },
+      {
+        id: 'dress-carnelia-kit',
+        heading: 'Dress Carnelia (Dec 17 Moon Striker) — Unique Resource Skill-Spam Playstyle',
+        paragraphs: [
+          'Launching in Week 3 (Dec 17) as the fourth Moon Striker in Star Savior, Dress Carnelia introduces what developers teased as a first-of-its-kind combat loop using a unique personal resource to chain skills back-to-back every turn once conditions are met — conceptually reminiscent of Smile: Sunshine Cat, Gwen, and Frey: Noble Princess.',
+          'Unlike Dress Lacy, Dress Carnelia is NOT Limited and is expected to enter the Standard pool around February 2027 (and become targetable via Custom Observation / Guide Stones), making Dress Lacy the strict #1 priority for F2P and light spenders.',
+        ],
+      },
+      {
+        id: 'gem-budget-verdict',
+        heading: 'Should You Pull Witch of Favoritism / Guile (Gille) Now or Save for Dress Lacy?',
+        paragraphs: [
+          'Secure 1 base copy of SSS Order Striker Witch of Favoritism first (while taking your FREE 1st Anniversary Guile / Gille and Endless Dance Arcana plus 70 free Special Login Bonus PU tickets before Dec 3), skip the Bunnygirl Scarlet rerun completely, and keep at least 200 Focused Observation Records or Starlight Gem reserves ready for Dec 2 skill reveals and Dress Lacy\'s Dec 3 Limited launch!',
+        ],
+        featuredCharSlugs: ['lacy', 'carnelia', 'bride-carmen', 'bunny-charles', 'emily', 'swimsuit-smile', 'witch-of-favoritism', 'guile'],
+      },
+    ],
+  },
+  {
+    slug: '1st-anniversary-gacha',
+    title: 'Should You Pull on the 1st Anniversary Gacha? Witch of Favoritism & Guile (Gille) Priority',
+    category: 'Gacha',
+    updatedAt: 'Nov 22, 2026',
+    lead: 'Complete pull & Limit Break priority guide for the 1st Anniversary banners: SSS Order Striker Witch of Favoritism, FREE Chaos Caster Guile (Gille), Endless Dance & Faded Dream (~Dec 4 JST).',
     sections: [
       {
         id: 'priority-order',
