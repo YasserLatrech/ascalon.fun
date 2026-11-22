@@ -75,7 +75,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
             </span>
             <span>{game.patchVersion}</span>
           </div>
-          <span>Last Updated: Nov 19, 2026 18:10 JST</span>
+          <span>Last Updated: Nov 22, 2026 09:00 JST</span>
         </div>
 
         <div className="flex items-center gap-3.5">
@@ -459,13 +459,20 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               </div>
             </div>
           </div>
-          <div className="border-t border-[#28354e] bg-[#131d31] px-3 py-2.5 text-center">
+          <div className="border-t border-[#28354e] bg-[#131d31] px-3 py-2.5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">
             <Link prefetch={false}
               href="/starsavior/guides/which-gacha-to-pull"
               className="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14.5px] font-extrabold text-[#60a5fa] hover:text-[#93c5fd] hover:underline"
             >
               <span className="text-[11.5px] text-[#3b82f6]">▶</span>
               <span>Which Gacha Banner Should You Pull?</span>
+            </Link>
+            <Link prefetch={false}
+              href="/starsavior/guides/dress-lacy-release-build"
+              className="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-extrabold text-amber-300 hover:text-amber-200 hover:underline"
+            >
+              <span className="text-[11.5px] text-amber-400">▶</span>
+              <span>Upcoming Dec 3 Limited: Dress Lacy &amp; Dress Carnelia Prep</span>
             </Link>
           </div>
         </div>

@@ -12,6 +12,17 @@ import { CharacterSkillsSection } from '@/components/micro/CharacterSkillsSectio
 import { AppMediaTocBox } from '@/components/medium/AppMediaTocAndWidgets';
 import { AppMediaStrategyFooter } from '@/components/medium/AppMediaStrategyBlocks';
 
+const CHARACTER_DISPLAY_ALIAS: Readonly<Record<string, string>> = {
+  guile: 'Gille',
+  'bunny-charles': 'Bunny Charles',
+  'bride-carmen': 'Bride Carmen',
+  'dress-asherah': 'Dress Asherah',
+  'swimsuit-smile': 'Swimsuit Smile',
+  'bunny-frey': 'Bunny Frey',
+  'bride-epindel': 'Bride Epindel',
+  'bunny-scarlet': 'Bunny Scarlet',
+};
+
 export function CharacterDetailMacro({
   character,
   dataset,
@@ -21,6 +32,21 @@ export function CharacterDetailMacro({
 }) {
   const { characters, arcana } = dataset;
   const sd = character.staticData;
+  const alias = CHARACTER_DISPLAY_ALIAS[character.slug];
+  const displayNameWithAlias = alias ? `${character.name} (${alias})` : character.name;
+  const similarSaviors = characters
+    .filter(
+      (c) =>
+        c.slug !== character.slug &&
+        (c.element === character.element || c.role === character.role)
+    )
+    .sort((a, b) => {
+      const aBoth = a.element === character.element && a.role === character.role ? 1 : 0;
+      const bBoth = b.element === character.element && b.role === character.role ? 1 : 0;
+      if (aBoth !== bBoth) return bBoth - aBoth;
+      return b.score - a.score;
+    })
+    .slice(0, 6);
 
   // Variant switcher (e.g., Asherah <-> Asherah: Waltz of Starlight, Charlotte <-> Bunnygirl Charlotte)
   const normalizeRoot = (n: string) =>
@@ -148,13 +174,13 @@ export function CharacterDetailMacro({
       {/* H1 Article Header + Intro + TOC */}
       <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 sm:p-5 space-y-3">
         <div className="text-[12.5px] font-bold text-[#93c5fd]">
-          Updated: 2026/11/10 · Star Savior Complete Character Build Guide
+          Updated: 2026/11/22 · Star Savior Complete Character Build Guide
         </div>
         <h1 className="text-lg sm:text-xl font-black text-white">
-          [Star Savior] {character.name} — Recommended Equipment, Party Formations, Rescue Journey Training &amp; Evaluation
+          [Star Savior] {displayNameWithAlias} — Recommended Equipment, Party Formations, Rescue Journey Training &amp; Evaluation
         </h1>
-        <p className="text-[13.5px] text-[#e8eff8] leading-relaxed">
-          <strong className="text-white">{character.name}</strong> ({character.title}) is an{' '}
+        <p className="geo-summary text-[13.5px] text-[#e8eff8] leading-relaxed">
+          <strong className="text-white">{displayNameWithAlias}</strong> ({character.title}) is an{' '}
           <strong className="text-[#fbbf24]">{character.rarity}</strong>{' '}
           <strong className="text-[#93c5fd]">{character.element}</strong>{' '}
           <strong className="text-white">{character.role}</strong> ranked{' '}
@@ -1152,6 +1178,36 @@ export function CharacterDetailMacro({
           </div>
         </section>
       )}
+
+      {/* Contextual Internal Links: Similar Saviors + Next Limited Banner Prep */}
+      <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
+          <h2 className="text-[14.5px] font-extrabold text-white">
+            Compare Similar {character.element} &amp; {character.role} Saviors
+          </h2>
+          <Link
+            prefetch={false}
+            href="/starsavior/guides/dress-lacy-release-build"
+            className="text-[12.5px] font-extrabold text-amber-300 hover:text-amber-200 hover:underline"
+          >
+            Next Banner Prep: Limited Dress Lacy (Dec 3) →
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+          {similarSaviors.map((sim) => (
+            <AppMediaIconCell
+              key={sim.slug}
+              href={`/starsavior/characters/${sim.slug}`}
+              name={sim.name}
+              imageUrl={sim.imageUrl}
+              rarity={sim.rarity}
+              topLeftIconUrl={sim.staticData?.attributeIconUrl}
+              topRightIconUrl={sim.staticData?.classIconUrl}
+              badgeText={sim.staticData?.appMediaTier || sim.overallTier}
+            />
+          ))}
+        </div>
+      </section>
 
       <AppMediaStrategyFooter characters={characters} showCharacterRoster={true} />
     </div>
