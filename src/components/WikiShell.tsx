@@ -4,6 +4,7 @@ import type { GameConfigEntity, CharacterEntity } from '../domain/schemas';
 import { MobileWikiDrawer, type DrawerUnitSummary } from './micro/MobileWikiDrawer';
 import { GlobalOmniSearch } from './micro/GlobalOmniSearch';
 import { AdsterraSlot } from './micro/AnalyticsAndAds';
+import { AscalonMark } from './micro/AscalonMark';
 
 interface WikiShellProps {
   game: GameConfigEntity;
@@ -24,32 +25,32 @@ export function WikiShell({
     {
       heading: 'RANKINGS & TIER LISTS',
       links: [
-        { key: 'portal', label: 'Star Savior Wiki Top', href: '/starsavior', badge: 'TOP' },
-        { key: 'tier-list', label: 'Strongest Character Tier List', href: '/starsavior/tier-list', badge: 'HOT' },
-        { key: 'arcana', label: 'Strongest Arcana Tier List', href: '/starsavior/arcana', badge: '85' },
-        { key: 'pvp-tier', label: 'PvP Gauntlet Tier List', href: '/starsavior/guides/pvp-tier-list', badge: 'PVP' },
-        { key: 'reroll', label: 'Reroll Tier List & Stopping Line', href: '/starsavior/reroll', badge: 'STARTER' },
-        { key: 'sr-chars', label: 'Recommended SR Characters', href: '/starsavior/guides/sr-characters', badge: 'SR' },
-        { key: 'sr-arcana', label: 'Recommended SR Arcana', href: '/starsavior/guides/sr-arcana', badge: 'SR' },
+        { key: 'portal', label: 'Star Savior Wiki Top', href: '/starsavior', badge: '' },
+        { key: 'tier-list', label: 'Strongest Character Tier List', href: '/starsavior/tier-list', badge: '' },
+        { key: 'arcana', label: 'Strongest Arcana Tier List', href: '/starsavior/arcana', badge: '' },
+        { key: 'pvp-tier', label: 'PvP Gauntlet Tier List', href: '/starsavior/guides/pvp-tier-list', badge: '' },
+        { key: 'reroll', label: 'Reroll Tier List & Stopping Line', href: '/starsavior/reroll', badge: '' },
+        { key: 'sr-chars', label: 'Recommended SR Characters', href: '/starsavior/guides/sr-characters', badge: '' },
+        { key: 'sr-arcana', label: 'Recommended SR Arcana', href: '/starsavior/guides/sr-arcana', badge: '' },
       ],
     },
     {
       heading: 'STATIC DATABASE & TOOLS',
       links: [
-        { key: 'characters', label: 'All 59 Characters List', href: '/starsavior/characters', badge: '59' },
-        { key: 'arcana-db', label: 'All 85 Arcana Cards List', href: '/starsavior/arcana#arcana-complete-database', badge: '85' },
-        { key: 'event-checker', label: 'Journey Event Choice Checker', href: '/starsavior/guides/event-choice-checker', badge: 'TOOL' },
-        { key: 'char-tier-maker', label: 'Character Tier Maker Tool', href: '/starsavior/guides/character-tier-maker', badge: 'TOOL' },
+        { key: 'characters', label: 'All 59 Characters List', href: '/starsavior/characters', badge: '' },
+        { key: 'arcana-db', label: 'All 85 Arcana Cards List', href: '/starsavior/arcana#arcana-complete-database', badge: '' },
+        { key: 'event-checker', label: 'Journey Event Choice Checker', href: '/starsavior/guides/event-choice-checker', badge: '' },
+        { key: 'char-tier-maker', label: 'Character Tier Maker Tool', href: '/starsavior/guides/character-tier-maker', badge: '' },
       ],
     },
     {
       heading: 'STRATEGY GUIDES',
       links: [
-        { key: 'gacha', label: 'Active Gacha & Pull Priority', href: '/starsavior#gacha-section', badge: 'PU' },
-        { key: 'journey', label: 'Rescue Journey Hard Guide', href: '/starsavior/guides/rescue-journey-guide', badge: 'GUIDE' },
-        { key: 'operations', label: 'Cube Palace & Operations', href: '/starsavior/guides/cube-palace', badge: 'BOSS' },
-        { key: 'beginner', label: 'Beginner Early-Game Guide', href: '/starsavior/guides/beginner-progression', badge: 'NEW' },
-        { key: 'codes', label: 'Active Coupon Codes List', href: '/starsavior/guides/promo-codes', badge: 'GIFT' },
+        { key: 'gacha', label: 'Active Gacha & Pull Priority', href: '/starsavior#gacha-section', badge: '' },
+        { key: 'journey', label: 'Rescue Journey Hard Guide', href: '/starsavior/guides/rescue-journey-guide', badge: '' },
+        { key: 'operations', label: 'Cube Palace & Operations', href: '/starsavior/guides/cube-palace', badge: '' },
+        { key: 'beginner', label: 'Beginner Early-Game Guide', href: '/starsavior/guides/beginner-progression', badge: '' },
+        { key: 'codes', label: 'Active Coupon Codes List', href: '/starsavior/guides/promo-codes', badge: '' },
       ],
     },
   ];
@@ -84,25 +85,11 @@ export function WikiShell({
               title="Ascalon.fun Home"
               className="flex shrink-0 items-center gap-2 border-r border-[#1e2636] pr-2 sm:pr-3"
             >
-              <img
-                src="/brand/ascalon-logo.png"
-                alt="Ascalon.fun"
-                width={38}
-                height={38}
-                className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg border border-[#60a5fa] object-cover shadow-[0_0_10px_rgba(59,130,246,0.3)]"
-              />
+              <AscalonMark className="h-8 w-8 sm:h-9 sm:w-9 shrink-0" />
               <div className="hidden md:block">
-                <div className="flex items-center gap-1 whitespace-nowrap">
-                  <span className="text-[14px] sm:text-[15px] font-black tracking-wide text-white">
-                    ASCALON
-                  </span>
-                  <span className="rounded border border-[#3b82f6]/40 bg-[#3b82f6]/15 px-1 py-0.5 text-[11px] font-black text-[#60a5fa]">
-                    .FUN
-                  </span>
-                </div>
-                <div className="hidden 2xl:block text-[11px] font-semibold text-[#b8c7dc] whitespace-nowrap">
-                  Strategy Wiki Portal
-                </div>
+                <span className="text-[14px] sm:text-[15px] font-black tracking-wide text-white whitespace-nowrap">
+                  ASCALON<span className="text-[#38bdf8]">.FUN</span>
+                </span>
               </div>
             </Link>
 
@@ -115,17 +102,9 @@ export function WikiShell({
                 className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-lg border border-[#3b4861] object-cover"
               />
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5 whitespace-nowrap">
-                  <span className="text-[14px] sm:text-[15px] font-extrabold tracking-tight text-[#f8fafc]">
-                    {game.name} Wiki
-                  </span>
-                  <span className="hidden 2xl:inline-block shrink-0 rounded border border-[#3b82f6]/35 bg-[#3b82f6]/18 px-1.5 py-0.5 text-[11.5px] font-extrabold text-[#60a5fa]">
-                    {game.patchVersion}
-                  </span>
-                </div>
-                <div className="hidden sm:block text-[11.5px] text-[#b8c7dc] whitespace-nowrap">
-                  59 Saviors · 85 Arcana
-                </div>
+                <span className="block text-[14px] sm:text-[15px] font-extrabold tracking-tight text-[#f8fafc] whitespace-nowrap">
+                  {game.name} Wiki
+                </span>
               </div>
             </Link>
           </div>
@@ -145,9 +124,6 @@ export function WikiShell({
                   }`}
                 >
                   {item.label}
-                  {item.count ? (
-                    <span className="hidden xl:inline ml-1 text-[11.5px] opacity-80">({item.count})</span>
-                  ) : null}
                 </Link>
               );
             })}
@@ -168,7 +144,7 @@ export function WikiShell({
         {/* Mobile / Tablet Single-Line Horizontal Quick Nav Strip */}
         <nav
           aria-label="Star Savior Quick Navigation"
-          className="no-scrollbar lg:hidden flex items-center justify-between gap-1 overflow-x-auto border-t border-[#1e2636] bg-[#0b0f19] px-2.5 py-1.5"
+          className="no-scrollbar lg:hidden flex items-center justify-between gap-0.5 sm:gap-1 overflow-x-auto border-t border-[#1e2636] bg-[#0b0f19] px-1.5 sm:px-2.5 py-1.5"
         >
           {quickTopNav.map((item) => {
             const isActive = activeNav === item.key;
@@ -178,10 +154,10 @@ export function WikiShell({
                 key={item.key}
                 href={item.href}
                 prefetch={false}
-                className={`shrink-0 whitespace-nowrap rounded-md border px-2 py-1 text-[11.5px] sm:text-[13px] font-bold active:scale-95 transition-all ${
+                className={`shrink-0 whitespace-nowrap rounded-md border px-1.5 sm:px-2.5 py-1 text-[11px] sm:text-[13px] font-bold active:scale-95 transition-all ${
                   isActive
                     ? 'border-[#3b82f6] bg-[#2563eb] text-white shadow-xs'
-                    : 'border-[#1e2636] bg-[#161e2e] text-[#e8eff8] hover:text-white'
+                    : 'border-transparent bg-transparent text-[#c8d4e6] hover:text-white'
                 }`}
               >
                 <span className="sm:hidden">{shortLabel}</span>
@@ -195,27 +171,25 @@ export function WikiShell({
       </header>
 
       {/* Breadcrumb Bar */}
-      <div className="border-b border-[#1e2636] bg-[#11151e]">
-        <div className="no-scrollbar mx-auto flex max-w-[1240px] items-center gap-1.5 overflow-x-auto whitespace-nowrap px-3 py-1.5 sm:px-4 text-[13px] text-[#b8c7dc]">
-          <Link prefetch={false} href="/" className="shrink-0 font-bold text-[#c8d4e6] hover:text-white">
-            Ascalon.fun
-          </Link>
-          <span className="shrink-0">›</span>
-          <Link prefetch={false} href="/starsavior" className="shrink-0 font-semibold text-[#60a5fa] hover:underline">
-            Star Savior Wiki
-          </Link>
-          {breadcrumbLabel && (
-            <>
-              <span className="shrink-0">›</span>
-              <span className="truncate font-semibold text-[#f3f6fc]">{breadcrumbLabel}</span>
-            </>
-          )}
+      {breadcrumbLabel && (
+        <div className="border-b border-[#1e2636] bg-[#11151e]">
+          <div className="no-scrollbar mx-auto flex max-w-[1240px] items-center gap-1.5 overflow-x-auto whitespace-nowrap px-2.5 py-1 sm:px-3.5 text-[12.5px] text-[#b8c7dc]">
+            <Link prefetch={false} href="/" className="shrink-0 font-bold text-[#c8d4e6] hover:text-white">
+              Ascalon.fun
+            </Link>
+            <span className="shrink-0">›</span>
+            <Link prefetch={false} href="/starsavior" className="shrink-0 font-semibold text-[#60a5fa] hover:underline">
+              Star Savior Wiki
+            </Link>
+            <span className="shrink-0">›</span>
+            <span className="truncate font-semibold text-[#f3f6fc]">{breadcrumbLabel}</span>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Main 2-Column AppMedia Layout (316px Left Menu + 1fr Article Column) */}
       <div
-        className="wiki-layout-grid px-2.5 py-3 sm:p-4"
+        className="wiki-layout-grid px-2 py-2 sm:px-3 sm:py-2.5"
         style={{
           maxWidth: '1240px',
           width: '100%',
@@ -270,18 +244,17 @@ export function WikiShell({
                       }}
                     >
                       <span>{ln.label}</span>
-                      <span
-                        style={{
-                          fontSize: '0.72rem',
-                          fontWeight: 800,
-                          padding: '1px 6px',
-                          borderRadius: '3px',
-                          background: active ? '#2563eb' : '#232a3b',
-                          color: active ? '#fff' : '#c8d4e6',
-                        }}
-                      >
-                        {ln.badge}
-                      </span>
+                      {ln.badge && (
+                        <span
+                          style={{
+                            fontSize: '0.72rem',
+                            fontWeight: 700,
+                            color: active ? '#93c5fd' : '#8fa2bf',
+                          }}
+                        >
+                          {ln.badge}
+                        </span>
+                      )}
                     </Link>
                   );
                 })}
@@ -408,6 +381,75 @@ export function WikiShell({
             ))}
           </div>
 
+          <div
+            style={{
+              background: '#1c2333',
+              padding: '9px 12px',
+              fontSize: '0.78rem',
+              fontWeight: 800,
+              letterSpacing: '0.06em',
+              color: '#93c5fd',
+              borderBottom: '1px solid var(--border-subtle)',
+              borderTop: '1px solid var(--border-subtle)',
+              borderLeft: '3px solid #38bdf8',
+            }}
+          >
+            OTHER WIKIS
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', borderBottom: '1px solid var(--border-subtle)' }}>
+            <Link
+              href="/arknights-endfield"
+              prefetch={false}
+              style={{
+                padding: '9px 12px',
+                fontSize: '0.86rem',
+                fontWeight: 600,
+                color: '#fde047',
+                borderBottom: '1px solid var(--border-subtle)',
+              }}
+            >
+              Arknights: Endfield Wiki →
+            </Link>
+            <Link
+              href="/azur-promilia"
+              prefetch={false}
+              style={{
+                padding: '9px 12px',
+                fontSize: '0.86rem',
+                fontWeight: 600,
+                color: '#6ee7b7',
+                borderBottom: '1px solid var(--border-subtle)',
+              }}
+            >
+              Azur Promilia Wiki →
+            </Link>
+            <Link
+              href="/silver-palace"
+              prefetch={false}
+              style={{
+                padding: '9px 12px',
+                fontSize: '0.86rem',
+                fontWeight: 600,
+                color: '#fcd34d',
+                borderBottom: '1px solid var(--border-subtle)',
+              }}
+            >
+              Silver Palace Wiki →
+            </Link>
+            <Link
+              href="/ananta"
+              prefetch={false}
+              style={{
+                padding: '9px 12px',
+                fontSize: '0.86rem',
+                fontWeight: 600,
+                color: '#7dd3fc',
+              }}
+            >
+              ANANTA Wiki →
+            </Link>
+          </div>
+
           <div style={{ padding: '5px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <AdsterraSlot variant="sidebar" />
             <AdsterraSlot variant="skyscraper" minViewportWidth={1024} />
@@ -415,7 +457,7 @@ export function WikiShell({
         </aside>
 
         {/* Main Content Column */}
-        <main className="wiki-main" style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 }}>
+        <main className="wiki-main" style={{ display: 'flex', flexDirection: 'column', gap: '12px', minWidth: 0 }}>
           <AdsterraSlot variant="leaderboard" />
           {children}
           <AdsterraSlot variant="midbanner" />
@@ -447,13 +489,7 @@ export function WikiShell({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <img
-              src="/brand/ascalon-logo.png"
-              alt="Ascalon.fun"
-              width={26}
-              height={26}
-              style={{ width: '26px', height: '26px', borderRadius: '6px', objectFit: 'cover', border: '1px solid #3b82f6' }}
-            />
+            <AscalonMark size={26} className="h-[26px] w-[26px] shrink-0" />
             <span>
               <strong style={{ color: 'var(--text-secondary)' }}>Ascalon.fun</strong> — Star Savior Strategy Wiki &amp; Database.
             </span>

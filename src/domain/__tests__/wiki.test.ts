@@ -29,6 +29,57 @@ import {
   CastVoteBodySchema,
 } from '../../application/vote.service';
 import { APPMEDIA_HOME_PORTAL_DATA } from '../../infrastructure/db/appmedia-home-data';
+import { SILVER_PALACE_CHARACTERS } from '../../infrastructure/db/silver-palace-data';
+import { ANANTA_CHARACTERS } from '../../infrastructure/db/ananta-data';
+import {
+  AZUR_PROMILIA_CHARACTERS,
+  AZUR_PROMILIA_REROLL_ENTRIES,
+  AZUR_PROMILIA_SELECTORS,
+  AZUR_PROMILIA_TEAMS,
+} from '../../infrastructure/db/azur-promilia-data';
+import {
+  AZUR_PROMILIA_ANIMAS,
+  AZUR_PROMILIA_CONTENT_GUIDES,
+  AZUR_PROMILIA_KIBO_GUIDE,
+  getAzurPromiliaCharacterBuild,
+} from '../../infrastructure/db/azur-promilia-builds-data';
+import {
+  ENDFIELD_BANNERS,
+  ENDFIELD_CODES,
+  ENDFIELD_OPERATORS,
+  ENDFIELD_REROLL_ENTRIES,
+  ENDFIELD_TEAMS,
+} from '../../infrastructure/db/endfield-data';
+import {
+  ENDFIELD_CONTENT_GUIDES,
+  ENDFIELD_GEAR_SETS,
+  ENDFIELD_WEAPONS,
+  getEndfieldOperatorBuild,
+} from '../../infrastructure/db/endfield-builds-data';
+import {
+  NTE_CHARACTERS,
+  NTE_CODES,
+  NTE_REROLL_ENTRIES,
+  NTE_TEAMS,
+} from '../../infrastructure/db/nte-data';
+import {
+  NTE_CONTENT_GUIDES,
+  NTE_GEAR_SETS,
+  NTE_WEAPONS,
+  getNteCharacterBuild,
+} from '../../infrastructure/db/nte-builds-data';
+import {
+  STELLA_SORA_CHARACTERS,
+  STELLA_SORA_CODES,
+  STELLA_SORA_REROLL_ENTRIES,
+  STELLA_SORA_TEAMS,
+} from '../../infrastructure/db/stella-sora-data';
+import {
+  STELLA_SORA_CONTENT_GUIDES,
+  STELLA_SORA_DISCS,
+  STELLA_SORA_STAR_TOWER_QUIZ,
+  getStellaSoraCharacterBuild,
+} from '../../infrastructure/db/stella-sora-builds-data';
 import {
   SITE_URL,
   buildHomePortalJsonLd,
@@ -730,9 +781,59 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     const searchItems = buildGlobalSearchIndex(
       dataset,
       STAR_SAVIOR_GUIDES,
-      APPMEDIA_HOME_PORTAL_DATA
+      APPMEDIA_HOME_PORTAL_DATA,
+      {
+        iconUrl: '/banners/home/icons/portal_icon_087.webp',
+        characters: SILVER_PALACE_CHARACTERS,
+      },
+      {
+        iconUrl: '/banners/home/icons/portal_icon_116.webp',
+        characters: ANANTA_CHARACTERS,
+      },
+      {
+        iconUrl: '/banners/home/icons/portal_icon_080.webp',
+        characters: AZUR_PROMILIA_CHARACTERS,
+      },
+      {
+        iconUrl: '/banners/home/icons/portal_icon_012.jpeg',
+        operators: ENDFIELD_OPERATORS,
+      },
+      {
+        iconUrl: '/banners/home/icons/portal_icon_037.webp',
+        characters: NTE_CHARACTERS,
+      },
+      {
+        iconUrl: '/banners/home/icons/portal_icon_041.webp',
+        characters: STELLA_SORA_CHARACTERS,
+      }
     );
-    expect(searchItems.length).toBeGreaterThanOrEqual(280);
+    expect(searchItems.length).toBeGreaterThanOrEqual(339);
+    expect(searchItems.some((item) => item.href === '/silver-palace')).toBe(true);
+    expect(searchItems.some((item) => item.href === '/ananta')).toBe(true);
+    expect(searchItems.some((item) => item.href === '/azur-promilia')).toBe(true);
+    expect(searchItems.some((item) => item.href === '/arknights-endfield')).toBe(true);
+    expect(searchItems.some((item) => item.href === '/nte')).toBe(true);
+    expect(searchItems.some((item) => item.href === '/stella-sora')).toBe(true);
+    expect(searchItems.some((item) => item.href === '/starsavior/guides')).toBe(true);
+    expect(queryGlobalSearchIndex(searchItems, 'Cinderella', 5)[0]?.href).toContain('/silver-palace/characters');
+    expect(queryGlobalSearchIndex(searchItems, 'Taffy', 5)[0]?.href).toContain('/ananta/characters');
+    expect(queryGlobalSearchIndex(searchItems, 'Tushan Xiaoyu', 5)[0]?.href).toContain('/azur-promilia/characters/');
+    expect(queryGlobalSearchIndex(searchItems, 'Laevatain', 5)[0]?.href).toContain('/arknights-endfield/operators/');
+    expect(queryGlobalSearchIndex(searchItems, 'Akane Rin', 5)[0]?.href).toContain('/nte/characters/');
+    expect(queryGlobalSearchIndex(searchItems, 'Fuyuka', 5)[0]?.href).toContain('/stella-sora/characters/');
+    expect(searchItems.some((item) => item.href === '/nte/weapons-gear')).toBe(true);
+    expect(searchItems.some((item) => item.href === '/stella-sora/discs')).toBe(true);
+    expect(searchItems.some((item) => item.href === '/arknights-endfield/weapons-gear')).toBe(true);
+    expect(searchItems.some((item) => item.href === '/azur-promilia/anima-kibo')).toBe(true);
+    const hubItems = queryGlobalSearchIndex(searchItems.filter((i) => i.category === 'Hub'), '', 16);
+    expect(hubItems.some((i) => i.href === '/arknights-endfield')).toBe(true);
+    expect(hubItems.some((i) => i.href === '/nte')).toBe(true);
+    expect(hubItems.some((i) => i.href === '/stella-sora')).toBe(true);
+    expect(hubItems.some((i) => i.href === '/azur-promilia')).toBe(true);
+    expect(hubItems.some((i) => i.href === '/ananta')).toBe(true);
+
+    expect(computeCountdownParts(Number.NaN, Date.now()).expired).toBe(true);
+    expect(computeElapsedParts(Number.NaN, Date.now()).days).toBe(0);
 
     const guileHits = queryGlobalSearchIndex(searchItems, 'Guile', 5);
     expect(guileHits.length).toBeGreaterThanOrEqual(1);
@@ -806,7 +907,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(summary.topReferrers.some((r) => r.referrerHost === 'google.com')).toBe(true);
   });
 
-  it('verifies Strategy Wiki Expansion Roadmap (1 Live: Star Savior, 1 Next: Silver Palace, zero CJK & valid icons) and home accuracy', () => {
+  it('verifies Strategy Wiki Expansion Roadmap (5 Live: Star Savior, Endfield, Azur Promilia, Silver Palace & ANANTA, 1 Next: Honkai: Nexus Anima, zero CJK & valid icons) and home accuracy', () => {
     const portalRepo = new StaticPortalRepository();
     const portal = portalRepo.getHomePortalData();
     const roadmap = portal.strategyWikis;
@@ -820,15 +921,255 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     const nextItems = roadmap.filter((w) => w.wikiStatus === 'next');
     const plannedItems = roadmap.filter((w) => w.wikiStatus === 'planned');
 
-    expect(liveItems).toHaveLength(1);
+    expect(liveItems).toHaveLength(7);
     expect(liveItems[0]?.title).toBe('Star Savior');
     expect(liveItems[0]?.isInternal).toBe(true);
     expect(liveItems[0]?.href).toBe('/starsavior');
+    expect(liveItems[1]?.title).toBe('Arknights: Endfield');
+    expect(liveItems[1]?.isInternal).toBe(true);
+    expect(liveItems[1]?.href).toBe('/arknights-endfield');
+    expect(liveItems[2]?.title).toBe('Azur Promilia');
+    expect(liveItems[2]?.isInternal).toBe(true);
+    expect(liveItems[2]?.href).toBe('/azur-promilia');
+    expect(liveItems[3]?.title).toBe('NTE');
+    expect(liveItems[3]?.isInternal).toBe(true);
+    expect(liveItems[3]?.href).toBe('/nte');
+    expect(liveItems[4]?.title).toBe('Stella Sora');
+    expect(liveItems[4]?.isInternal).toBe(true);
+    expect(liveItems[4]?.href).toBe('/stella-sora');
+    expect(liveItems[5]?.title).toBe('Silver Palace');
+    expect(liveItems[5]?.isInternal).toBe(true);
+    expect(liveItems[5]?.href).toBe('/silver-palace');
+    expect(liveItems[6]?.title).toBe('ANANTA (Project Mugen)');
+    expect(liveItems[6]?.isInternal).toBe(true);
+    expect(liveItems[6]?.href).toBe('/ananta');
+    expect(SILVER_PALACE_CHARACTERS).toHaveLength(14);
+    expect(ANANTA_CHARACTERS).toHaveLength(11);
+    expect(AZUR_PROMILIA_CHARACTERS).toHaveLength(22);
+    expect(ENDFIELD_OPERATORS).toHaveLength(35);
+    expect(NTE_CHARACTERS).toHaveLength(24);
+    expect(STELLA_SORA_CHARACTERS).toHaveLength(20);
+
+    for (const ch of NTE_CHARACTERS) {
+      expect(ch.portraitUrl.endsWith('.webp')).toBe(true);
+      const pPath = path.join(process.cwd(), 'public', ch.portraitUrl.replace(/^\//, ''));
+      expect(fs.existsSync(pPath)).toBe(true);
+      expect(fs.statSync(pPath).size).toBeGreaterThan(20000);
+      if (ch.fullArtUrl) {
+        const fullPath = path.join(process.cwd(), 'public', ch.fullArtUrl.replace(/^\//, ''));
+        expect(fs.existsSync(fullPath)).toBe(true);
+        expect(fs.statSync(fullPath).size).toBeGreaterThan(20000);
+      }
+    }
+    for (const ch of STELLA_SORA_CHARACTERS) {
+      expect(ch.portraitUrl.endsWith('.webp')).toBe(true);
+      const pPath = path.join(process.cwd(), 'public', ch.portraitUrl.replace(/^\//, ''));
+      expect(fs.existsSync(pPath)).toBe(true);
+      expect(fs.statSync(pPath).size).toBeGreaterThan(20000);
+    }
+
+    for (const op of ENDFIELD_OPERATORS) {
+      expect(op.portraitUrl.endsWith('.webp')).toBe(true);
+      const opAssetPath = path.join(process.cwd(), 'public', op.portraitUrl.replace(/^\//, ''));
+      expect(fs.existsSync(opAssetPath)).toBe(true);
+      expect(fs.statSync(opAssetPath).size).toBeGreaterThan(15000);
+    }
+    for (const ch of AZUR_PROMILIA_CHARACTERS) {
+      expect(ch.portraitUrl.endsWith('.webp')).toBe(true);
+      expect(
+        fs.existsSync(path.join(process.cwd(), 'public', ch.portraitUrl.replace(/^\//, '')))
+      ).toBe(true);
+    }
+    for (const sp of SILVER_PALACE_CHARACTERS) {
+      expect(sp.portraitUrl?.endsWith('.webp')).toBe(true);
+      expect(
+        fs.existsSync(
+          path.join(process.cwd(), 'public', (sp.portraitUrl ?? '').replace(/^\//, ''))
+        )
+      ).toBe(true);
+      expect(sp.fullArtUrl?.endsWith('.webp')).toBe(true);
+      expect(
+        fs.existsSync(
+          path.join(process.cwd(), 'public', (sp.fullArtUrl ?? '').replace(/^\//, ''))
+        )
+      ).toBe(true);
+    }
+    for (const ch of ANANTA_CHARACTERS) {
+      expect(ch.portraitUrl?.endsWith('.webp')).toBe(true);
+      expect(
+        fs.existsSync(
+          path.join(process.cwd(), 'public', (ch.portraitUrl ?? '').replace(/^\//, ''))
+        )
+      ).toBe(true);
+      const anFullPath = path.join(
+        process.cwd(),
+        'public',
+        (ch.fullArtUrl ?? '').replace(/^\//, '')
+      );
+      expect(fs.existsSync(anFullPath)).toBe(true);
+      expect(fs.statSync(anFullPath).size).toBeGreaterThan(20000);
+    }
+
+    for (const heroRel of [
+      'banners/games/endfield-hero.webp',
+      'banners/games/azur-promilia-hero.webp',
+      'banners/games/nte-hero.webp',
+      'banners/games/nte-official-en.webp',
+      'banners/games/stella-sora-hero.webp',
+      'banners/games/stella-sora-official-en.webp',
+      'banners/games/silver-palace-hero-detective.jpg',
+      'banners/games/ananta-hero.webp',
+      'banners/games/ananta-official-en.webp',
+      'banners/games/silver-palace-2.webp',
+      'banners/games/silver-palace-3.webp',
+      'banners/games/silver-palace-4.webp',
+    ]) {
+      const heroPath = path.join(process.cwd(), 'public', heroRel);
+      expect(fs.existsSync(heroPath)).toBe(true);
+      expect(fs.statSync(heroPath).size).toBeGreaterThan(50000);
+    }
+
+    const cjkRe = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/;
+    const endfieldSlugs = new Set(ENDFIELD_OPERATORS.map((op) => op.slug));
+    for (const reroll of ENDFIELD_REROLL_ENTRIES) {
+      expect(endfieldSlugs.has(reroll.slug)).toBe(true);
+      expect(cjkRe.test(reroll.note)).toBe(false);
+    }
+    for (const team of ENDFIELD_TEAMS) {
+      expect(team.memberSlugs.length).toBeGreaterThanOrEqual(4);
+      for (const slug of team.memberSlugs) {
+        expect(endfieldSlugs.has(slug)).toBe(true);
+      }
+      if (team.substituteSlug) {
+        expect(endfieldSlugs.has(team.substituteSlug)).toBe(true);
+      }
+      expect(cjkRe.test(`${team.name} ${team.rotationSummary} ${team.substituteNote ?? ''}`)).toBe(false);
+    }
+    for (const banner of ENDFIELD_BANNERS) {
+      if (banner.featuredSlug) {
+        expect(endfieldSlugs.has(banner.featuredSlug)).toBe(true);
+      }
+      expect(cjkRe.test(`${banner.title} ${banner.featuredLabel} ${banner.note}`)).toBe(false);
+    }
+    for (const codeEntry of ENDFIELD_CODES) {
+      expect(cjkRe.test(`${codeEntry.code} ${codeEntry.rewards} ${codeEntry.deadline}`)).toBe(false);
+    }
+
+    const azurSlugs = new Set(AZUR_PROMILIA_CHARACTERS.map((ch) => ch.slug));
+    for (const reroll of AZUR_PROMILIA_REROLL_ENTRIES) {
+      expect(azurSlugs.has(reroll.slug)).toBe(true);
+      expect(cjkRe.test(reroll.note)).toBe(false);
+    }
+    for (const team of AZUR_PROMILIA_TEAMS) {
+      expect(azurSlugs.has(team.mainSlug)).toBe(true);
+      expect(azurSlugs.has(team.subSlug)).toBe(true);
+      expect(azurSlugs.has(team.supportSlug)).toBe(true);
+      if (team.substituteSlug) {
+        expect(azurSlugs.has(team.substituteSlug)).toBe(true);
+      }
+      expect(cjkRe.test(`${team.name} ${team.kiboNote} ${team.summary}`)).toBe(false);
+    }
+    for (const sel of AZUR_PROMILIA_SELECTORS) {
+      expect(azurSlugs.has(sel.slug)).toBe(true);
+      for (const partner of sel.partnerSlugs) {
+        expect(azurSlugs.has(partner)).toBe(true);
+      }
+      expect(cjkRe.test(`${sel.animaName} ${sel.note}`)).toBe(false);
+    }
+
+    const nteSlugs = new Set(NTE_CHARACTERS.map((ch) => ch.slug));
+    for (const reroll of NTE_REROLL_ENTRIES) {
+      expect(nteSlugs.has(reroll.slug)).toBe(true);
+      expect(cjkRe.test(reroll.note)).toBe(false);
+    }
+    for (const team of NTE_TEAMS) {
+      expect(team.memberSlugs.length).toBeGreaterThanOrEqual(4);
+      for (const slug of team.memberSlugs) {
+        expect(nteSlugs.has(slug)).toBe(true);
+      }
+      if (team.substituteSlug) {
+        expect(nteSlugs.has(team.substituteSlug)).toBe(true);
+      }
+      expect(cjkRe.test(`${team.name} ${team.reactionFocus} ${team.rotationSummary} ${team.substituteNote ?? ''}`)).toBe(false);
+    }
+    for (const codeEntry of NTE_CODES) {
+      expect(cjkRe.test(`${codeEntry.code} ${codeEntry.rewards} ${codeEntry.deadline}`)).toBe(false);
+    }
+
+    const stellaSlugs = new Set(STELLA_SORA_CHARACTERS.map((ch) => ch.slug));
+    for (const reroll of STELLA_SORA_REROLL_ENTRIES) {
+      expect(stellaSlugs.has(reroll.slug)).toBe(true);
+      expect(cjkRe.test(reroll.note)).toBe(false);
+    }
+    for (const team of STELLA_SORA_TEAMS) {
+      expect(stellaSlugs.has(team.mainSlug)).toBe(true);
+      expect(team.supportSlugs.length).toBe(2);
+      for (const sSlug of team.supportSlugs) {
+        expect(stellaSlugs.has(sSlug)).toBe(true);
+      }
+      if (team.substituteSlug) {
+        expect(stellaSlugs.has(team.substituteSlug)).toBe(true);
+      }
+      expect(cjkRe.test(`${team.name} ${team.buildNotes} ${team.substituteNote ?? ''}`)).toBe(false);
+    }
+    for (const codeEntry of STELLA_SORA_CODES) {
+      expect(cjkRe.test(`${codeEntry.code} ${codeEntry.rewards} ${codeEntry.deadline}`)).toBe(false);
+    }
+
+    // Full Build Pages, Weapons/Discs/Animas & Content Guides Coverage (101 Units)
+    expect(NTE_CHARACTERS.length).toBe(24);
+    for (const ch of NTE_CHARACTERS) {
+      const b = getNteCharacterBuild(ch.slug);
+      expect(b).toBeTruthy();
+      expect(b!.bestWeapons.length).toBeGreaterThanOrEqual(1);
+      expect(b!.gearSets.length).toBeGreaterThanOrEqual(1);
+      expect(b!.skillPriority.length).toBeGreaterThanOrEqual(1);
+      expect(cjkRe.test(`${b!.overview} ${b!.rotationSteps.join(' ')}`)).toBe(false);
+    }
+    for (const w of NTE_WEAPONS) expect(cjkRe.test(`${w.name} ${w.mainStats} ${w.summary}`)).toBe(false);
+    for (const g of NTE_GEAR_SETS) expect(cjkRe.test(`${g.name} ${g.bonus} ${g.mainStats}`)).toBe(false);
+    for (const cg of NTE_CONTENT_GUIDES) expect(cjkRe.test(`${cg.title} ${cg.summary} ${cg.bullets.join(' ')}`)).toBe(false);
+
+    expect(STELLA_SORA_CHARACTERS.length).toBe(20);
+    for (const ch of STELLA_SORA_CHARACTERS) {
+      const b = getStellaSoraCharacterBuild(ch.slug);
+      expect(b).toBeTruthy();
+      expect(b!.bestDiscs.length).toBeGreaterThanOrEqual(1);
+      expect(b!.emblemSets.length).toBeGreaterThanOrEqual(1);
+      expect(cjkRe.test(`${b!.overview} ${b!.rotationSteps.join(' ')}`)).toBe(false);
+    }
+    for (const d of STELLA_SORA_DISCS) expect(cjkRe.test(`${d.name} ${d.mainStats} ${d.summary}`)).toBe(false);
+    for (const q of STELLA_SORA_STAR_TOWER_QUIZ) expect(cjkRe.test(`${q.question} ${q.answer}`)).toBe(false);
+    for (const cg of STELLA_SORA_CONTENT_GUIDES) expect(cjkRe.test(`${cg.title} ${cg.summary} ${cg.bullets.join(' ')}`)).toBe(false);
+
+    expect(ENDFIELD_OPERATORS.length).toBe(35);
+    for (const op of ENDFIELD_OPERATORS) {
+      const b = getEndfieldOperatorBuild(op.slug);
+      expect(b).toBeTruthy();
+      expect(b!.bestWeapons.length).toBeGreaterThanOrEqual(1);
+      expect(b!.gearSets.length).toBeGreaterThanOrEqual(1);
+      expect(cjkRe.test(`${b!.overview} ${b!.rotationSteps.join(' ')}`)).toBe(false);
+    }
+    for (const w of ENDFIELD_WEAPONS) expect(cjkRe.test(`${w.name} ${w.signatureFor} ${w.summary}`)).toBe(false);
+    for (const g of ENDFIELD_GEAR_SETS) expect(cjkRe.test(`${g.name} ${g.focus} ${g.priorityStats}`)).toBe(false);
+    for (const cg of ENDFIELD_CONTENT_GUIDES) expect(cjkRe.test(`${cg.title} ${cg.summary} ${cg.bullets.join(' ')}`)).toBe(false);
+
+    expect(AZUR_PROMILIA_CHARACTERS.length).toBe(22);
+    for (const ch of AZUR_PROMILIA_CHARACTERS) {
+      const b = getAzurPromiliaCharacterBuild(ch.slug);
+      expect(b).toBeTruthy();
+      expect(b!.bestAnimas.length).toBeGreaterThanOrEqual(1);
+      expect(b!.sigilAndKibo.length).toBeGreaterThanOrEqual(1);
+      expect(cjkRe.test(`${b!.overview} ${b!.rotationSteps.join(' ')}`)).toBe(false);
+    }
+    for (const a of AZUR_PROMILIA_ANIMAS) expect(cjkRe.test(`${a.name} ${a.mainStats} ${a.summary}`)).toBe(false);
+    for (const k of AZUR_PROMILIA_KIBO_GUIDE) expect(cjkRe.test(`${k.title} ${k.highlight} ${k.note}`)).toBe(false);
+    for (const cg of AZUR_PROMILIA_CONTENT_GUIDES) expect(cjkRe.test(`${cg.title} ${cg.summary} ${cg.bullets.join(' ')}`)).toBe(false);
 
     expect(nextItems).toHaveLength(1);
-    expect(nextItems[0]?.title).toBe('Silver Palace');
+    expect(nextItems[0]?.title).toBe('Honkai: Nexus Anima');
     expect(nextItems[0]?.isInternal).toBe(false);
-    expect(nextItems[0]?.launchWindow).toBe('Dec 14, 2026');
+    expect(nextItems[0]?.launchWindow).toBe('Spring 2027');
 
     expect(plannedItems.length).toBeGreaterThan(20);
     expect(plannedItems.every((w) => !w.isInternal)).toBe(true);
@@ -1093,33 +1434,35 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(llmsFull).not.toContain('/guides/guild-board');
     expect(llmsFull).not.toContain('/guides/birthday-settings');
 
-    // Home page avoids cross-game doorway links and exposes above-the-fold Star Savior hubs
+    // Home page avoids cross-game doorway links and exposes crawlable Star Savior hubs
     expect(homeSrc).not.toContain('targetRoute');
     expect(homeSrc).not.toContain('86 Guides');
-    expect(homeSrc).toContain('Star Savior Quick Access:');
+    expect(homeSrc).toContain('/starsavior/tier-list');
+    expect(homeSrc).toContain('/starsavior/guides/promo-codes');
 
     const robotsSrc = fs.readFileSync(path.join(rootDir, 'src/app/robots.ts'), 'utf8');
     expect(robotsSrc).not.toContain('host:');
 
-    // Content freshness & Nov 22 2026 live parity + CTR/First-Mover SEO checks
+    // Content freshness & Nov 30 2026 live parity + CTR/First-Mover SEO checks
     const patchGuide = getStarSaviorGuideBySlug('patch-notes');
-    expect(patchGuide?.updatedAt).toBe('Nov 19, 2026');
+    expect(patchGuide?.updatedAt).toBe('Nov 30, 2026');
     expect(JSON.stringify(patchGuide)).toContain('Overload Cube');
     expect(JSON.stringify(patchGuide)).toContain('Intense Battle Requests');
     expect(JSON.stringify(patchGuide)).toContain('26THXCAPTAIN1ST');
     expect(JSON.stringify(patchGuide)).toContain('Cosmo Gate Season P8');
     expect(JSON.stringify(patchGuide)).toContain('Bunnygirl Scarlet');
+    expect(JSON.stringify(patchGuide)).toContain('Lacy: WHAT');
     expect(JSON.stringify(patchGuide)).not.toContain('Upcoming 1st Anniversary');
 
     const cosmoGuide = getStarSaviorGuideBySlug('cosmo-gate');
-    expect(cosmoGuide?.updatedAt).toBe('Nov 19, 2026');
+    expect(cosmoGuide?.updatedAt).toBe('Nov 30, 2026');
     expect(indexableSlugs.has('cosmo-gate')).toBe(true);
     expect(JSON.stringify(cosmoGuide)).toContain('Immortal King Mogulus');
     expect(JSON.stringify(cosmoGuide)).toContain('Beast of the Baskervilles');
     expect(JSON.stringify(cosmoGuide)).toContain('Manifestation of Divergence');
 
     const dressLacyGuide = getStarSaviorGuideBySlug('dress-lacy-release-build');
-    expect(dressLacyGuide?.updatedAt).toBe('Nov 22, 2026');
+    expect(dressLacyGuide?.updatedAt).toBe('Nov 30, 2026');
     expect(indexableSlugs.has('dress-lacy-release-build')).toBe(true);
     expect(JSON.stringify(dressLacyGuide)).toContain('Dec 3, 2026');
     expect(JSON.stringify(dressLacyGuide)).toContain('Dress Carnelia');
@@ -1131,7 +1474,26 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(whichGacha).toContain('Updated through Gwen');
     expect(whichGacha).toContain('Bunnygirl Scarlet');
 
-    expect(APPMEDIA_HOME_PORTAL_DATA.updatedAt).toBe('2026-11-22');
+    expect(APPMEDIA_HOME_PORTAL_DATA.updatedAt).toBe('2026-11-30');
+
+    // Live Nov 30 Star Savior accuracy checks: Gwen SS promotion, exact tier counts, live banners & PvP SSS
+    const gwenChar = STAR_SAVIOR_CHARACTERS_SEED.find((c) => c.slug === 'gwen');
+    expect(gwenChar?.overallTier).toBe('SS');
+    expect(gwenChar?.staticData?.appMediaTier).toBe('SS');
+    const ssCounts: Record<string, number> = {};
+    for (const ch of STAR_SAVIOR_CHARACTERS_SEED) {
+      const t = ch.staticData?.appMediaTier ?? ch.overallTier;
+      ssCounts[t] = (ssCounts[t] ?? 0) + 1;
+    }
+    expect(ssCounts).toEqual({ SSS: 6, SS: 14, S: 16, A: 14, B: 6, C: 3 });
+    expect(STAR_SAVIOR_BANNERS_SEED.some((b) => b.slug === 'bunny-scarlet-pickup-gacha')).toBe(
+      true
+    );
+    expect(
+      STAR_SAVIOR_BANNERS_SEED.some((b) => b.periodLabel.includes('Active Until Nov 19'))
+    ).toBe(false);
+    const pvpGuide = getStarSaviorGuideBySlug('pvp-tier-list');
+    expect(pvpGuide?.sections[0]?.featuredCharSlugs).toContain('witch-of-favoritism');
 
     // Gille alias & zero-truncation CTR title checks
     const guileChar = STAR_SAVIOR_CHARACTERS_SEED.find((c) => c.slug === 'guile')!;
@@ -1171,7 +1533,25 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       STAR_SAVIOR_CHARACTERS_SEED.map((c) => c.slug),
       indexable.map((g) => g.slug)
     );
-    expect(sitemapEntries.length).toBe(105);
+    expect(sitemapEntries.length).toBe(145);
+
+    const fullSitemapEntries = buildStarSaviorSitemapEntries(
+      STAR_SAVIOR_CHARACTERS_SEED.map((c) => c.slug),
+      indexable.map((g) => g.slug),
+      undefined,
+      {
+        nteSlugs: NTE_CHARACTERS.map((c) => c.slug),
+        stellaSoraSlugs: STELLA_SORA_CHARACTERS.map((c) => c.slug),
+        endfieldSlugs: ENDFIELD_OPERATORS.map((o) => o.slug),
+        azurPromiliaSlugs: AZUR_PROMILIA_CHARACTERS.map((c) => c.slug),
+      }
+    );
+    expect(fullSitemapEntries.length).toBe(246);
+    const fullSitemapXml = renderSitemapXml(fullSitemapEntries);
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/nte/characters/akane-rin</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/stella-sora/characters/origin-seina</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/arknights-endfield/operators/laevatain</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/azur-promilia/characters/tushan-xiaoyu</loc>');
 
     const xml = renderSitemapXml(sitemapEntries);
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
@@ -1181,10 +1561,42 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(xml).not.toContain('/guides/guild-board');
     expect(xml).toContain('<loc>https://ascalon.fun/</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/starsavior/tier-list</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/starsavior/guides</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/starsavior/guides/cosmo-gate</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/starsavior/guides/dress-lacy-release-build</loc>');
-    expect(xml).toContain('<lastmod>2026-11-22</lastmod>');
-    expect([...xml.matchAll(/<loc>/g)].length).toBe(105);
+    expect(xml).toContain('<loc>https://ascalon.fun/silver-palace</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/silver-palace/tier-list</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/silver-palace/characters</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/silver-palace/gacha-reroll</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/silver-palace/combat-guide</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/ananta</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/ananta/characters</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/ananta/gameplay</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/ananta/pc-specs</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/azur-promilia</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/azur-promilia/tier-list</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/azur-promilia/gacha-kibo</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/azur-promilia/reroll</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/azur-promilia/teams</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/azur-promilia/selectors</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/arknights-endfield</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/arknights-endfield/tier-list</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/arknights-endfield/aic-factory</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/arknights-endfield/reroll</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/arknights-endfield/teams</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/arknights-endfield/codes</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/nte</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/nte/tier-list</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/nte/reroll</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/nte/teams</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/nte/codes</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/stella-sora</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/tier-list</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/reroll</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/teams</loc>');
+    expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/codes</loc>');
+    expect(xml).toContain('<lastmod>2026-11-30</lastmod>');
+    expect([...xml.matchAll(/<loc>/g)].length).toBe(145);
 
     const escapedXml = renderSitemapXml([
       { loc: 'https://ascalon.fun/a&b?x=1', lastmod: '2026-11-19' },

@@ -88,27 +88,50 @@ interface ScopeCountsCacheEntry {
 }
 
 const VOTE_COUNTS_L1_TTL_MS = 10_000;
+const MAX_MY_VOTES_CACHE_ENTRIES = 5_000;
 
 export class NeonVoteRepository implements IVoteRepository {
   private tableInitPromise: Promise<void> | null = null;
   private readonly fallback = new InMemoryVoteRepository();
   private readonly countsCache = new Map<string, ScopeCountsCacheEntry>();
+  private readonly myVotesCache = new Map<string, { myVotes: string[]; expiresAt: number }>();
+
+  private setCachedMyVotes(cacheKey: string, myVotes: string[], expiresAt: number): void {
+    if (this.myVotesCache.size >= MAX_MY_VOTES_CACHE_ENTRIES && !this.myVotesCache.has(cacheKey)) {
+      const oldestKey = this.myVotesCache.keys().next().value;
+      if (typeof oldestKey === 'string') {
+        this.myVotesCache.delete(oldestKey);
+      }
+    }
+    this.myVotesCache.set(cacheKey, { myVotes, expiresAt });
+  }
 
   public async getSnapshot(scope: string, ipHash: string): Promise<VotesSnapshot> {
     try {
       await this.ensureTable();
 
       const now = Date.now();
+      const myCacheKey = `${scope}|${ipHash}`;
       const cachedCounts = this.countsCache.get(scope);
+      const cachedMyVotes = this.myVotesCache.get(myCacheKey);
+
       if (cachedCounts && cachedCounts.expiresAt > now) {
+        if (cachedMyVotes && cachedMyVotes.expiresAt > now) {
+          return {
+            counts: cachedCounts.counts,
+            myVotes: cachedMyVotes.myVotes,
+          };
+        }
         const myRows = (await sqlClient`
           SELECT target_id
           FROM ip_votes
           WHERE scope = ${scope} AND ip_hash = ${ipHash}
         `) as Array<{ target_id: string }>;
+        const myVotes = myRows.map((r) => r.target_id);
+        this.setCachedMyVotes(myCacheKey, myVotes, now + VOTE_COUNTS_L1_TTL_MS);
         return {
           counts: cachedCounts.counts,
-          myVotes: myRows.map((r) => r.target_id),
+          myVotes,
         };
       }
 
@@ -132,10 +155,12 @@ export class NeonVoteRepository implements IVoteRepository {
         }
       }
 
+      const freshUntil = Date.now() + VOTE_COUNTS_L1_TTL_MS;
       this.countsCache.set(scope, {
         counts,
-        expiresAt: Date.now() + VOTE_COUNTS_L1_TTL_MS,
+        expiresAt: freshUntil,
       });
+      this.setCachedMyVotes(myCacheKey, myVotes, freshUntil);
 
       return { counts, myVotes };
     } catch {
@@ -161,6 +186,7 @@ export class NeonVoteRepository implements IVoteRepository {
       const didInsert = Array.isArray(inserted) && inserted.length > 0;
       if (didInsert) {
         this.countsCache.delete(input.scope);
+        this.myVotesCache.delete(`${input.scope}|${input.ipHash}`);
       }
       const snap = await this.getSnapshot(input.scope, input.ipHash);
 
@@ -176,6 +202,7 @@ export class NeonVoteRepository implements IVoteRepository {
 
   public resetMemoryFallback(): void {
     this.countsCache.clear();
+    this.myVotesCache.clear();
     this.fallback.resetMemoryFallback();
   }
 

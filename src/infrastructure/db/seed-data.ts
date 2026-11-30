@@ -6,7 +6,7 @@ export const STAR_SAVIOR_GAME_SEED = {
   "subtitle": "Complete Strategy Wiki, Tier Lists, Rescue Journey & Arcana Database",
   "patchVersion": "v2.4 Global / JP Meta",
   "serverStatus": "LIVE",
-  "iconUrl": "https://appmedia.jp/wp-content/themes/appmedia/images/icon/icon_starsavior.webp",
+  "iconUrl": "/banners/home/icons/portal_icon_026.webp",
   "bannerUrl": "https://appmedia.jp/wp-content/themes/appmedia/lib/starsavior/img/ARCANA_EASTERN_SWORDMASTER_SSR_01.webp",
   "elementsConfig": [
     {
@@ -42089,7 +42089,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "element": "Star",
     "role": "Striker",
     "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/09/205936_ywjad.webp",
-    "overallTier": "S",
+    "overallTier": "SS",
     "rerollTier": "A",
     "score": "0",
     "summary": "Special skill is additionally activated by consuming 5 unique stacks. · Unique stack accumulates by 1 when an ally attacks, up to a maximum of 10 stacks\n└When attacking with Special Skill, 1 is added for a total of 2 stacks · Compatible with characters with many Special Skills (Great)\n└Smile: Sunshine Cat, Professor M, etc. · Possesses on-site standby, which has an effect similar to incubation.\n└Defend Forward cannot be nullified, but it will not be canceled even if attacked. · Even as a covert agent, it is outstanding in terms of performance and ease of use.\n└Recommended as a companion for characters who want to concentrate their attacks, such as Fei.",
@@ -42277,9 +42277,9 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "illustUrl": "https://appmedia.jp/wp-content/uploads/2025/03/124449_sw1v4.webp",
       "arkPointUrl": "https://appmedia.jp/wp-content/uploads/2025/03/124704_dsfyr.webp",
       "pvpTier": "SS",
-      "pveTier": "S",
+      "pveTier": "SS",
       "bossTier": "S",
-      "appMediaTier": "S",
+      "appMediaTier": "SS",
       "appMediaRerollTier": "A",
       "evalBullets": [
         "Special skill is additionally activated by consuming 5 unique stacks.",
@@ -61798,17 +61798,17 @@ export const STAR_SAVIOR_BANNERS_SEED = [
   },
   {
     "gameSlug": "starsavior",
-    "slug": "bunny-frey-pickup-gacha",
-    "title": "Frey: Noble Princess & The Indomitable Masterpiece Pickup",
-    "bannerType": "Character ★★★☆☆ · Arcana ★★★★★",
-    "imageUrl": "https://appmedia.jp/wp-content/themes/appmedia/lib/starsavior/img/ARCANA_MAID_TWOHANDER_SSR_01.webp",
-    "periodLabel": "Active Until Nov 19 (Thu)",
-    "verdict": "META PICK",
-    "reasoning": "Features Frey: Noble Princess and the Tier-SSS Power SSR Arcana \"The Indomitable Masterpiece\" (+12% Crit DMG & +4% Max HP Universal Special Potential).",
+    "slug": "bunny-scarlet-pickup-gacha",
+    "title": "Bunnygirl Scarlet & Bold Bunny Girl Rerun Observation",
+    "bannerType": "Character ★★☆☆☆ · Arcana ★★☆☆☆",
+    "imageUrl": "https://appmedia.jp/wp-content/uploads/2025/11/105829_y0pco.webp",
+    "periodLabel": "Active Until Dec 3 (Thu) 04:00 JST",
+    "verdict": "SKIP",
+    "reasoning": "Nov 19 – Dec 3 rerun featuring Bunnygirl Scarlet and SSR Arcana \"The Great and Amazing Bunny Girl\" (★★☆☆☆). Skip and prioritize 1st Anniversary Witch of Favoritism / Guile or save for Dec 3 Limited Dress Lacy.",
     "featuredCharacterSlugs": [
-      "bunny-frey",
-      "bunny-charles",
-      "bride-carmen"
+      "bunny-scarlet",
+      "witch-of-favoritism",
+      "guile"
     ]
   },
   {

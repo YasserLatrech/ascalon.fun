@@ -36,16 +36,16 @@ const GUIDE_LIVE_DEADLINES: Record<string, GuideDeadlineEntry> = {
     targetIso: '2026-12-03T12:00:00+09:00',
   },
   'promo-codes': {
-    label: 'Next Expiring Code: GIFTREADYANNIV1ST (20 Focused Tickets — Ends 2026/11/27 04:00 JST)',
-    targetIso: '2026-11-27T04:00:00+09:00',
+    label: 'Next Expiring Code: ENDOFTHEJOURNEY (2,000 Starlight Gems — Ends 2026/12/04 23:59 JST)',
+    targetIso: '2026-12-04T23:59:00+09:00',
   },
   '1st-anniversary-gacha': {
     label: '1st Anniversary Banners: Witch of Favoritism & Guile (Gille) (~2026/12/04 04:00 JST)',
     targetIso: '2026-12-04T04:00:00+09:00',
   },
   'cosmo-gate': {
-    label: 'Cosmo Gate Season P8 Active Window: Mogulus / Baskervilles / Divergence (~2026/11/26 04:00 JST)',
-    targetIso: '2026-11-26T04:00:00+09:00',
+    label: 'Cosmo Gate Season P8 Window: Mogulus / Baskervilles / Divergence (2026/11/19 – 11/26 JST)',
+    concludedText: 'Season P8 Concluded · Nov 26 JST',
   },
   'maid-ceres-gacha': {
     label: 'Maid Ceres & Grueling Ordeal Banner (Concluded 2026/11/13 04:00 JST)',
@@ -90,7 +90,7 @@ export function StarSaviorGuideMacro({
             Star Savior {guide.category}
           </span>
           <span>
-            Last Updated: <time dateTime="2026-11-22T00:00:00Z">{guide.updatedAt}</time>
+            Last Updated: <time dateTime="2026-11-30T00:00:00Z">{guide.updatedAt}</time>
           </span>
         </div>
 
@@ -142,7 +142,7 @@ export function StarSaviorGuideMacro({
           <AppMediaH2 id="gauntlet-tier-table" badge="59 Saviors">
             Gauntlet (PvP) Strongest Characters Tier Table
           </AppMediaH2>
-          <div className="overflow-hidden rounded border border-[#263450] bg-[#0f1626]">
+          <div className="overflow-x-auto rounded border border-[#263450] bg-[#0f1626]">
             <table className="w-full border-collapse">
               <tbody>
                 {rankingGroups.pvpGroups.map((group) => {
@@ -151,10 +151,10 @@ export function StarSaviorGuideMacro({
                     .filter((u): u is CharacterEntity => Boolean(u));
                   return (
                     <tr key={group.tier} className="border-b border-[#243049] last:border-b-0">
-                      <td className="w-[86px] border-r border-[#243049] bg-[#151f34] p-2.5 text-center align-middle">
+                      <td className="w-16 sm:w-[86px] border-r border-[#243049] bg-[#151f34] p-1.5 sm:p-2.5 text-center align-middle">
                         <AppMediaRankIcon tier={group.tier} size="md" subLabel={group.subLabel} />
                       </td>
-                      <td className="p-3 align-top">
+                      <td className="p-2 sm:p-3 align-top">
                         <div className="flex flex-wrap gap-2.5">
                           {units.map((u) => (
                             <AppMediaIconCell
@@ -184,7 +184,7 @@ export function StarSaviorGuideMacro({
           <AppMediaH2 id="sr-char-table" badge="Base SR">
             Recommended SR Characters Ranking
           </AppMediaH2>
-          <div className="overflow-hidden rounded border border-[#263450] bg-[#0f1626]">
+          <div className="overflow-x-auto rounded border border-[#263450] bg-[#0f1626]">
             <table className="w-full border-collapse">
               <tbody>
                 {rankingGroups.srCharGroups.map((group) => {
@@ -193,10 +193,10 @@ export function StarSaviorGuideMacro({
                     .filter((u): u is CharacterEntity => Boolean(u));
                   return (
                     <tr key={group.tier} className="border-b border-[#243049] last:border-b-0">
-                      <td className="w-[86px] border-r border-[#243049] bg-[#151f34] p-2.5 text-center align-middle">
+                      <td className="w-16 sm:w-[86px] border-r border-[#243049] bg-[#151f34] p-1.5 sm:p-2.5 text-center align-middle">
                         <AppMediaRankIcon tier={group.tier} size="md" subLabel={group.subLabel} />
                       </td>
-                      <td className="p-3 align-top">
+                      <td className="p-2 sm:p-3 align-top">
                         <div className="flex flex-wrap gap-3">
                           {units.map((u) => (
                             <AppMediaIconCell
@@ -226,7 +226,7 @@ export function StarSaviorGuideMacro({
           <AppMediaH2 id="sr-arcana-table" badge="15 SR Arcanas">
             Recommended SR Arcana Ranking
           </AppMediaH2>
-          <div className="overflow-hidden rounded border border-[#263450] bg-[#0f1626]">
+          <div className="overflow-x-auto rounded border border-[#263450] bg-[#0f1626]">
             <table className="w-full border-collapse">
               <tbody>
                 {rankingGroups.srArcanaGroups.map((group) => {
@@ -235,10 +235,10 @@ export function StarSaviorGuideMacro({
                     .filter((a): a is ArcanaEntity => Boolean(a));
                   return (
                     <tr key={group.tier} className="border-b border-[#243049] last:border-b-0">
-                      <td className="w-[86px] border-r border-[#243049] bg-[#151f34] p-2.5 text-center align-middle">
+                      <td className="w-16 sm:w-[86px] border-r border-[#243049] bg-[#151f34] p-1.5 sm:p-2.5 text-center align-middle">
                         <AppMediaRankIcon tier={group.tier} size="md" subLabel={group.subLabel} />
                       </td>
-                      <td className="p-3 align-top">
+                      <td className="p-2 sm:p-3 align-top">
                         <div className="flex flex-wrap gap-3">
                           {cards.map((a) => (
                             <AppMediaIconCell
@@ -433,11 +433,11 @@ export function StarSaviorGuideMacro({
 
             {sec.table && (
               <div className="overflow-x-auto rounded border border-[#28354e]">
-                <table className="w-full border-collapse text-[13.5px]">
+                <table className="w-full border-collapse text-[11.5px] sm:text-[13.5px]">
                   <thead>
                     <tr className="bg-[#162136] border-b border-[#28354e] text-left font-extrabold text-[#dbeafe]">
                       {sec.table.headers.map((h) => (
-                        <th key={h} className="p-2.5 border-r border-[#28354e] last:border-r-0">
+                        <th key={h} className="px-1.5 py-2 sm:p-2.5 border-r border-[#28354e] last:border-r-0 break-words">
                           {h}
                         </th>
                       ))}
@@ -449,7 +449,7 @@ export function StarSaviorGuideMacro({
                         {row.map((cell, cIdx) => (
                           <td
                             key={cIdx}
-                            className="p-2.5 border-r border-[#243049] last:border-r-0 text-[#e2e8f0]"
+                            className="px-1.5 py-2 sm:p-2.5 border-r border-[#243049] last:border-r-0 text-[#e2e8f0] break-all sm:break-words"
                           >
                             {cell}
                           </td>

@@ -89,17 +89,17 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
       <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 sm:p-5 space-y-3">
         <div className="flex items-center gap-3.5">
           <img
-            src="https://appmedia.jp/wp-content/themes/appmedia/lib/starsavior/img/ARCANA_MAID_TWOHANDER_SSR_01_icon_arcana.webp"
+            src={game.iconUrl}
             alt="Strongest Arcana Tier List"
             className="h-14 w-14 rounded-lg border border-[#eab308]/60 object-cover shrink-0"
             loading="eager"
           />
           <div>
             <div className="text-[12.5px] font-bold text-[#93c5fd]">
-              Updated: 2026/11/12 · {game.patchVersion} · All 85 Arcana Cards
+              Updated: 2026/11/30 · {game.patchVersion} · All 85 Arcana Cards
             </div>
             <h1 className="mt-0.5 text-lg sm:text-xl font-black text-white">
-              [Star Savior] Strongest Arcana Ranking, Tier List & 85-Card Encyclopedia
+              Strongest Arcana Ranking, Tier List &amp; 85-Card Encyclopedia
             </h1>
           </div>
         </div>
@@ -115,9 +115,6 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
 
         {/* Top Ranking Switcher Table */}
         <div className="overflow-hidden rounded-lg border border-[#243049] bg-[#0f1626]">
-          <div className="border-b border-[#243049] bg-[#161f33] px-3 py-1.5 text-center text-[12.5px] font-extrabold text-[#f8fafc]">
-            Various Star Savior Rankings
-          </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-[#1e293b] text-center text-[13.5px] font-bold">
             <Link prefetch={false} href="/starsavior/tier-list" className="py-2.5 text-[#60a5fa] hover:bg-[#17223b]">
               Strongest Characters
@@ -149,9 +146,9 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
           Strongest Arcana Ranking (By Training Tag)
         </AppMediaH2>
 
-        {/* Mobile View Switcher (< md): Compact Zero-Overflow Rows vs Full 5-Tag Matrix */}
-        <div className="md:hidden flex items-center justify-between gap-2 rounded-lg border border-[#243049] bg-[#0f1626] px-3 py-2">
-          <span className="text-[12.5px] font-extrabold text-[#c8d4e6]">Mobile Layout:</span>
+        {/* Mobile/Tablet View Switcher (< lg): Compact Zero-Overflow Rows vs Full 5-Tag Matrix */}
+        <div className="lg:hidden flex items-center justify-between gap-2 rounded-lg border border-[#243049] bg-[#0f1626] px-3 py-2">
+          <span className="text-[12.5px] font-extrabold text-[#c8d4e6]">Layout:</span>
           <div className="flex items-center gap-1.5">
             <button
               type="button"
@@ -178,9 +175,9 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
           </div>
         </div>
 
-        {/* Mobile Compact SSR Arcana Tier Rows (< md, when !mobileMatrixView) */}
+        {/* Mobile/Tablet Compact SSR Arcana Tier Rows (< lg, when !mobileMatrixView) */}
         {!mobileMatrixView && (
-          <div className="md:hidden overflow-hidden rounded-lg border border-[#243049] bg-[#0b101b]">
+          <div className="lg:hidden overflow-x-auto rounded-lg border border-[#243049] bg-[#0b101b]">
             <table className="w-full border-collapse">
               <tbody>
                 {(['SS', 'S', 'A', 'B', 'C'] as const).map((tierKey, idx) => {
@@ -223,7 +220,7 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
 
         <div
           className={`${
-            mobileMatrixView ? 'block' : 'hidden md:block'
+            mobileMatrixView ? 'block' : 'hidden lg:block'
           } overflow-x-auto rounded-lg border border-[#243049] bg-[#0b101b]`}
         >
           <table className="w-full min-w-[780px] border-collapse">
@@ -489,7 +486,8 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
                         src={a.imageUrl}
                         alt={a.name}
                         className="h-[68px] w-[68px] rounded-lg border-2 border-[#eab308]/70 object-cover shrink-0 bg-[#090d16]"
-                        loading="eager"
+                        loading="lazy"
+                        decoding="async"
                       />
                       <div className="space-y-1">
                         <div className="font-extrabold text-white text-[14.5px]">{a.name}</div>
@@ -513,14 +511,14 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
                   <td className="p-3 border-r border-[#1e293b] space-y-1.5">
                     <div className="inline-flex items-center gap-1.5 rounded bg-[#161f33] border border-[#263452] px-2 py-0.5 text-[12.5px] font-bold text-white">
                       {a.staticData?.statTagIconUrl && (
-                        <img src={a.staticData.statTagIconUrl} alt="" className="h-4 w-4 object-contain" loading="eager" />
+                        <img src={a.staticData.statTagIconUrl} alt="" className="h-4 w-4 object-contain" loading="lazy" decoding="async" />
                       )}
                       <span>{a.staticData?.statTag || 'Power'} Tag</span>
                     </div>
                     {a.staticData?.characterName && a.staticData.characterName !== '-' && (
                       <div className="flex items-center gap-2 text-[12.5px] font-bold text-[#e8eff8]">
                         {a.staticData.characterIconUrl && (
-                          <img src={a.staticData.characterIconUrl} alt="" className="h-6 w-6 rounded-full object-cover border border-[#334155]" loading="eager" />
+                          <img src={a.staticData.characterIconUrl} alt="" className="h-6 w-6 rounded-full object-cover border border-[#334155]" loading="lazy" decoding="async" />
                         )}
                         <span>{a.staticData.characterName}</span>
                       </div>

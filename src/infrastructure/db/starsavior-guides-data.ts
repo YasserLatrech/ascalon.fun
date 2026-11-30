@@ -129,7 +129,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'pvp-tier-list',
     title: 'Gauntlet (PvP) Strongest Characters Tier List',
     category: 'Rankings',
-    updatedAt: 'Nov 16, 2026',
+    updatedAt: 'Nov 30, 2026',
     eyecatchSrc: '/banners/starsavior/eyecatch/rank_pvp.webp',
     lead: 'Complete Gauntlet (PvP) tier list for Star Savior based on turn-1 initiative, AoE burst pressure, Immortality survival, Evade / Revenge Attack triggers, and buff strip / Silence control.',
     specialKind: 'pvp-ranking',
@@ -141,13 +141,14 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
           'In Gauntlet PvP, turn-1 speed cycling, team-wide Crit Damage mitigation, Immortality survival, and passive counter-pressure dictate match outcomes before Wave 1 ends.',
         ],
         bullets: [
+          'Witch of Favoritism (Order / Striker): Break-triggered 180% ATK Chain Fixed Damage, Extra Turns on Toughness Break, and Special Skill cooldown resets make her the #1 Gauntlet opener.',
           'Amora (Order / Assassin): High-frequency Special Skill cycling with Action Gauge self-advance, self-debuff cleanse, Hit Rate Down (-30%) disruption, and extra-turn burst.',
           'Luna: Summer Starlight (Sun / Defender): Grants 50% Crit Damage Resistance to all allies at battle start — neutralizing turn-1 crit cleave — while countering enemy crits with DEF Down + Taunt.',
           'Carnelia (Chaos / Caster): Survives lethal damage via Immortality until her next turn, resetting skill cooldowns and unleashing amplified Ultimate burst plus Unbuffable control.',
           'Fei (Moon / Assassin): Permanent +50% Evade stance that halves incoming hit damage, blocks crits and debuffs, and fires 0-CD Trigger counters.',
           'Rosaria (Chaos / Ranger): High-tempo AoE pressure, Judgment of the King extra Basic triggers, and Action Gauge manipulation.',
         ],
-        featuredCharSlugs: ['amora', 'swimsuit-luna', 'carnelia', 'fei', 'rosalia'],
+        featuredCharSlugs: ['witch-of-favoritism', 'amora', 'swimsuit-luna', 'carnelia', 'fei', 'rosalia'],
       },
       {
         id: 'pvp-criteria',
@@ -329,15 +330,15 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'promo-codes',
     title: 'Active Promo & Coupon Codes List and How to Redeem',
     category: 'Strategy',
-    updatedAt: 'Nov 22, 2026',
+    updatedAt: 'Nov 30, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_060.webp',
-    lead: 'All 4 active Star Savior codes (Nov 2026): 26THXCAPTAIN1ST, GIFTREADYANNIV1ST, ENDOFTHEJOURNEY & TOGETHER1STANNIV for 3,120 Gems + 20 Tickets.',
+    lead: 'Active Star Savior coupon codes verified Nov 30, 2026: 26THXCAPTAIN1ST, ENDOFTHEJOURNEY, and TOGETHER1STANNIV (3,120 Starlight Gems, 300 Anniversary Coins & 3 Reactors).',
     sections: [
       {
         id: 'active-codes',
-        heading: 'Currently Active & 1st Anniversary Star Savior Coupon Codes (4 Live)',
+        heading: 'Star Savior Coupon Codes Tracker (Verified Nov 30, 2026)',
         paragraphs: [
-          'Copy and redeem each uppercase coupon code below within its exact JST validity window (total live value: 3,120 Starlight Gems, 20 Focused Observation Tickets, 300 1st Anniversary Special Coins, 3 Star Link Expansion Reactors, and 1 Skill Reset Code):',
+          'Copy and redeem each uppercase coupon code below within its exact JST validity window (note: half-anniversary showcase codes and GIFTREADYANNIV1ST have expired and been removed from active rotation):',
         ],
         table: {
           headers: ['Coupon Code', 'Exact Rewards', 'Validity Period (JST)'],
@@ -345,22 +346,32 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
             [
               '26THXCAPTAIN1ST',
               'Starlight Gems ×1,120 + 1st Anniversary Special Coin ×300',
-              'NEW! Until Jan 13, 2027 04:00',
-            ],
-            [
-              'GIFTREADYANNIV1ST',
-              'Focused Observation Ticket ×10 + Arcana Focused Observation Ticket ×10',
-              'Until Nov 27, 2026 04:00',
+              'Active · Until Jan 13, 2027 04:00',
             ],
             [
               'ENDOFTHEJOURNEY',
               'Starlight Gems ×2,000',
-              'Until Dec 4, 2026 23:59',
+              'Active · Until Dec 4, 2026 23:59',
             ],
             [
               'TOGETHER1STANNIV',
               'Singularity Degeneration Reactor ×3 (Star Link Slot Expansion) + Skill Reset Code ×1',
-              'Nov 12, 2026 10:00 – Dec 10, 2026 04:00',
+              'Active · Until Dec 10, 2026 04:00',
+            ],
+            [
+              '26SHOWCASEHALFANNY',
+              'Featured Arcana Observation Ticket ×10',
+              'Expired (Removed from Active List)',
+            ],
+            [
+              'STARHALFANNIVSAVIOR',
+              'Pulsar Core',
+              'Expired (Removed from Active List)',
+            ],
+            [
+              'GIFTREADYANNIV1ST',
+              'Focused Observation Ticket ×10 + Arcana Focused Observation Ticket ×10',
+              'Expired Nov 27, 2026 04:00',
             ],
           ],
         },
@@ -378,7 +389,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'dress-lacy-release-build',
     title: 'Dress Lacy & Dress Carnelia Release Dates, Kit Preview & Pull Prep (Dec 2026)',
     category: 'Gacha',
-    updatedAt: 'Nov 22, 2026',
+    updatedAt: 'Nov 30, 2026',
     lead: 'Complete prep guide for Limited Sun Assassin Dress Lacy (Dec 3) and Moon Striker Dress Carnelia (Dec 17): 2.0% Limited rates, livestream kit preview, Break Armor cutscenes, and 300 free New Year pulls.',
     sections: [
       {
@@ -514,12 +525,12 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'which-gacha-to-pull',
     title: 'Which Gacha Banner Should You Pull Right Now? Priority Guide',
     category: 'Gacha',
-    updatedAt: 'Nov 19, 2026',
-    lead: 'Complete Nov 19 comparison of all 3 live banners: 1st Anniversary Witch of Favoritism & Guile Pickups (~Dec 4), Bunnygirl Scarlet Rerun (~Dec 3 — Skip), and Custom Observation (updated through Gwen).',
+    updatedAt: 'Nov 30, 2026',
+    lead: 'Complete Nov 30 comparison of all 3 live banners: 1st Anniversary Witch of Favoritism & Guile Pickups (~Dec 4), Bunnygirl Scarlet Rerun (~Dec 3 — Skip), and Custom Observation (updated through Gwen).',
     sections: [
       {
         id: 'banner-comparison',
-        heading: 'Active Observation Banner Priority (Updated Nov 19, 2026)',
+        heading: 'Active Observation Banner Priority (Updated Nov 30, 2026)',
         paragraphs: [
           'Focused Observation Records (mileage) carry over across Pickup banners! As of the Nov 19 maintenance, three Pickup banners are active simultaneously: Witch of Favoritism (~Dec 4), Guile (~Dec 4), and the Bunnygirl Scarlet rerun (~Dec 3). Prioritize securing 1 base copy of SSS Order Striker Witch of Favoritism first (since 1 copy of Guile + Endless Dance is FREE and the 7-day Special Login Bonus gives 70 free anniversary PU tickets!), then aim for Guile LB1–LB3 and Endless Dance dupes.',
           'Skip the Bunnygirl Scarlet & "The Great and Amazing Bunny Girl" rerun completely: both are rated ★★☆☆☆ and non-essential (her Pinball Time RNG kit lags behind meta DPS, and her Power Arcana\'s Effect Hit niche is easily replaced). Even if you love Bunnygirl Scarlet, wishlist her in Custom Observation for milestone bonuses instead — and save your Starlight Gems for Limited Sun Assassin Dress Lacy releasing December 3, 2026!',
@@ -684,14 +695,14 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'cosmo-gate',
     title: 'Cosmo Gate Season P8 Boss Strategy (Mogulus / Baskervilles / Divergence)',
     category: 'Events',
-    updatedAt: 'Nov 19, 2026',
-    lead: 'Complete Nov 19 live boss strategy for Cosmo Gate Season P8 (active until Nov 26, 04:00 JST): Star Challenge EX gimmick breakpoints and top-scoring formations against Immortal King Mogulus, Beast of the Baskervilles, and Manifestation of Divergence.',
+    updatedAt: 'Nov 30, 2026',
+    lead: 'Cosmo Gate Season P8 (Nov 19–26, 2026 JST — Concluded) boss strategy archive: Star Challenge EX gimmick breakpoints and top-scoring formations against Immortal King Mogulus, Beast of the Baskervilles, and Manifestation of Divergence.',
     sections: [
       {
         id: 'cosmo-p8-bosses',
-        heading: 'Cosmo Gate P8 Live Rotation & Star Challenge EX Gimmicks (~Nov 26 JST)',
+        heading: 'Cosmo Gate P8 Rotation & Star Challenge EX Gimmicks (Concluded Nov 26 JST)',
         paragraphs: [
-          'Launched with the November 19, 2026 maintenance (running through November 26, 04:00 JST), Cosmo Gate Season P8 features three rotating bosses — Immortal King Mogulus, Beast of the Baskervilles, and Manifestation of Divergence — each with boss-specific Star Challenge EX modifiers every 3 stages.',
+          'Ran during the November 19 – November 26, 2026 (04:00 JST) rotation, Cosmo Gate Season P8 featured three bosses — Immortal King Mogulus, Beast of the Baskervilles, and Manifestation of Divergence — each with boss-specific Star Challenge EX modifiers every 3 stages.',
           'Because defeating the boss awards a major Kill Bonus, prioritize selecting the highest stage you can reliably clear rather than over-stacking modifiers and failing to kill. The most score-efficient breakpoints sit right before new gimmick tiers kick in (Stages 2, 5, 8, 11, 14, and 17).',
         ],
         table: {
@@ -1461,18 +1472,19 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'patch-notes',
     title: 'Latest Maintenance, Update & Balance Patch Notes Summary',
     category: 'Strategy',
-    updatedAt: 'Nov 19, 2026',
+    updatedAt: 'Nov 30, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_061.webp',
-    lead: 'Chronological AppMedia update log through Nov 19, 2026: Nov 19 Maintenance (Bunnygirl Scarlet PU, Cosmo Gate P8, Overload Cube expansion, Ruins Boost Mission, Dirac\'s Well PvP map & T2 Wendigo refund) plus 1st Anniversary EP8.',
+    lead: 'Chronological update log through Nov 30, 2026: Nov 26 Patch (Hunt Quest Lv.22, Apocalypse Box Vol. 6 Lacy: WHAT emote, Lydia pool addition, Willpower Supply +10 Reobserve cap, Lavistar Ep. 22) + Nov 19 Maintenance (Bunnygirl Scarlet PU, Cosmo Gate P8, Overload Cube expansion).',
     sections: [
       {
         id: 'recent-updates',
         heading: 'October – November 2026 Official Update & Maintenance Log',
         paragraphs: [
-          'Verified Star Savior live maintenance deployments, new events, compensation rewards, and bug fixes through November 19, 2026 (10:00–12:00 JST):',
+          'Verified Star Savior live maintenance deployments, new events, compensation rewards, and bug fixes through November 26–29, 2026:',
         ],
         bullets: [
-          'Nov 19, 2026 Maintenance (10:00–12:00 JST · LIVE): Compensation: Starlight Gems ×100 + Standard Savior Observation Tickets ×2. Deployed Bunnygirl Scarlet & "The Great and Amazing Bunny Girl" Pickup Rerun (~Dec 3, 04:00 JST), Cosmo Gate Season P8 (Immortal King Mogulus / Beast of the Baskervilles / Manifestation of Divergence, ~Nov 26), Overload Cube new content expansion, Ruins Exploration Boost Mission (~Nov 26), and new Cash Packs. Also released new active coupon code 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniv Special Coins, until Jan 13, 2027).',
+          'Nov 26, 2026 Patch & Update (LIVE): Expanded Hunt Quest up to Level 22; transitioned Apocalypse Special Collectible Box from Vol. 5 to Vol. 6 (granting the "Lacy: WHAT" Icon & Emote); added Ready-Made Puppy: Lydia and Arcana to standard observation pools; upgraded 30-Day Willpower Supply to increase maximum Reobserve Blessings by +10 (up to 15 per Journey); released Lavistar Report Episode 22 ("Brand New Days").',
+          'Nov 19, 2026 Maintenance (10:00–12:00 JST): Compensation: Starlight Gems ×100 + Standard Savior Observation Tickets ×2. Deployed Bunnygirl Scarlet & "The Great and Amazing Bunny Girl" Pickup Rerun (~Dec 3, 04:00 JST), Cosmo Gate Season P8 (Immortal King Mogulus / Beast of the Baskervilles / Manifestation of Divergence, Nov 19–26), Overload Cube new content expansion, Ruins Exploration Boost Mission (~Nov 26), and coupon code 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniv Special Coins, until Jan 13, 2027).',
           'Nov 19 Bug Fixes & Improvements: Refunded materials affected by the T2 Wendigo Equipment Mold bug; switched Ranked Match & Friendly Match PvP arena map to Dirac\'s Well; upgraded combat/break animations and models for Witch of Favoritism, Despair of Night, and Guile; fixed Arcana rental list/count mismatch ("Rental Complete" bug), missing bottom-left Difficulty/Resonance/Record display on Rescue Journey Savior Selection, Void Pilgrim passive localization, and Raby Star Premium Pass red-dot / text-clipping issues.',
           'Nov 12, 2026 (LIVE — 1st Anniversary & Main Story EP8): Deployed Witch of Favoritism (SSS Order Striker) & FREE Guile + Endless Dance SSR Arcana (~Dec 4), 7-day 1st Anniv Special Login Bonus (40× Witch of Favoritism + 30× Guile PU Tickets, ~Dec 3), Gwen added to Standard & Custom Observation pools, Main Story EP8 (Season 1 Finale), Guile Path of Return Event, Intense Battle Requests (~Dec 3), Auto Rescue Journey (Deepening Mode), Event Recollection, Apocalypse Shop overhaul, and maintenance apology (Starlight Gems ×100 + Standard Savior Tickets ×6).',
           'Nov 12 QoL & Feature Changes: Added Singularity Degeneration Reactor (Star Link slot expander, redeemable via coupon TOGETHER1STANNIV), expanded Arcana & Lobby presets, Battle Skip in Interstellar/Infinite Corridor, visible Barrier numeric totals in combat, Savior preferred-gift tags, new Equipment Set Workshop blueprints, and 04:00 JST daily session boundary enforcement.',

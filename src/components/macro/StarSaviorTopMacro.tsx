@@ -68,14 +68,11 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
        * SECTION 0: INTRO HEADER + 6 QUICK SHORTCUTS + 18-CELL TOC
        * ===================================================================== */}
       <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 sm:p-5 space-y-3.5">
-        <div className="flex items-center justify-between flex-wrap gap-2 text-[12.5px] text-[#c8d4e6] border-b border-[#1e293b] pb-2">
-          <div className="flex items-center gap-2">
-            <span className="rounded bg-[#2563eb] px-2 py-0.5 text-[11.5px] font-extrabold text-white">
-              STAR SAVIOR WIKI
-            </span>
-            <span>{game.patchVersion}</span>
-          </div>
-          <span>Last Updated: Nov 22, 2026 09:00 JST</span>
+        <div className="flex items-center justify-between flex-wrap gap-2 text-[12px] text-[#b4c3d8] border-b border-[#1e293b] pb-2">
+          <span className="font-semibold text-[#93c5fd]">
+            Star Savior Wiki · {game.patchVersion}
+          </span>
+          <span>Updated Nov 30, 2026 JST</span>
         </div>
 
         <div className="flex items-center gap-3.5">
@@ -115,12 +112,12 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           ))}
         </div>
 
-        {/* 18-Cell Top Page Index Table */}
-        <div className="overflow-hidden rounded border border-[#28354e] bg-[#0f1626]">
-          <div className="border-b border-[#28354e] bg-[#162136] px-3.5 py-2 text-center text-[13.5px] font-extrabold text-[#f8fafc]">
-            Star Savior Wiki Table of Contents
-          </div>
-          <div className="grid grid-cols-3 sm:grid-cols-6 divide-x divide-y divide-[#243049]">
+        {/* 18-Cell Top Page Index Table (Collapsed by default) */}
+        <details className="overflow-hidden rounded border border-[#28354e] bg-[#0f1626]">
+          <summary className="cursor-pointer select-none border-b border-[#28354e] bg-[#162136] px-3.5 py-2 text-center text-[13px] font-extrabold text-[#dbeafe] hover:text-white">
+            Jump to Section (18)
+          </summary>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y divide-[#243049]">
             {TOP_INDEX_CELLS.map((cell) =>
               cell.href.startsWith('/') ? (
                 <Link prefetch={false}
@@ -141,7 +138,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               )
             )}
           </div>
-        </div>
+        </details>
       </section>
 
       {/* =====================================================================
@@ -202,10 +199,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           Star Savior Rankings
         </AppMediaBannerH2>
 
-        <AppMediaH3>Ranking</AppMediaH3>
-
         <AppMediaGraphicButtonGrid
-          headerLabel="Various Star Savior Rankings"
           items={[
             {
               href: '/starsavior/tier-list',
@@ -286,8 +280,6 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           Star Savior Gacha
         </AppMediaBannerH2>
 
-        <AppMediaH3>Active Gacha Banners</AppMediaH3>
-
         <div className="overflow-hidden rounded border border-[#28354e] bg-[#0f1626]">
           <div className="border-b border-[#28354e] bg-[#162136] px-3 py-2 text-center text-[13.5px] font-extrabold text-[#dbeafe]">
             Currently Held Observation Gachas
@@ -302,11 +294,11 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                 >
                   Witch of Favoritism Pickup Gacha
                 </Link>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="rounded bg-amber-500/20 border border-amber-400/40 px-2 py-0.5 text-[11.5px] font-bold text-amber-200">
-                    ~2026/12/04 (Fri) 04:00 JST
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11.5px] font-semibold text-[#b8c7dc]">
+                    Ends Dec 4 JST
                   </span>
-                  <LiveJstCountdown targetIso="2026-12-04T04:00:00+09:00" prefix="Ends in" />
+                  <LiveJstCountdown targetIso="2026-12-04T04:00:00+09:00" prefix="Ends in" compact />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2 text-center text-[13.5px]">
@@ -355,11 +347,11 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                 >
                   Guile Pickup Gacha
                 </Link>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="rounded bg-amber-500/20 border border-amber-400/40 px-2 py-0.5 text-[11.5px] font-bold text-amber-200">
-                    ~2026/12/04 (Fri) 04:00 JST
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11.5px] font-semibold text-[#b8c7dc]">
+                    Ends Dec 4 JST
                   </span>
-                  <LiveJstCountdown targetIso="2026-12-04T04:00:00+09:00" prefix="Ends in" />
+                  <LiveJstCountdown targetIso="2026-12-04T04:00:00+09:00" prefix="Ends in" compact />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2 text-center text-[13.5px]">
@@ -402,22 +394,17 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
             {/* Nov 19 Rerun: Bunnygirl Scarlet Pickup Gacha */}
             <div className="p-3.5 space-y-3 md:col-span-2 border-t border-[#28354e] bg-[#0e1524]">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
+                <Link prefetch={false}
+                  href="/starsavior/guides/which-gacha-to-pull"
+                  className="text-[14.5px] font-extrabold text-[#60a5fa] hover:underline"
+                >
+                  Bunnygirl Scarlet Pickup Gacha (Rerun — Skip for Dec 3 Dress Lacy)
+                </Link>
                 <div className="flex flex-wrap items-center gap-2">
-                  <Link prefetch={false}
-                    href="/starsavior/guides/which-gacha-to-pull"
-                    className="text-[14.5px] font-extrabold text-[#60a5fa] hover:underline"
-                  >
-                    Bunnygirl Scarlet Pickup Gacha (Rerun)
-                  </Link>
-                  <span className="rounded bg-slate-700/70 border border-slate-500/50 px-2 py-0.5 text-[10.5px] font-extrabold uppercase text-slate-200">
-                    EASY SKIP · SAVE FOR DEC 3 DRESS LACY
+                  <span className="text-[11.5px] font-semibold text-[#b8c7dc]">
+                    Ends Dec 3 JST
                   </span>
-                </div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="rounded bg-amber-500/20 border border-amber-400/40 px-2 py-0.5 text-[11.5px] font-bold text-amber-200">
-                    ~2026/12/03 (Thu) 04:00 JST
-                  </span>
-                  <LiveJstCountdown targetIso="2026-12-03T04:00:00+09:00" prefix="Ends in" />
+                  <LiveJstCountdown targetIso="2026-12-03T04:00:00+09:00" prefix="Ends in" compact />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
@@ -615,8 +602,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
 
         <AppMediaH3>Active Events</AppMediaH3>
 
-        <div className="overflow-hidden rounded border border-[#28354e] bg-[#0f1626]">
-          <table className="w-full border-collapse text-[13.5px]">
+        <div className="overflow-x-auto rounded border border-[#28354e] bg-[#0f1626]">
+          <table className="w-full border-collapse text-[12.5px] sm:text-[13.5px]">
             <thead>
               <tr className="border-b border-[#28354e] bg-[#162136] text-[#dbeafe] font-extrabold">
                 <th className="w-1/2 border-r border-[#28354e] px-3 py-2 text-center">Event</th>
@@ -649,11 +636,11 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               <tr>
                 <td className="border-r border-[#28354e] p-2.5 text-center">
                   <Link prefetch={false} href="/starsavior/guides/cosmo-gate" className="group inline-block space-y-1">
-                    <span className="inline-block rounded bg-blue-500/20 border border-blue-400/40 px-2 py-0.5 text-[11px] font-extrabold text-blue-200">
-                      LIVE · NOV 19
+                    <span className="inline-block rounded bg-slate-800/80 border border-slate-600/50 px-2 py-0.5 text-[11px] font-extrabold text-slate-300">
+                      CONCLUDED · NOV 26
                     </span>
                     <span className="block text-[13.5px] font-bold text-[#60a5fa] group-hover:underline">
-                      Cosmo Gate Season P8 &amp; Ruins Exploration Boost Mission
+                      Cosmo Gate Season P8 Boss Guide (Archive)
                     </span>
                     <span className="block text-[12px] text-[#c8d4e6]">
                       Bosses: Mogulus · Beast of the Baskervilles · Divergence
@@ -662,8 +649,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                 </td>
                 <td className="p-2.5 text-center align-middle text-[#e2e8f0] font-semibold">
                   <div className="flex flex-col items-center gap-1.5">
-                    <span>Active Until 2026/11/26 (Thu) 04:00 JST</span>
-                    <LiveJstCountdown targetIso="2026-11-26T04:00:00+09:00" prefix="Ends in" />
+                    <span>Ended 2026/11/26 04:00 JST</span>
+                    <span className="text-[11.5px] text-slate-400">Next Season Rotation Pending</span>
                   </div>
                 </td>
               </tr>
@@ -725,8 +712,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               </Link>
               <span className="text-[12px] text-slate-300">Concluded 2026/11/13 03:59 JST</span>
             </div>
-            <div className="overflow-hidden rounded border border-[#28354e] bg-[#0f1626]">
-              <table className="w-full border-collapse text-[13px]">
+            <div className="overflow-x-auto rounded border border-[#28354e] bg-[#0f1626]">
+              <table className="w-full border-collapse text-[12.5px] sm:text-[13px]">
                 <thead>
                   <tr className="border-b border-[#28354e] bg-[#162136] text-[#dbeafe] font-extrabold">
                     <th className="w-24 border-r border-[#28354e] px-3 py-1.5 text-center">Day</th>
@@ -1258,7 +1245,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                         href="/starsavior/characters"
                         className="inline-flex items-center gap-1.5 rounded bg-[#161f33] hover:bg-[#1e293b] border border-[#263452] px-2.5 py-1 font-bold text-[#e2e8f0]"
                       >
-                        <img src={attr.icon} alt={attr.label} width={20} height={20} className="h-5 w-5 object-contain" loading="eager" />
+                        <img src={attr.icon} alt={attr.label} width={20} height={20} className="h-5 w-5 object-contain" loading="lazy" decoding="async" />
                         <span>{attr.label}</span>
                       </Link>
                     ))}
@@ -1284,7 +1271,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                         href="/starsavior/characters"
                         className="inline-flex items-center gap-1.5 rounded bg-[#161f33] hover:bg-[#1e293b] border border-[#263452] px-2.5 py-1 font-bold text-[#e2e8f0]"
                       >
-                        <img src={cls.icon} alt={cls.label} width={20} height={20} className="h-5 w-5 object-contain" loading="eager" />
+                        <img src={cls.icon} alt={cls.label} width={20} height={20} className="h-5 w-5 object-contain" loading="lazy" decoding="async" />
                         <span>{cls.label}</span>
                       </Link>
                     ))}
@@ -1557,11 +1544,11 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
         </AppMediaBannerH2>
 
         {/* Official Spec Table */}
-        <div className="overflow-hidden rounded border border-[#28354e] bg-[#0f1626]">
-          <table className="w-full border-collapse text-[13.5px]">
+        <div className="overflow-x-auto rounded border border-[#28354e] bg-[#0f1626]">
+          <table className="w-full border-collapse text-[12.5px] sm:text-[13.5px]">
             <tbody className="divide-y divide-[#243049]">
               <tr>
-                <th className="w-36 bg-[#162136] px-3.5 py-2.5 text-left font-extrabold text-[#dbeafe] border-r border-[#28354e]">
+                <th className="w-28 sm:w-36 bg-[#162136] px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-left font-extrabold text-[#dbeafe] border-r border-[#28354e]">
                   Title
                 </th>
                 <td className="px-3.5 py-2.5 font-bold text-white">Star Savior</td>
@@ -1642,7 +1629,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                 width={180}
                 height={54}
                 className="h-12 w-auto object-contain"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             </a>
             <a
@@ -1657,7 +1645,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                 width={182}
                 height={54}
                 className="h-12 w-auto object-contain"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             </a>
           </div>
@@ -1681,7 +1670,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                 width={600}
                 height={338}
                 className="w-full h-auto block"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <p>
@@ -1698,7 +1688,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                 width={600}
                 height={338}
                 className="w-full h-auto block"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <p>
@@ -1715,7 +1706,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                 width={600}
                 height={338}
                 className="w-full h-auto block"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <p>

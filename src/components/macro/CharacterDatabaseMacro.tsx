@@ -46,17 +46,17 @@ export function CharacterDatabaseMacro({ dataset }: { dataset: GameWikiDataset }
       <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 sm:p-5 space-y-3">
         <div className="flex items-center gap-3.5">
           <img
-            src="https://appmedia.jp/wp-content/themes/appmedia/lib/starsavior/img/VOYAGER_STRANIS_icon.webp"
+            src={game.iconUrl}
             alt="All 59 Characters List"
             className="h-14 w-14 rounded-lg border border-[#3b82f6]/50 object-cover shrink-0"
             loading="eager"
           />
           <div>
             <div className="text-[12.5px] font-bold text-[#93c5fd]">
-              Updated: 2026/11/12 · {game.patchVersion} · All 59 Saviors
+              Updated: 2026/11/30 · {game.patchVersion} · All 59 Saviors
             </div>
             <h1 className="mt-0.5 text-lg sm:text-xl font-black text-white">
-              [Star Savior] Complete Character List & Lv.200 Stats Database (59 Saviors)
+              Complete Character List &amp; Lv.200 Stats Database (59 Saviors)
             </h1>
           </div>
         </div>
@@ -73,39 +73,39 @@ export function CharacterDatabaseMacro({ dataset }: { dataset: GameWikiDataset }
 
         {/* Filter Bar */}
         <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-3 space-y-2.5">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={() => setSelectedElement('ALL')}
-              className={`rounded px-2.5 py-1 text-[12.5px] font-bold ${
+              className={`shrink-0 whitespace-nowrap rounded px-2.5 py-1 text-[12px] font-bold ${
                 selectedElement === 'ALL' ? 'bg-[#2563eb] text-white' : 'bg-[#161f33] text-[#e8eff8]'
               }`}
             >
-              All Attributes ({characters.length})
+              All ({characters.length})
             </button>
             {game.elementsConfig.map((el) => (
               <button
                 key={el.key}
                 type="button"
                 onClick={() => setSelectedElement(el.key === selectedElement ? 'ALL' : el.key)}
-                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[12.5px] font-bold border ${
+                className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[12px] font-bold border ${
                   selectedElement === el.key
                     ? 'border-[#3b82f6] bg-[#2563eb] text-white'
                     : 'border-[#243049] bg-[#161f33] text-[#e8eff8]'
                 }`}
               >
-                <img src={el.iconUrl} alt={el.label} className="h-3.5 w-3.5 object-contain" loading="eager" />
+                <img src={el.iconUrl} alt={el.label} className="h-3.5 w-3.5 object-contain" loading="lazy" decoding="async" />
                 <span>{el.label}</span>
               </button>
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setSelectedRole('ALL')}
-                className={`rounded px-2.5 py-1 text-[12.5px] font-bold ${
+                className={`shrink-0 whitespace-nowrap rounded px-2.5 py-1 text-[12px] font-bold ${
                   selectedRole === 'ALL' ? 'bg-[#2563eb] text-white' : 'bg-[#161f33] text-[#e8eff8]'
                 }`}
               >
@@ -116,13 +116,13 @@ export function CharacterDatabaseMacro({ dataset }: { dataset: GameWikiDataset }
                   key={rl.key}
                   type="button"
                   onClick={() => setSelectedRole(rl.key === selectedRole ? 'ALL' : rl.key)}
-                  className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[12.5px] font-bold border ${
+                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[12px] font-bold border ${
                     selectedRole === rl.key
                       ? 'border-[#3b82f6] bg-[#2563eb] text-white'
                       : 'border-[#243049] bg-[#161f33] text-[#e8eff8]'
                   }`}
                 >
-                  <img src={rl.iconUrl} alt={rl.label} className="h-3.5 w-3.5 object-contain" loading="eager" />
+                  <img src={rl.iconUrl} alt={rl.label} className="h-3.5 w-3.5 object-contain" loading="lazy" decoding="async" />
                   <span>{rl.label}</span>
                 </button>
               ))}
@@ -291,7 +291,8 @@ export function CharacterDatabaseMacro({ dataset }: { dataset: GameWikiDataset }
                           src={c.imageUrl}
                           alt={c.name}
                           className="h-14 w-14 rounded-lg border-2 border-[#eab308]/70 object-cover shrink-0 bg-[#090d16]"
-                          loading="eager"
+                          loading="lazy"
+                          decoding="async"
                         />
                         <div>
                           <div className="text-[14.5px] font-extrabold text-[#60a5fa] group-hover:text-white">
@@ -319,13 +320,13 @@ export function CharacterDatabaseMacro({ dataset }: { dataset: GameWikiDataset }
                     <td className="p-3 border-r border-[#1e293b] space-y-1.5">
                       <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-white">
                         {c.staticData?.attributeIconUrl && (
-                          <img src={c.staticData.attributeIconUrl} alt="" className="h-4 w-4 object-contain" loading="eager" />
+                          <img src={c.staticData.attributeIconUrl} alt="" className="h-4 w-4 object-contain" loading="lazy" decoding="async" />
                         )}
                         <span>{c.element}</span>
                       </div>
                       <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#e8eff8]">
                         {c.staticData?.classIconUrl && (
-                          <img src={c.staticData.classIconUrl} alt="" className="h-4 w-4 object-contain" loading="eager" />
+                          <img src={c.staticData.classIconUrl} alt="" className="h-4 w-4 object-contain" loading="lazy" decoding="async" />
                         )}
                         <span>{c.role}</span>
                       </div>

@@ -9,7 +9,7 @@ export function AppMediaDetailedCharEvalTable({
   characters: CharacterEntity[];
 }) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-[#243049] bg-[#0f1626]">
+    <div className="cv-auto overflow-x-auto rounded-lg border border-[#243049] bg-[#0f1626]">
       <table className="w-full border-collapse text-left">
         <thead>
           <tr className="border-b border-[#243049] bg-[#161f33] text-[12.5px] font-extrabold uppercase tracking-wider text-[#c8d4e6]">
@@ -45,14 +45,14 @@ export function AppMediaDetailedCharEvalTable({
                     <span className="inline-flex items-center gap-1 rounded bg-[#161f33] border border-[#263452] px-2 py-0.5 text-[12.5px] font-bold text-[#e2e8f0]">
                       <span className="text-[#93c5fd]">[Attribute]</span>
                       {c.staticData?.attributeIconUrl && (
-                        <img src={c.staticData.attributeIconUrl} alt="" className="h-3.5 w-3.5 object-contain" loading="eager" />
+                        <img src={c.staticData.attributeIconUrl} alt="" className="h-3.5 w-3.5 object-contain" loading="lazy" decoding="async" />
                       )}
                       <span>{c.element} Attribute</span>
                     </span>
                     <span className="inline-flex items-center gap-1 rounded bg-[#161f33] border border-[#263452] px-2 py-0.5 text-[12.5px] font-bold text-[#e2e8f0]">
                       <span className="text-[#93c5fd]">[Class]</span>
                       {c.staticData?.classIconUrl && (
-                        <img src={c.staticData.classIconUrl} alt="" className="h-3.5 w-3.5 object-contain" loading="eager" />
+                        <img src={c.staticData.classIconUrl} alt="" className="h-3.5 w-3.5 object-contain" loading="lazy" decoding="async" />
                       )}
                       <span>{c.role}</span>
                     </span>
@@ -94,7 +94,7 @@ export function AppMediaDetailedArcanaEvalTable({
   arcanaList: ArcanaEntity[];
 }) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-[#243049] bg-[#0f1626]">
+    <div className="cv-auto overflow-x-auto rounded-lg border border-[#243049] bg-[#0f1626]">
       <table className="w-full border-collapse text-left">
         <thead>
           <tr className="border-b border-[#243049] bg-[#161f33] text-[12.5px] font-extrabold uppercase tracking-wider text-[#c8d4e6]">
@@ -130,7 +130,7 @@ export function AppMediaDetailedArcanaEvalTable({
                     <span className="inline-flex items-center gap-1 rounded bg-[#161f33] border border-[#263452] px-2 py-0.5 text-[12.5px] font-bold text-[#e2e8f0]">
                       <span className="text-[#93c5fd]">[Tag]</span>
                       {a.staticData?.statTagIconUrl && (
-                        <img src={a.staticData.statTagIconUrl} alt="" className="h-3.5 w-3.5 object-contain" loading="eager" />
+                        <img src={a.staticData.statTagIconUrl} alt="" className="h-3.5 w-3.5 object-contain" loading="lazy" decoding="async" />
                       )}
                       <span>{a.staticData?.statTag || 'Power'}</span>
                     </span>
@@ -145,7 +145,7 @@ export function AppMediaDetailedArcanaEvalTable({
                     {a.staticData?.characterName && a.staticData.characterName !== '-' && (
                       <span className="inline-flex items-center gap-1 rounded bg-[#161f33] border border-[#263452] px-2 py-0.5 text-[12.5px] font-bold text-[#fbbf24]">
                         {a.staticData.characterIconUrl && (
-                          <img src={a.staticData.characterIconUrl} alt="" className="h-4 w-4 rounded-full object-cover" loading="eager" />
+                          <img src={a.staticData.characterIconUrl} alt="" className="h-4 w-4 rounded-full object-cover" loading="lazy" decoding="async" />
                         )}
                         <span>Title: {a.staticData.characterName}</span>
                       </span>
@@ -189,7 +189,7 @@ export function AppMediaStrategyFooter({
   const srChars = (characters || []).filter((c) => c.rarity === 'SR');
 
   return (
-    <div className="space-y-6 pt-4">
+    <div className="cv-auto space-y-6 pt-4">
       {showCharacterRoster && characters && characters.length > 0 && (
         <section className="space-y-3 rounded-lg border border-[#243049] bg-[#111726] p-4">
           <AppMediaH2 id="related-character-links">Related Character Links (All 59 Saviors)</AppMediaH2>
@@ -278,7 +278,8 @@ export function AppMediaStrategyFooter({
             src="https://appmedia.jp/wp-content/themes/appmedia/images/icon/icon_starsavior.webp"
             alt="Star Savior Strategy Editorial Team"
             className="h-14 w-14 rounded-lg border border-[#3b82f6]/50 object-cover shrink-0"
-            loading="eager"
+            loading="lazy"
+            decoding="async"
           />
           <div className="space-y-1">
             <div className="text-[14.5px] font-extrabold text-white">Star Savior Strategy Editorial Team</div>

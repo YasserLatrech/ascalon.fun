@@ -10,7 +10,7 @@ export interface TocItem {
 }
 
 export function AppMediaTocBox({ items, title = 'Table of Contents' }: { items: TocItem[]; title?: string }) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
 
   return (
     <div className="rounded-lg border border-[#243049] bg-[#0f1626] overflow-hidden">
@@ -24,7 +24,7 @@ export function AppMediaTocBox({ items, title = 'Table of Contents' }: { items: 
           onClick={() => setOpen((v) => !v)}
           className="rounded border border-[#2e3d5c] bg-[#0f172a] px-2.5 py-0.5 text-[12.5px] font-bold text-[#93c5fd] hover:border-[#3b82f6]"
         >
-          {open ? '[Hide]' : '[Show]'}
+          {open ? 'Hide' : `Show (${items.length})`}
         </button>
       </div>
       {open && (
@@ -65,13 +65,13 @@ export function AppMediaTocBox({ items, title = 'Table of Contents' }: { items: 
 const LATEST_UPDATE_TABS = [
   {
     key: 'coupons',
-    tabLabel: 'New Code: 26THX!',
-    title: 'NEW Active Code: 26THXCAPTAIN1ST (+3 More Live Codes = 3,120 Gems + 20 Tickets!)',
-    badge: 'NEW · NOV 19',
+    tabLabel: 'Active Codes (Nov 30)',
+    title: 'Active Codes Verified Nov 30: 26THXCAPTAIN1ST, ENDOFTHEJOURNEY & TOGETHER1STANNIV!',
+    badge: 'UPDATED · NOV 30',
     description:
-      'NEW Nov 19 code 26THXCAPTAIN1ST grants Starlight Gems ×1,120 + 1st Anniv Special Coin ×300 (~Jan 13, 2027)! Also active: GIFTREADYANNIV1ST (20 Focused Tickets, ~Nov 27), ENDOFTHEJOURNEY (2,000 Gems, ~Dec 4), and TOGETHER1STANNIV (~Dec 10).',
+      'Active: 26THXCAPTAIN1ST (1,120 Gems + 300 1st Anniv Coins, ~Jan 13), ENDOFTHEJOURNEY (2,000 Gems, ~Dec 4), and TOGETHER1STANNIV (3 Reactors + Skill Reset, ~Dec 10). GIFTREADYANNIV1ST & half-anniversary codes expired.',
     links: [
-      { label: 'All 4 Active Coupon Codes & Redeem Guide', href: '/starsavior/guides/promo-codes' },
+      { label: 'All Active Coupon Codes & Redeem Guide', href: '/starsavior/guides/promo-codes' },
       { label: 'How to Reroll Fast Guide', href: '/starsavior/guides/how-to-reroll' },
     ],
   },
@@ -114,14 +114,14 @@ const LATEST_UPDATE_TABS = [
   },
   {
     key: 'cosmo-p8',
-    tabLabel: 'Cosmo Gate P8 & Patch',
-    title: 'Nov 19 Patch Live: Cosmo Gate P8, Overload Cube Expansion & Ruins Boost (~Nov 26)!',
-    badge: 'EVENT · NOV 19',
+    tabLabel: 'Nov 26 Patch & Hunt Lv.22',
+    title: 'Nov 26 Update Live: Hunt Quest Lv.22, Vol. 6 Collectible Box & Reobserve Cap +10!',
+    badge: 'PATCH · NOV 26',
     description:
-      'Claim Nov 19 maintenance compensation (100 Starlight Gems + 2 Standard Tickets)! Cosmo Gate Season P8 (Mogulus / Baskervilles / Divergence) and Ruins Exploration Boost Mission run through Nov 26, alongside EP8 & Intense Requests (~Dec 3).',
+      'Hunt Quest expanded up to Lv.22, Apocalypse Box Vol. 6 added the "Lacy: WHAT" Icon & Emote, Ready-Made Puppy: Lydia entered Standard Observation, and Willpower Supply raised max Reobserve Blessings to 15 per Journey. (Cosmo Gate P8 concluded Nov 26 JST.)',
     links: [
-      { label: 'Cosmo Gate P8 Boss Guide & EX Breakpoints', href: '/starsavior/guides/cosmo-gate' },
-      { label: 'Nov 19 Patch Notes, Refunds & Bug Fixes', href: '/starsavior/guides/patch-notes' },
+      { label: 'Nov 26 & Nov 19 Patch Notes Summary', href: '/starsavior/guides/patch-notes' },
+      { label: 'Cosmo Gate P8 Boss Guide (Archive)', href: '/starsavior/guides/cosmo-gate' },
     ],
   },
   {
@@ -139,10 +139,10 @@ const LATEST_UPDATE_TABS = [
   {
     key: 'tier-update',
     tabLabel: 'Strongest Ranking!',
-    title: 'Strongest Tier List (Nov 19 Verified) — Witch of Favoritism (SSS) & Guile (SS)!',
+    title: 'Strongest Tier List (Nov 30 Verified) — Witch of Favoritism (SSS), Guile & Gwen (SS)!',
     badge: 'RECOMMENDED',
     description:
-      'Order Striker Witch of Favoritism holds Tier-0 SSS alongside Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, and Smile: Sunshine Cat, while free Cosmic Caster Guile and Maid Ceres hold SS Rank!',
+      'Order Striker Witch of Favoritism leads Tier-0 SSS alongside Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, and Smile: Sunshine Cat. Gwen promoted to SS Rank alongside free Cosmic Caster Guile and Maid Ceres!',
     links: [
       { label: 'Strongest Character Ranking', href: '/starsavior/tier-list' },
       { label: 'Gauntlet (PvP) Strongest Ranking', href: '/starsavior/guides/pvp-tier-list' },
@@ -156,7 +156,7 @@ export function AppMediaLatestUpdatesTabs() {
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap gap-1.5">
+      <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 pb-0.5">
         {LATEST_UPDATE_TABS.map((tab) => {
           const isAct = tab.key === activeKey;
           return (
@@ -164,7 +164,7 @@ export function AppMediaLatestUpdatesTabs() {
               key={tab.key}
               type="button"
               onClick={() => setActiveKey(tab.key)}
-              className={`rounded border px-3 py-1.5 text-[12.5px] font-extrabold transition-colors ${
+              className={`shrink-0 whitespace-nowrap rounded border px-3 py-1.5 text-[12.5px] font-extrabold transition-colors ${
                 isAct
                   ? 'border-[#3b82f6] bg-[#2563eb] text-white shadow-sm'
                   : 'border-[#243049] bg-[#141c2e] text-[#e8eff8] hover:border-[#3b82f6] hover:text-white'
@@ -176,13 +176,8 @@ export function AppMediaLatestUpdatesTabs() {
         })}
       </div>
 
-      <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-4 space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded bg-[#2563eb]/25 border border-[#3b82f6]/50 px-2 py-0.5 text-[11.5px] font-extrabold text-[#93c5fd]">
-            {current.badge}
-          </span>
-          <h3 className="text-[14px] font-extrabold text-white">{current.title}</h3>
-        </div>
+      <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-4 space-y-2.5">
+        <h3 className="text-[14px] font-extrabold text-white">{current.title}</h3>
         <p className="text-[13.5px] text-[#e8eff8] leading-relaxed">{current.description}</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
           {current.links.map((lnk) => (
@@ -349,7 +344,7 @@ export function AppMediaCommunityPoll({
                 {opt.rank}
               </span>
               <Link prefetch={false} href={`/starsavior/characters/${opt.slug}`} className="h-10 w-10 shrink-0 rounded overflow-hidden border border-[#334155] bg-[#090d16]">
-                <img src={opt.imageUrl} alt={opt.name} className="h-full w-full object-cover" loading="eager" />
+                <img src={opt.imageUrl} alt={opt.name} className="h-full w-full object-cover" loading="lazy" decoding="async" />
               </Link>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 text-[13.5px] font-bold">

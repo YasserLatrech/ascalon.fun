@@ -159,6 +159,7 @@ interface SummaryCacheEntry {
 }
 
 const SUMMARY_L1_TTL_MS = 30_000;
+const MAX_SUMMARY_CACHE_ENTRIES = 64;
 
 export class NeonAnalyticsRepository implements IAnalyticsRepository {
   private tableInitPromise: Promise<void> | null = null;
@@ -301,6 +302,12 @@ export class NeonAnalyticsRepository implements IAnalyticsRepository {
         topReferrers,
       };
 
+      if (this.summaryCache.size >= MAX_SUMMARY_CACHE_ENTRIES && !this.summaryCache.has(days)) {
+        const oldestKey = this.summaryCache.keys().next().value;
+        if (typeof oldestKey === 'number') {
+          this.summaryCache.delete(oldestKey);
+        }
+      }
       this.summaryCache.set(days, {
         summary,
         expiresAt: Date.now() + SUMMARY_L1_TTL_MS,
@@ -313,6 +320,7 @@ export class NeonAnalyticsRepository implements IAnalyticsRepository {
   }
 
   public resetMemoryFallback(): void {
+    this.summaryCache.clear();
     this.fallback.resetMemoryFallback();
   }
 

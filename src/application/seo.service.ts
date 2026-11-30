@@ -12,7 +12,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ascalon.fu
 );
 
 export const SITE_NAME = 'Ascalon.fun';
-export const SITE_LASTMOD_ISO = '2026-11-22T09:10:00.000Z';
+export const SITE_LASTMOD_ISO = '2026-11-30T09:30:00.000Z';
 
 export const MIN_INDEXABLE_GUIDE_UNIQUE_WORDS = 130;
 
@@ -188,11 +188,11 @@ export const HOME_PORTAL_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: 'Which strategy wikis are live on Ascalon.fun right now?',
-    a: 'The flagship live wiki on Ascalon.fun is the complete English Star Savior Strategy Wiki (Patch v2.4), covering all 59 playable Saviors with Lv.200 stats, 85 Arcana cards, PvE and PvP Gauntlet tier lists, Reroll guides, active promo codes, Journey Event Choice Checker, and verified strategy guides.',
+    a: 'Ascalon.fun hosts five live strategy wiki hubs: Star Savior (Patch v2.4, 59 Saviors, 85 Arcana), Arknights: Endfield (12 operators, AIC Factory guide), Azur Promilia (V1.0 tier list, 90/80 no-50/50 pity & Kibo), Silver Palace (Dec 14 launch hub, CBT2 tier list, 14 units), and ANANTA (Jan 15 launch hub, 11 story-unlocked characters & PC specs).',
   },
   {
     q: 'Which strategy wiki is launching next on Ascalon.fun?',
-    a: 'Upcoming global releases such as Azur Promilia, Silver Palace, and ANANTA (January 15, 2027 Global) are tracked on the release calendar and queued for full strategy wikis once active titles establish organic search coverage.',
+    a: 'Honkai: Nexus Anima (Spring 2027) and top community-voted global titles are tracked on the release calendar and queued next on Ascalon.fun.',
   },
   {
     q: 'Is Ascalon.fun free to browse without registration?',
@@ -210,6 +210,14 @@ export function buildPublisherReference(): Record<string, unknown> {
       'Star Savior Strategy Wiki',
       'Star Savior Tier List',
       'Star Savior Coupon Codes',
+      'Arknights: Endfield Wiki',
+      'Arknights: Endfield Tier List',
+      'Azur Promilia Wiki',
+      'Azur Promilia Tier List',
+      'Silver Palace Strategy Wiki',
+      'Silver Palace Tier List',
+      'ANANTA Strategy Wiki',
+      'ANANTA Characters & PC Specs',
       'Gacha Game Tier Lists',
       'Upcoming Gacha Release Calendar',
     ],
@@ -259,7 +267,7 @@ export function buildHomePortalJsonLd(): Record<string, unknown> {
         '@type': 'ItemList',
         name: 'Featured Strategy Wiki Hubs on Ascalon.fun',
         itemListOrder: 'https://schema.org/ItemListOrderAscending',
-        numberOfItems: 5,
+        numberOfItems: 11,
         itemListElement: [
           {
             '@type': 'ListItem',
@@ -270,26 +278,62 @@ export function buildHomePortalJsonLd(): Record<string, unknown> {
           {
             '@type': 'ListItem',
             position: 2,
+            name: 'Arknights: Endfield Wiki & Operator Tier List',
+            url: `${SITE_URL}/arknights-endfield`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Azur Promilia Wiki & V1.0 Tier List',
+            url: `${SITE_URL}/azur-promilia`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 4,
+            name: 'Silver Palace Strategy Wiki & Dec 14 Launch Hub',
+            url: `${SITE_URL}/silver-palace`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 5,
+            name: 'ANANTA (Project Mugen) Launch Wiki & No-Gacha Guide',
+            url: `${SITE_URL}/ananta`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 6,
             name: 'Star Savior Strongest Character Tier List',
             url: `${SITE_URL}/starsavior/tier-list`,
           },
           {
             '@type': 'ListItem',
-            position: 3,
+            position: 7,
             name: 'Star Savior Reroll Tier List & Fast Reroll Guide',
             url: `${SITE_URL}/starsavior/reroll`,
           },
           {
             '@type': 'ListItem',
-            position: 4,
+            position: 8,
             name: 'Star Savior All 59 Characters Lv.200 Database',
             url: `${SITE_URL}/starsavior/characters`,
           },
           {
             '@type': 'ListItem',
-            position: 5,
+            position: 9,
             name: 'Star Savior Strongest Arcana Tier List (85 Cards)',
             url: `${SITE_URL}/starsavior/arcana`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 10,
+            name: 'Silver Palace Beta Tier List (CBT2 Meta)',
+            url: `${SITE_URL}/silver-palace/tier-list`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 11,
+            name: 'ANANTA Characters & Factions List (11 Units)',
+            url: `${SITE_URL}/ananta/characters`,
           },
         ],
       },

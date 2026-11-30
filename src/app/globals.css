@@ -1,9 +1,14 @@
 @import "tailwindcss";
 
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
 @theme inline {
-  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: var(--font-space), var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 :root,
@@ -116,7 +121,8 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 h1,
@@ -202,8 +208,8 @@ kbd {
 
 .wiki-layout-grid {
   display: grid;
-  grid-template-columns: 316px minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: 256px minmax(0, 1fr);
+  gap: 16px;
   align-items: start;
 }
 
@@ -247,7 +253,7 @@ kbd {
   gap: 8px;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1023px) {
   .wiki-grid,
   .wiki-layout-grid {
     grid-template-columns: minmax(0, 1fr);

@@ -61,7 +61,8 @@ export function CharacterSkillsSection({
                     src={sk.iconUrl}
                     alt={sk.name}
                     className="h-14 w-14 rounded-lg border border-[#334155] bg-[#090d16] p-1 object-contain shrink-0"
-                    loading="eager"
+                    loading="lazy"
+                    decoding="async"
                   />
                 )}
                 <div>
@@ -92,7 +93,7 @@ export function CharacterSkillsSection({
                     {row.items.map((item, iIdx) => (
                       <span key={iIdx} className="inline-flex items-center gap-1 font-extrabold text-[#f8fafc]">
                         {item.iconUrl && (
-                          <img src={item.iconUrl} alt="" className="h-4 w-4 object-contain shrink-0" loading="eager" />
+                          <img src={item.iconUrl} alt="" className="h-4 w-4 object-contain shrink-0" loading="lazy" decoding="async" />
                         )}
                         <span>{item.value}</span>
                       </span>

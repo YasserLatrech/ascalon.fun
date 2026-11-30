@@ -7,18 +7,13 @@ export interface AppMediaH2Props {
   badge?: string;
 }
 
-export function AppMediaH2({ id, children, badge }: AppMediaH2Props) {
+export function AppMediaH2({ id, children }: AppMediaH2Props) {
   return (
     <h2
       id={id}
       className="scroll-mt-24 flex items-center justify-between border-l-4 border-[#3b82f6] bg-gradient-to-r from-[#17223b] to-[#111827] px-3.5 py-2.5 text-[15px] sm:text-[16px] font-extrabold tracking-tight text-[#f8fafc] rounded-r-md border-y border-r border-y-[#24324f] border-r-[#24324f] shadow-sm"
     >
       <span>{children}</span>
-      {badge && (
-        <span className="ml-2 rounded bg-[#2563eb]/25 border border-[#3b82f6]/40 px-2 py-0.5 text-[11.5px] font-bold uppercase tracking-wider text-[#93c5fd]">
-          {badge}
-        </span>
-      )}
     </h2>
   );
 }
@@ -80,17 +75,11 @@ export function AppMediaBannerH2({
   children,
   bannerSrc,
   bannerAlt,
-  badge,
 }: AppMediaBannerH2Props) {
   return (
     <div id={id} className="scroll-mt-24 space-y-2.5">
       <h2 className="flex items-center justify-between bg-[#1d283e] px-3.5 py-2.5 text-[15px] sm:text-[16px] font-extrabold tracking-tight text-[#f8fafc] border-b-[3px] border-[#e86c58] border-x border-t border-x-[#2a3958] border-t-[#2a3958] rounded-t-sm shadow-sm">
         <span>{children}</span>
-        {badge && (
-          <span className="ml-2 rounded bg-[#2563eb]/25 border border-[#3b82f6]/40 px-2 py-0.5 text-[11.5px] font-bold uppercase tracking-wider text-[#93c5fd]">
-            {badge}
-          </span>
-        )}
       </h2>
       <div className="overflow-hidden rounded border border-[#263450] bg-[#0b101b] shadow-sm">
         <img
@@ -99,7 +88,8 @@ export function AppMediaBannerH2({
           width={740}
           height={156}
           className="w-full h-auto block object-cover"
-          loading="eager"
+          loading="lazy"
+          decoding="async"
         />
       </div>
     </div>
@@ -120,7 +110,8 @@ export function AppMediaEyecatchBanner({ src, alt }: AppMediaEyecatchBannerProps
         width={740}
         height={388}
         className="w-full h-auto block object-cover"
-        loading="eager"
+        loading="lazy"
+        decoding="async"
       />
     </div>
   );
@@ -258,7 +249,8 @@ export function AppMediaRankIcon({
         src={`/banners/starsavior/ranks/rarity_${key}.png`}
         alt={`${tier} Rank`}
         className={`${imgCls} object-contain drop-shadow`}
-        loading="eager"
+        loading="lazy"
+        decoding="async"
       />
       {subLabel && (
         <span className="text-[11px] font-bold text-[#c8d4e6] leading-none">{subLabel}</span>

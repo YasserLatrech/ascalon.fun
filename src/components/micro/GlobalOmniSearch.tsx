@@ -9,14 +9,16 @@ let cachedSearchItems: GlobalSearchItem[] | null = null;
 let inflightPromise: Promise<GlobalSearchItem[]> | null = null;
 
 async function loadSearchItemsOnce(): Promise<GlobalSearchItem[]> {
-  if (cachedSearchItems) return cachedSearchItems;
+  if (cachedSearchItems && cachedSearchItems.length > 0) return cachedSearchItems;
   if (!inflightPromise) {
     inflightPromise = fetch('/api/search')
       .then(async (res) => {
         if (!res.ok) return [];
         const data = (await res.json()) as { items?: GlobalSearchItem[] };
         const list = Array.isArray(data.items) ? data.items : [];
-        cachedSearchItems = list;
+        if (list.length > 0) {
+          cachedSearchItems = list;
+        }
         return list;
       })
       .catch(() => [])
@@ -29,6 +31,7 @@ async function loadSearchItemsOnce(): Promise<GlobalSearchItem[]> {
 
 const CATEGORY_TABS: ReadonlyArray<{ key: 'ALL' | GlobalSearchCategory; label: string }> = [
   { key: 'ALL', label: 'All' },
+  { key: 'Hub', label: 'Wikis' },
   { key: 'Savior', label: 'Saviors (59)' },
   { key: 'Arcana', label: 'Arcana (85)' },
   { key: 'Guide', label: 'Guides' },
@@ -44,16 +47,29 @@ export function GlobalOmniSearch() {
   const [loading, setLoading] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const openModal = useCallback(() => {
     setOpen(true);
-    if (!cachedSearchItems) {
-      setLoading(true);
-      void loadSearchItemsOnce().then((loaded) => {
-        setItems(loaded);
-        setLoading(false);
-      });
+    if (cachedSearchItems && cachedSearchItems.length > 0) {
+      setItems(cachedSearchItems);
+      return;
     }
+    setLoading(true);
+    void loadSearchItemsOnce().then((loaded) => {
+      if (!mountedRef.current) return;
+      if (loaded.length > 0) {
+        setItems(loaded);
+      }
+      setLoading(false);
+    });
   }, []);
 
   useEffect(() => {
@@ -92,7 +108,8 @@ export function GlobalOmniSearch() {
   const filteredResults = useMemo(() => {
     const base =
       category === 'ALL' ? items : items.filter((item) => item.category === category);
-    return queryGlobalSearchIndex(base, query, 16);
+    const maxResults = category === 'ALL' && !query.trim() ? 8 : 16;
+    return queryGlobalSearchIndex(base, query, maxResults);
   }, [items, category, query]);
 
   useEffect(() => {

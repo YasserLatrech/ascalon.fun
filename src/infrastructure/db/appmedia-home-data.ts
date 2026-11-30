@@ -2,7 +2,7 @@
 // ZERO INVENTED STATISTICS OR FALLBACKS
 
 export const APPMEDIA_HOME_PORTAL_DATA = {
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-30",
   "strategyWikis": [
     {
       "href": "/starsavior",

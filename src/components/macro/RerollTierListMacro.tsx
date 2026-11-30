@@ -95,17 +95,17 @@ export function RerollTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
       <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 sm:p-5 space-y-3">
         <div className="flex items-center gap-3.5">
           <img
-            src="https://appmedia.jp/wp-content/uploads/2026/05/121623_3y1g7.webp"
+            src={game.iconUrl}
             alt="Reroll Tier List"
             className="h-14 w-14 rounded-lg border border-[#10b981]/50 object-cover shrink-0"
             loading="eager"
           />
           <div>
             <div className="text-[12.5px] font-bold text-[#93c5fd]">
-              Last Updated: 2026/11/10 · {game.patchVersion}
+              Last Updated: 2026/11/30 · {game.patchVersion}
             </div>
             <h1 className="mt-0.5 text-lg sm:text-xl font-black text-white">
-              [Star Savior] Reroll Tier List & Stopping Line Guide
+              Reroll Tier List &amp; Stopping Line Guide
             </h1>
           </div>
         </div>
@@ -121,9 +121,6 @@ export function RerollTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
 
         {/* Early Game Recommended Articles Table */}
         <div className="overflow-hidden rounded-lg border border-[#243049] bg-[#0f1626]">
-          <div className="border-b border-[#243049] bg-[#161f33] px-3 py-1.5 text-center text-[12.5px] font-extrabold text-[#f8fafc]">
-            Early-Game Recommended Strategy Guides
-          </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-[#1e293b] text-center text-[12.5px] font-bold">
             <a href="#reroll-ranking-section" className="bg-[#2563eb]/20 py-2 text-white">Reroll Tier List</a>
             <Link prefetch={false} href="/starsavior/guides/how-to-reroll" className="py-2 text-[#60a5fa] hover:bg-[#17223b]">How to Reroll</Link>

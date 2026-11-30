@@ -374,14 +374,19 @@ export const BannerEntitySchema = z.object({
 });
 export type BannerEntity = z.infer<typeof BannerEntitySchema>;
 
+const AssetOrHttpUrlSchema = z.union([
+  z.string().url(),
+  z.string().regex(/^\/(?!\/)[^\s]+$/, 'Must be a valid URL or root-relative asset path'),
+]);
+
 export const GameConfigEntitySchema = z.object({
   slug: z.string().min(1),
   name: z.string().min(1),
   subtitle: z.string().min(1),
   patchVersion: z.string().min(1),
   serverStatus: z.string().min(1),
-  iconUrl: z.string().url(),
-  bannerUrl: z.string().url(),
+  iconUrl: AssetOrHttpUrlSchema,
+  bannerUrl: AssetOrHttpUrlSchema,
   elementsConfig: z.array(ElementOptionSchema),
   rolesConfig: z.array(RoleOptionSchema),
   shortcutsConfig: z.array(ShortcutItemSchema),

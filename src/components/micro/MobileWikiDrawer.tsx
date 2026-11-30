@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import type { ElementOption } from '@/domain/schemas';
+import { AscalonMark } from '@/components/micro/AscalonMark';
 
 export interface DrawerUnitSummary {
   slug: string;
@@ -71,11 +72,7 @@ export function MobileWikiDrawer({
             {/* Drawer Header */}
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#243049] bg-[#0b101b]/95 px-3.5 py-3 backdrop-blur">
               <div className="flex items-center gap-2">
-                <img
-                  src="/brand/ascalon-logo.png"
-                  alt="Ascalon.fun"
-                  className="h-7 w-7 rounded-md border border-[#3b82f6] object-cover"
-                />
+                <AscalonMark size={28} className="h-7 w-7 shrink-0" />
                 <span className="text-[14.5px] font-black text-white">Star Savior Wiki Menu</span>
               </div>
               <button
@@ -109,13 +106,15 @@ export function MobileWikiDrawer({
                           }`}
                         >
                           <span>{ln.label}</span>
-                          <span
-                            className={`rounded px-1.5 py-0.5 text-[11.5px] font-extrabold ${
-                              active ? 'bg-[#2563eb] text-white' : 'bg-[#1e293b] text-[#c8d4e6]'
-                            }`}
-                          >
-                            {ln.badge}
-                          </span>
+                          {ln.badge && (
+                            <span
+                              className={`rounded px-1.5 py-0.5 text-[11px] font-bold ${
+                                active ? 'bg-[#2563eb] text-white' : 'text-[#93c5fd]'
+                              }`}
+                            >
+                              {ln.badge}
+                            </span>
+                          )}
                         </Link>
                       );
                     })}

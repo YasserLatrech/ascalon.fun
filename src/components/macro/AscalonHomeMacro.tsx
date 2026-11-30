@@ -20,6 +20,7 @@ import {
 } from '@/components/micro/LiveJstCountdown';
 import { GlobalOmniSearch } from '@/components/micro/GlobalOmniSearch';
 import { AdsterraSlot } from '@/components/micro/AnalyticsAndAds';
+import { AscalonMark } from '@/components/micro/AscalonMark';
 
 const ARTICLE_SUMMARIES: Record<string, { category: string; summary: string; keyPoints: string[] }> = {
   '/banners/home/en_home_01.webp': {
@@ -194,7 +195,6 @@ const EMPTY_VOTE_STORE: VoteStoreState = { counts: {}, myVoted: {}, pending: {} 
 
 export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData }) {
   const {
-    updatedAt,
     strategyWikis,
     recommendedRanking,
     upcomingGames,
@@ -203,12 +203,12 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
     featuredArticles,
   } = portalData;
 
-  const liveWiki = useMemo(
-    () => strategyWikis.find((w) => w.wikiStatus === 'live' || w.isInternal) ?? strategyWikis[0],
+  const nextWiki = useMemo(
+    () => strategyWikis.find((w) => w.wikiStatus === 'next') ?? strategyWikis[3],
     [strategyWikis]
   );
-  const nextWiki = useMemo(
-    () => strategyWikis.find((w) => w.wikiStatus === 'next') ?? strategyWikis[1],
+  const liveWikisCount = useMemo(
+    () => strategyWikis.filter((w) => w.isInternal || w.wikiStatus === 'live').length,
     [strategyWikis]
   );
   const plannedWikisCount = useMemo(
@@ -225,6 +225,8 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
 
   const [selectedRoadmapFilter, setSelectedRoadmapFilter] = useState<'ALL' | 'live' | 'next' | 'planned'>('ALL');
   const [selectedPlatform, setSelectedPlatform] = useState<'ALL' | 'Mobile App' | 'Console / PC'>('ALL');
+  const [chartTab, setChartTab] = useState<'free' | 'sales'>('free');
+  const [showAllArticles, setShowAllArticles] = useState(false);
 
   // Server-backed 1-Vote-Per-IP stores (upcoming calendar + wiki expansion roadmap)
   const [upcomingVotes, setUpcomingVotes] = useState<VoteStoreState>(EMPTY_VOTE_STORE);
@@ -266,6 +268,20 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
       cancelled = true;
     };
   }, []);
+
+  const hasOpenModal = Boolean(activeArticle || activeGameReview || activeWikiPlan);
+  useEffect(() => {
+    if (!hasOpenModal) return undefined;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveArticle(null);
+        setActiveGameReview(null);
+        setActiveWikiPlan(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [hasOpenModal]);
 
   const castVoteForScope = async (
     scope: 'upcoming-games' | 'wiki-roadmap',
@@ -338,7 +354,8 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
     });
   }, [recommendedRanking, selectedEval]);
 
-  const displayedRecommended = showAllRanked ? filteredRecommended : filteredRecommended.slice(0, 10);
+  const displayedRecommended = showAllRanked ? filteredRecommended : filteredRecommended.slice(0, 8);
+  const displayedArticles = showAllArticles ? featuredArticles : featuredArticles.slice(0, 6);
 
   // Filter & Sort Upcoming Games Release Calendar
   const upcomingWindows = [
@@ -398,7 +415,7 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
     return list;
   }, [upcomingGames, selectedWindow, sortUpcomingBy, serverVoteCounts]);
 
-  const displayedUpcoming = showAllUpcoming ? filteredUpcoming : filteredUpcoming.slice(0, 16);
+  const displayedUpcoming = showAllUpcoming ? filteredUpcoming : filteredUpcoming.slice(0, 8);
 
   // Filter Strategy Wiki Expansion Roadmap
   const filteredWikis = useMemo(() => {
@@ -413,434 +430,416 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
 
   return (
     <div className="min-h-screen bg-[#090d16] text-[#e2e8f0]">
-      {/* Sticky Top Global Header */}
+      {/* Sticky Top Global Portal Header */}
       <header className="sticky top-0 z-40 border-b border-[#1e293b] bg-[#0b101b]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5">
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2">
           <Link prefetch={false} href="/" className="flex shrink-0 items-center gap-2 sm:gap-2.5 group min-w-0">
-            <img
-              src="/brand/ascalon-logo.png"
-              alt="Ascalon.fun"
-              className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg border border-[#3b82f6]/60 object-cover shadow-sm shrink-0"
-            />
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 whitespace-nowrap">
-                <span className="text-[14px] sm:text-base font-black tracking-tight text-white group-hover:text-[#60a5fa] transition-colors">
-                  ASCALON<span className="text-[#3b82f6]">.FUN</span>
-                </span>
-                <span className="hidden sm:inline-block rounded bg-[#1e293b] border border-[#334155] px-1.5 py-0.5 text-[11px] font-extrabold text-[#93c5fd]">
-                  PORTAL
-                </span>
-              </div>
-              <div className="hidden xl:block text-[11px] font-semibold text-[#c8d4e6] whitespace-nowrap">
-                Game Rankings, Calendar &amp; Wikis
-              </div>
-            </div>
+            <AscalonMark className="h-8 w-8 sm:h-9 sm:w-9 shrink-0" />
+            <span className="text-[14px] sm:text-base font-black tracking-tight text-white group-hover:text-[#60a5fa] transition-colors whitespace-nowrap">
+              ASCALON<span className="text-[#38bdf8]">.FUN</span>
+            </span>
           </Link>
 
-          <nav className="hidden lg:flex shrink-0 items-center gap-4 xl:gap-6 text-[13px] xl:text-[13.5px] font-extrabold text-[#e8eff8] whitespace-nowrap">
-            <a href="#recommended-ranking" className="shrink-0 hover:text-[#60a5fa] transition-colors">
-              Top 25 Games
-            </a>
-            <a href="#upcoming-calendar" className="shrink-0 hover:text-[#60a5fa] transition-colors">
-              Calendar ({upcomingGames.length})
-            </a>
-            <a href="#appstore-rankings" className="shrink-0 hover:text-[#60a5fa] transition-colors">
-              App Store
-            </a>
-            <a href="#strategy-wikis" className="shrink-0 hover:text-[#60a5fa] transition-colors">
-              Wiki Roadmap
+          <nav className="hidden lg:flex shrink-0 items-center gap-5 xl:gap-6 text-[13px] font-extrabold text-[#e8eff8] whitespace-nowrap">
+            <a href="#live-wikis" className="shrink-0 hover:text-[#60a5fa] transition-colors">
+              Wikis
             </a>
             <a href="#featured-articles" className="shrink-0 hover:text-[#60a5fa] transition-colors">
               Guides
+            </a>
+            <a href="#upcoming-calendar" className="shrink-0 hover:text-[#60a5fa] transition-colors">
+              Releases
+            </a>
+            <a href="#recommended-ranking" className="shrink-0 hover:text-[#60a5fa] transition-colors">
+              Top Games
+            </a>
+            <a href="#appstore-rankings" className="shrink-0 hover:text-[#60a5fa] transition-colors">
+              Charts
             </a>
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
             <GlobalOmniSearch />
-            <Link prefetch={false}
-              href="/starsavior"
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] px-2.5 sm:px-3 py-1.5 text-[12.5px] font-black text-white shadow transition-colors"
-            >
-              <img
-                src={strategyWikis[0]?.iconUrl || '/brand/ascalon-logo.png'}
-                alt="Star Savior"
-                className="h-4 w-4 rounded-sm object-cover shrink-0"
-              />
-              <span className="sm:hidden">Star Savior →</span>
-              <span className="hidden sm:inline">Star Savior Wiki →</span>
-            </Link>
           </div>
         </div>
 
         {/* Compact Mobile Horizontal Section Jump Bar */}
-        <div className="lg:hidden border-t border-[#161f33] bg-[#090d16]/90 px-2.5 py-1.5">
-          <div className="no-scrollbar flex items-center justify-between gap-1 overflow-x-auto text-[11.5px] sm:text-[12.5px] font-extrabold">
-            <a
-              href="#recommended-ranking"
-              className="shrink-0 rounded-full border border-[#243049] bg-[#141c2e] px-2 py-0.5 text-[#e8eff8] hover:border-[#3b82f6] hover:text-white"
-            >
-              Top 25
+        <div className="lg:hidden border-t border-[#161f33] bg-[#090d16]/90 px-2 py-1.5">
+          <div className="no-scrollbar flex items-center justify-between gap-1 overflow-x-auto text-[11.5px] font-bold">
+            <a href="#live-wikis" className="shrink-0 px-2 py-0.5 text-[#dbe7f7] hover:text-white">
+              Wikis
             </a>
-            <a
-              href="#upcoming-calendar"
-              className="shrink-0 rounded-full border border-[#243049] bg-[#141c2e] px-2 py-0.5 text-[#e8eff8] hover:border-[#3b82f6] hover:text-white"
-            >
-              Upcoming
-            </a>
-            <a
-              href="#appstore-rankings"
-              className="shrink-0 rounded-full border border-[#243049] bg-[#141c2e] px-2 py-0.5 text-[#e8eff8] hover:border-[#3b82f6] hover:text-white"
-            >
-              Charts
-            </a>
-            <a
-              href="#strategy-wikis"
-              className="shrink-0 rounded-full border border-[#243049] bg-[#141c2e] px-2 py-0.5 text-[#e8eff8] hover:border-[#3b82f6] hover:text-white"
-            >
-              Roadmap
-            </a>
-            <a
-              href="#featured-articles"
-              className="shrink-0 rounded-full border border-[#243049] bg-[#141c2e] px-2 py-0.5 text-[#e8eff8] hover:border-[#3b82f6] hover:text-white"
-            >
+            <a href="#featured-articles" className="shrink-0 px-2 py-0.5 text-[#dbe7f7] hover:text-white">
               Guides
+            </a>
+            <a href="#upcoming-calendar" className="shrink-0 px-2 py-0.5 text-[#dbe7f7] hover:text-white">
+              Releases
+            </a>
+            <a href="#recommended-ranking" className="shrink-0 px-2 py-0.5 text-[#dbe7f7] hover:text-white">
+              Top Games
+            </a>
+            <a href="#appstore-rankings" className="shrink-0 px-2 py-0.5 text-[#dbe7f7] hover:text-white">
+              Charts
             </a>
           </div>
         </div>
       </header>
 
       {/* Main Content Container */}
-      <main className="mx-auto max-w-[1280px] px-3 sm:px-4 py-4 sm:py-6 space-y-6 sm:space-y-8">
-        {/* Portal Hero Header: 1 Live Wiki (Star Savior) + Next Wiki (Silver Palace) */}
-        <section className="rounded-xl border border-[#243049] bg-[#111726] p-4 sm:p-5 space-y-4">
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-[#1e293b] pb-4">
-            <div className="space-y-2 min-w-0">
-              <div className="flex flex-wrap items-center gap-2 text-[12px] font-bold text-[#c8d4e6]">
-                <span className="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 border border-emerald-500/40 px-2 py-0.5 font-extrabold text-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  1 LIVE WIKI: STAR SAVIOR
-                </span>
-                <span className="rounded bg-amber-500/15 border border-amber-500/40 px-2 py-0.5 font-extrabold text-amber-300">
-                  NEXT WIKI: {nextWiki?.title?.toUpperCase() || 'SILVER PALACE'} (DEC 14)
-                </span>
-                <span className="text-[#b8c7dc]">
-                  Updated {updatedAt} · {upcomingGames.length} Upcoming Titles · {recommendedRanking.length} Ranked
-                </span>
+      <main className="mx-auto max-w-[1280px] px-2.5 sm:px-3.5 py-3 sm:py-4 space-y-5">
+        <h1 className="sr-only">Ascalon.fun — English Gacha &amp; Mobile Strategy Wikis, Tier Lists &amp; Release Calendar</h1>
+
+        {/* Portal Above-the-Fold 7-Game Live Wikis Showcase (Zero Text Overlay on Artwork) */}
+        <section id="live-wikis" className="space-y-3">
+          {/* Flagship Split Card: Arknights: Endfield */}
+          <div className="grid grid-cols-1 md:grid-cols-[1.35fr_1fr] md:h-[212px] overflow-hidden rounded-xl border border-[#243049] bg-[#111726]">
+            <Link prefetch={false} href="/arknights-endfield" className="block aspect-[16/9] md:aspect-auto md:h-full overflow-hidden bg-[#090d16]">
+              <img
+                src="/banners/games/endfield-hero.webp"
+                alt="Arknights: Endfield Strategy Wiki"
+                className="h-full w-full object-cover object-[50%_20%] hover:scale-[1.02] transition-transform duration-300"
+              />
+            </Link>
+            <div className="flex flex-col justify-between gap-3 p-4 sm:p-5 border-t md:border-t-0 md:border-l border-[#1e293b]">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2.5">
+                  <img
+                    src="/banners/home/icons/portal_icon_012.jpeg"
+                    alt="Arknights: Endfield"
+                    className="h-11 w-11 rounded-xl border border-yellow-400/70 object-cover shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <Link prefetch={false} href="/arknights-endfield" className="block truncate text-lg sm:text-xl font-black text-white hover:text-yellow-300 transition-colors">
+                      Arknights: Endfield
+                    </Link>
+                    <div className="text-xs font-semibold text-yellow-300">Ver 1.7 Live Wiki · 35 Operators</div>
+                  </div>
+                </div>
+                <p className="text-xs sm:text-[13px] text-[#cbd5e1] leading-relaxed">
+                  35 ranked Operators, Ver 1.7 Reroll &amp; Scouts, 9 elemental 4-unit teams, and active Oroberyl codes.
+                </p>
               </div>
-              <h1 className="text-lg sm:text-xl font-black text-white leading-snug">
-                Mobile &amp; Gacha Game Rankings, Release Calendar &amp; English Strategy Wikis
-              </h1>
-              <p className="text-[12.5px] sm:text-[13px] text-[#c8d4e6]">
-                <strong className="text-white">Star Savior</strong> is currently the only live full strategy wiki on Ascalon.fun.{' '}
-                <strong className="text-amber-300">{nextWiki?.title || 'Silver Palace'}</strong> (Dec 14, 2026 Global Launch) is up next in production.
-              </p>
-            </div>
-
-            {/* Dual Spotlight Pair: ONLY Live Wiki Now + Next Wiki Coming Soon */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 xl:w-[570px] shrink-0">
-              {/* Card 1: ONLY LIVE WIKI */}
-              <Link prefetch={false}
-                href="/starsavior"
-                className="group flex items-center gap-3 rounded-lg border border-emerald-500/60 bg-gradient-to-br from-[#0e2026] to-[#131d33] px-3.5 py-2.5 hover:border-emerald-400 hover:bg-[#172540] transition-colors active:scale-[0.99]"
-              >
-                <img
-                  src={liveWiki?.iconUrl || '/brand/ascalon-logo.png'}
-                  alt="Star Savior Strategy Wiki"
-                  className="h-12 w-12 rounded-lg border-2 border-emerald-400/80 object-cover shrink-0"
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="rounded bg-emerald-500 px-1.5 py-0.5 text-[10px] font-black text-slate-950">
-                      LIVE NOW
-                    </span>
-                    <span className="text-[10.5px] font-extrabold text-emerald-300">
-                      ONLY ACTIVE WIKI
-                    </span>
-                  </div>
-                  <div className="text-[14px] font-black text-white group-hover:text-emerald-300 truncate mt-0.5">
-                    Star Savior Wiki
-                  </div>
-                  <div className="text-[11.5px] text-[#e8eff8] truncate">
-                    59 Saviors · 85 Arcana · 40 Guides →
-                  </div>
-                </div>
-              </Link>
-
-              {/* Card 2: NEXT UPCOMING WIKI */}
-              <a
-                href="#strategy-wikis"
-                className="group flex items-center gap-3 rounded-lg border border-amber-500/50 bg-gradient-to-br from-[#1f1912] to-[#131a2d] px-3.5 py-2.5 hover:border-amber-400 hover:bg-[#1b2238] transition-colors active:scale-[0.99]"
-              >
-                <img
-                  src={nextWiki?.iconUrl || '/banners/home/icons/portal_icon_087.webp'}
-                  alt={nextWiki?.title || 'Silver Palace'}
-                  className="h-12 w-12 rounded-lg border-2 border-amber-400/70 object-cover shrink-0"
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="rounded bg-amber-400 px-1.5 py-0.5 text-[10px] font-black text-slate-950">
-                      NEXT WIKI (#2)
-                    </span>
-                    <span className="font-mono text-[10.5px] font-extrabold text-amber-300">
-                      DEC 14 GLOBAL
-                    </span>
-                  </div>
-                  <div className="text-[14px] font-black text-white group-hover:text-amber-300 truncate mt-0.5">
-                    {nextWiki?.title || 'Silver Palace'}
-                  </div>
-                  <div className="text-[11.5px] text-[#e8eff8] truncate">
-                    UE5 Open-World · Roadmap Queue →
-                  </div>
-                </div>
-              </a>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                <Link
+                  prefetch={false}
+                  href="/arknights-endfield/tier-list"
+                  style={{ color: '#020617' }}
+                  className="rounded-lg bg-yellow-400 hover:bg-yellow-300 px-2.5 py-1.5 text-center text-xs font-black transition-colors"
+                >
+                  Tier List
+                </Link>
+                <Link
+                  prefetch={false}
+                  href="/arknights-endfield/reroll"
+                  className="rounded-lg border border-[#2c3b59] bg-[#161f33] hover:bg-[#1e293b] px-2.5 py-1.5 text-center text-xs font-bold text-white transition-colors"
+                >
+                  Reroll
+                </Link>
+                <Link
+                  prefetch={false}
+                  href="/arknights-endfield/teams"
+                  className="rounded-lg border border-[#2c3b59] bg-[#161f33] hover:bg-[#1e293b] px-2.5 py-1.5 text-center text-xs font-bold text-white transition-colors"
+                >
+                  Best Teams
+                </Link>
+                <Link
+                  prefetch={false}
+                  href="/arknights-endfield/codes"
+                  className="rounded-lg border border-[#2c3b59] bg-[#161f33] hover:bg-[#1e293b] px-2.5 py-1.5 text-center text-xs font-bold text-white transition-colors"
+                >
+                  Codes
+                </Link>
+              </div>
             </div>
           </div>
 
-          {/* Above-the-Fold Star Savior Pillar Hubs (Direct Crawlable Entry Points) */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 mr-1">
-              Star Savior Quick Access:
-            </span>
+          {/* Symmetrical 6-Game Clean Card Grid (3x2 Desktop / 2x3 Tablet / 1x6 Mobile) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {[
-              { href: '/starsavior/tier-list', label: 'Tier List' },
-              { href: '/starsavior/guides/promo-codes', label: 'Promo & Coupon Codes' },
-              { href: '/starsavior/reroll', label: 'Reroll Guide' },
-              { href: '/starsavior/characters', label: 'All 59 Characters' },
-              { href: '/starsavior/arcana', label: 'All 85 Arcana' },
-              { href: '/starsavior/guides/pvp-tier-list', label: 'PvP Tier List' },
-              { href: '/starsavior/guides/event-choice-checker', label: 'Event Choice Checker' },
-            ].map((hub) => (
-              <Link prefetch={false}
-                key={hub.href}
-                href={hub.href}
-                className="rounded-md border border-[#2a3b5c] bg-[#0f1626] hover:border-emerald-400 hover:text-emerald-300 px-2.5 py-1 text-[12px] font-bold text-[#dbeafe] transition-colors"
-              >
-                {hub.label}
-              </Link>
-            ))}
-          </div>
-
-          {/* Portal Quick Section Navigation Table */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-            {[
-              { href: '#recommended-ranking', label: 'Top 25 Mobile Games', sub: 'Editorial Star Ratings & Reviews' },
-              { href: '#upcoming-calendar', label: 'New Game Release Calendar', sub: `${upcomingGames.length} Upcoming Titles & Votes` },
-              { href: '#appstore-rankings', label: 'App Store Rankings', sub: 'Top Free & Top Grossing Charts' },
               {
-                href: '#strategy-wikis',
-                label: 'Wiki Expansion Roadmap',
-                sub: `1 Live · Next: ${nextWiki?.title || 'Silver Palace'} (${plannedWikisCount} Queued)`,
+                title: 'NTE (Neverness to Everness)',
+                href: '/nte',
+                banner: '/banners/games/nte-official-en.webp',
+                objectPos: 'object-center',
+                icon: '/banners/home/icons/portal_icon_037.webp',
+                accentClass: 'hover:border-purple-400',
+                titleHover: 'group-hover:text-purple-300',
+                links: [
+                  { label: 'Tier List', href: '/nte/tier-list' },
+                  { label: 'Reroll', href: '/nte/reroll' },
+                  { label: 'Teams', href: '/nte/teams' },
+                  { label: 'Codes', href: '/nte/codes' },
+                ],
               },
-              { href: '#featured-articles', label: 'Featured Strategy Guides', sub: `${featuredArticles.length} Pickup Event & Reroll Guides` },
-            ].map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="rounded-lg border border-[#243049] bg-[#0f1626] hover:border-[#3b82f6] hover:bg-[#141d30] p-2.5 transition-colors"
+              {
+                title: 'Stella Sora',
+                href: '/stella-sora',
+                banner: '/banners/games/stella-sora-official-en.webp',
+                objectPos: 'object-center',
+                icon: '/banners/home/icons/portal_icon_041.webp',
+                accentClass: 'hover:border-rose-400',
+                titleHover: 'group-hover:text-rose-300',
+                links: [
+                  { label: 'Tier List', href: '/stella-sora/tier-list' },
+                  { label: 'Reroll', href: '/stella-sora/reroll' },
+                  { label: 'Teams', href: '/stella-sora/teams' },
+                  { label: 'Codes', href: '/stella-sora/codes' },
+                ],
+              },
+              {
+                title: 'Star Savior',
+                href: '/starsavior',
+                banner: '/banners/starsavior/eyecatch/gameinfo_01.webp',
+                objectPos: 'object-top',
+                icon: '/banners/home/icons/portal_icon_026.webp',
+                accentClass: 'hover:border-emerald-400',
+                titleHover: 'group-hover:text-emerald-300',
+                links: [
+                  { label: 'Tier List', href: '/starsavior/tier-list' },
+                  { label: 'Reroll', href: '/starsavior/reroll' },
+                  { label: '59 Saviors', href: '/starsavior/characters' },
+                  { label: 'Codes', href: '/starsavior/guides/promo-codes' },
+                ],
+              },
+              {
+                title: 'Azur Promilia',
+                href: '/azur-promilia',
+                banner: '/banners/games/azur-promilia-hero.webp',
+                objectPos: 'object-[28%_center]',
+                icon: '/banners/home/icons/portal_icon_080.webp',
+                accentClass: 'hover:border-teal-400',
+                titleHover: 'group-hover:text-teal-300',
+                links: [
+                  { label: 'Tier List', href: '/azur-promilia/tier-list' },
+                  { label: 'Reroll', href: '/azur-promilia/reroll' },
+                  { label: 'Teams', href: '/azur-promilia/teams' },
+                  { label: 'Selectors', href: '/azur-promilia/selectors' },
+                ],
+              },
+              {
+                title: 'Silver Palace',
+                href: '/silver-palace',
+                banner: '/banners/games/silver-palace-hero-detective.jpg',
+                objectPos: 'object-[50%_20%]',
+                icon: '/banners/home/icons/portal_icon_087.webp',
+                accentClass: 'hover:border-amber-400',
+                titleHover: 'group-hover:text-amber-300',
+                links: [
+                  { label: 'Tier List', href: '/silver-palace/tier-list' },
+                  { label: 'Characters', href: '/silver-palace/characters' },
+                  { label: 'Gacha', href: '/silver-palace/gacha-reroll' },
+                  { label: 'Combat', href: '/silver-palace/combat-guide' },
+                ],
+              },
+              {
+                title: 'ANANTA',
+                href: '/ananta',
+                banner: '/banners/games/ananta-official-en.webp',
+                objectPos: 'object-[55%_25%]',
+                icon: '/banners/home/icons/portal_icon_116.webp',
+                accentClass: 'hover:border-sky-400',
+                titleHover: 'group-hover:text-sky-300',
+                links: [
+                  { label: 'Characters', href: '/ananta/characters' },
+                  { label: 'No-Gacha', href: '/ananta/gameplay' },
+                  { label: 'PC Specs', href: '/ananta/pc-specs' },
+                ],
+              },
+            ].map((game) => (
+              <div
+                key={game.href}
+                className={`group flex flex-col overflow-hidden rounded-xl border border-[#243049] bg-[#111726] transition-colors ${game.accentClass}`}
               >
-                <div className="text-[13.5px] font-extrabold text-[#93c5fd]">{item.label}</div>
-                <div className="text-[11.5px] text-[#c8d4e6] mt-0.5 leading-snug line-clamp-2">{item.sub}</div>
-              </a>
+                <Link prefetch={false} href={game.href} className="block aspect-[16/9] w-full overflow-hidden bg-[#090d16]">
+                  <img
+                    src={game.banner}
+                    alt={game.title}
+                    className={`h-full w-full object-cover ${game.objectPos} group-hover:scale-[1.03] transition-transform duration-300`}
+                  />
+                </Link>
+                <div className="flex items-center gap-2.5 p-3 border-t border-[#1e293b]">
+                  <Link prefetch={false} href={game.href} className="shrink-0">
+                    <img
+                      src={game.icon}
+                      alt={game.title}
+                      className="h-9 w-9 rounded-lg border border-[#334155] object-cover"
+                    />
+                  </Link>
+                  <div className="min-w-0 flex-1">
+                    <Link
+                      prefetch={false}
+                      href={game.href}
+                      className={`block truncate text-[13.5px] font-black text-white transition-colors ${game.titleHover}`}
+                    >
+                      {game.title}
+                    </Link>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold text-[#93c5fd]">
+                      {game.links.map((ql) => (
+                        <Link key={ql.href} prefetch={false} href={ql.href} className="hover:text-white hover:underline">
+                          {ql.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         </section>
 
-        <AdsterraSlot variant="leaderboard" />
+        {/* 2-Column Portal Body: Left Editorial Feed + Right Sticky Widgets */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
+          <div className="min-w-0 space-y-5">
+            {/* 1. Live Strategy Guides & Tier Lists (Direct Internal Links) */}
+            <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4 space-y-3">
+              <AppMediaH2 id="featured-articles">
+                Live Strategy Guides &amp; Tier Lists
+              </AppMediaH2>
 
-        {/* 1. Top 25 Recommended Mobile Games Ranking */}
-        <section className="rounded-xl border border-[#243049] bg-[#111726] p-4 sm:p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <AppMediaH2 id="recommended-ranking" badge="TOP 25">
-              Recommended Mobile Games Latest Ranking (Top 25)
-            </AppMediaH2>
-            <div className="flex items-center gap-1.5">
-              {(['ALL', '5', '4.5'] as const).map((ev) => (
-                <button
-                  key={ev}
-                  type="button"
-                  onClick={() => setSelectedEval(ev)}
-                  className={`rounded-lg px-3 py-1 text-[12.5px] font-extrabold transition-colors ${
-                    selectedEval === ev
-                      ? 'bg-[#2563eb] text-white'
-                      : 'bg-[#161f33] text-[#e8eff8] hover:text-white'
-                  }`}
-                >
-                  {ev === 'ALL' ? `All Ranked (${recommendedRanking.length})` : `★ ${ev} Rated`}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <p className="text-[13.5px] text-[#e8eff8]">
-            Editorial ranking of the top 25 mobile games currently available on iOS and Android, evaluated by gameplay depth, gacha fairness, story production, and daily time commitment.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {displayedRecommended.map((game) => {
-              const rankBadgeColor =
-                game.rank === 1
-                  ? 'bg-[#f59e0b] text-slate-950'
-                  : game.rank === 2
-                  ? 'bg-[#cbd5e1] text-slate-950'
-                  : game.rank === 3
-                  ? 'bg-[#d97706] text-white'
-                  : 'bg-[#1e293b] text-[#93c5fd] border border-[#334155]';
-
-              return (
-                <div
-                  key={game.id}
-                  onClick={() => setActiveGameReview(game)}
-                  className="cursor-pointer flex flex-col justify-between rounded-lg border border-[#243049] bg-[#0f1626] p-3.5 space-y-3 hover:border-[#3b82f6]/60 transition-colors"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-start gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+                {[
+                  {
+                    href: '/arknights-endfield/tier-list',
+                    img: '/banners/games/endfield-hero.webp',
+                    objectPos: 'object-[50%_20%]',
+                    title: 'Arknights: Endfield Ver 1.7 Operator Tier List & Active Codes',
+                    sub: '35 Operators · 9 Meta Teams',
+                  },
+                  {
+                    href: '/nte/tier-list',
+                    img: '/banners/games/nte-official-en.webp',
+                    objectPos: 'object-center',
+                    title: 'NTE Ver 1.4 Esper Tier List, Esper Link Squads & Codes',
+                    sub: '24 Espers · Active Gift Codes',
+                  },
+                  {
+                    href: '/stella-sora/tier-list',
+                    img: '/banners/games/stella-sora-official-en.webp',
+                    objectPos: 'object-center',
+                    title: 'Stella Sora Trekker Tier List & 6 Elemental Teams',
+                    sub: '20 Trekkers · Start Dash Reroll',
+                  },
+                  {
+                    href: '/azur-promilia/tier-list',
+                    img: '/banners/games/azur-promilia-hero.webp',
+                    objectPos: 'object-[28%_center]',
+                    title: 'Azur Promilia V1.0 Tier List & 5-Star Selector Priority',
+                    sub: '22 Units · No 50/50 Pity',
+                  },
+                  {
+                    href: '/starsavior/tier-list',
+                    img: '/banners/starsavior/eyecatch/gameinfo_01.webp',
+                    objectPos: 'object-top',
+                    title: 'Star Savior PvE & PvP Tier List + Active Promo Codes',
+                    sub: '59 Saviors · 85 Arcana Cards',
+                  },
+                  {
+                    href: '/silver-palace/gacha-reroll',
+                    img: '/banners/games/silver-palace-hero-detective.jpg',
+                    objectPos: 'object-[50%_20%]',
+                    title: 'Silver Palace 100-Pull Pity System & ANANTA No-Gacha Guide',
+                    sub: 'Upcoming Flagship RPG Hubs',
+                  },
+                ].map((guide) => (
+                  <Link
+                    key={guide.href}
+                    prefetch={false}
+                    href={guide.href}
+                    className="group flex flex-col overflow-hidden rounded-lg border border-[#243049] bg-[#0f1626] hover:border-[#3b82f6] transition-colors"
+                  >
+                    <div className="aspect-video w-full overflow-hidden bg-[#090d16] border-b border-[#1e293b]">
                       <img
-                        src={game.iconUrl}
-                        alt={game.title}
-                        className="h-16 w-16 rounded-xl border border-[#334155] bg-[#090d16] object-cover shrink-0"
+                        src={guide.img}
+                        alt={guide.title}
+                        className={`h-full w-full object-cover ${guide.objectPos} group-hover:scale-[1.03] transition-transform`}
                         loading="eager"
                       />
-                      <div className="min-w-0 flex-1 space-y-1">
-                        <div className="flex flex-wrap items-center justify-between gap-1.5">
-                          <span className={`rounded px-2 py-0.5 text-[11.5px] font-black ${rankBadgeColor}`}>
-                            Rank #{game.rank}
-                          </span>
-                          <div className="inline-flex items-center gap-1 rounded bg-[#161f33] border border-[#243049] px-2 py-0.5 text-[12.5px] font-black text-[#fbbf24]">
-                            <span>★ {game.evaluation}</span>
-                            <span className="text-[11.5px] text-[#c8d4e6] font-bold">/ 5.0</span>
-                          </div>
-                        </div>
-                        <div className="text-[14px] font-black text-white leading-snug">
-                          {game.title}
-                        </div>
-                        <div className="flex flex-wrap items-center gap-2 text-[11.5px] font-bold text-[#93c5fd]">
-                          <span>{game.genre}</span>
-                          {game.releaseDate && (
-                            <>
-                              <span>·</span>
-                              <span className="text-[#c8d4e6]">Release: {game.releaseDate}</span>
-                            </>
-                          )}
-                        </div>
-                      </div>
                     </div>
-
-                    <div className="rounded bg-[#141c2e] border border-[#1e293b] px-3 py-1.5 text-[12.5px] font-bold text-[#f8fafc]">
-                      {game.outline}
-                    </div>
-
-                    {/* Editorial Recommendation Points */}
-                    {game.points.length > 0 && (
-                      <div className="rounded-lg border border-[#1e293b] bg-[#0b101b] p-2.5 space-y-1">
-                        <div className="text-[11.5px] font-extrabold uppercase tracking-wider text-[#fbbf24]">
-                          Key Review Highlights
-                        </div>
-                        <ul className="space-y-1 text-[12.5px] text-[#e8eff8]">
-                          {game.points.map((pt, idx) => (
-                            <li key={idx} className="flex items-start gap-1.5">
-                              <span className="text-[#3b82f6] font-bold">•</span>
-                              <span>{pt}</span>
-                            </li>
-                          ))}
-                        </ul>
+                    <div className="p-2.5 flex-1 space-y-1">
+                      <div className="text-[12.5px] font-bold text-white group-hover:text-[#60a5fa] leading-snug line-clamp-2">
+                        {guide.title}
                       </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                      <div className="text-[11px] font-semibold text-[#9fb3d1]">{guide.sub}</div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
 
-          {filteredRecommended.length > 10 && (
-            <div className="flex justify-center pt-1">
-              <button
-                type="button"
-                onClick={() => setShowAllRanked(!showAllRanked)}
-                className="rounded-lg border border-[#3b82f6]/60 bg-[#161f33] hover:bg-[#1e293b] px-5 py-2 text-[13.5px] font-extrabold text-[#93c5fd] transition-colors"
-              >
-                {showAllRanked
-                  ? 'Show Top 10 Ranked Games'
-                  : `Show All ${filteredRecommended.length} Ranked Mobile Games (Ranks #1 – #25)`}
-              </button>
-            </div>
-          )}
-        </section>
+            <AdsterraSlot variant="leaderboard" />
 
-        <AdsterraSlot variant="midbanner" />
-
-        {/* 2. Upcoming Game Release Calendar */}
-        <section className="rounded-xl border border-[#243049] bg-[#111726] p-4 sm:p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <AppMediaH2 id="upcoming-calendar" badge={`${upcomingGames.length} UPCOMING`}>
-              Upcoming Gacha & Mobile Game Release Calendar (With Reader Votes)
+        {/* 2. Upcoming Gacha Release Calendar */}
+        <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-5 space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <AppMediaH2 id="upcoming-calendar">
+              Upcoming Gacha Release Calendar ({upcomingGames.length})
             </AppMediaH2>
 
-            <div className="flex flex-wrap items-center gap-1.5 text-[12.5px] font-extrabold">
-              <span className="text-[#c8d4e6]">Sort by:</span>
+            <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-1.5 text-[12px] font-extrabold">
               <button
                 type="button"
                 onClick={() => setSortUpcomingBy('votes')}
-                className={`rounded px-2.5 py-1 transition-colors ${
+                className={`shrink-0 whitespace-nowrap rounded px-2.5 py-1 transition-colors ${
                   sortUpcomingBy === 'votes'
                     ? 'bg-[#2563eb] text-white'
                     : 'bg-[#161f33] text-[#e8eff8] hover:text-white'
                 }`}
               >
-                Reader Votes
+                Top Votes
               </button>
               <button
                 type="button"
                 onClick={() => setSortUpcomingBy('chronos')}
-                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 transition-colors ${
+                className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded px-2.5 py-1 transition-colors ${
                   sortUpcomingBy === 'chronos'
                     ? 'bg-[#2563eb] text-white'
-                    : 'bg-[#161f33] text-[#93c5fd] border border-[#3b82f6]/40 hover:text-white'
+                    : 'bg-[#161f33] text-[#93c5fd] hover:text-white'
                 }`}
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Live Chronos ({liveChronoCount})</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span>Chronos ({liveChronoCount})</span>
               </button>
               <button
                 type="button"
                 onClick={() => setSortUpcomingBy('schedule')}
-                className={`rounded px-2.5 py-1 transition-colors ${
+                className={`shrink-0 whitespace-nowrap rounded px-2.5 py-1 transition-colors ${
                   sortUpcomingBy === 'schedule'
                     ? 'bg-[#2563eb] text-white'
                     : 'bg-[#161f33] text-[#e8eff8] hover:text-white'
                 }`}
               >
-                Release Schedule
+                Schedule
               </button>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-lg border border-[#1e293b] bg-[#0b101b] px-3 py-2">
-            <p className="text-[13.5px] text-[#e8eff8]">
-              Verified AppMedia release schedule for upcoming mobile &amp; cross-platform gacha RPGs, synchronized to Japan Standard Time (<strong className="text-[#93c5fd]">1 vote per game per IP</strong> · exact timers strictly for publisher-confirmed dates).
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12.5px] text-[#c8d4e6]">
+            <p>
+              Upcoming mobile &amp; cross-platform gacha RPGs synchronized to JST (<strong className="text-[#93c5fd]">1 vote/IP</strong>).
             </p>
-            <LiveJstWallClock className="shrink-0 self-start sm:self-auto" />
+            <LiveJstWallClock className="hidden sm:inline-flex shrink-0" />
           </div>
 
           {/* Release Window Filter Bar */}
-          <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#243049] bg-[#0f1626] p-2.5">
+          <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-1.5 rounded-lg border border-[#243049] bg-[#0f1626] p-2">
             {upcomingWindows.map((win) => (
               <button
                 key={win}
                 type="button"
                 onClick={() => setSelectedWindow(win)}
-                className={`rounded px-2.5 py-1 text-[12.5px] font-bold transition-colors ${
+                className={`shrink-0 whitespace-nowrap rounded px-2.5 py-1 text-[12px] font-bold transition-colors ${
                   selectedWindow === win
                     ? 'bg-[#2563eb] text-white'
                     : 'bg-[#161f33] text-[#e8eff8] hover:text-white'
                 }`}
               >
-                {win === 'ALL' ? `All Windows (${upcomingGames.length})` : win}
+                {win === 'ALL' ? `All (${upcomingGames.length})` : win}
               </button>
             ))}
           </div>
 
-          {/* Mobile Card Layout (< md) — Zero Horizontal Overflow */}
-          <div className="md:hidden space-y-2.5">
+          {/* Compact 2-Column Upcoming Release Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {displayedUpcoming.map((g) => {
               const hasVoted = Boolean(myVotedIds[g.id]);
               const isPending = Boolean(pendingVoteIds[g.id]);
@@ -850,466 +849,278 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
               return (
                 <div
                   key={g.id}
-                  className="rounded-lg border border-[#243049] bg-[#0f1626] p-3 space-y-2.5"
+                  className="flex flex-col justify-between rounded-lg border border-[#243049] bg-[#0f1626] p-2.5 space-y-2 hover:border-[#3b82f6]/50 transition-colors"
                 >
-                  <div className="flex items-start gap-3">
+                  <div className="flex items-start gap-2.5">
                     <img
                       src={g.iconUrl}
                       alt={g.title}
-                      className="h-13 w-13 rounded-lg border border-[#334155] bg-[#090d16] object-cover shrink-0"
-                      style={{ width: '52px', height: '52px' }}
+                      className="h-12 w-12 rounded-lg border border-[#334155] bg-[#090d16] object-cover shrink-0"
                       loading="lazy"
                     />
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-extrabold text-[#93c5fd] text-[12.5px]">
-                          {g.releaseDate}
-                        </span>
-                        <span
-                          className={`inline-block rounded px-1.5 py-0.5 text-[11px] font-black ${
-                            g.status === 'Released'
-                              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                              : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                          }`}
-                        >
-                          {g.status}
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <div className="flex flex-wrap items-center justify-between gap-1">
+                        <span className="text-[11px] font-bold">
+                          <span className="text-[#93c5fd]">{g.releaseDate}</span>
+                          <span className="text-[#64748b] mx-1">·</span>
+                          <span className={g.status === 'Released' ? 'text-emerald-300' : 'text-amber-300'}>
+                            {g.status}
+                          </span>
                         </span>
                         {launchIso ? (
-                          <LiveJstCountdown targetIso={launchIso} prefix="In" />
+                          <LiveJstCountdown targetIso={launchIso} prefix="In" compact />
                         ) : releasedIso ? (
-                          <LiveJstCountdown startIso={releasedIso} />
-                        ) : (
-                          <span className="inline-flex items-center rounded border border-[#243049] bg-[#0b101b] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#a8b8d0]">
-                            Exact Day TBA
-                          </span>
-                        )}
+                          <LiveJstCountdown startIso={releasedIso} compact />
+                        ) : null}
                       </div>
-                      <div className="font-extrabold text-white text-[14.5px] leading-snug">
-                        {g.title}
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2 text-[11.5px] font-bold text-[#c8d4e6]">
-                        <span>Publisher: {g.publisher || 'TBA'}</span>
-                        <span>·</span>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate font-extrabold text-white text-[13.5px]">
+                          {g.title}
+                        </span>
                         <a
                           href={g.articleUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#60a5fa] hover:underline"
+                          className="shrink-0 text-[10.5px] font-bold text-[#60a5fa] hover:underline"
+                          title={`Verify ${g.title} release schedule on AppMedia`}
                         >
-                          AppMedia Source ↗
+                          Source ↗
                         </a>
                       </div>
+                      <p className="line-clamp-1 text-[11.5px] text-[#cbd5e1]">
+                        {g.description}
+                      </p>
                     </div>
                   </div>
 
-                  <p className="text-[12.5px] text-[#e8eff8] leading-relaxed">
-                    {g.description}
-                  </p>
-
-                  <div className="flex items-center justify-between gap-2 border-t border-[#1e293b] pt-2">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[12.5px] font-bold text-[#c8d4e6]">Reader Votes:</span>
-                      <span className="text-[14.5px] font-black text-[#fbbf24] font-mono">
-                        {totalVotes.toLocaleString('en-US')}
+                  <div className="flex items-center justify-between gap-2 border-t border-[#1e293b] pt-1.5 text-[11px]">
+                    <span className="truncate font-medium text-[#9fb3d1]">
+                      {g.publisher || 'TBA'}
+                    </span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="font-black text-[#fbbf24] font-mono">
+                        ▲ {totalVotes.toLocaleString('en-US')}
                       </span>
+                      <button
+                        type="button"
+                        disabled={hasVoted || isPending}
+                        onClick={() => handleVoteUpcoming(g.id)}
+                        className={`rounded px-2 py-0.5 text-[11px] font-extrabold transition-colors ${
+                          hasVoted
+                            ? 'bg-[#10b981]/20 text-[#34d399] border border-[#10b981]/40 cursor-default'
+                            : 'bg-[#2563eb] hover:bg-[#1d4ed8] text-white'
+                        }`}
+                      >
+                        {hasVoted ? '✓ Voted' : '+1 Vote'}
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      disabled={hasVoted || isPending}
-                      onClick={() => handleVoteUpcoming(g.id)}
-                      className={`min-h-[34px] rounded-lg px-3.5 py-1.5 text-[12.5px] font-extrabold transition-colors ${
-                        hasVoted
-                          ? 'bg-[#10b981]/20 text-[#34d399] border border-[#10b981]/40 cursor-default'
-                          : 'bg-[#2563eb] hover:bg-[#1d4ed8] text-white shadow-sm'
-                      }`}
-                    >
-                      {hasVoted ? '✓ Voted (1/IP)' : '+1 Vote'}
-                    </button>
                   </div>
                 </div>
               );
             })}
           </div>
 
-          {/* Desktop Table Layout (>= md) */}
-          <div className="hidden md:block overflow-x-auto rounded-lg border border-[#243049] bg-[#0f1626]">
-            <table className="w-full border-collapse text-left text-[13.5px]">
-              <thead>
-                <tr className="border-b border-[#243049] bg-[#161f33] text-[12.5px] font-extrabold text-[#c8d4e6]">
-                  <th className="w-52 px-3.5 py-2.5 border-r border-[#243049]">Release Window / Live JST Chrono</th>
-                  <th className="px-3.5 py-2.5 border-r border-[#243049]">Upcoming Game & Description</th>
-                  <th className="w-44 px-3.5 py-2.5 border-r border-[#243049]">Developer / Publisher</th>
-                  <th className="w-36 px-3 py-2.5 text-center">Reader Votes (1/IP)</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#1e293b]">
-                {displayedUpcoming.map((g) => {
-                  const hasVoted = Boolean(myVotedIds[g.id]);
-                  const isPending = Boolean(pendingVoteIds[g.id]);
-                  const totalVotes = g.votes + (serverVoteCounts[g.id] || 0);
-                  const launchIso = parseUpcomingReleaseIso(g.releaseDate, g.status);
-                  const releasedIso = parseReleasedLaunchIso(g.releaseDate, g.status);
-                  return (
-                    <tr key={g.id} className="hover:bg-[#141d30] transition-colors">
-                      <td className="p-3 border-r border-[#1e293b] space-y-1.5">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="font-extrabold text-[#93c5fd] text-[12.5px]">{g.releaseDate}</span>
-                          <span
-                            className={`inline-block rounded px-1.5 py-0.5 text-[11px] font-black ${
-                              g.status === 'Released'
-                                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                                : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                            }`}
-                          >
-                            {g.status}
-                          </span>
-                        </div>
-                        <div>
-                          {launchIso ? (
-                            <LiveJstCountdown targetIso={launchIso} prefix="In" />
-                          ) : releasedIso ? (
-                            <LiveJstCountdown startIso={releasedIso} />
-                          ) : (
-                            <span className="inline-flex items-center rounded border border-[#243049] bg-[#0b101b] px-2 py-0.5 font-mono text-[11.5px] font-bold text-[#a8b8d0]">
-                              Exact Day TBA
-                            </span>
-                          )}
-                        </div>
-                      </td>
-                      <td className="p-3 border-r border-[#1e293b]">
-                        <div className="flex items-center gap-3">
-                          <img
-                            src={g.iconUrl}
-                            alt={g.title}
-                            className="h-12 w-12 rounded-lg border border-[#334155] bg-[#090d16] object-cover shrink-0"
-                            loading="lazy"
-                          />
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-extrabold text-white text-[14.5px]">{g.title}</span>
-                              <a
-                                href={g.articleUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="rounded border border-[#243049] bg-[#141c2e] px-1.5 py-0.5 text-[11px] font-bold text-[#93c5fd] hover:border-[#3b82f6] hover:text-white transition-colors"
-                                title={`Verify ${g.title} release schedule on AppMedia`}
-                              >
-                                AppMedia ↗
-                              </a>
-                            </div>
-                            <div className="text-[12.5px] text-[#e8eff8] mt-0.5">{g.description}</div>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="p-3 border-r border-[#1e293b] font-semibold text-[#c8d4e6] text-[12.5px]">
-                        {g.publisher || 'TBA'}
-                      </td>
-                      <td className="p-3 text-center">
-                        <div className="inline-flex flex-col items-center gap-1 rounded-lg border border-[#243049] bg-[#141c2e] px-2.5 py-1.5">
-                          <span className="text-[14.5px] font-black text-[#fbbf24] font-mono">
-                            {totalVotes.toLocaleString('en-US')}
-                          </span>
-                          <button
-                            type="button"
-                            disabled={hasVoted || isPending}
-                            onClick={() => handleVoteUpcoming(g.id)}
-                            className={`rounded px-2.5 py-1 text-[11.5px] font-extrabold transition-colors ${
-                              hasVoted
-                                ? 'bg-[#10b981]/20 text-[#34d399] border border-[#10b981]/40 cursor-default'
-                                : 'bg-[#2563eb] hover:bg-[#1d4ed8] text-white'
-                            }`}
-                          >
-                            {hasVoted ? '✓ Voted' : '+1 Vote'}
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          {filteredUpcoming.length > 16 && (
+          {filteredUpcoming.length > 8 && (
             <div className="flex justify-center pt-1">
               <button
                 type="button"
                 onClick={() => setShowAllUpcoming(!showAllUpcoming)}
-                className="rounded-lg border border-[#3b82f6]/60 bg-[#161f33] hover:bg-[#1e293b] px-5 py-2 text-[13.5px] font-extrabold text-[#93c5fd] transition-colors"
+                className="rounded-lg border border-[#3b82f6]/60 bg-[#161f33] hover:bg-[#1e293b] px-4 py-1.5 text-[12.5px] font-extrabold text-[#93c5fd] transition-colors"
               >
                 {showAllUpcoming
-                  ? 'Show Top 16 Upcoming Games'
-                  : `Show All ${filteredUpcoming.length} Upcoming Games in Calendar`}
+                  ? 'Show Top 8 Upcoming Games'
+                  : `Show All ${filteredUpcoming.length} Upcoming Games`}
               </button>
             </div>
           )}
         </section>
 
+            <AdsterraSlot variant="midbanner" />
+
+            {/* 3. Top Mobile Games (Compact 2-Column Visual Cards) */}
+            <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <AppMediaH2 id="recommended-ranking">
+                  Top Mobile Games ({recommendedRanking.length})
+                </AppMediaH2>
+                <div className="flex items-center gap-1.5">
+                  {(['ALL', '5', '4.5'] as const).map((ev) => (
+                    <button
+                      key={ev}
+                      type="button"
+                      onClick={() => setSelectedEval(ev)}
+                      className={`rounded-lg px-2.5 py-1 text-[11.5px] font-extrabold transition-colors ${
+                        selectedEval === ev
+                          ? 'bg-[#2563eb] text-white'
+                          : 'bg-[#161f33] text-[#e8eff8] hover:text-white'
+                      }`}
+                    >
+                      {ev === 'ALL' ? `All (${recommendedRanking.length})` : `★ ${ev}`}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {displayedRecommended.map((game) => {
+                  const rankBadgeColor =
+                    game.rank === 1
+                      ? 'bg-[#f59e0b] text-slate-950'
+                      : game.rank === 2
+                      ? 'bg-[#cbd5e1] text-slate-950'
+                      : game.rank === 3
+                      ? 'bg-[#d97706] text-white'
+                      : 'bg-[#1e293b] text-[#93c5fd]';
+
+                  const cleanGenre = game.genre.replace(/[·\s]+$/, '').trim();
+
+                  return (
+                    <button
+                      key={game.id}
+                      type="button"
+                      onClick={() => setActiveGameReview(game)}
+                      className="text-left flex items-start gap-2.5 rounded-lg border border-[#243049] bg-[#0f1626] p-2.5 hover:border-[#3b82f6]/60 transition-colors"
+                    >
+                      <img
+                        src={game.iconUrl}
+                        alt={game.title}
+                        className="h-12 w-12 rounded-xl border border-[#334155] bg-[#090d16] object-cover shrink-0"
+                        loading="eager"
+                      />
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className={`rounded px-1.5 py-0.5 text-[10px] font-black ${rankBadgeColor}`}>
+                            #{game.rank}
+                          </span>
+                          <span className="text-[11.5px] font-black text-[#fbbf24]">
+                            ★ {game.evaluation}
+                          </span>
+                        </div>
+                        <div className="truncate text-[13px] font-black text-white">
+                          {game.title}
+                        </div>
+                        <div className="truncate text-[11px] font-semibold text-[#9fb3d1]">
+                          {cleanGenre}
+                        </div>
+                        <div className="line-clamp-1 text-[11px] text-[#cbd5e1]">
+                          {game.outline}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {filteredRecommended.length > 8 && (
+                <div className="flex justify-center pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllRanked(!showAllRanked)}
+                    className="rounded-lg border border-[#3b82f6]/60 bg-[#161f33] hover:bg-[#1e293b] px-4 py-1.5 text-[12.5px] font-extrabold text-[#93c5fd] transition-colors"
+                  >
+                    {showAllRanked
+                      ? 'Show Top 8 Ranked Games'
+                      : `Show All ${filteredRecommended.length} Ranked Games`}
+                  </button>
+                </div>
+              )}
+            </section>
+
+            {/* 4. AppMedia Translated Feature Coverage */}
+            <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <AppMediaH2 id="appmedia-coverage">
+                  AppMedia Translated Feature Coverage
+                </AppMediaH2>
+                {featuredArticles.length > 6 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllArticles(!showAllArticles)}
+                    className="rounded-lg border border-[#2c3b59] bg-[#161f33] hover:bg-[#1e293b] px-2.5 py-1 text-[11.5px] font-bold text-[#93c5fd] transition-colors"
+                  >
+                    {showAllArticles ? 'Show Top 6' : `All Articles (${featuredArticles.length})`}
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+                {displayedArticles.map((art) => (
+                  <button
+                    key={art.thumbUrl}
+                    type="button"
+                    onClick={() => setActiveArticle(art)}
+                    className="group text-left flex flex-col overflow-hidden rounded-lg border border-[#243049] bg-[#0f1626] hover:border-[#3b82f6] transition-colors"
+                  >
+                    <div className="aspect-video w-full overflow-hidden bg-[#090d16] border-b border-[#1e293b]">
+                      <img
+                        src={art.thumbUrl}
+                        alt={art.title}
+                        className="h-full w-full object-cover group-hover:scale-[1.03] transition-transform"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="p-2.5 flex-1">
+                      <div className="text-[12.5px] font-bold text-white group-hover:text-[#60a5fa] leading-snug line-clamp-2">
+                        {art.title}
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+
         <AdsterraSlot variant="native" />
 
-        {/* 3. App Store Free & Sales Rankings */}
-        <section className="rounded-xl border border-[#243049] bg-[#111726] p-4 sm:p-5 space-y-4">
-          <AppMediaH2 id="appstore-rankings" badge="APP STORE">
-            App Store Top Free & Top Grossing Rankings
-          </AppMediaH2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Free App Ranking */}
-            <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-3.5 space-y-2.5">
-              <AppMediaH3>Top Free App Ranking</AppMediaH3>
-              <div className="divide-y divide-[#1e293b]">
-                {appStoreFreeRanking.map((app) => {
-                  const matchedRec = recommendedRanking.find((r) => r.title === app.title);
-                  return (
-                    <button
-                      key={app.rank}
-                      type="button"
-                      onClick={() => {
-                        if (matchedRec) {
-                          setActiveGameReview(matchedRec);
-                        } else {
-                          setActiveGameReview({
-                            rank: app.rank,
-                            id: `free-${app.rank}`,
-                            title: app.title,
-                            titleJa: app.titleJa,
-                            evaluation: '4.5',
-                            genre: 'Mobile App / RPG',
-                            releaseDate: 'Currently Live',
-                            outline: `Ranked #${app.rank} on the App Store Top Free Chart.`,
-                            points: [
-                              `Currently charting at #${app.rank} in daily free downloads.`,
-                              'Available on iOS App Store and Google Play Store.',
-                            ],
-                            iconUrl: app.iconUrl,
-                            iosUrl: '',
-                            androidUrl: '',
-                          });
-                        }
-                      }}
-                      className="w-full text-left flex items-center gap-3 py-2.5 hover:bg-[#141d30] px-2 rounded transition-colors"
-                    >
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2563eb] text-[12.5px] font-black text-white shrink-0">
-                        {app.rank}
-                      </span>
-                      <img
-                        src={app.iconUrl}
-                        alt={app.title}
-                        className="h-11 w-11 rounded-xl border border-[#334155] object-cover shrink-0"
-                        loading="lazy"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <div className="font-extrabold text-white text-[13.5px] truncate">{app.title}</div>
-                        <div className="text-[11.5px] text-[#c8d4e6]">App Store Top Free #{app.rank} · View Summary</div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Sales App Ranking */}
-            <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-3.5 space-y-2.5">
-              <AppMediaH3>Top Grossing / Sales Ranking</AppMediaH3>
-              <div className="divide-y divide-[#1e293b]">
-                {appStoreSalesRanking.map((app) => {
-                  const matchedRec = recommendedRanking.find((r) => r.title === app.title);
-                  return (
-                    <button
-                      key={app.rank}
-                      type="button"
-                      onClick={() => {
-                        if (matchedRec) {
-                          setActiveGameReview(matchedRec);
-                        } else {
-                          setActiveGameReview({
-                            rank: app.rank,
-                            id: `sales-${app.rank}`,
-                            title: app.title,
-                            titleJa: app.titleJa,
-                            evaluation: '5',
-                            genre: 'Top Grossing Mobile Game',
-                            releaseDate: 'Currently Live',
-                            outline: `Ranked #${app.rank} on the App Store Top Grossing / Sales Chart.`,
-                            points: [
-                              `Currently charting at #${app.rank} in overall App Store revenue.`,
-                              'Active seasonal banner or major anniversary campaign in progress.',
-                            ],
-                            iconUrl: app.iconUrl,
-                            iosUrl: '',
-                            androidUrl: '',
-                          });
-                        }
-                      }}
-                      className="w-full text-left flex items-center gap-3 py-2.5 hover:bg-[#141d30] px-2 rounded transition-colors"
-                    >
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#f59e0b] text-[12.5px] font-black text-slate-950 shrink-0">
-                        {app.rank}
-                      </span>
-                      <img
-                        src={app.iconUrl}
-                        alt={app.title}
-                        className="h-11 w-11 rounded-xl border border-[#334155] object-cover shrink-0"
-                        loading="lazy"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <div className="font-extrabold text-white text-[13.5px] truncate">{app.title}</div>
-                        <div className="text-[11.5px] text-[#fbbf24]">App Store Top Sales #{app.rank} · View Summary</div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <AdsterraSlot variant="duo-box" />
-
         {/* 4. Ascalon.fun Strategy Wiki Hub & Expansion Roadmap */}
-        <section className="rounded-xl border border-[#243049] bg-[#111726] p-4 sm:p-5 space-y-4">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="space-y-1.5 max-w-3xl">
-              <AppMediaH2 id="strategy-wikis" badge={`1 LIVE · ${plannedWikisCount} QUEUED`}>
-                Ascalon.fun Strategy Wiki Hub &amp; Expansion Roadmap
+        <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-5 space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="space-y-1">
+              <AppMediaH2 id="strategy-wikis">
+                Wiki Expansion Roadmap ({plannedWikisCount} Queued)
               </AppMediaH2>
-              <p className="text-[13px] text-[#c8d4e6] leading-relaxed">
-                <strong className="text-emerald-300">Star Savior</strong> is currently the only live full strategy wiki on Ascalon.fun.{' '}
-                <strong className="text-amber-300">{nextWiki?.title || 'Silver Palace'}</strong> ({nextWiki?.launchWindow || 'Dec 14, 2026'} Global Launch) is Next Wiki #2 in production, followed step-by-step by the upcoming expansion queue below. Vote to prioritize which game gets full tier lists &amp; guides next.
+              <p className="text-[12.5px] text-[#c8d4e6]">
+                <strong className="text-emerald-300">Star Savior</strong>, <strong className="text-yellow-300">Endfield</strong>, <strong className="text-teal-300">Azur Promilia</strong>, <strong className="text-purple-300">NTE</strong>, <strong className="text-rose-300">Stella Sora</strong>, <strong className="text-amber-300">Silver Palace</strong> &amp; <strong className="text-sky-300">ANANTA</strong> are live · <strong className="text-[#93c5fd]">{nextWiki?.title || 'Honkai: Nexus Anima'}</strong> ({nextWiki?.launchWindow || 'Spring 2027'}) is next.
               </p>
             </div>
-          </div>
-
-          {/* Spotlight Pair: ONLY Live Wiki vs Next Upcoming Wiki */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-            {/* Spotlight 1: ONLY LIVE WIKI */}
-            <div className="rounded-xl border border-emerald-500/60 bg-gradient-to-br from-[#0e2026] to-[#101829] p-4 flex flex-col justify-between gap-3">
-              <div className="flex items-start gap-3.5">
-                <img
-                  src={liveWiki?.iconUrl || '/banners/home/icons/portal_icon_026.webp'}
-                  alt={liveWiki?.title || 'Star Savior'}
-                  className="h-16 w-16 rounded-xl border-2 border-emerald-400/80 object-cover bg-[#090d16] shrink-0"
-                />
-                <div className="min-w-0 flex-1 space-y-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1.5 rounded bg-emerald-500 px-2 py-0.5 text-[10.5px] font-black text-slate-950">
-                      <span className="h-1.5 w-1.5 rounded-full bg-slate-950 animate-pulse" />
-                      LIVE NOW · ONLY ACTIVE WIKI
-                    </span>
-                    <span className="rounded border border-emerald-500/40 bg-emerald-950/60 px-2 py-0.5 text-[10.5px] font-extrabold text-emerald-300">
-                      {liveWiki?.publisher || 'STUDIOBSIDE'}
-                    </span>
-                  </div>
-                  <h3 className="text-base sm:text-lg font-black text-white leading-tight">
-                    {liveWiki?.title || 'Star Savior'} Strategy Wiki
-                  </h3>
-                  <p className="text-[12.5px] text-[#dbe7f7] leading-relaxed">
-                    {liveWiki?.roadmapReason ||
-                      'Flagship active wiki on Ascalon.fun: 59 Saviors, 85 Arcana cards, Tier List, Reroll Guide, promo codes, Event Checker, and verified strategy guides.'}
-                  </p>
-                </div>
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-500/20">
-                <span className="text-[11.5px] font-bold text-emerald-300">
-                  All modules live · Daily Patch v2.4 updates
-                </span>
-                <Link prefetch={false}
-                  href="/starsavior"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 px-3.5 py-1.5 text-[12.5px] font-black text-slate-950 transition-colors"
-                >
-                  <span>Open Full Star Savior Wiki →</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Spotlight 2: NEXT WIKI (#2) */}
-            {(() => {
-              const nextKey = nextWiki?.id || 'silver-palace';
-              const nextVotes = (nextWiki?.baseVotes || 0) + (roadmapVotes.counts[nextKey] || 0);
+            {nextWiki && (() => {
+              const nextKey = nextWiki.id || 'silver-palace';
+              const nextVotes = (nextWiki.baseVotes || 0) + (roadmapVotes.counts[nextKey] || 0);
               const nextVoted = Boolean(roadmapVotes.myVoted[nextKey]);
               const nextPending = Boolean(roadmapVotes.pending[nextKey]);
-
               return (
-                <div className="rounded-xl border border-amber-500/55 bg-gradient-to-br from-[#1f1912] to-[#101829] p-4 flex flex-col justify-between gap-3">
-                  <div className="flex items-start gap-3.5">
-                    <img
-                      src={nextWiki?.iconUrl || '/banners/home/icons/portal_icon_087.webp'}
-                      alt={nextWiki?.title || 'Silver Palace'}
-                      className="h-16 w-16 rounded-xl border-2 border-amber-400/80 object-cover bg-[#090d16] shrink-0"
-                    />
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded bg-amber-400 px-2 py-0.5 text-[10.5px] font-black text-slate-950">
-                          NEXT WIKI (#2) · UP NEXT
-                        </span>
-                        <span className="rounded border border-amber-500/40 bg-amber-950/60 px-2 py-0.5 text-[10.5px] font-extrabold text-amber-300">
-                          {nextWiki?.launchWindow || 'Dec 14, 2026'}
-                        </span>
-                        <LiveJstCountdown
-                          targetIso={nextWiki?.launchIso || '2026-12-14T00:00:00+09:00'}
-                          prefix="Launch:"
-                          compact
-                        />
-                      </div>
-                      <h3 className="text-base sm:text-lg font-black text-white leading-tight">
-                        {nextWiki?.title || 'Silver Palace'} ({nextWiki?.publisher || 'Elementa / Silver Studio'})
-                      </h3>
-                      <p className="text-[12.5px] text-[#dbe7f7] leading-relaxed">
-                        {nextWiki?.roadmapReason ||
-                          'Selected as Wiki #2 for maximum Day-1 global traffic: simultaneous worldwide English launch on Dec 14, 2026 across PC, PS5, iOS & Android.'}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-500/20">
-                    <span className="text-[11.5px] font-bold text-amber-200">
-                      {nextWiki?.platform || 'Console / PC · Mobile'} · High Global Traffic Pick
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        disabled={nextVoted || nextPending}
-                        onClick={() => handleVoteRoadmap(nextKey)}
-                        className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[12px] font-black transition-colors ${
-                          nextVoted
-                            ? 'border-emerald-500/50 bg-emerald-500/20 text-emerald-300 cursor-default'
-                            : 'border-amber-400/60 bg-amber-500/15 text-amber-200 hover:bg-amber-400 hover:text-slate-950'
-                        }`}
-                      >
-                        <span>{nextVoted ? '✓ Prioritized' : '+1 Prioritize'}</span>
-                        <span className="font-mono text-[11.5px]">({nextVotes.toLocaleString('en-US')})</span>
-                      </button>
-                      {nextWiki && (
-                        <button
-                          type="button"
-                          onClick={() => setActiveWikiPlan(nextWiki)}
-                          className="rounded-lg border border-[#334155] bg-[#161f33] hover:border-amber-400/60 px-3 py-1.5 text-[12px] font-extrabold text-white transition-colors"
-                        >
-                          Launch Plan
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  disabled={nextVoted || nextPending}
+                  onClick={() => handleVoteRoadmap(nextKey)}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[12px] font-black transition-colors ${
+                    nextVoted
+                      ? 'border-emerald-500/50 bg-emerald-500/20 text-emerald-300 cursor-default'
+                      : 'border-amber-400/60 bg-amber-500/15 text-amber-200 hover:bg-amber-400 hover:text-slate-950'
+                  }`}
+                >
+                  <span>{nextVoted ? `✓ ${nextWiki.title} Prioritized` : `+1 Prioritize ${nextWiki.title}`}</span>
+                  <span className="font-mono text-[11px]">({nextVotes.toLocaleString('en-US')})</span>
+                </button>
               );
             })()}
           </div>
 
           {/* Roadmap Status + Platform Filter Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 border-y border-[#1e293b] py-2.5">
-            <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-y border-[#1e293b] py-2">
+            <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-1.5">
               {(
                 [
-                  { id: 'ALL', label: `All Roadmap (${strategyWikis.length})` },
-                  { id: 'live', label: '1 Live Now' },
-                  { id: 'next', label: '1 Up Next (#2)' },
-                  { id: 'planned', label: `${Math.max(0, strategyWikis.length - 2)} Expansion Queue` },
+                  { id: 'ALL', label: `All (${strategyWikis.length})` },
+                  { id: 'live', label: `Live (${liveWikisCount})` },
+                  { id: 'next', label: 'Next (1)' },
+                  { id: 'planned', label: `Queue (${Math.max(0, plannedWikisCount - 1)})` },
                 ] as const
               ).map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => setSelectedRoadmapFilter(tab.id)}
-                  className={`rounded-lg px-2.5 py-1 text-[12px] font-extrabold transition-colors ${
+                  className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-[12px] font-extrabold transition-colors ${
                     selectedRoadmapFilter === tab.id
                       ? 'bg-[#2563eb] text-white'
                       : 'bg-[#161f33] text-[#e8eff8] hover:bg-[#1e293b]'
@@ -1319,13 +1130,13 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
                 </button>
               ))}
             </div>
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-1.5">
               {(['ALL', 'Mobile App', 'Console / PC'] as const).map((plat) => (
                 <button
                   key={plat}
                   type="button"
                   onClick={() => setSelectedPlatform(plat)}
-                  className={`rounded-lg px-2.5 py-1 text-[12px] font-bold transition-colors ${
+                  className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-[12px] font-bold transition-colors ${
                     selectedPlatform === plat
                       ? 'bg-[#0ea5e9] text-slate-950 font-black'
                       : 'bg-[#161f33] text-[#c8d4e6] hover:text-white'
@@ -1347,58 +1158,29 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
               {filteredWikis.map((w, idx) => {
                 const status = w.wikiStatus || (w.isInternal ? 'live' : 'planned');
                 const wikiKey = w.id || w.title;
-                const roadmapIndex =
-                  strategyWikis.findIndex((item) => (item.id || item.title) === wikiKey) + 1 || idx + 1;
                 const voteTotal = (w.baseVotes || 0) + (roadmapVotes.counts[wikiKey] || 0);
                 const myVotedThis = Boolean(roadmapVotes.myVoted[wikiKey]);
 
                 const cardFrameStyle =
                   status === 'live'
-                    ? 'border-emerald-500/80 bg-[#0e2026] ring-1 ring-emerald-400/50 hover:border-emerald-300'
+                    ? 'border-emerald-500/75 bg-[#0e2026] hover:border-emerald-300'
                     : status === 'next'
-                    ? 'border-amber-500/80 bg-[#1f1912] ring-1 ring-amber-400/40 hover:border-amber-300'
+                    ? 'border-amber-500/75 bg-[#1f1912] hover:border-amber-300'
                     : 'border-[#243049] bg-[#0f1626] hover:border-[#3b82f6]/70 hover:bg-[#141d31]';
-
-                const statusPill =
-                  status === 'live' ? (
-                    <span className="rounded bg-emerald-500 px-1.5 py-0.5 text-[9.5px] font-black text-slate-950">
-                      LIVE NOW
-                    </span>
-                  ) : status === 'next' ? (
-                    <span className="rounded bg-amber-400 px-1.5 py-0.5 text-[9.5px] font-black text-slate-950">
-                      NEXT #2
-                    </span>
-                  ) : (
-                    <span className="rounded border border-[#334155] bg-[#161f33] px-1.5 py-0.5 font-mono text-[9.5px] font-extrabold text-[#93c5fd]">
-                      QUEUE #{roadmapIndex}
-                    </span>
-                  );
 
                 const subLabel =
                   status === 'live'
-                    ? 'Active Strategy Wiki'
+                    ? null
                     : w.launchWindow && w.launchWindow !== 'Expansion Queue'
                     ? w.launchWindow
                     : w.platform;
+
+                const showVotes = status !== 'live' && (voteTotal > 0 || myVotedThis);
 
                 const content = (
                   <div
                     className={`flex flex-col items-center justify-between rounded-lg border p-2.5 text-center transition-all h-full gap-1.5 ${cardFrameStyle}`}
                   >
-                    <div className="w-full flex items-center justify-between gap-1">
-                      {statusPill}
-                      {(voteTotal > 0 || myVotedThis) && (
-                        <span
-                          className={`rounded px-1 py-0.5 font-mono text-[9.5px] font-extrabold ${
-                            myVotedThis
-                              ? 'bg-emerald-500/20 text-emerald-300'
-                              : 'bg-[#161f33] text-[#c8d4e6]'
-                          }`}
-                        >
-                          ▲{voteTotal}
-                        </span>
-                      )}
-                    </div>
                     <img
                       src={w.iconUrl}
                       alt={w.title}
@@ -1416,17 +1198,24 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
                       <div className="text-[12.5px] font-bold text-white line-clamp-2 leading-tight">
                         {w.title}
                       </div>
-                      <div
-                        className={`text-[10.5px] font-semibold truncate ${
-                          status === 'live'
-                            ? 'text-emerald-300'
-                            : status === 'next'
-                            ? 'text-amber-300'
-                            : 'text-[#9fb3d1]'
-                        }`}
-                      >
-                        {subLabel}
-                      </div>
+                      {subLabel && (
+                        <div
+                          className={`text-[10.5px] font-semibold truncate ${
+                            status === 'next' ? 'text-amber-300' : 'text-[#9fb3d1]'
+                          }`}
+                        >
+                          {subLabel}
+                        </div>
+                      )}
+                      {showVotes && (
+                        <div
+                          className={`font-mono text-[10px] font-bold ${
+                            myVotedThis ? 'text-emerald-300' : 'text-[#9fb3d1]'
+                          }`}
+                        >
+                          ▲ {voteTotal}
+                        </div>
+                      )}
                     </div>
                   </div>
                 );
@@ -1449,46 +1238,172 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
             </div>
           )}
         </section>
-
-        <AdsterraSlot variant="leaderboard" />
-
-        {/* 5. Featured Strategy Articles (100% Uncropped English Localized Banners) */}
-        <section className="rounded-xl border border-[#243049] bg-[#111726] p-4 sm:p-5 space-y-4">
-          <AppMediaH2 id="featured-articles" badge="PICKUP GUIDES">
-            Featured Strategy Articles & Event Guides
-          </AppMediaH2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            {featuredArticles.map((art, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setActiveArticle(art)}
-                className="group text-left flex flex-col overflow-hidden rounded-lg border border-[#243049] bg-[#0f1626] hover:border-[#3b82f6] transition-colors"
-              >
-                <div className="w-full overflow-hidden bg-[#090d16] border-b border-[#1e293b]">
-                  <img
-                    src={art.thumbUrl}
-                    alt={art.title}
-                    className="w-full h-auto object-contain block group-hover:scale-[1.02] transition-transform"
-                    loading="eager"
-                  />
-                </div>
-                <div className="p-3 flex-1 flex flex-col justify-between gap-2.5">
-                  <div className="text-[13.5px] font-bold text-white group-hover:text-[#60a5fa] leading-snug line-clamp-2">
-                    {art.title}
-                  </div>
-                  <div className="flex items-center justify-between gap-2 pt-0.5">
-                    <span className="text-[11.5px] font-extrabold text-[#93c5fd] group-hover:text-white">
-                      Read Summary →
-                    </span>
-                  </div>
-                </div>
-              </button>
-            ))}
           </div>
-        </section>
 
-        <AdsterraSlot variant="duo-box" />
+          {/* Right Sticky Portal Sidebar */}
+          <aside className="space-y-4 lg:sticky lg:top-16 min-w-0">
+            {/* Popular Wiki Pages */}
+            <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-2.5">
+              <AppMediaH3>Popular Wiki Pages</AppMediaH3>
+              <div className="divide-y divide-[#1e293b]">
+                {[
+                  {
+                    href: '/arknights-endfield/tier-list',
+                    icon: '/banners/home/icons/portal_icon_012.jpeg',
+                    title: 'Endfield Tier List',
+                    sub: '35 Operators · Teams & Codes',
+                  },
+                  {
+                    href: '/nte/tier-list',
+                    icon: '/banners/home/icons/portal_icon_037.webp',
+                    title: 'NTE Tier List & Codes',
+                    sub: '24 Espers · Ver 1.4 Meta',
+                  },
+                  {
+                    href: '/stella-sora/tier-list',
+                    icon: '/banners/home/icons/portal_icon_041.webp',
+                    title: 'Stella Sora Tier List',
+                    sub: '20 Trekkers · Elemental Teams',
+                  },
+                  {
+                    href: '/azur-promilia/tier-list',
+                    icon: '/banners/home/icons/portal_icon_080.webp',
+                    title: 'Azur Promilia Tier List',
+                    sub: '22 Units · Selectors & Kibo',
+                  },
+                  {
+                    href: '/starsavior/tier-list',
+                    icon: '/banners/home/icons/portal_icon_026.webp',
+                    title: 'Star Savior Tier List',
+                    sub: '59 Saviors · PvE & PvP',
+                  },
+                  {
+                    href: '/silver-palace/gacha-reroll',
+                    icon: '/banners/home/icons/portal_icon_087.webp',
+                    title: 'Silver Palace 100 Pity',
+                    sub: '14 Characters · No 50/50',
+                  },
+                  {
+                    href: '/ananta/characters',
+                    icon: '/banners/home/icons/portal_icon_116.webp',
+                    title: 'ANANTA Roster',
+                    sub: '11 Characters · No Gacha',
+                  },
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    prefetch={false}
+                    href={item.href}
+                    className="group flex items-center gap-2.5 py-2 hover:bg-[#141d30] px-1.5 rounded transition-colors"
+                  >
+                    <img
+                      src={item.icon}
+                      alt=""
+                      className="h-9 w-9 rounded-lg border border-[#334155] object-cover shrink-0"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-[12.5px] font-extrabold text-white group-hover:text-sky-300">
+                        {item.title}
+                      </div>
+                      <div className="truncate text-[10.5px] text-[#9fb3d1]">{item.sub}</div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            {/* Tabbed App Store Top Free & Top Grossing Charts */}
+            <section id="appstore-rankings" className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <AppMediaH3>App Store Charts</AppMediaH3>
+                <div className="flex items-center gap-1 rounded-lg bg-[#0b111e] p-1 border border-[#243049]">
+                  <button
+                    type="button"
+                    onClick={() => setChartTab('free')}
+                    style={chartTab === 'free' ? { color: '#020617' } : undefined}
+                    className={`rounded-md px-2 py-0.5 text-[11px] font-extrabold transition-colors ${
+                      chartTab === 'free'
+                        ? 'bg-amber-400'
+                        : 'text-[#cbd5e1] hover:text-white'
+                    }`}
+                  >
+                    Top Free
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setChartTab('sales')}
+                    style={chartTab === 'sales' ? { color: '#020617' } : undefined}
+                    className={`rounded-md px-2 py-0.5 text-[11px] font-extrabold transition-colors ${
+                      chartTab === 'sales'
+                        ? 'bg-amber-400'
+                        : 'text-[#cbd5e1] hover:text-white'
+                    }`}
+                  >
+                    Top Grossing
+                  </button>
+                </div>
+              </div>
+
+              <div className="divide-y divide-[#1e293b]">
+                {(chartTab === 'free' ? appStoreFreeRanking : appStoreSalesRanking).map((app) => {
+                  const matchedRec = recommendedRanking.find((r) => r.title === app.title);
+                  const isSales = chartTab === 'sales';
+                  return (
+                    <button
+                      key={`${chartTab}-${app.rank}`}
+                      type="button"
+                      onClick={() => {
+                        if (matchedRec) {
+                          setActiveGameReview(matchedRec);
+                        } else {
+                          setActiveGameReview({
+                            rank: app.rank,
+                            id: `${chartTab}-${app.rank}`,
+                            title: app.title,
+                            titleJa: app.titleJa,
+                            evaluation: isSales ? '5' : '4.5',
+                            genre: isSales ? 'Top Grossing Mobile Game' : 'Mobile App / RPG',
+                            releaseDate: 'Currently Live',
+                            outline: `Ranked #${app.rank} on the App Store ${
+                              isSales ? 'Top Grossing / Sales' : 'Top Free'
+                            } Chart.`,
+                            points: [
+                              `Currently charting at #${app.rank} on App Store.`,
+                              'Available on iOS App Store and Google Play Store.',
+                            ],
+                            iconUrl: app.iconUrl,
+                            iosUrl: '',
+                            androidUrl: '',
+                          });
+                        }
+                      }}
+                      className="w-full text-left flex items-center gap-2.5 py-2 hover:bg-[#141d30] px-1.5 rounded transition-colors"
+                    >
+                      <span
+                        className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-black shrink-0 ${
+                          isSales ? 'bg-[#f59e0b] text-slate-950' : 'bg-[#2563eb] text-white'
+                        }`}
+                      >
+                        {app.rank}
+                      </span>
+                      <img
+                        src={app.iconUrl}
+                        alt={app.title}
+                        className="h-9 w-9 rounded-lg border border-[#334155] object-cover shrink-0"
+                        loading="lazy"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="font-bold text-white text-[12.5px] truncate">{app.title}</div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            <AdsterraSlot variant="duo-box" />
+          </aside>
+        </div>
       </main>
 
       {/* Ultrawide Desktop Sticky Skyscrapers (>=1640px, zero content overlap) */}
@@ -1855,9 +1770,28 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
 
             <div className="space-y-2">
               <div className="text-[11.5px] font-black uppercase tracking-wider text-white">
-                Top SS Savior Builds
+                Live Game Wikis &amp; Top Builds
               </div>
               <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+                <Link prefetch={false} href="/arknights-endfield" className="text-yellow-300 font-bold hover:underline">Endfield Hub</Link>
+                <Link prefetch={false} href="/arknights-endfield/tier-list" className="text-yellow-300 hover:underline">Endfield Tier List</Link>
+                <Link prefetch={false} href="/nte" className="text-purple-300 font-bold hover:underline">NTE Hub</Link>
+                <Link prefetch={false} href="/nte/tier-list" className="text-purple-300 hover:underline">NTE Tier List</Link>
+                <Link prefetch={false} href="/nte/codes" className="text-purple-300 hover:underline">NTE Codes</Link>
+                <Link prefetch={false} href="/stella-sora" className="text-rose-300 font-bold hover:underline">Stella Sora Hub</Link>
+                <Link prefetch={false} href="/stella-sora/tier-list" className="text-rose-300 hover:underline">Stella Sora Tier List</Link>
+                <Link prefetch={false} href="/stella-sora/teams" className="text-rose-300 hover:underline">Stella Sora Teams</Link>
+                <Link prefetch={false} href="/azur-promilia" className="text-teal-300 font-bold hover:underline">Azur Promilia Hub</Link>
+                <Link prefetch={false} href="/azur-promilia/tier-list" className="text-teal-300 hover:underline">Azur Promilia Tier List</Link>
+                <Link prefetch={false} href="/silver-palace" className="text-amber-300 font-bold hover:underline">Silver Palace Hub</Link>
+                <Link prefetch={false} href="/silver-palace/tier-list" className="text-amber-300 hover:underline">Silver Palace Tier List</Link>
+                <Link prefetch={false} href="/silver-palace/gacha-reroll" className="text-amber-300 hover:underline">Silver Palace Gacha</Link>
+                <Link prefetch={false} href="/silver-palace/combat-guide" className="text-amber-300 hover:underline">Silver Palace Combat</Link>
+                <Link prefetch={false} href="/ananta" className="text-sky-300 font-bold hover:underline">ANANTA Hub</Link>
+                <Link prefetch={false} href="/ananta/characters" className="text-sky-300 hover:underline">ANANTA Characters</Link>
+                <Link prefetch={false} href="/ananta/gameplay" className="text-sky-300 hover:underline">ANANTA No-Gacha</Link>
+                <Link prefetch={false} href="/ananta/pc-specs" className="text-sky-300 hover:underline">ANANTA PC Specs</Link>
+                <Link prefetch={false} href="/starsavior/guides" className="text-[#93c5fd] hover:underline">All Star Savior Guides</Link>
                 <Link prefetch={false} href="/starsavior/characters/amora" className="text-[#93c5fd] hover:underline">Amora</Link>
                 <Link prefetch={false} href="/starsavior/characters/witch-of-favoritism" className="text-[#93c5fd] hover:underline">Witch of Favoritism</Link>
                 <Link prefetch={false} href="/starsavior/characters/guile" className="text-[#93c5fd] hover:underline">Guile</Link>

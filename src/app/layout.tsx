@@ -1,31 +1,9 @@
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
 import { SITE_NAME, SITE_URL } from '@/application/seo.service';
 import { AnalyticsTelemetry } from '@/components/micro/AnalyticsAndAds';
 import { ScrollToTopButton } from '@/components/micro/ScrollToTopButton';
 import './globals.css';
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  display: 'swap',
-  variable: '--font-jakarta',
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['600', '700'],
-  display: 'swap',
-  variable: '--font-space',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  display: 'swap',
-  variable: '--font-jetbrains',
-});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -94,11 +72,12 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
-      { url: '/brand/ascalon-favicon.png', sizes: '64x64', type: 'image/png' },
-      { url: '/brand/ascalon-logo.png', sizes: '256x256', type: 'image/png' },
+      { url: '/brand/ascalon-logo.svg?v=2', type: 'image/svg+xml' },
+      { url: '/brand/ascalon-favicon.png?v=2', sizes: '64x64', type: 'image/png' },
+      { url: '/brand/ascalon-logo.png?v=2', sizes: '512x512', type: 'image/png' },
     ],
     shortcut: '/favicon.ico',
-    apple: '/brand/ascalon-logo.png',
+    apple: '/brand/ascalon-logo.png?v=2',
   },
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
@@ -111,11 +90,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      data-theme="dark"
-      className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en" data-theme="dark">
+      <head>
+        <link rel="preconnect" href="https://appmedia.jp" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://appmedia.jp" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+        />
+      </head>
       <body className="font-sans antialiased">
         {children}
         <ScrollToTopButton />

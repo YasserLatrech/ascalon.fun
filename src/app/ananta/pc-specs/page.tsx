@@ -1,0 +1,97 @@
+import React from 'react';
+import type { Metadata } from 'next';
+import {
+  SITE_LASTMOD_ISO,
+  SITE_URL,
+  buildBreadcrumbNode,
+  buildPageMetadata,
+} from '@/application/seo.service';
+import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
+import { JsonLd } from '@/components/micro/JsonLd';
+import { AnantaShell } from '@/components/AnantaShell';
+import { ANANTA_GAME, ANANTA_PC_SPECS } from '@/di/container';
+
+export const revalidate = 300;
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'ANANTA PC System Requirements & Platforms (Steam, PS5, Mobile)',
+  description:
+    'ANANTA minimum PC specs ahead of January 15, 2027 global release: Windows 10/11 64-bit, i5-9400F / Ryzen 7 3700X, GTX 1060 6GB, 16 GB RAM, 40 GB SSD, plus PS5 & mobile support.',
+  path: '/ananta/pc-specs',
+  ogImage: ANANTA_GAME.bannerUrl,
+  ogImageAlt: 'ANANTA PC System Requirements',
+  type: 'article',
+  keywords: [
+    'ANANTA system requirements',
+    'ANANTA PC specs',
+    'ANANTA Steam PS5 mobile',
+    'ANANTA storage size',
+  ],
+});
+
+export default function AnantaPcSpecsPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: 'ANANTA Baseline PC System Requirements & Supported Platforms',
+        url: `${SITE_URL}/ananta/pc-specs`,
+        dateModified: SITE_LASTMOD_ISO,
+      },
+      buildBreadcrumbNode([
+        { name: 'Ascalon.fun', path: '/' },
+        { name: 'ANANTA Wiki', path: '/ananta' },
+        { name: 'PC Specs', path: '/ananta/pc-specs' },
+      ]),
+    ],
+  };
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <AnantaShell activeNav="pc-specs" breadcrumbLabel="PC Specs">
+        <div className="space-y-3">
+          <GameHeaderBanner
+            variant="subpage"
+            aspect="video"
+            bannerUrl={ANANTA_GAME.bannerUrl}
+            bannerAlt="ANANTA PC Requirements"
+            eyebrow="System Specs"
+            eyebrowClass="text-sky-300"
+            title="PC Requirements & Platforms"
+            objectPositionClass="object-[55%_22%]"
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            {ANANTA_PC_SPECS.map((row) => (
+              <div
+                key={row.label}
+                className="rounded-xl border border-[#243049] bg-[#111726] p-3"
+              >
+                <div className="text-[10px] font-black uppercase text-sky-300">{row.label}</div>
+                <div className="mt-1 text-xs sm:text-sm font-bold text-white">{row.spec}</div>
+              </div>
+            ))}
+          </div>
+
+          <section className="rounded-xl border border-[#243049] bg-[#111726] p-3 space-y-2">
+            <h2 className="text-xs font-black uppercase tracking-wide text-[#9fb3d1]">
+              Supported Platforms
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {ANANTA_GAME.platforms.map((plat) => (
+                <span
+                  key={plat}
+                  className="rounded-lg border border-[#222d44] bg-[#0b111e] px-3 py-1.5 text-xs font-bold text-white"
+                >
+                  {plat}
+                </span>
+              ))}
+            </div>
+          </section>
+        </div>
+      </AnantaShell>
+    </>
+  );
+}

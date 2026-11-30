@@ -165,7 +165,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
           <div>
             <div className="text-[12.5px] font-bold text-[#93c5fd]">
               Last Updated:{' '}
-              <time dateTime="2026-11-19T00:00:00Z">Nov 19, 2026</time> · {game.patchVersion}
+              <time dateTime="2026-11-30T00:00:00Z">Nov 30, 2026</time> · {game.patchVersion}
             </div>
             <h1 className="mt-0.5 text-lg sm:text-xl font-black text-white">
               Star Savior Strongest Character Ranking &amp; Tier List (v2.4)
@@ -192,9 +192,6 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
 
         {/* Top Ranking Switcher Table */}
         <div className="overflow-hidden rounded-lg border border-[#243049] bg-[#0f1626]">
-          <div className="border-b border-[#243049] bg-[#161f33] px-3 py-1.5 text-center text-[12.5px] font-extrabold text-[#f8fafc]">
-            Various Star Savior Rankings
-          </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-[#1e293b] text-center text-[13.5px] font-bold">
             <Link prefetch={false} href="/starsavior/tier-list" className="bg-[#2563eb]/25 py-2.5 text-white">
               Strongest Characters
@@ -228,12 +225,12 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
 
         {/* Interactive Filter Controls */}
         <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-3 space-y-2.5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[12.5px] font-extrabold text-[#c8d4e6] mr-1">Attribute:</span>
+          <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-1.5">
+            <span className="shrink-0 text-[12px] font-extrabold text-[#c8d4e6] mr-1">Attribute:</span>
             <button
               type="button"
               onClick={() => setSelectedElement('ALL')}
-              className={`rounded px-2.5 py-1 text-[12.5px] font-bold ${
+              className={`shrink-0 whitespace-nowrap rounded px-2.5 py-1 text-[12px] font-bold ${
                 selectedElement === 'ALL' ? 'bg-[#2563eb] text-white' : 'bg-[#161f33] text-[#e8eff8] hover:bg-[#1e293b]'
               }`}
             >
@@ -244,25 +241,25 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
                 key={el.key}
                 type="button"
                 onClick={() => setSelectedElement(el.key === selectedElement ? 'ALL' : el.key)}
-                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[12.5px] font-bold border ${
+                className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[12px] font-bold border ${
                   selectedElement === el.key
                     ? 'border-[#3b82f6] bg-[#2563eb] text-white'
                     : 'border-[#243049] bg-[#161f33] text-[#e8eff8] hover:bg-[#1e293b]'
                 }`}
               >
-                <img src={el.iconUrl} alt={el.label} className="h-3.5 w-3.5 object-contain" loading="eager" />
+                <img src={el.iconUrl} alt={el.label} className="h-3.5 w-3.5 object-contain" loading="lazy" decoding="async" />
                 <span>{el.label}</span>
               </button>
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[12.5px] font-extrabold text-[#c8d4e6] mr-1">Class:</span>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-1.5">
+              <span className="shrink-0 text-[12px] font-extrabold text-[#c8d4e6] mr-1">Class:</span>
               <button
                 type="button"
                 onClick={() => setSelectedRole('ALL')}
-                className={`rounded px-2.5 py-1 text-[12.5px] font-bold ${
+                className={`shrink-0 whitespace-nowrap rounded px-2.5 py-1 text-[12px] font-bold ${
                   selectedRole === 'ALL' ? 'bg-[#2563eb] text-white' : 'bg-[#161f33] text-[#e8eff8] hover:bg-[#1e293b]'
                 }`}
               >
@@ -273,13 +270,13 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
                   key={rl.key}
                   type="button"
                   onClick={() => setSelectedRole(rl.key === selectedRole ? 'ALL' : rl.key)}
-                  className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[12.5px] font-bold border ${
+                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[12px] font-bold border ${
                     selectedRole === rl.key
                       ? 'border-[#3b82f6] bg-[#2563eb] text-white'
                       : 'border-[#243049] bg-[#161f33] text-[#e8eff8] hover:bg-[#1e293b]'
                   }`}
                 >
-                  <img src={rl.iconUrl} alt={rl.label} className="h-3.5 w-3.5 object-contain" loading="eager" />
+                  <img src={rl.iconUrl} alt={rl.label} className="h-3.5 w-3.5 object-contain" loading="lazy" decoding="async" />
                   <span>{rl.label}</span>
                 </button>
               ))}
@@ -309,9 +306,9 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
           </div>
         </div>
 
-        {/* Mobile View Switcher (< md): Compact Zero-Overflow Rows vs Full 5-Role Matrix */}
-        <div className="md:hidden flex items-center justify-between gap-2 rounded-lg border border-[#243049] bg-[#0f1626] px-3 py-2">
-          <span className="text-[12.5px] font-extrabold text-[#c8d4e6]">Mobile Layout:</span>
+        {/* Mobile/Tablet View Switcher (< lg): Compact Zero-Overflow Rows vs Full 5-Role Matrix */}
+        <div className="lg:hidden flex items-center justify-between gap-2 rounded-lg border border-[#243049] bg-[#0f1626] px-3 py-2">
+          <span className="text-[12.5px] font-extrabold text-[#c8d4e6]">Layout:</span>
           <div className="flex items-center gap-1.5">
             <button
               type="button"
@@ -338,9 +335,9 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
           </div>
         </div>
 
-        {/* Mobile Compact Tier Rows (< md, when !mobileMatrixView) */}
+        {/* Mobile/Tablet Compact Tier Rows (< lg, when !mobileMatrixView) */}
         {!mobileMatrixView && (
-          <div className="md:hidden overflow-x-clip rounded-lg border border-[#243049] bg-[#0b101b]">
+          <div className="lg:hidden overflow-x-clip rounded-lg border border-[#243049] bg-[#0b101b]">
             <table className="w-full border-collapse">
               <tbody>
                 {tiersOrder.map((tierKey) => {
@@ -393,7 +390,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
         {/* AppMedia SSS–C Tier Matrix Table (スタセイ最強キャラランキング) */}
         <div
           className={`${
-            mobileMatrixView ? 'block' : 'hidden md:block'
+            mobileMatrixView ? 'block' : 'hidden lg:block'
           } overflow-x-auto rounded-lg border border-[#243049] bg-[#0b101b]`}
         >
           <table className="w-full min-w-[780px] border-collapse">
@@ -606,21 +603,21 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
 
         {(witchOfFavoritism || guile) && (
           <div className="overflow-x-auto rounded-lg border border-[#243049] bg-[#0f1626]">
-            <table className="w-full border-collapse text-center text-[12px] sm:text-[13.5px]">
+            <table className="w-full border-collapse text-center text-[11px] sm:text-[13.5px]">
               <thead>
-                <tr className="border-b border-[#243049] bg-[#161f33] text-[10.5px] sm:text-[12.5px] font-extrabold text-[#c8d4e6]">
-                  <th className="px-1.5 sm:px-3 py-2 border-r border-[#243049]">Savior</th>
-                  <th className="px-1 sm:px-3 py-2 border-r border-[#243049]">Overall</th>
-                  <th className="px-1 sm:px-3 py-2 border-r border-[#243049]">Reroll</th>
-                  <th className="px-1 sm:px-3 py-2 border-r border-[#243049]">PvE</th>
-                  <th className="px-1 sm:px-3 py-2 border-r border-[#243049]">Boss</th>
-                  <th className="px-1 sm:px-3 py-2">PvP</th>
+                <tr className="border-b border-[#243049] bg-[#161f33] text-[10px] sm:text-[12.5px] font-extrabold text-[#c8d4e6]">
+                  <th className="px-1 sm:px-3 py-2 border-r border-[#243049]">Savior</th>
+                  <th className="px-0.5 sm:px-3 py-2 border-r border-[#243049]">Overall</th>
+                  <th className="px-0.5 sm:px-3 py-2 border-r border-[#243049]">Reroll</th>
+                  <th className="px-0.5 sm:px-3 py-2 border-r border-[#243049]">PvE</th>
+                  <th className="px-0.5 sm:px-3 py-2 border-r border-[#243049]">Boss</th>
+                  <th className="px-0.5 sm:px-3 py-2">PvP</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#1e293b]">
                 {witchOfFavoritism && (
                   <tr>
-                    <td className="p-1.5 sm:p-2.5 border-r border-[#1e293b]">
+                    <td className="p-1 sm:p-2.5 border-r border-[#1e293b]">
                       <div className="flex justify-center">
                         <AppMediaIconCell
                           href={`/starsavior/characters/${witchOfFavoritism.slug}`}
@@ -633,16 +630,16 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
                         />
                       </div>
                     </td>
-                    <td className="p-1 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SSS" /></td>
-                    <td className="p-1 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" /></td>
-                    <td className="p-1 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SSS" /></td>
-                    <td className="p-1 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" /></td>
-                    <td className="p-1 sm:p-2.5"><AppMediaTierBadge tier="SSS" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SSS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SSS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5"><AppMediaTierBadge tier="SSS" size="sm" /></td>
                   </tr>
                 )}
                 {guile && (
                   <tr>
-                    <td className="p-1.5 sm:p-2.5 border-r border-[#1e293b]">
+                    <td className="p-1 sm:p-2.5 border-r border-[#1e293b]">
                       <div className="flex justify-center">
                         <AppMediaIconCell
                           href={`/starsavior/characters/${guile.slug}`}
@@ -655,11 +652,11 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
                         />
                       </div>
                     </td>
-                    <td className="p-1 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" /></td>
-                    <td className="p-1 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="S" /></td>
-                    <td className="p-1 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" /></td>
-                    <td className="p-1 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" /></td>
-                    <td className="p-1 sm:p-2.5"><AppMediaTierBadge tier="SS" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="S" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5"><AppMediaTierBadge tier="SS" size="sm" /></td>
                   </tr>
                 )}
               </tbody>
@@ -678,20 +675,20 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
 
         {maidCeres && (
           <div className="overflow-x-auto rounded-lg border border-[#243049] bg-[#0f1626]">
-            <table className="w-full border-collapse text-center text-[12px] sm:text-[13.5px]">
+            <table className="w-full border-collapse text-center text-[11px] sm:text-[13.5px]">
               <thead>
-                <tr className="border-b border-[#243049] bg-[#161f33] text-[10.5px] sm:text-[12.5px] font-extrabold text-[#c8d4e6]">
-                  <th className="px-1.5 sm:px-3 py-2 border-r border-[#243049]">Savior</th>
-                  <th className="px-1 sm:px-3 py-2 border-r border-[#243049]">Overall</th>
-                  <th className="px-1 sm:px-3 py-2 border-r border-[#243049]">Reroll</th>
-                  <th className="px-1 sm:px-3 py-2 border-r border-[#243049]">PvE</th>
-                  <th className="px-1 sm:px-3 py-2 border-r border-[#243049]">Boss</th>
-                  <th className="px-1 sm:px-3 py-2">PvP</th>
+                <tr className="border-b border-[#243049] bg-[#161f33] text-[10px] sm:text-[12.5px] font-extrabold text-[#c8d4e6]">
+                  <th className="px-1 sm:px-3 py-2 border-r border-[#243049]">Savior</th>
+                  <th className="px-0.5 sm:px-3 py-2 border-r border-[#243049]">Overall</th>
+                  <th className="px-0.5 sm:px-3 py-2 border-r border-[#243049]">Reroll</th>
+                  <th className="px-0.5 sm:px-3 py-2 border-r border-[#243049]">PvE</th>
+                  <th className="px-0.5 sm:px-3 py-2 border-r border-[#243049]">Boss</th>
+                  <th className="px-0.5 sm:px-3 py-2">PvP</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-1.5 sm:p-2.5 border-r border-[#1e293b]">
+                  <td className="p-1 sm:p-2.5 border-r border-[#1e293b]">
                     <div className="flex justify-center">
                       <AppMediaIconCell
                         href={`/starsavior/characters/${maidCeres.slug}`}
@@ -704,11 +701,11 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
                       />
                     </div>
                   </td>
-                  <td className="p-1 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" /></td>
-                  <td className="p-1 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="S" /></td>
-                  <td className="p-1 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" /></td>
-                  <td className="p-1 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="A" /></td>
-                  <td className="p-1 sm:p-2.5"><AppMediaTierBadge tier="S" /></td>
+                  <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" size="sm" /></td>
+                  <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="S" size="sm" /></td>
+                  <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" size="sm" /></td>
+                  <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="A" size="sm" /></td>
+                  <td className="p-0.5 sm:p-2.5"><AppMediaTierBadge tier="S" size="sm" /></td>
                 </tr>
               </tbody>
             </table>

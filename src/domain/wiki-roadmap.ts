@@ -35,32 +35,18 @@ const PRIORITY_ROADMAP_BLUEPRINTS: ReadonlyArray<RoadmapBlueprint> = [
       'Flagship active wiki on Ascalon.fun: 59 Saviors, 85 Arcana cards, Tier List, Reroll Guide, promo codes, Event Checker, and verified strategy guides.',
   },
   {
-    id: 'silver-palace',
-    title: 'Silver Palace',
-    titleJa: '白銀の城',
-    iconUrl: '/banners/home/icons/portal_icon_087.webp',
+    id: 'arknights-endfield',
+    title: 'Arknights: Endfield',
+    titleJa: 'アークナイツ：エンドフィールド',
+    iconUrl: '/banners/home/icons/portal_icon_012.jpeg',
     platform: 'Console / PC · Mobile',
-    href: '/#strategy-wikis',
-    isInternal: false,
-    wikiStatus: 'next',
-    launchWindow: 'Dec 14, 2026',
-    publisher: 'Elementa / Silver Studio',
+    href: '/arknights-endfield',
+    isInternal: true,
+    wikiStatus: 'live',
+    launchWindow: 'LIVE NOW',
+    publisher: 'Mountain Contour / GRYPHLINE',
     roadmapReason:
-      'Selected as Wiki #2 for maximum Day-1 global traffic: simultaneous worldwide English launch on Dec 14, 2026 across PC, PS5, iOS & Android with minimal English wiki competition.',
-  },
-  {
-    id: 'ananta',
-    title: 'ANANTA (Project Mugen)',
-    titleJa: '無限大Ananta',
-    iconUrl: '/banners/home/icons/portal_icon_116.webp',
-    platform: 'Console / PC · Mobile',
-    href: '/#strategy-wikis',
-    isInternal: false,
-    wikiStatus: 'planned',
-    launchWindow: 'Jan 15, 2027',
-    publisher: 'Naked Rain / NetEase Games',
-    roadmapReason:
-      'Most-anticipated Q1 2027 global simultaneous launch (1,394+ reader votes). Planned full character builds, open-world interactive map routes & team comps.',
+      'Active strategy hub for published global & Steam tactical RPG: 12-operator live tier list (Laevatain, Ardelia, Yvonne) and Talos-II AIC Factory automation guide.',
   },
   {
     id: 'azur-promilia',
@@ -68,13 +54,69 @@ const PRIORITY_ROADMAP_BLUEPRINTS: ReadonlyArray<RoadmapBlueprint> = [
     titleJa: 'アズールプロミリア',
     iconUrl: '/banners/home/icons/portal_icon_080.webp',
     platform: 'Console / PC · Mobile',
-    href: '/#strategy-wikis',
-    isInternal: false,
-    wikiStatus: 'planned',
-    launchWindow: 'Nov 26 Asia · Summer 2027 Global',
+    href: '/azur-promilia',
+    isInternal: true,
+    wikiStatus: 'live',
+    launchWindow: 'LIVE · ASIA',
     publisher: 'Manjuu / Yostar',
     roadmapReason:
-      '20M+ pre-registrations from the creators of Azur Lane. High-traffic Kibo companion tier list & element synergy database planned ahead of English Open Beta.',
+      'Active Version 1.0 hub (published Nov 26 in Asia, Global Open Beta Summer 2027): S-Tier Tushan Xiaoyu tier list, 90/80 Observations pity (no 50/50) & Kibo guide.',
+  },
+  {
+    id: 'nte',
+    title: 'NTE',
+    titleJa: 'NTE',
+    iconUrl: '/banners/home/icons/portal_icon_037.webp',
+    platform: 'Console / PC · Mobile',
+    href: '/nte',
+    isInternal: true,
+    wikiStatus: 'live',
+    launchWindow: 'LIVE · VER 1.4',
+    publisher: 'Hotta Studio / Perfect World',
+    roadmapReason:
+      'Active Ver 1.4 urban supernatural RPG hub: 24-Esper tier list (SS Akane Rin, Irohi, Lacrimosa), reroll priorities, Esper Link party squads & active redeem codes.',
+  },
+  {
+    id: 'stella-sora',
+    title: 'Stella Sora',
+    titleJa: 'ステラソラ',
+    iconUrl: '/banners/home/icons/portal_icon_041.webp',
+    platform: 'Console / PC · Mobile',
+    href: '/stella-sora',
+    isInternal: true,
+    wikiStatus: 'live',
+    launchWindow: 'LIVE NOW',
+    publisher: 'Yostar',
+    roadmapReason:
+      'Active Yostar action RPG wiki: 20-Trekker tier list (SS Origin Seina & Fuyuka), Start Dash reroll picks, 6 elemental 3-Trekker squads & serial code archive.',
+  },
+  {
+    id: 'silver-palace',
+    title: 'Silver Palace',
+    titleJa: '白銀の城',
+    iconUrl: '/banners/home/icons/portal_icon_087.webp',
+    platform: 'Console / PC · Mobile',
+    href: '/silver-palace',
+    isInternal: true,
+    wikiStatus: 'live',
+    launchWindow: 'LIVE HUB · DEC 14',
+    publisher: 'Elementa / Silver Studio',
+    roadmapReason:
+      'Active pre-launch hub for Dec 14, 2026 global release across PC, PS5, iOS & Android: CBT2 beta tier list, 14 playable characters, Revelations 100-pull pity guide & combat mechanics.',
+  },
+  {
+    id: 'ananta',
+    title: 'ANANTA (Project Mugen)',
+    titleJa: '無限大Ananta',
+    iconUrl: '/banners/home/icons/portal_icon_116.webp',
+    platform: 'Console / PC · Mobile',
+    href: '/ananta',
+    isInternal: true,
+    wikiStatus: 'live',
+    launchWindow: 'LIVE HUB · JAN 15',
+    publisher: 'Naked Rain / NetEase Games',
+    roadmapReason:
+      'Active launch hub for Jan 15, 2027 global release: story-unlocked no-gacha roster (11 characters), Nova City & Chongxiao systems, stamina-free traversal & PC baseline specs.',
   },
   {
     id: 'honkai-nexus-anima',
@@ -84,11 +126,11 @@ const PRIORITY_ROADMAP_BLUEPRINTS: ReadonlyArray<RoadmapBlueprint> = [
     platform: 'Console / PC · Mobile',
     href: '/#strategy-wikis',
     isInternal: false,
-    wikiStatus: 'planned',
+    wikiStatus: 'next',
     launchWindow: 'Spring 2027',
     publisher: 'HoYoverse',
     roadmapReason:
-      'HoYoverse creature-tactics Honkai spin-off (561+ votes). Built-in Anima tier list, synergy calculator & banner pity tracker planned for launch.',
+      'Selected as Next Wiki for Spring 2027 (561+ votes). Built-in Anima tier list, synergy calculator & banner pity tracker queued for launch.',
   },
   {
     id: 'limit-zero-breakers',
@@ -233,9 +275,9 @@ function matchUpcomingMetadata(
 
 /**
  * Produces the canonical Ascalon Strategy Wiki & Expansion Roadmap catalog:
- * - Item #1 is always Star Savior (`wikiStatus: 'live'`, the ONLY active wiki today)
- * - Item #2 is Silver Palace (`wikiStatus: 'next'`, upcoming Dec 14, 2026 global launch)
- * - Items #3+ showcase high-traffic future wikis & tracked catalog titles cleanly (`wikiStatus: 'planned'`)
+ * - Active live wikis (`wikiStatus: 'live'`): Star Savior, Silver Palace & ANANTA (Project Mugen)
+ * - Next queued wiki (`wikiStatus: 'next'`): Azur Promilia
+ * - Remaining items showcase high-traffic future wikis & tracked catalog titles cleanly (`wikiStatus: 'planned'`)
  */
 export function buildCuratedStrategyWikiRoadmap(
   rawWikis: ReadonlyArray<HomeStrategyWiki>,
@@ -246,13 +288,16 @@ export function buildCuratedStrategyWikiRoadmap(
 
   for (const bp of PRIORITY_ROADMAP_BLUEPRINTS) {
     const upMatch = matchUpcomingMetadata(bp.title, upcomingGames);
-    const launchWindow = upMatch?.releaseDate || bp.launchWindow;
+    const launchWindow =
+      bp.wikiStatus === 'live' ? bp.launchWindow : upMatch?.releaseDate || bp.launchWindow;
     const launchIso =
       bp.wikiStatus !== 'live' && upMatch
         ? parseUpcomingReleaseIso(upMatch.releaseDate, upMatch.status) ?? undefined
         : bp.id === 'silver-palace'
           ? '2026-12-14T00:00:00+09:00'
-          : undefined;
+          : bp.id === 'ananta'
+            ? '2027-01-15T00:00:00+09:00'
+            : undefined;
 
     seenTitles.add(bp.title.toLowerCase());
     result.push({

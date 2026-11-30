@@ -35,6 +35,40 @@ interface LiveJstCountdownProps {
   className?: string;
 }
 
+const fastListeners = new Set<(ms: number) => void>();
+const compactListeners = new Set<(ms: number) => void>();
+let fastIntervalId: number | null = null;
+let compactIntervalId: number | null = null;
+
+function subscribeSharedClock(compact: boolean, cb: (ms: number) => void): () => void {
+  const bucket = compact ? compactListeners : fastListeners;
+  bucket.add(cb);
+  cb(Date.now());
+
+  if (compact && compactIntervalId === null) {
+    compactIntervalId = window.setInterval(() => {
+      const now = Date.now();
+      for (const listener of compactListeners) listener(now);
+    }, 30_000);
+  } else if (!compact && fastIntervalId === null) {
+    fastIntervalId = window.setInterval(() => {
+      const now = Date.now();
+      for (const listener of fastListeners) listener(now);
+    }, 1000);
+  }
+
+  return () => {
+    bucket.delete(cb);
+    if (compact && compactListeners.size === 0 && compactIntervalId !== null) {
+      window.clearInterval(compactIntervalId);
+      compactIntervalId = null;
+    } else if (!compact && fastListeners.size === 0 && fastIntervalId !== null) {
+      window.clearInterval(fastIntervalId);
+      fastIntervalId = null;
+    }
+  };
+}
+
 export function LiveJstCountdown({
   targetIso,
   startIso,
@@ -45,12 +79,8 @@ export function LiveJstCountdown({
   const [nowMs, setNowMs] = useState<number | null>(null);
 
   useEffect(() => {
-    setNowMs(Date.now());
-    const id = window.setInterval(() => {
-      setNowMs(Date.now());
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, []);
+    return subscribeSharedClock(compact, setNowMs);
+  }, [compact]);
 
   // Hydration-safe placeholder before client clock mounts
   if (nowMs === null) {
@@ -104,6 +134,7 @@ export function LiveJstCountdown({
 
   if (startIso) {
     const startMs = Date.parse(startIso);
+    if (!Number.isFinite(startMs)) return null;
     if (nowMs < startMs) {
       const parts = computeCountdownParts(startMs, nowMs);
       return (
@@ -139,11 +170,7 @@ export function LiveJstWallClock({ className = '' }: { className?: string }) {
   const [nowMs, setNowMs] = useState<number | null>(null);
 
   useEffect(() => {
-    setNowMs(Date.now());
-    const id = window.setInterval(() => {
-      setNowMs(Date.now());
-    }, 1000);
-    return () => window.clearInterval(id);
+    return subscribeSharedClock(false, setNowMs);
   }, []);
 
   return (

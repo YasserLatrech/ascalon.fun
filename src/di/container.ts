@@ -7,7 +7,87 @@ import { createVoteService } from '../application/vote.service';
 import { createAnalyticsService } from '../application/analytics.service';
 import { createPortalService } from '../application/portal.service';
 import { buildGlobalSearchIndex } from '../domain/search-index';
+import {
+  ANANTA_CHARACTERS,
+  ANANTA_FACTIONS,
+  ANANTA_FAQS,
+  ANANTA_GALLERY,
+  ANANTA_GAME,
+  ANANTA_PC_SPECS,
+  ANANTA_SYSTEMS,
+} from '../infrastructure/db/ananta-data';
+import {
+  AZUR_PROMILIA_CHARACTERS,
+  AZUR_PROMILIA_FAQS,
+  AZUR_PROMILIA_GACHA_SPECS,
+  AZUR_PROMILIA_GAME,
+  AZUR_PROMILIA_REROLL_ENTRIES,
+  AZUR_PROMILIA_SELECTORS,
+  AZUR_PROMILIA_SYSTEMS,
+  AZUR_PROMILIA_TEAMS,
+} from '../infrastructure/db/azur-promilia-data';
+import {
+  AZUR_PROMILIA_ANIMAS,
+  AZUR_PROMILIA_CONTENT_GUIDES,
+  AZUR_PROMILIA_KIBO_GUIDE,
+  getAzurPromiliaCharacterBuild,
+} from '../infrastructure/db/azur-promilia-builds-data';
+import {
+  ENDFIELD_BANNERS,
+  ENDFIELD_CODES,
+  ENDFIELD_FAQS,
+  ENDFIELD_GAME,
+  ENDFIELD_OPERATORS,
+  ENDFIELD_REROLL_ENTRIES,
+  ENDFIELD_SYSTEMS,
+  ENDFIELD_TEAMS,
+} from '../infrastructure/db/endfield-data';
+import {
+  ENDFIELD_CONTENT_GUIDES,
+  ENDFIELD_GEAR_SETS,
+  ENDFIELD_WEAPONS,
+  getEndfieldOperatorBuild,
+} from '../infrastructure/db/endfield-builds-data';
+import {
+  NTE_CHARACTERS,
+  NTE_CODES,
+  NTE_FAQS,
+  NTE_GAME,
+  NTE_REROLL_ENTRIES,
+  NTE_TEAMS,
+} from '../infrastructure/db/nte-data';
+import {
+  NTE_CONTENT_GUIDES,
+  NTE_GACHA_BANNERS,
+  NTE_GEAR_SETS,
+  NTE_WEAPONS,
+  getNteCharacterBuild,
+} from '../infrastructure/db/nte-builds-data';
+import {
+  STELLA_SORA_CHARACTERS,
+  STELLA_SORA_CODES,
+  STELLA_SORA_FAQS,
+  STELLA_SORA_GAME,
+  STELLA_SORA_REROLL_ENTRIES,
+  STELLA_SORA_TEAMS,
+} from '../infrastructure/db/stella-sora-data';
+import {
+  STELLA_SORA_CONTENT_GUIDES,
+  STELLA_SORA_DISCS,
+  STELLA_SORA_STAR_TOWER_QUIZ,
+  STELLA_SORA_TOWER_RESEARCH,
+  getStellaSoraCharacterBuild,
+} from '../infrastructure/db/stella-sora-builds-data';
 import type { GameWikiDataset, GlobalSearchItem } from '../domain/schemas';
+import {
+  SILVER_PALACE_CHARACTERS,
+  SILVER_PALACE_COMBAT_MECHANICS,
+  SILVER_PALACE_FAQS,
+  SILVER_PALACE_GACHA_SPECS,
+  SILVER_PALACE_GALLERY,
+  SILVER_PALACE_GAME,
+  SILVER_PALACE_PILLARS,
+} from '../infrastructure/db/silver-palace-data';
 
 const wikiRepository = new NeonWikiRepository();
 const voteRepository = new NeonVoteRepository();
@@ -28,7 +108,97 @@ export const getStarSaviorRankingGroups = wikiService.getStarSaviorRankingGroups
 export const getHomePortalData = portalService.getHomePortalData;
 
 export function buildSearchItemsFromDataset(dataset: GameWikiDataset): GlobalSearchItem[] {
-  return buildGlobalSearchIndex(dataset, getAllStarSaviorGuides(), getHomePortalData());
+  return buildGlobalSearchIndex(
+    dataset,
+    getAllStarSaviorGuides(),
+    getHomePortalData(),
+    {
+      iconUrl: SILVER_PALACE_GAME.iconUrl,
+      characters: SILVER_PALACE_CHARACTERS,
+    },
+    {
+      iconUrl: ANANTA_GAME.iconUrl,
+      characters: ANANTA_CHARACTERS,
+    },
+    {
+      iconUrl: AZUR_PROMILIA_GAME.iconUrl,
+      characters: AZUR_PROMILIA_CHARACTERS,
+    },
+    {
+      iconUrl: ENDFIELD_GAME.iconUrl,
+      operators: ENDFIELD_OPERATORS,
+    },
+    {
+      iconUrl: NTE_GAME.iconUrl,
+      characters: NTE_CHARACTERS,
+    },
+    {
+      iconUrl: STELLA_SORA_GAME.iconUrl,
+      characters: STELLA_SORA_CHARACTERS,
+    }
+  );
 }
 
-export { resolveCharacterSlug };
+export {
+  ANANTA_CHARACTERS,
+  ANANTA_FACTIONS,
+  ANANTA_FAQS,
+  ANANTA_GALLERY,
+  ANANTA_GAME,
+  ANANTA_PC_SPECS,
+  ANANTA_SYSTEMS,
+  AZUR_PROMILIA_ANIMAS,
+  AZUR_PROMILIA_CHARACTERS,
+  AZUR_PROMILIA_CONTENT_GUIDES,
+  AZUR_PROMILIA_FAQS,
+  AZUR_PROMILIA_GACHA_SPECS,
+  AZUR_PROMILIA_GAME,
+  AZUR_PROMILIA_KIBO_GUIDE,
+  AZUR_PROMILIA_REROLL_ENTRIES,
+  AZUR_PROMILIA_SELECTORS,
+  AZUR_PROMILIA_SYSTEMS,
+  AZUR_PROMILIA_TEAMS,
+  ENDFIELD_BANNERS,
+  ENDFIELD_CODES,
+  ENDFIELD_CONTENT_GUIDES,
+  ENDFIELD_FAQS,
+  ENDFIELD_GAME,
+  ENDFIELD_GEAR_SETS,
+  ENDFIELD_OPERATORS,
+  ENDFIELD_REROLL_ENTRIES,
+  ENDFIELD_SYSTEMS,
+  ENDFIELD_TEAMS,
+  ENDFIELD_WEAPONS,
+  getAzurPromiliaCharacterBuild,
+  getEndfieldOperatorBuild,
+  getNteCharacterBuild,
+  getStellaSoraCharacterBuild,
+  NTE_CHARACTERS,
+  NTE_CODES,
+  NTE_CONTENT_GUIDES,
+  NTE_FAQS,
+  NTE_GACHA_BANNERS,
+  NTE_GAME,
+  NTE_GEAR_SETS,
+  NTE_REROLL_ENTRIES,
+  NTE_TEAMS,
+  NTE_WEAPONS,
+  resolveCharacterSlug,
+  SILVER_PALACE_CHARACTERS,
+  SILVER_PALACE_COMBAT_MECHANICS,
+  SILVER_PALACE_FAQS,
+  SILVER_PALACE_GACHA_SPECS,
+  SILVER_PALACE_GALLERY,
+  SILVER_PALACE_GAME,
+  SILVER_PALACE_PILLARS,
+  STELLA_SORA_CHARACTERS,
+  STELLA_SORA_CODES,
+  STELLA_SORA_CONTENT_GUIDES,
+  STELLA_SORA_DISCS,
+  STELLA_SORA_FAQS,
+  STELLA_SORA_GAME,
+  STELLA_SORA_REROLL_ENTRIES,
+  STELLA_SORA_STAR_TOWER_QUIZ,
+  STELLA_SORA_TEAMS,
+  STELLA_SORA_TOWER_RESEARCH,
+};

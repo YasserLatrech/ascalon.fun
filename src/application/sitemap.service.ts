@@ -20,6 +20,46 @@ const CORE_SITEMAP_PATHS: readonly string[] = [
   '/starsavior/reroll',
   '/starsavior/characters',
   '/starsavior/arcana',
+  '/starsavior/guides',
+  '/silver-palace',
+  '/silver-palace/tier-list',
+  '/silver-palace/characters',
+  '/silver-palace/gacha-reroll',
+  '/silver-palace/combat-guide',
+  '/ananta',
+  '/ananta/characters',
+  '/ananta/gameplay',
+  '/ananta/pc-specs',
+  '/azur-promilia',
+  '/azur-promilia/tier-list',
+  '/azur-promilia/reroll',
+  '/azur-promilia/teams',
+  '/azur-promilia/selectors',
+  '/azur-promilia/anima-kibo',
+  '/azur-promilia/guides',
+  '/azur-promilia/gacha-kibo',
+  '/arknights-endfield',
+  '/arknights-endfield/tier-list',
+  '/arknights-endfield/reroll',
+  '/arknights-endfield/teams',
+  '/arknights-endfield/weapons-gear',
+  '/arknights-endfield/guides',
+  '/arknights-endfield/codes',
+  '/arknights-endfield/aic-factory',
+  '/nte',
+  '/nte/tier-list',
+  '/nte/reroll',
+  '/nte/teams',
+  '/nte/weapons-gear',
+  '/nte/guides',
+  '/nte/codes',
+  '/stella-sora',
+  '/stella-sora/tier-list',
+  '/stella-sora/reroll',
+  '/stella-sora/teams',
+  '/stella-sora/discs',
+  '/stella-sora/guides',
+  '/stella-sora/codes',
 ];
 
 /** Escapes XML-reserved characters inside sitemap text nodes. */
@@ -36,7 +76,13 @@ export function escapeSitemapXml(value: string): string {
 export function buildStarSaviorSitemapEntries(
   characterSlugs: readonly string[],
   indexableGuideSlugs: readonly string[],
-  lastmodDate: string = SITE_LASTMOD_ISO.slice(0, 10)
+  lastmodDate: string = SITE_LASTMOD_ISO.slice(0, 10),
+  extraGameSlugs?: {
+    readonly nteSlugs?: readonly string[];
+    readonly stellaSoraSlugs?: readonly string[];
+    readonly endfieldSlugs?: readonly string[];
+    readonly azurPromiliaSlugs?: readonly string[];
+  }
 ): SitemapUrlEntry[] {
   const seen = new Set<string>();
   const entries: SitemapUrlEntry[] = [];
@@ -56,6 +102,18 @@ export function buildStarSaviorSitemapEntries(
   }
   for (const slug of indexableGuideSlugs) {
     pushPath(`/starsavior/guides/${slug}`);
+  }
+  for (const slug of extraGameSlugs?.nteSlugs ?? []) {
+    pushPath(`/nte/characters/${slug}`);
+  }
+  for (const slug of extraGameSlugs?.stellaSoraSlugs ?? []) {
+    pushPath(`/stella-sora/characters/${slug}`);
+  }
+  for (const slug of extraGameSlugs?.endfieldSlugs ?? []) {
+    pushPath(`/arknights-endfield/operators/${slug}`);
+  }
+  for (const slug of extraGameSlugs?.azurPromiliaSlugs ?? []) {
+    pushPath(`/azur-promilia/characters/${slug}`);
   }
 
   return entries;

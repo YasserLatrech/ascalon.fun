@@ -50,6 +50,62 @@ export async function GET(): Promise<Response> {
         'Complete 85-card SSR, SR, and R Arcana encyclopedia categorized by Power, Health, Endurance, Focus, and Protect tags.',
       category: 'Arcana',
     },
+    {
+      title: 'Star Savior Complete Strategy Guides Directory',
+      link: `${SITE_URL}/starsavior/guides`,
+      description:
+        'All verified Star Savior strategy guides, coupon codes, Cosmo Gate bosses, Rescue Journey walkthroughs, and combat mechanics.',
+      category: 'Guides',
+    },
+    {
+      title: 'Silver Palace Strategy Wiki & Dec 14 Global Launch Hub',
+      link: `${SITE_URL}/silver-palace`,
+      description:
+        'Silver Palace launch guide for Dec 14, 2026: CBT2 Beta Tier List, 14 playable characters, Revelations 100-pull pity, and combat guide.',
+      category: 'Silver Palace',
+    },
+    {
+      title: 'Silver Palace Tier List (CBT2 Consensus) & Best Characters',
+      link: `${SITE_URL}/silver-palace/tier-list`,
+      description:
+        'CBT2 beta tier rankings led by Cinderella, Red Rose, The Detective, and Rex ahead of global launch.',
+      category: 'Silver Palace',
+    },
+    {
+      title: 'Silver Palace Gacha System (Revelations), Pity Rates & Pre-Reg Rewards',
+      link: `${SITE_URL}/silver-palace/gacha-reroll`,
+      description:
+        '100-pull Repertoires character pity (no 50/50 coin-flip) and 80-pull Monologues Motive pity guide.',
+      category: 'Silver Palace',
+    },
+    {
+      title: 'ANANTA Strategy Wiki (Project Mugen) & Jan 15, 2027 Launch Hub',
+      link: `${SITE_URL}/ananta`,
+      description:
+        'ANANTA global launch guide: story-unlocked no-gacha roster (11 characters), Nova City & Chongxiao traversal, 4-unit swaps, and PC baseline specs.',
+      category: 'ANANTA',
+    },
+    {
+      title: 'ANANTA No-Gacha Model, Stamina-Free Traversal & Combat Guide',
+      link: `${SITE_URL}/ananta/gameplay`,
+      description:
+        'How ANANTA unlocks characters without gacha banners, plus Nova City vs Chongxiao regions and 4-unit combat swapping.',
+      category: 'ANANTA',
+    },
+    {
+      title: 'Azur Promilia Wiki (V1.0 Live) — Tier List, No-50/50 Pity & Kibo',
+      link: `${SITE_URL}/azur-promilia`,
+      description:
+        'Version 1.0 meta led by S-Tier Tushan Xiaoyu, 90/80 Observations pity with zero 50/50, and open-world Kibo companion guide.',
+      category: 'Azur Promilia',
+    },
+    {
+      title: 'Arknights: Endfield Wiki (Live) — Operator Tier List & AIC Factory',
+      link: `${SITE_URL}/arknights-endfield`,
+      description:
+        'Global & Steam live guide featuring 12 ranked operators (SS-Tier Laevatain, Ardelia, Yvonne, Last Rite) and Talos-II AIC Factory automation.',
+      category: 'Arknights: Endfield',
+    },
   ];
 
   const guideItems: RssFeedItem[] = indexableGuides.map((g) => ({
@@ -80,7 +136,7 @@ export async function GET(): Promise<Response> {
     headers: {
       'Content-Type': 'application/rss+xml; charset=utf-8',
       'Content-Length': String(byteLength),
-      'Cache-Control': 'public, max-age=3600, s-maxage=3600',
+      'Cache-Control': 'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400',
       'X-Content-Type-Options': 'nosniff',
     },
   });

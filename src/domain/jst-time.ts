@@ -7,6 +7,9 @@ export interface DurationParts {
 }
 
 export function computeCountdownParts(targetMs: number, nowMs: number): DurationParts {
+  if (!Number.isFinite(targetMs) || !Number.isFinite(nowMs)) {
+    return { expired: true, days: 0, hours: 0, minutes: 0, seconds: 0 };
+  }
   const diff = targetMs - nowMs;
   if (diff <= 0) {
     return { expired: true, days: 0, hours: 0, minutes: 0, seconds: 0 };
@@ -20,6 +23,9 @@ export function computeCountdownParts(targetMs: number, nowMs: number): Duration
 }
 
 export function computeElapsedParts(startMs: number, nowMs: number): DurationParts {
+  if (!Number.isFinite(startMs) || !Number.isFinite(nowMs)) {
+    return { expired: false, days: 0, hours: 0, minutes: 0, seconds: 0 };
+  }
   const diff = Math.max(0, nowMs - startMs);
   const totalSec = Math.floor(diff / 1000);
   const days = Math.floor(totalSec / 86400);

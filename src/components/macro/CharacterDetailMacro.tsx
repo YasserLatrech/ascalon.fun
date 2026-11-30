@@ -162,7 +162,7 @@ export function CharacterDetailMacro({
                       : 'text-[#60a5fa] hover:bg-[#17223b] hover:text-white'
                   }`}
                 >
-                  <img src={v.imageUrl} alt={v.name} className="h-8 w-8 rounded border border-[#334155] object-cover" loading="eager" />
+                  <img src={v.imageUrl} alt={v.name} className="h-8 w-8 rounded border border-[#334155] object-cover" loading="lazy" decoding="async" />
                   <span>{v.name}</span>
                 </Link>
               );
@@ -174,10 +174,10 @@ export function CharacterDetailMacro({
       {/* H1 Article Header + Intro + TOC */}
       <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 sm:p-5 space-y-3">
         <div className="text-[12.5px] font-bold text-[#93c5fd]">
-          Updated: 2026/11/22 · Star Savior Complete Character Build Guide
+          Updated: 2026/11/29 · Star Savior Complete Character Build Guide
         </div>
         <h1 className="text-lg sm:text-xl font-black text-white">
-          [Star Savior] {displayNameWithAlias} — Recommended Equipment, Party Formations, Rescue Journey Training &amp; Evaluation
+          {displayNameWithAlias} — Build, Equipment, Party &amp; Evaluation
         </h1>
         <p className="geo-summary text-[13.5px] text-[#e8eff8] leading-relaxed">
           <strong className="text-white">{displayNameWithAlias}</strong> ({character.title}) is an{' '}
@@ -331,7 +331,7 @@ export function CharacterDetailMacro({
                   {sd.equipment.pveSetDetails.map((s, i) => (
                     <div key={i} className="flex items-center gap-2.5 rounded-lg border border-[#243049] bg-[#111827] px-3 py-2">
                       {s.iconUrl && (
-                        <img src={s.iconUrl} alt={s.name} className="h-10 w-10 rounded border border-[#334155] bg-[#090d16] p-0.5 object-contain shrink-0" loading="eager" />
+                        <img src={s.iconUrl} alt={s.name} className="h-10 w-10 rounded border border-[#334155] bg-[#090d16] p-0.5 object-contain shrink-0" loading="lazy" decoding="async" />
                       )}
                       <div>
                         <div className="font-extrabold text-white text-[13.5px]">
@@ -360,7 +360,7 @@ export function CharacterDetailMacro({
                   {sd.equipment.pvpSetDetails.map((s, i) => (
                     <div key={i} className="flex items-center gap-2.5 rounded-lg border border-[#243049] bg-[#111827] px-3 py-2">
                       {s.iconUrl && (
-                        <img src={s.iconUrl} alt={s.name} className="h-10 w-10 rounded border border-[#334155] bg-[#090d16] p-0.5 object-contain shrink-0" loading="eager" />
+                        <img src={s.iconUrl} alt={s.name} className="h-10 w-10 rounded border border-[#334155] bg-[#090d16] p-0.5 object-contain shrink-0" loading="lazy" decoding="async" />
                       )}
                       <div>
                         <div className="font-extrabold text-white text-[13.5px]">
@@ -388,7 +388,7 @@ export function CharacterDetailMacro({
                 <th className="w-48 bg-[#161f33] px-3.5 py-2.5 font-extrabold text-[#93c5fd] border-r border-[#243049]">
                   <div className="flex items-center gap-2">
                     {sd?.equipment?.necklaceIconUrl && (
-                      <img src={sd.equipment.necklaceIconUrl} alt="Necklace" className="h-8 w-8 rounded border border-[#334155] bg-[#090d16] object-contain shrink-0" loading="eager" />
+                      <img src={sd.equipment.necklaceIconUrl} alt="Necklace" className="h-8 w-8 rounded border border-[#334155] bg-[#090d16] object-contain shrink-0" loading="lazy" decoding="async" />
                     )}
                     <span>Necklace Main Stat</span>
                   </div>
@@ -401,7 +401,7 @@ export function CharacterDetailMacro({
                 <th className="bg-[#161f33] px-3.5 py-2.5 font-extrabold text-[#93c5fd] border-r border-[#243049]">
                   <div className="flex items-center gap-2">
                     {sd?.equipment?.ringIconUrl && (
-                      <img src={sd.equipment.ringIconUrl} alt="Ring" className="h-8 w-8 rounded border border-[#334155] bg-[#090d16] object-contain shrink-0" loading="eager" />
+                      <img src={sd.equipment.ringIconUrl} alt="Ring" className="h-8 w-8 rounded border border-[#334155] bg-[#090d16] object-contain shrink-0" loading="lazy" decoding="async" />
                     )}
                     <span>Ring Main Stat</span>
                   </div>
@@ -480,7 +480,8 @@ export function CharacterDetailMacro({
                 src={a.imageUrl}
                 alt={a.name}
                 className="h-[68px] w-[68px] rounded-lg border-2 border-[#eab308]/75 object-cover shrink-0 bg-[#090d16]"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex items-center justify-between gap-2">
@@ -491,7 +492,7 @@ export function CharacterDetailMacro({
                 </div>
                 <div className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#93c5fd]">
                   {a.staticData?.statTagIconUrl && (
-                    <img src={a.staticData.statTagIconUrl} alt="" className="h-3.5 w-3.5 object-contain" loading="eager" />
+                    <img src={a.staticData.statTagIconUrl} alt="" className="h-3.5 w-3.5 object-contain" loading="lazy" decoding="async" />
                   )}
                   <span>{a.staticData?.statTag || 'Power'} · {a.staticData?.classBonus || 'Universal Bonus'}</span>
                 </div>
@@ -562,24 +563,25 @@ export function CharacterDetailMacro({
         {sd?.hardPotential?.name && (
           <>
             <AppMediaH3 id="hard-potential">Recommended Rescue Journey Hard Potential</AppMediaH3>
-            <div className="overflow-hidden rounded-lg border border-[#243049] bg-[#0f1626]">
-              <table className="w-full border-collapse text-left text-[13.5px]">
+            <div className="overflow-x-auto rounded-lg border border-[#243049] bg-[#0f1626]">
+              <table className="w-full border-collapse text-left text-[12.5px] sm:text-[13.5px]">
                 <thead>
-                  <tr className="border-b border-[#243049] bg-[#161f33] text-[12.5px] font-extrabold text-[#c8d4e6]">
-                    <th className="w-64 px-3.5 py-2 border-r border-[#243049]">Recommended Hard Potential</th>
-                    <th className="px-3.5 py-2">Potential Effect</th>
+                  <tr className="border-b border-[#243049] bg-[#161f33] text-[12px] sm:text-[12.5px] font-extrabold text-[#c8d4e6]">
+                    <th className="w-32 sm:w-64 px-2.5 py-2 sm:px-3.5 border-r border-[#243049]">Recommended Hard Potential</th>
+                    <th className="px-2.5 py-2 sm:px-3.5">Potential Effect</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="px-3.5 py-3 font-extrabold text-[#fbbf24] border-r border-[#1e293b]">
+                    <td className="px-2.5 py-2.5 sm:px-3.5 sm:py-3 font-extrabold text-[#fbbf24] border-r border-[#1e293b]">
                       <div className="flex items-center gap-2.5">
                         {sd.hardPotential.iconUrl && (
                           <img
                             src={sd.hardPotential.iconUrl}
                             alt={sd.hardPotential.name}
                             className="h-11 w-11 rounded-lg border border-[#334155] bg-[#090d16] p-0.5 object-contain shrink-0"
-                            loading="eager"
+                            loading="lazy"
+                            decoding="async"
                           />
                         )}
                         <span>{sd.hardPotential.name}</span>
@@ -599,15 +601,15 @@ export function CharacterDetailMacro({
         {sd?.statPriorityMeters && sd.statPriorityMeters.length > 0 && (
           <>
             <AppMediaH3 id="training-stat-policy">Rescue Journey Training Stat Priority Policy</AppMediaH3>
-            <div className="overflow-hidden rounded-lg border border-[#243049] bg-[#0f1626]">
-              <table className="w-full border-collapse text-left text-[13.5px]">
+            <div className="overflow-x-auto rounded-lg border border-[#243049] bg-[#0f1626]">
+              <table className="w-full border-collapse text-left text-[12.5px] sm:text-[13.5px]">
                 <tbody className="divide-y divide-[#1e293b]">
                   {sd.statPriorityMeters.map((m, idx) => (
                     <tr key={idx}>
-                      <th className="w-44 bg-[#161f33] px-3.5 py-2.5 font-extrabold text-white border-r border-[#243049]">
+                      <th className="w-28 sm:w-44 bg-[#161f33] px-2.5 py-2 sm:px-3.5 sm:py-2.5 font-extrabold text-white border-r border-[#243049]">
                         <div className="flex items-center gap-2">
                           {m.iconUrl && (
-                            <img src={m.iconUrl} alt={m.stat} className="h-6 w-6 object-contain shrink-0" loading="eager" />
+                            <img src={m.iconUrl} alt={m.stat} className="h-6 w-6 object-contain shrink-0" loading="lazy" decoding="async" />
                           )}
                           <span>{m.stat}</span>
                         </div>
@@ -948,7 +950,8 @@ export function CharacterDetailMacro({
                     src={sd.curio.iconUrl}
                     alt={sd.curio.name}
                     className="h-16 w-16 rounded-lg border border-[#334155] bg-[#090d16] p-1 object-contain shrink-0"
-                    loading="eager"
+                    loading="lazy"
+                    decoding="async"
                   />
                 )}
                 <div>
