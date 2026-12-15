@@ -83,7 +83,7 @@ export function RerollTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
       rank: idx + 1,
       slug: item.slug,
       name: found?.name || item.name,
-      imageUrl: found?.imageUrl || 'https://appmedia.jp/wp-content/themes/appmedia/lib/starsavior/img/VOYAGER_AMORA_icon.webp',
+      imageUrl: found?.imageUrl || '/banners/starsavior/icons/amora_icon.webp',
       votes: item.votes,
       percent: item.percent,
     };

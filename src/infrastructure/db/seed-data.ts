@@ -7,7 +7,7 @@ export const STAR_SAVIOR_GAME_SEED = {
   "patchVersion": "v2.4 Global / JP Meta",
   "serverStatus": "LIVE",
   "iconUrl": "/banners/home/icons/portal_icon_026.webp",
-  "bannerUrl": "https://appmedia.jp/wp-content/themes/appmedia/lib/starsavior/img/ARCANA_EASTERN_SWORDMASTER_SSR_01.webp",
+  "bannerUrl": "/banners/games/starsavior-wiki-hero.webp",
   "elementsConfig": [
     {
       "key": "Sun",
@@ -45858,6 +45858,789 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "origin": "Unknown",
         "obtain": "1st Anniversary Day 1 Login (Free) / Pickup Observation",
         "bio": "The Executor of Aldebaran, principal star of the western sky. Sealed inside the planetarium within Dirac's Well, she has been projected across countless worldlines."
+      }
+    }
+  },
+  {
+    "gameSlug": "starsavior",
+    "slug": "dress-lacy",
+    "name": "Lacy: Butterfly Dream",
+    "title": "Sun Assassin · Elemental Damage",
+    "rarity": "SSR",
+    "element": "Sun",
+    "role": "Assassin",
+    "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/12/113836_blydo.webp",
+    "overallTier": "SS",
+    "rerollTier": "SS",
+    "score": "0",
+    "summary": "2nd Limited SSR Sun Assassin (New Year Event Week 1, Dec 3 release) · Resets Ultimate cooldown unconditionally with Special Skill Intertwined Dreams and grants an extra turn · Passive Poetica stacks up to +90% Ultimate DMG (reaching up to +145% with Pathos and signature Arcana) while Pathos makes her 2-turn DEF Down ignore Effect RES · Also heals the lowest-HP ally proportional to ATK and grants party-wide SPD Up on her Ultimate.",
+    "recommendedDupes": "★★★ (LB3 Recommended)",
+    "baseStats": {
+      "hp": 20480,
+      "hpRank": "50/61",
+      "hpBarPct": 80.7,
+      "spd": 94,
+      "spdRank": "44/61",
+      "spdBarPct": 81.7,
+      "atk": 4336,
+      "atkRank": "9/61",
+      "atkBarPct": 96.6,
+      "def": 1594,
+      "defRank": "45/61",
+      "defBarPct": 83.0,
+      "crit": 14,
+      "critRate": "14%",
+      "critDmg": "50%",
+      "effHit": "100%",
+      "effRes": "0%"
+    },
+    "skills": [
+      {
+        "name": "Poetica",
+        "nameJp": "ポエティカ",
+        "type": "Unique Passive",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/192246_cr4lj.webp",
+        "target": "Passive",
+        "cooldown": "",
+        "toughnessDamage": "0",
+        "novaForce": "0",
+        "spOrEnergyCost": "Passive",
+        "multiplierSummary": "Ultimate DMG: Up to +90% | ATK +15%",
+        "scalingRows": [],
+        "exactDescription": "Increases Lacy's ATK by 15%.\nEach time Lacy uses Dream of Dragon and Butterfly, Ultimate Skill DMG increases by 30% up to 3 times (max +90%).\nAfter an ally other than Lacy uses an Ultimate Skill, grants 3 Ignition stacks to self. At the start of any turn while at max Ignition stacks, gains 1 unremovable Catharsis stack and clears all Ignition stacks.\nAfter using Fluttering Wings, reduces Dream of Dragon and Butterfly cooldown for each Catharsis stack and removes all Catharsis stacks.",
+        "novaBurst": "",
+        "tooltips": [
+          {
+            "title": "Ignition",
+            "detail": "Damage dealt to Star Attribute units increases by 1% per stack (up to 5 stacks)."
+          },
+          {
+            "title": "Catharsis",
+            "detail": "Reduces Ultimate cooldown per stack on basic skill (stacks up to 3 times)."
+          }
+        ]
+      },
+      {
+        "name": "Fluttering Wings",
+        "nameJp": "羽ばたき",
+        "type": "Basic Skill",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/192258_c2kt6.webp",
+        "target": "Active Skill | Single Target",
+        "cooldown": "",
+        "toughnessDamage": "1",
+        "novaForce": "0",
+        "spOrEnergyCost": "Basic | Toughness: 1",
+        "multiplierSummary": "Damage: ATK 65%",
+        "scalingRows": [
+          {
+            "category": "Damage",
+            "items": [
+              {
+                "value": "ATK 65%",
+                "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/03/t-14039-20260318073733.webp"
+              }
+            ]
+          }
+        ],
+        "exactDescription": "Strikes a single target with intertwining streams of water and fire, dealing Elemental damage and granting 1 Ignition stack to self.",
+        "novaBurst": "When attacking, temporarily increases own Fixed Toughness Damage by 1.",
+        "tooltips": [
+          {
+            "title": "Ignition",
+            "detail": "Damage dealt to Star Attribute units increases by 1% per stack (up to 5 stacks)."
+          }
+        ]
+      },
+      {
+        "name": "Intertwined Dreams",
+        "nameJp": "紡ぎ合う夢",
+        "type": "Special Skill",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/192305_wmzar.webp",
+        "target": "Active Skill | Self",
+        "cooldown": "5 turns",
+        "toughnessDamage": "0",
+        "novaForce": "1",
+        "spOrEnergyCost": "CT: 5 turns",
+        "multiplierSummary": "Pathos + Ultimate Reset + Extra Turn",
+        "scalingRows": [],
+        "exactDescription": "Steps onto the stage and performs a dance.\nGrants unremovable Pathos (+15% ATK, +10% Ultimate DMG) to self for 3 turns, grants 2 Ignition stacks at 100% chance, resets the cooldown of Dream of Dragon and Butterfly, and grants an extra turn immediately.",
+        "novaBurst": "Restores 1 Toughness to self after skill activation.",
+        "tooltips": [
+          {
+            "title": "Pathos",
+            "detail": "Increases ATK by 15% and Ultimate Skill DMG by 10% (unremovable)."
+          }
+        ]
+      },
+      {
+        "name": "Dream of Dragon and Butterfly",
+        "nameJp": "龍と蝶の夢",
+        "type": "Ultimate Skill",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/192311_7grfs.webp",
+        "target": "Active Skill | Single Target",
+        "cooldown": "5 turns",
+        "toughnessDamage": "2",
+        "novaForce": "1",
+        "spOrEnergyCost": "CT: 5 turns | Toughness: 2",
+        "multiplierSummary": "Damage: ATK 90% | Heal: ATK 54%",
+        "scalingRows": [
+          {
+            "category": "Damage",
+            "items": [
+              {
+                "value": "ATK 90%",
+                "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/03/t-14039-20260318073733.webp"
+              }
+            ]
+          }
+        ],
+        "exactDescription": "Slashes a single enemy with twin water-and-fire blades like a dancing butterfly.\nGrants SPD Up (+20%) to all allies for 1 turn and heals the lowest-HP-percentage ally proportional to ATK.\nInflicts DEF Down (-30%) for 2 turns (100% base chance); ignores Effect RES while holding Pathos.",
+        "novaBurst": "Temporarily increases own Fixed Toughness Damage by 1 and increases damage dealt by 20%.",
+        "tooltips": [
+          {
+            "title": "DEF Down",
+            "detail": "Reduces target Defense by 30%."
+          },
+          {
+            "title": "SPD Up",
+            "detail": "Increases Speed by 20%."
+          }
+        ]
+      }
+    ],
+    "bestArcanaSlugs": [
+      "arcana-80556268",
+      "arcana-79517741",
+      "arcana-79517744",
+      "arcana-79517750",
+      "arcana-79517759"
+    ],
+    "staticData": {
+      "nameJp": "ドレスレイシー",
+      "pool": "Limited",
+      "attackType": "Elemental Damage",
+      "attributeIconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/t-41494-20251114140221.webp",
+      "classIconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/t-23566-20251112031814.webp",
+      "illustUrl": "https://appmedia.jp/wp-content/uploads/2026/12/184019_x6fv5.webp",
+      "arkPointUrl": "https://appmedia.jp/wp-content/uploads/2026/12/184201_l8uao.webp",
+      "pvpTier": "S",
+      "pveTier": "SS",
+      "bossTier": "SS",
+      "appMediaTier": "SS",
+      "appMediaRerollTier": "SS",
+      "evalBullets": [
+        "Second Limited Savior with 2% pickup rate and Sun Attribute flexibility",
+        "Special Skill resets Ultimate cooldown unconditionally and triggers an Extra Turn into ignore-RES DEF Down",
+        "Stacks up to +90% self-buffed Ultimate DMG from Poetica plus ATK-scaling ally healing and party SPD Up",
+        "Includes exclusive Break Armor Destruction cutscene"
+      ],
+      "partyTitle": "Mono-Sun Ignition Formation",
+      "recommendedParty": [
+        {
+          "slug": "christel",
+          "name": "Cristelle",
+          "nameJp": "クリステル",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/08/190200_51vpg.webp",
+          "position": "BACK"
+        },
+        {
+          "slug": "maid-ceres",
+          "name": "Maid Ceres",
+          "nameJp": "メイドセレス",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/10/144125_id9hj.webp",
+          "position": "FRONT"
+        },
+        {
+          "slug": "bunny-charles",
+          "name": "Bunnygirl Charlotte",
+          "nameJp": "バニーシャルル",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/03/182954_1clb6.webp",
+          "position": "FRONT"
+        },
+        {
+          "slug": "dress-lacy",
+          "name": "Lacy: Butterfly Dream",
+          "nameJp": "ドレスレイシー",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/12/113836_blydo.webp",
+          "position": "BACK"
+        }
+      ],
+      "partyNotes": [
+        "Pair Cristelle Ignition triggers and Maid Ceres sustain around Bunnygirl Charlotte and Lacy: Butterfly Dream for rapid Ultimate cycling."
+      ],
+      "arcanaDeckTitle": "Power Crit & Focus Ignition Deck",
+      "journeyTrainingPoints": [
+        "Prioritize ATK%, Speed, Crit Rate, and Crit DMG; higher ATK directly boosts both Ultimate damage and ally healing.",
+        "Aim for LB3 to unlock maximum +90% Poetica Ultimate scaling and +15% Attack."
+      ],
+      "substituteArcana": [],
+      "statPriorityMeters": [
+        {
+          "stat": "Power",
+          "statJp": "力",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/102326_mpod4.webp",
+          "segmentsOn": 5
+        },
+        {
+          "stat": "Focus",
+          "statJp": "集中",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/102325_vmi62.webp",
+          "segmentsOn": 5
+        },
+        {
+          "stat": "Health",
+          "statJp": "体力",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/102325_nbx6e.webp",
+          "segmentsOn": 2
+        },
+        {
+          "stat": "Endurance",
+          "statJp": "忍耐",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/102325_nrs80.webp",
+          "segmentsOn": 2
+        },
+        {
+          "stat": "Protect",
+          "statJp": "保護",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/102326_03plv.webp",
+          "segmentsOn": 0
+        }
+      ],
+      "strengthsSections": [
+        {
+          "level": "h3",
+          "title": "High-Frequency Ignore-RES DEF Down & Extra Turn Reset",
+          "imageUrl": "",
+          "paragraphs": [
+            "Intertwined Dreams grants Pathos and an immediate Extra Turn with a reset Ultimate cooldown, allowing Dream of Dragon and Butterfly to bypass Effect RES with 30% DEF Down."
+          ]
+        },
+        {
+          "level": "h3",
+          "title": "Hybrid Ultimate Burst, Team SPD Up & ATK-Scaling Heal",
+          "imageUrl": "",
+          "paragraphs": [
+            "Combines up to +90% self-stacked Ultimate DMG with a party-wide SPD boost and single-target ally heal scaling directly with Lacy's Attack."
+          ]
+        }
+      ],
+      "journeyStats": {
+        "power": 180,
+        "vitality": 20,
+        "endurance": 20,
+        "focus": 190,
+        "protection": 10
+      },
+      "equipment": {
+        "pveSets": [
+          "Insight Set (4pc: Crit Rate +15%)",
+          "Fighting Spirit Set (2pc: ATK +15% / Eff RES +15%)"
+        ],
+        "pvpSets": [
+          "Insight Set (4pc: Crit Rate +15%)",
+          "Fighting Spirit Set (2pc: ATK +15% / Eff RES +15%)"
+        ],
+        "pveSetDetails": [
+          {
+            "name": "Insight Set (4pc: Crit Rate +15%)",
+            "shortName": "Insight",
+            "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/05/191249_i4h09.webp",
+            "effect": "Crit Rate"
+          },
+          {
+            "name": "Fighting Spirit Set (2pc: ATK +15% / Eff RES +15%)",
+            "shortName": "Fighting spirit",
+            "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/05/191249_e3yhb.webp",
+            "effect": "Attack power Effect RES"
+          }
+        ],
+        "pvpSetDetails": [
+          {
+            "name": "Insight Set (4pc: Crit Rate +15%)",
+            "shortName": "Insight",
+            "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/05/191249_i4h09.webp",
+            "effect": "Crit Rate"
+          },
+          {
+            "name": "Fighting Spirit Set (2pc: ATK +15% / Eff RES +15%)",
+            "shortName": "Fighting spirit",
+            "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/05/191249_e3yhb.webp",
+            "effect": "Attack power Effect RES"
+          }
+        ],
+        "necklaceMain": "Speed",
+        "necklaceIconUrl": "https://appmedia.jp/wp-content/uploads/2026/05/190119_38kec.webp",
+        "ringMain": "Attack power (%)",
+        "ringIconUrl": "https://appmedia.jp/wp-content/uploads/2026/05/190119_ncgp0.webp",
+        "subStats": "Speed / Crit Rate / Crit DMG / Attack power (%) / Eff Hit"
+      },
+      "hardPotential": {
+        "name": "Starlight Trail AX5",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/120713_nq5gy.webp",
+        "effect": "Attack power increases by 8% and Crit Rate increases by 5%. Scales Ultimate burst and Ignition cycling efficiently."
+      },
+      "dupeRating": "★★★",
+      "dupeSummary": "★★★ (Limit Breaks scale Poetica Ultimate DMG up to +90% and Unlock Passive +15% ATK)",
+      "limitBreaks": [],
+      "skillPriority": [
+        {
+          "skillType": "Ultimate Skill",
+          "priority": "★★★ Priority",
+          "recLevel": "Lv.4｜Lv.8｜Lv.10"
+        },
+        {
+          "skillType": "Special Skill",
+          "priority": "★★☆",
+          "recLevel": "Lv.3｜Lv.8"
+        },
+        {
+          "skillType": "Basic Skill",
+          "priority": "★☆☆",
+          "recLevel": "Lv.3｜Lv.10"
+        }
+      ],
+      "skillLevelProgression": {
+        "basic": [
+          { "level": "2", "effect": "Damage Dealt +1%" }
+        ],
+        "special": [
+          { "level": "5", "effect": "Cooldown Reduction" }
+        ],
+        "ultimate": [
+          { "level": "4", "effect": "Cooldown -1 Turn" },
+          { "level": "10", "effect": "Damage Dealt +5%" }
+        ]
+      },
+      "preAwakeningSkills": [],
+      "curio": {
+        "name": "Raven-Blue Brushstroke",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/141702_m7nt0.webp",
+        "rank": "A",
+        "rankNote": "(Easy Clear)",
+        "effect": "At the start of turn, grants 2 Ignition stacks to self. After using Intertwined Dreams, grants ATK Up to self for 2 turns. On enemy defeat, increases own Action Gauge by 50% and other allies' Action Gauge by 15%."
+      },
+      "resonancePotentials": [
+        { "name": "Sense of attack", "effect": "Attack power increases by 5%." },
+        { "name": "Sense of insight", "effect": "Crit Rate increases by 5%." },
+        { "name": "Offensive prowess", "effect": "Attack power increases by 2%." }
+      ],
+      "resonanceStages": [],
+      "resonanceTotalMaterials": [
+        { "name": "Ether Dust", "count": 400, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/140541_4s8yj.webp" },
+        { "name": "Shape-Memory Alloy", "count": 24, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/141907_l0qwx.webp" },
+        { "name": "Supernova Remnant I", "count": 56, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/152954_3o9p8.webp" },
+        { "name": "Hyperspace Circuit I", "count": 28, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/153116_8sdjg.webp" },
+        { "name": "Supernova Remnant II", "count": 28, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170056_pcnou.webp" },
+        { "name": "Hyperspace Circuit II", "count": 14, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170047_z6qa7.webp" }
+      ],
+      "gifts": [
+        {
+          "name": "Tulip flowers",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/150215_zbv0m.webp",
+          "tier": "Favorite",
+          "tierIconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/144717_h3wga.webp"
+        },
+        {
+          "name": "Royal amour bouquet",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/150216_hztqp.webp",
+          "tier": "Favorite",
+          "tierIconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/144717_h3wga.webp"
+        },
+        {
+          "name": "Serenade Lumiere",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/150214_b84yd.webp",
+          "tier": "Liked",
+          "tierIconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/144717_vig3n.webp"
+        }
+      ],
+      "profile": {
+        "cv": "Kaori Maeda",
+        "affiliation": "Wanderer",
+        "birthday": "January 4th",
+        "height": "170cm",
+        "origin": "Eastern Continent",
+        "obtain": "Limited Pickup Observation (Dec 3 New Year Week 1)",
+        "bio": "Born to the Dragon Clan of the Eastern Continent. After years of acclaim as a celebrated author, she dons a midnight gown while working through a sudden creative block."
+      }
+    }
+  },
+  {
+    "gameSlug": "starsavior",
+    "slug": "dress-carnelia",
+    "name": "Carnelia: Nightfall's Eve",
+    "title": "Moon Striker · Elemental Damage",
+    "rarity": "SSR",
+    "element": "Moon",
+    "role": "Striker",
+    "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/11/225351_fs9ng.webp",
+    "overallTier": "SS",
+    "rerollTier": "S",
+    "score": "0",
+    "summary": "SSR Moon Striker (New Year Event Week 3, Dec 17 pickup · enters Standard pool in February) · Pure Ultimate Crit DPS built around stacking 5+ Melody charges whenever allies cast attacking Ultimates (+2 per single-target Ultimate including her own, +1 per AoE Ultimate) to reset her high-damage Ultimate cooldown · Generates massive self Crit DMG multipliers—build toward 100% Crit Rate and pair alongside single-target Ultimate spammers like Lacy: Butterfly Dream.",
+    "recommendedDupes": "★★☆ (LB1 Recommended)",
+    "baseStats": {
+      "hp": 21100,
+      "hpRank": "34/61",
+      "hpBarPct": 83.2,
+      "spd": 102,
+      "spdRank": "20/61",
+      "spdBarPct": 88.7,
+      "atk": 4290,
+      "atkRank": "11/61",
+      "atkBarPct": 95.6,
+      "def": 1610,
+      "defRank": "40/61",
+      "defBarPct": 83.8,
+      "crit": 15,
+      "critRate": "15%",
+      "critDmg": "70%",
+      "effHit": "100%",
+      "effRes": "0%"
+    },
+    "skills": [
+      {
+        "name": "Nightfall Melody (Passive)",
+        "nameJp": "夜想の旋律",
+        "type": "Unique Passive",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/131257_36ui7.webp",
+        "target": "Passive",
+        "cooldown": "",
+        "toughnessDamage": "0",
+        "novaForce": "0",
+        "spOrEnergyCost": "Passive",
+        "multiplierSummary": "5+ Melody Stacks -> Ultimate CD Reset",
+        "scalingRows": [],
+        "exactDescription": "Grants self high self-Crit DMG scaling and gains Melody stacks whenever any ally (including Carnelia) casts an attacking Ultimate Skill: +2 Melody stacks for single-target Ultimates and +1 Melody stack for AoE Ultimates.\nAt 5 or more Melody stacks, consumes stacks to reset Carnelia's Ultimate Skill cooldown for back-to-back Ultimate bursts.",
+        "novaBurst": "",
+        "tooltips": [
+          {
+            "title": "Melody",
+            "detail": "+2 stacks from single-target attacking Ultimates (including Carnelia's own), +1 stack from AoE Ultimates; 5 stacks reset Ultimate CD."
+          }
+        ]
+      },
+      {
+        "name": "Crimson Evening Slash",
+        "nameJp": "宵闇の一閃",
+        "type": "Basic Skill",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/131305_2g18k.webp",
+        "target": "Active Skill | Single Target",
+        "cooldown": "",
+        "toughnessDamage": "1",
+        "novaForce": "0",
+        "spOrEnergyCost": "Basic | Toughness: 1",
+        "multiplierSummary": "Damage: ATK 60%",
+        "scalingRows": [
+          {
+            "category": "Damage",
+            "items": [
+              {
+                "value": "ATK 60%",
+                "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/03/t-14039-20260318073733.webp"
+              }
+            ]
+          }
+        ],
+        "exactDescription": "Strikes a single enemy with Moon-infused blade arcs, dealing Critical-focused Elemental damage.",
+        "novaBurst": "When attacking, temporarily increases own Fixed Toughness Damage by 1.",
+        "tooltips": []
+      },
+      {
+        "name": "Waltz of Dusk",
+        "nameJp": "黄昏の円舞",
+        "type": "Special Skill",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/131311_n8r4b.webp",
+        "target": "Active Skill | Single Target",
+        "cooldown": "3 turns",
+        "toughnessDamage": "2",
+        "novaForce": "1",
+        "spOrEnergyCost": "CT: 3 turns | Toughness: 2",
+        "multiplierSummary": "Crit DMG Self-Buff & Gauge Burst",
+        "scalingRows": [],
+        "exactDescription": "Applies self-Crit DMG amplification and strikes the target to bridge Melody charge windows between Ultimate resets.",
+        "novaBurst": "Temporarily increases own Fixed Toughness Damage by 1.",
+        "tooltips": []
+      },
+      {
+        "name": "Moonlit Requiem Encore",
+        "nameJp": "終夜のアンコール",
+        "type": "Ultimate Skill",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/131322_an2py.webp",
+        "target": "Active Skill | Single Target",
+        "cooldown": "4 turns",
+        "toughnessDamage": "2",
+        "novaForce": "1",
+        "spOrEnergyCost": "CT: 4 turns | Toughness: 2",
+        "multiplierSummary": "Single-Target Crit Ultimate (+2 Melody)",
+        "scalingRows": [
+          {
+            "category": "Damage",
+            "items": [
+              {
+                "value": "ATK 110%",
+                "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/03/t-14039-20260318073733.webp"
+              }
+            ]
+          }
+        ],
+        "exactDescription": "Unleashes a high-multiplier single-target Elemental finisher benefiting from stacked Crit DMG and automatically fueling +2 Melody stacks toward her 5-stack Ultimate cooldown reset.",
+        "novaBurst": "Temporarily increases own Fixed Toughness Damage by 1.",
+        "tooltips": []
+      }
+    ],
+    "bestArcanaSlugs": [
+      "arcana-80556268",
+      "arcana-79517741",
+      "arcana-79517744",
+      "arcana-79517750",
+      "arcana-79517759"
+    ],
+    "staticData": {
+      "nameJp": "ドレスカネリア",
+      "pool": "Standard",
+      "attackType": "Elemental Damage",
+      "attributeIconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/t-51987-20251113062435.webp",
+      "classIconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/t-1533-20251112031704.webp",
+      "illustUrl": "https://appmedia.jp/wp-content/uploads/2026/11/225535_3afp1.webp",
+      "arkPointUrl": "https://appmedia.jp/wp-content/uploads/2026/11/223600_r31kj.webp",
+      "pvpTier": "A",
+      "pveTier": "SS",
+      "bossTier": "SS",
+      "appMediaTier": "SS",
+      "appMediaRerollTier": "S",
+      "evalBullets": [
+        "Launches Dec 17 (New Year Week 3) as a non-limited Moon Striker slated to enter Standard/Guidestones around Feb",
+        "Melody 5-stack engine resets her high-damage Ultimate CD whenever allies loop single-target attacking Ultimates (+2 stacks per single-target / +1 AoE)",
+        "Massive inherent Crit DMG scaling rewards reaching 100% Crit Rate alongside Lacy: Butterfly Dream",
+        "Confirmed to feature an exclusive Break Armor Destruction cutscene"
+      ],
+      "partyTitle": "Single-Target Ultimate Loop Formation",
+      "recommendedParty": [
+        {
+          "slug": "dress-carnelia",
+          "name": "Carnelia: Nightfall's Eve",
+          "nameJp": "ドレスカネリア",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/225351_fs9ng.webp",
+          "position": "FRONT"
+        },
+        {
+          "slug": "maid-ceres",
+          "name": "Maid Ceres",
+          "nameJp": "メイドセレス",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/10/144125_id9hj.webp",
+          "position": "FRONT"
+        },
+        {
+          "slug": "dress-lacy",
+          "name": "Lacy: Butterfly Dream",
+          "nameJp": "ドレスレイシー",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/12/113836_blydo.webp",
+          "position": "BACK"
+        },
+        {
+          "slug": "bride-carmen",
+          "name": "Carmen: Eternal Promise",
+          "nameJp": "花嫁カルメン",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/05/121623_3y1g7.webp",
+          "position": "BACK"
+        }
+      ],
+      "partyNotes": [
+        "Pairs directly with high-frequency single-target Ultimate attackers such as Lacy: Butterfly Dream (+2 Melody per cast) to loop back-to-back Ultimates."
+      ],
+      "arcanaDeckTitle": "Moon Striker 100% Crit Rate Deck",
+      "journeyTrainingPoints": [
+        "Hit 100% Crit Rate first using Insight Set and Power/Focus blessings so self-buffed Crit DMG converts reliably on every reset Ultimate.",
+        "Non-limited banner (enters Standard pool in Feb); prioritize Lacy: Butterfly Dream first if low on pulls."
+      ],
+      "substituteArcana": [],
+      "statPriorityMeters": [
+        {
+          "stat": "Power",
+          "statJp": "力",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/102326_mpod4.webp",
+          "segmentsOn": 5
+        },
+        {
+          "stat": "Health",
+          "statJp": "体力",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/102325_nbx6e.webp",
+          "segmentsOn": 3
+        },
+        {
+          "stat": "Endurance",
+          "statJp": "忍耐",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/102325_nrs80.webp",
+          "segmentsOn": 3
+        },
+        {
+          "stat": "Focus",
+          "statJp": "集中",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/102325_vmi62.webp",
+          "segmentsOn": 3
+        },
+        {
+          "stat": "Protect",
+          "statJp": "保護",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/102326_03plv.webp",
+          "segmentsOn": 0
+        }
+      ],
+      "strengthsSections": [
+        {
+          "level": "h3",
+          "title": "Melody 5-Stack Ultimate Reset Loop",
+          "imageUrl": "",
+          "paragraphs": [
+            "Every single-target attacking Ultimate from Carnelia or her squad adds 2 Melody stacks (+1 for AoE), resetting her Ultimate cooldown on reaching 5 stacks."
+          ]
+        },
+        {
+          "level": "h3",
+          "title": "Built-In Crit DMG Multiplier Engine",
+          "imageUrl": "",
+          "paragraphs": [
+            "Swaps base Carnelia's immortal/debuff utility for pure single-target Ultimate Crit burst, rewarding 100% Crit Rate investment."
+          ]
+        }
+      ],
+      "journeyStats": {
+        "power": 180,
+        "vitality": 110,
+        "endurance": 40,
+        "focus": 90,
+        "protection": 10
+      },
+      "equipment": {
+        "pveSets": [
+          "Insight Set (4pc: Crit Rate +15%)",
+          "Fighting Spirit Set (2pc: ATK +15% / Eff RES +15%)"
+        ],
+        "pvpSets": [
+          "Insight Set (4pc: Crit Rate +15%)",
+          "Fighting Spirit Set (2pc: ATK +15% / Eff RES +15%)"
+        ],
+        "pveSetDetails": [
+          {
+            "name": "Insight Set (4pc: Crit Rate +15%)",
+            "shortName": "Insight",
+            "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/05/191249_i4h09.webp",
+            "effect": "Crit Rate"
+          },
+          {
+            "name": "Fighting Spirit Set (2pc: ATK +15% / Eff RES +15%)",
+            "shortName": "Fighting spirit",
+            "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/05/191249_e3yhb.webp",
+            "effect": "Attack power Effect RES"
+          }
+        ],
+        "pvpSetDetails": [
+          {
+            "name": "Insight Set (4pc: Crit Rate +15%)",
+            "shortName": "Insight",
+            "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/05/191249_i4h09.webp",
+            "effect": "Crit Rate"
+          },
+          {
+            "name": "Fighting Spirit Set (2pc: ATK +15% / Eff RES +15%)",
+            "shortName": "Fighting spirit",
+            "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/05/191249_e3yhb.webp",
+            "effect": "Attack power Effect RES"
+          }
+        ],
+        "necklaceMain": "Speed",
+        "necklaceIconUrl": "https://appmedia.jp/wp-content/uploads/2026/05/190119_38kec.webp",
+        "ringMain": "Attack power (%)",
+        "ringIconUrl": "https://appmedia.jp/wp-content/uploads/2026/05/190119_ncgp0.webp",
+        "subStats": "Crit Rate / Crit DMG / Speed / Attack power (%)"
+      },
+      "hardPotential": {
+        "name": "Starlight Trail AX5",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/120713_nq5gy.webp",
+        "effect": "Attack power increases by 8% and Crit Rate increases by 5%, maximizing single-target Ultimate reset burst."
+      },
+      "dupeRating": "★★☆",
+      "dupeSummary": "★★☆ (Enters Standard pool ~Feb; prioritize 1 copy after Limited Lacy: Butterfly Dream)",
+      "limitBreaks": [],
+      "skillPriority": [
+        {
+          "skillType": "Ultimate Skill",
+          "priority": "★★★ Priority",
+          "recLevel": "Lv.4｜Lv.8｜Lv.10"
+        },
+        {
+          "skillType": "Special Skill",
+          "priority": "★★☆",
+          "recLevel": "Lv.3｜Lv.10"
+        },
+        {
+          "skillType": "Basic Skill",
+          "priority": "★☆☆",
+          "recLevel": "Lv.3｜Lv.8"
+        }
+      ],
+      "skillLevelProgression": {
+        "basic": [
+          { "level": "2", "effect": "Damage Dealt +1%" }
+        ],
+        "special": [
+          { "level": "5", "effect": "Damage Dealt +2%" }
+        ],
+        "ultimate": [
+          { "level": "4", "effect": "Damage Dealt +3%" },
+          { "level": "10", "effect": "Damage Dealt +5%" }
+        ]
+      },
+      "preAwakeningSkills": [],
+      "curio": {
+        "name": "Noir",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/164448_lqjhz.webp",
+        "rank": "A",
+        "rankNote": "(Easy Clear)",
+        "effect": "Enhances follow-up Ultimate burst pressure during boss Break windows."
+      },
+      "resonancePotentials": [
+        { "name": "Sense of attack", "effect": "Attack power increases by 5%." },
+        { "name": "Sense of destruction", "effect": "Crit DMG increases by 10%." },
+        { "name": "Sense of insight", "effect": "Crit Rate increases by 5%." }
+      ],
+      "resonanceStages": [],
+      "resonanceTotalMaterials": [
+        { "name": "Ether Dust", "count": 400, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/140541_4s8yj.webp" },
+        { "name": "Shape-Memory Alloy", "count": 24, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/141907_l0qwx.webp" },
+        { "name": "Supernova Remnant I", "count": 56, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/152954_3o9p8.webp" },
+        { "name": "Hyperspace Circuit I", "count": 28, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/153116_8sdjg.webp" },
+        { "name": "Supernova Remnant II", "count": 28, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170056_pcnou.webp" },
+        { "name": "Hyperspace Circuit II", "count": 14, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170047_z6qa7.webp" }
+      ],
+      "gifts": [
+        {
+          "name": "Tulip flowers",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/150215_zbv0m.webp",
+          "tier": "Favorite",
+          "tierIconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/144717_h3wga.webp"
+        },
+        {
+          "name": "Royal amour bouquet",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/150216_hztqp.webp",
+          "tier": "Favorite",
+          "tierIconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/144717_h3wga.webp"
+        },
+        {
+          "name": "Serenade Lumiere",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/150214_b84yd.webp",
+          "tier": "Liked",
+          "tierIconUrl": "https://appmedia.jp/wp-content/uploads/2026/02/144717_vig3n.webp"
+        }
+      ],
+      "profile": {
+        "cv": "Shino Shimoji",
+        "affiliation": "Wanderer",
+        "birthday": "December 31st",
+        "height": "166cm",
+        "origin": "NOA",
+        "obtain": "Pickup Observation (Dec 17 New Year Week 3) / Standard Pool (~Feb)",
+        "bio": "Former head maid of Candle Square and eldest daughter of the Reese family. Clad in an evening gown for the New Year festivities as she confronts the weight of immortality."
       }
     }
   },

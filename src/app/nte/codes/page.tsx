@@ -7,7 +7,7 @@ import {
   buildPageMetadata,
   buildPublisherReference,
 } from '@/application/seo.service';
-import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
+import { RedeemCodesView } from '@/components/macro/RedeemCodesView';
 import { JsonLd } from '@/components/micro/JsonLd';
 import { NteShell } from '@/components/NteShell';
 import { NTE_CODES, NTE_GAME } from '@/di/container';
@@ -15,14 +15,14 @@ import { NTE_CODES, NTE_GAME } from '@/di/container';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'NTE Redeem Codes — Active Square Stones & Gift Rewards',
+  title: 'NTE Redeem Codes (Ver 1.4 Live) — Active Square Stone Gifts',
   description:
-    'Complete list of active and expired NTE (Neverness to Everness) serial codes including NTEGIFT, COMEBACK, DRAGONGIRL, and LACRIMOSA0603.',
+    'All active NTE (Neverness to Everness) serial codes, exact Square Stone rewards, and step-by-step in-game redemption instructions.',
   path: '/nte/codes',
   ogImage: NTE_GAME.bannerUrl,
   ogImageAlt: 'NTE Redeem Codes',
   type: 'article',
-  keywords: ['NTE redeem codes', 'NTEGIFT', 'Neverness to Everness serial codes'],
+  keywords: ['NTE redeem codes', 'Neverness to Everness codes', 'NTE gift codes', 'NTE Square Stones'],
 });
 
 export default function NteCodesPage() {
@@ -35,7 +35,7 @@ export default function NteCodesPage() {
       buildPublisherReference(),
       {
         '@type': 'Article',
-        headline: 'NTE Redeem Codes & Square Stone Redemption Guide',
+        headline: 'NTE (Neverness to Everness) Active Redeem Codes',
         url: `${SITE_URL}/nte/codes`,
         dateModified: SITE_LASTMOD_ISO,
         isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -52,74 +52,30 @@ export default function NteCodesPage() {
     <>
       <JsonLd data={jsonLd} />
       <NteShell activeNav="codes" breadcrumbLabel="Redeem Codes">
-        <div className="space-y-3">
-          <GameHeaderBanner
-            variant="subpage"
-            aspect="video"
-            bannerUrl={NTE_GAME.bannerUrl}
-            bannerAlt="NTE Redeem Codes"
-            title="NTE Redeem Codes & Serial Rewards"
-            metaNote={`${active.length} active Square Stone & currency codes tracked alongside archived event codes.`}
-            objectPositionClass="object-center"
-          />
-
-          <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-2.5">
-            <h2 className="text-sm font-black text-emerald-300">Active Gift Codes ({active.length})</h2>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[520px] text-left text-xs border-collapse">
-                <thead>
-                  <tr className="border-b border-[#243049] text-[#9fb3d1]">
-                    <th className="py-2 pr-3 font-bold">Code</th>
-                    <th className="py-2 pr-3 font-bold">Rewards</th>
-                    <th className="py-2 font-bold">Validity</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#1e293b]">
-                  {active.map((c) => (
-                    <tr key={c.code}>
-                      <td className="py-2 pr-3 font-mono font-black text-emerald-300">{c.code}</td>
-                      <td className="py-2 pr-3 text-[#e2e8f0]">{c.rewards}</td>
-                      <td className="py-2 text-[#9fb3d1]">{c.deadline}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-2">
-            <h2 className="text-sm font-black text-white">How to Redeem Codes in NTE</h2>
-            <ol className="list-decimal list-inside space-y-1 text-xs text-[#cbd5e1]">
-              <li>Finish the opening Hethereau City tutorial to unlock the main Menu icon.</li>
-              <li>Open Settings from the terminal sidebar and select Redeem Code.</li>
-              <li>Paste an active code cleanly without spaces, submit, and claim items from your Mail.</li>
-            </ol>
-          </section>
-
-          <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-2.5">
-            <h2 className="text-sm font-black text-[#9fb3d1]">Expired Archive ({expired.length})</h2>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[520px] text-left text-xs border-collapse">
-                <thead>
-                  <tr className="border-b border-[#243049] text-[#8fa3bf]">
-                    <th className="py-2 pr-3 font-bold">Code</th>
-                    <th className="py-2 pr-3 font-bold">Rewards</th>
-                    <th className="py-2 font-bold">Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#1e293b] text-[#9fb3d1]">
-                  {expired.map((c) => (
-                    <tr key={c.code}>
-                      <td className="py-2 pr-3 font-mono font-bold line-through">{c.code}</td>
-                      <td className="py-2 pr-3">{c.rewards}</td>
-                      <td className="py-2">{c.deadline}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        </div>
+        <RedeemCodesView
+          banner={{
+            variant: 'subpage',
+            aspect: 'video',
+            bannerUrl: NTE_GAME.bannerUrl,
+            bannerAlt: 'NTE Redeem Codes',
+            title: 'NTE Redeem Codes & Serial Rewards',
+            objectPositionClass: 'object-center',
+          }}
+          sectionTitle={`Active Gift Codes (${active.length})`}
+          accentClass="text-purple-300 border-purple-400/40 hover:border-purple-300"
+          codes={NTE_CODES}
+          expiredTitle={`Expired Archive (${expired.length})`}
+          guideBoxes={[
+            {
+              title: 'How to Redeem Codes in NTE',
+              steps: [
+                'Finish the opening Hethereau City tutorial to unlock the main Menu screen.',
+                'Tap ... (More) in the top-right corner of the Menu and select Redeem Code.',
+                'Paste an active code cleanly without spaces, submit, and claim items from the Mail button at the bottom of the Menu.',
+              ],
+            },
+          ]}
+        />
       </NteShell>
     </>
   );

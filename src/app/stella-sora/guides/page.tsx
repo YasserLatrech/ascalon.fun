@@ -69,6 +69,21 @@ export default function StellaSoraGuidesPage() {
             objectPositionClass="object-center"
           />
 
+          <nav
+            aria-label="Quick guide jump links"
+            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#243049] bg-[#111726] p-2.5"
+          >
+            {STELLA_SORA_CONTENT_GUIDES.map((g) => (
+              <a
+                key={g.id}
+                href={`#${g.id}`}
+                className="rounded-md border border-[#26334d] bg-[#161f33] px-2.5 py-1 text-[11px] font-bold text-[#e2e8f0] hover:border-rose-400/70 hover:text-rose-300 transition-colors"
+              >
+                {g.category}
+              </a>
+            ))}
+          </nav>
+
           <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4 space-y-3">
             <h2 className="text-sm sm:text-base font-black text-white">Star Tower Research Unlock Priority</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">

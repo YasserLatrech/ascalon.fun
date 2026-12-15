@@ -1,9 +1,11 @@
 import {
+  ANANTA_CHARACTERS,
   AZUR_PROMILIA_CHARACTERS,
   ENDFIELD_OPERATORS,
   getAllStarSaviorGuides,
   getStarSaviorWikiData,
   NTE_CHARACTERS,
+  SILVER_PALACE_CHARACTERS,
   STELLA_SORA_CHARACTERS,
 } from '@/di/container';
 import { getIndexableStarSaviorGuides, SITE_LASTMOD_ISO } from '@/application/seo.service';
@@ -25,6 +27,8 @@ export async function GET(): Promise<Response> {
       stellaSoraSlugs: STELLA_SORA_CHARACTERS.map((c) => c.slug),
       endfieldSlugs: ENDFIELD_OPERATORS.map((o) => o.slug),
       azurPromiliaSlugs: AZUR_PROMILIA_CHARACTERS.map((c) => c.slug),
+      silverPalaceSlugs: SILVER_PALACE_CHARACTERS.map((c) => c.slug),
+      anantaSlugs: ANANTA_CHARACTERS.map((c) => c.slug),
     }
   );
   const xml = renderSitemapXml(entries);

@@ -57,7 +57,7 @@ export const metadata: Metadata = {
       'Mobile game rankings, upcoming gacha release calendar with 1-vote-per-IP reader polls, App Store charts, and complete English strategy wikis.',
     images: [
       {
-        url: `${SITE_URL}/banners/home/en_home_01.webp`,
+        url: `${SITE_URL}/banners/games/endfield-hero.webp`,
         alt: 'Ascalon.fun Strategy Wiki Portal',
       },
     ],
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     title: 'Ascalon.fun — Mobile Game Rankings, Release Calendar & Strategy Wiki',
     description:
       'Mobile game rankings, upcoming gacha release calendar with 1-vote-per-IP reader polls, App Store charts, and complete English strategy wikis.',
-    images: [`${SITE_URL}/banners/home/en_home_01.webp`],
+    images: [`${SITE_URL}/banners/games/endfield-hero.webp`],
   },
   icons: {
     icon: [

@@ -1,6 +1,7 @@
 import type {
   AzurPromiliaCharacter,
   AzurPromiliaFaqItem,
+  AzurPromiliaRedeemCode,
   AzurPromiliaRerollEntry,
   AzurPromiliaSelectorEntry,
   AzurPromiliaSystemTopic,
@@ -11,6 +12,7 @@ export type {
   AzurPromiliaCharacter,
   AzurPromiliaElement,
   AzurPromiliaFaqItem,
+  AzurPromiliaRedeemCode,
   AzurPromiliaRerollEntry,
   AzurPromiliaRerollTier,
   AzurPromiliaRole,
@@ -30,9 +32,9 @@ export const AZUR_PROMILIA_GAME = {
   launchDateLabel: 'Published Nov 26, 2026 (Asia: CN/JP/KR/TW) · Global Open Beta Summer 2027',
   platforms: ['PC', 'PlayStation 5', 'iOS', 'Android'],
   iconUrl: '/banners/home/icons/portal_icon_080.webp',
-  bannerUrl: '/banners/games/azur-promilia-hero.webp',
-  updatedAt: 'Nov 30, 2026 (AppMedia Sync)',
-  statusLabel: 'Live Version 1.0 (AppMedia Sync)',
+  bannerUrl: '/banners/games/azur-promilia-official.webp',
+  updatedAt: 'Dec 15, 2026',
+  statusLabel: 'Version 1.0',
 } as const;
 
 export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
@@ -72,10 +74,10 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     secondaryElement: 'Thunder',
     role: 'Assault',
     shortRole: 'Fire/Thunder · Assault',
-    tier: 'S',
+    tier: 'SS',
     portraitUrl: '/banners/portraits/azur-promilia/rubina.webp',
     summary:
-      'Ammo-driven Fire/Thunder ranged Assault DPS unleashing rapid enhanced shots that stack Crit Rate while refilling full ammo bursts via Star Ult.',
+      'Promoted to SS Tier-0: ammo-driven Fire/Thunder ranged Assault DPS unleashing rapid enhanced shots that stack Crit Rate while refilling full ammo bursts via Star Ult.',
   },
   {
     slug: 'shalle',
@@ -85,7 +87,7 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     secondaryElement: 'Light',
     role: 'Burst',
     shortRole: 'Water/Light · Burst',
-    tier: 'S',
+    tier: 'A',
     portraitUrl: '/banners/portraits/azur-promilia/shalle.webp',
     summary:
       'Water/Light Burst specialist grouping enemies cleanly before chaining high-multiplier Light Star Ults and Sigil-fueled spear throws.',
@@ -139,7 +141,7 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     secondaryElement: 'Light',
     role: 'Burst',
     shortRole: 'Earth/Light · Burst',
-    tier: 'A',
+    tier: 'B',
     portraitUrl: '/banners/portraits/azur-promilia/peipei.webp',
     summary:
       'Earth/Light Burst attacker grouping enemies into scaling heavy strikes with self-ramping Defense penetration.',
@@ -152,10 +154,10 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     secondaryElement: 'Dark',
     role: 'Break',
     shortRole: 'Thunder/Dark · Break',
-    tier: 'A',
+    tier: 'S',
     portraitUrl: '/banners/portraits/azur-promilia/casbel.webp',
     summary:
-      'Thunder/Dark Break specialist accelerating Stance Break efficiency squad-wide and shredding gauge bars on Star Ult.',
+      'Promoted to S Tier-1: Thunder/Dark Break specialist accelerating Stance Break efficiency squad-wide and shredding gauge bars on Star Ult.',
   },
   {
     slug: 'lan-xiangzi',
@@ -191,7 +193,7 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     secondaryElement: 'Earth',
     role: 'Support',
     shortRole: 'Light/Earth · Support',
-    tier: 'A',
+    tier: 'B',
     portraitUrl: '/banners/portraits/azur-promilia/anais.webp',
     summary:
       'Light/Earth Support blending burst instant healing and HoT regeneration with squad ATK and heavy-attack damage buffs.',
@@ -204,7 +206,7 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     secondaryElement: 'Fire',
     role: 'Amplify',
     shortRole: 'Earth/Fire · Amplify',
-    tier: 'A',
+    tier: 'B',
     portraitUrl: '/banners/portraits/azur-promilia/kataru.webp',
     summary:
       'Defensive Earth/Fire Shield Support passing sturdy Star Ult barriers to swap-ins while amplifying enemy damage taken on switch-out.',
@@ -229,7 +231,7 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     secondaryElement: 'Wind',
     role: 'Assault',
     shortRole: 'Fire/Wind · Assault',
-    tier: 'A',
+    tier: 'B',
     portraitUrl: '/banners/portraits/azur-promilia/terara.webp',
     summary:
       'Bruiser Fire/Wind Assault attacker pairing Flame Dance poise resistance with self-healing chained heavy strikes.',
@@ -242,7 +244,7 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     secondaryElement: 'Wood',
     role: 'Amplify',
     shortRole: 'Fire/Wood · Amplify',
-    tier: 'A',
+    tier: 'B',
     portraitUrl: '/banners/portraits/azur-promilia/han-youyou.webp',
     summary:
       'Fire/Wood Amplify support boosting squad EX intensity through firework detonations and just-parries while feeding Fire Sigils.',
@@ -270,10 +272,10 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     secondaryElement: 'Thunder',
     role: 'Break',
     shortRole: 'Wind/Thunder · Break',
-    tier: 'B',
+    tier: 'A',
     portraitUrl: '/banners/portraits/azur-promilia/faranta.webp',
     summary:
-      'Wind/Thunder Break unit building squad Crit Damage on follow-up chains while shattering boss stance bars.',
+      'Promoted to A Tier-2: Wind/Thunder Break unit building squad Crit Damage on follow-up chains while shattering boss stance bars.',
   },
   {
     slug: 'nono',
@@ -282,7 +284,7 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     element: 'Earth',
     role: 'Break',
     shortRole: 'Earth · Break',
-    tier: 'B',
+    tier: 'C',
     portraitUrl: '/banners/portraits/azur-promilia/nono.webp',
     summary:
       'Earth Breaker specializing in shortcut max-charge heavy strikes for rapid stance breaks and Earth EX procs.',
@@ -295,7 +297,7 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     secondaryElement: 'Wood',
     role: 'Burst',
     shortRole: 'Wind/Wood · Burst',
-    tier: 'B',
+    tier: 'C',
     portraitUrl: '/banners/portraits/azur-promilia/symphoria.webp',
     summary:
       'Wind/Wood companion-linked attacker scaling EX damage via multi-hit coordinated strikes with her partner.',
@@ -307,7 +309,7 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     element: 'Wind',
     role: 'Amplify',
     shortRole: 'Wind · Amplify',
-    tier: 'B',
+    tier: 'C',
     portraitUrl: '/banners/portraits/azur-promilia/lily.webp',
     summary:
       'Wind Amplify counter-support capable of automated just-guard ripostes and incoming-hit damage mitigation on swap.',
@@ -320,7 +322,7 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     secondaryElement: 'Earth',
     role: 'Burst',
     shortRole: 'Fire/Earth · Burst',
-    tier: 'B',
+    tier: 'C',
     portraitUrl: '/banners/portraits/azur-promilia/pompom.webp',
     summary:
       'Niche Fire/Earth Burst buffer amplifying Fire/Earth damage, heavy attacks, and Earth Sigil supply via Star Ult.',
@@ -360,8 +362,8 @@ export const AZUR_PROMILIA_SYSTEMS: ReadonlyArray<AzurPromiliaSystemTopic> = [
 
 export const AZUR_PROMILIA_FAQS: ReadonlyArray<AzurPromiliaFaqItem> = [
   {
-    q: 'Who are the highest-ranked characters on AppMedia in Azur Promilia V1.0?',
-    a: 'AppMedia ranks Tushan Xiaoyu (Wind/Light Assault) and Protagonist (Universal Amplify) in SS Tier-0, followed by Rubina, Shalle, Luruka, Morwyn, and Metsa in S Tier-1.',
+    q: 'Who are the highest-ranked characters in Azur Promilia V1.0?',
+    a: 'Tushan Xiaoyu (Wind/Light Assault), Rubina (Fire/Thunder Assault), and Protagonist (Universal Amplify) lead SS Tier-0, followed by Casbel, Luruka, Morwyn, and Metsa in S Tier-1.',
   },
   {
     q: 'Does Azur Promilia have a 50/50 gacha system?',
@@ -575,6 +577,16 @@ export const AZUR_PROMILIA_SELECTORS: ReadonlyArray<AzurPromiliaSelectorEntry> =
     priority: 'Avoid',
     partnerSlugs: ['metsa'],
     animaName: 'N/A (Save Selector)',
-    note: 'AppMedia advises NOT spending your 5★ selector on Peipei — pick an S-tier carry/support or hold until Minamoto Chiyo.',
+    note: 'Avoid spending your 5★ selector on Peipei — pick an S-tier carry/support or hold until Minamoto Chiyo.',
+  },
+];
+
+export const AZUR_PROMILIA_CODES: ReadonlyArray<AzurPromiliaRedeemCode> = [
+  {
+    code: 'AZPR1126',
+    status: 'Active',
+    rewards: 'Secret Rainbow Crystals ×300, Astral Vein Crystals ×30, Uni ×6,000',
+    deadline: 'Valid until Nov 26, 2027 23:59 JST',
+    platformNote: 'All Platforms',
   },
 ];

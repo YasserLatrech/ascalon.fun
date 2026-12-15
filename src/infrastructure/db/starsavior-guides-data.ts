@@ -49,6 +49,7 @@ export const APPMEDIA_PVP_TIER_GROUPS: RankingTierGroup[] = [
       'serpang',
       'seira',
       'luna',
+      'dress-lacy',
       'clarissa',
     ],
   },
@@ -69,6 +70,7 @@ export const APPMEDIA_PVP_TIER_GROUPS: RankingTierGroup[] = [
       'trish',
       'frey',
       'smile',
+      'dress-carnelia',
       'scarlet',
       'claire',
       'naru',
@@ -129,7 +131,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'pvp-tier-list',
     title: 'Gauntlet (PvP) Strongest Characters Tier List',
     category: 'Rankings',
-    updatedAt: 'Nov 30, 2026',
+    updatedAt: 'Dec 15, 2026',
     eyecatchSrc: '/banners/starsavior/eyecatch/rank_pvp.webp',
     lead: 'Complete Gauntlet (PvP) tier list for Star Savior based on turn-1 initiative, AoE burst pressure, Immortality survival, Evade / Revenge Attack triggers, and buff strip / Silence control.',
     specialKind: 'pvp-ranking',
@@ -241,7 +243,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Tools',
     updatedAt: 'Nov 10, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_011.webp',
-    lead: 'Create and customize your own Star Savior Character Tier List across SSS to C ranks. Filter by class, load the AppMedia baseline preset, or reset to rank from scratch.',
+    lead: 'Create and customize your own Star Savior Character Tier List across SSS to C ranks. Filter by class, load the default baseline preset, or reset to rank from scratch.',
     specialKind: 'char-tier-maker',
     sections: [
       {
@@ -330,15 +332,15 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'promo-codes',
     title: 'Active Promo & Coupon Codes List and How to Redeem',
     category: 'Strategy',
-    updatedAt: 'Nov 30, 2026',
+    updatedAt: 'Dec 15, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_060.webp',
-    lead: 'Active Star Savior coupon codes verified Nov 30, 2026: 26THXCAPTAIN1ST, ENDOFTHEJOURNEY, and TOGETHER1STANNIV (3,120 Starlight Gems, 300 Anniversary Coins & 3 Reactors).',
+    lead: 'Active Star Savior coupon code verified Dec 15, 2026: 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniversary Coins, valid until Jan 13, 2027), plus expired December archive codes.',
     sections: [
       {
         id: 'active-codes',
-        heading: 'Star Savior Coupon Codes Tracker (Verified Nov 30, 2026)',
+        heading: 'Star Savior Coupon Codes Tracker (Verified Dec 15, 2026)',
         paragraphs: [
-          'Copy and redeem each uppercase coupon code below within its exact JST validity window (note: half-anniversary showcase codes and GIFTREADYANNIV1ST have expired and been removed from active rotation):',
+          'Copy and redeem the active uppercase coupon code below within its JST validity window (note: earlier 1st Anniversary codes ENDOFTHEJOURNEY, TOGETHER1STANNIV, and GIFTREADYANNIV1ST have recently expired and moved to the archive):',
         ],
         table: {
           headers: ['Coupon Code', 'Exact Rewards', 'Validity Period (JST)'],
@@ -351,12 +353,12 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
             [
               'ENDOFTHEJOURNEY',
               'Starlight Gems ×2,000',
-              'Active · Until Dec 4, 2026 23:59',
+              'Expired Dec 4, 2026 23:59 (Archive)',
             ],
             [
               'TOGETHER1STANNIV',
               'Singularity Degeneration Reactor ×3 (Star Link Slot Expansion) + Skill Reset Code ×1',
-              'Active · Until Dec 10, 2026 04:00',
+              'Expired Dec 10, 2026 04:00 (Archive)',
             ],
             [
               '26SHOWCASEHALFANNY',
@@ -389,8 +391,8 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'dress-lacy-release-build',
     title: 'Dress Lacy & Dress Carnelia Release Dates, Kit Preview & Pull Prep (Dec 2026)',
     category: 'Gacha',
-    updatedAt: 'Nov 30, 2026',
-    lead: 'Complete prep guide for Limited Sun Assassin Dress Lacy (Dec 3) and Moon Striker Dress Carnelia (Dec 17): 2.0% Limited rates, livestream kit preview, Break Armor cutscenes, and 300 free New Year pulls.',
+    updatedAt: 'Dec 15, 2026',
+    lead: 'Updated Dec 15 guide for Limited Sun Assassin Dress Lacy (LIVE until Dec 18, 04:00 JST) alongside Bunny Claire (Until Dec 24) and upcoming Moon Striker Dress Carnelia (Dec 17): 2.0% Limited rates, kit breakdown, Break Armor cutscenes & 300 free New Year pulls.',
     sections: [
       {
         id: 'december-schedule',
@@ -486,7 +488,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     title: 'Should You Pull on the Maid Ceres & Grueling Ordeal Pickup Gacha?',
     category: 'Gacha',
     updatedAt: 'Nov 16, 2026',
-    lead: 'AppMedia pull & rerun evaluation for Sun Supporter Maid Ceres (SS Rank) and Health SSR Arcana "Grueling Ordeal" (pickup concluded Nov 13, 04:00 JST).',
+    lead: 'Pull & rerun evaluation for Sun Supporter Maid Ceres (SS Rank) and Health SSR Arcana "Grueling Ordeal" (pickup concluded Nov 13, 04:00 JST).',
     sections: [
       {
         id: 'verdict',
@@ -525,18 +527,18 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'which-gacha-to-pull',
     title: 'Which Gacha Banner Should You Pull Right Now? Priority Guide',
     category: 'Gacha',
-    updatedAt: 'Nov 30, 2026',
-    lead: 'Complete Nov 30 comparison of all 3 live banners: 1st Anniversary Witch of Favoritism & Guile Pickups (~Dec 4), Bunnygirl Scarlet Rerun (~Dec 3 — Skip), and Custom Observation (updated through Gwen).',
+    updatedAt: 'Dec 15, 2026',
+    lead: 'Updated Dec 15 banner priority: Limited Dress Lacy (live until Dec 18), Bunny Claire (until Dec 24), upcoming Dress Carnelia (Dec 17), past 1st Anniversary Witch of Favoritism / Guile / Bunnygirl Scarlet Reruns, and Custom Observation (Updated through Gwen).',
     sections: [
       {
         id: 'banner-comparison',
-        heading: 'Active Observation Banner Priority (Updated Nov 30, 2026)',
+        heading: 'Active & Recent Observation Banner Priority (Updated Dec 15, 2026)',
         paragraphs: [
           'Focused Observation Records (mileage) carry over across Pickup banners! As of the Nov 19 maintenance, three Pickup banners are active simultaneously: Witch of Favoritism (~Dec 4), Guile (~Dec 4), and the Bunnygirl Scarlet rerun (~Dec 3). Prioritize securing 1 base copy of SSS Order Striker Witch of Favoritism first (since 1 copy of Guile + Endless Dance is FREE and the 7-day Special Login Bonus gives 70 free anniversary PU tickets!), then aim for Guile LB1–LB3 and Endless Dance dupes.',
           'Skip the Bunnygirl Scarlet & "The Great and Amazing Bunny Girl" rerun completely: both are rated ★★☆☆☆ and non-essential (her Pinball Time RNG kit lags behind meta DPS, and her Power Arcana\'s Effect Hit niche is easily replaced). Even if you love Bunnygirl Scarlet, wishlist her in Custom Observation for milestone bonuses instead — and save your Starlight Gems for Limited Sun Assassin Dress Lacy releasing December 3, 2026!',
         ],
         table: {
-          headers: ['Banner Name', 'End Date (JST)', 'AppMedia Rating', 'Recommendation'],
+          headers: ['Banner Name', 'End Date (JST)', 'Rating', 'Recommendation'],
           rows: [
             ['Witch of Favoritism Pickup', 'Dec 4, 04:00', 'Char ★★★★★ / Arcana ★★★★☆', '#1 Top Priority: secure 1 base copy of SSS Order Striker to pair with free SSR Guile; Faded Dream 1 copy'],
             ['Guile & Endless Dance Pickup', 'Dec 4, 04:00', 'Char ★★★★★ / Arcana ★★★★★', '#2 Priority: 1 copy of both is FREE; pull dupes for Guile LB3 (30% team Break DMG) & MLB Endless Dance'],
@@ -556,7 +558,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Gacha',
     updatedAt: 'Nov 10, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_015.webp',
-    lead: 'Exact AppMedia breakdown of Star Savior Observation costs (200 Starlight Gems), 4.0% SSR drop rates, Order/Chaos vs Sun/Star/Moon rates, and 200-pull carry-over mileage.',
+    lead: 'Complete breakdown of Star Savior Observation costs (200 Starlight Gems), 4.0% SSR drop rates, Order/Chaos vs Sun/Star/Moon rates, and 200-pull carry-over mileage.',
     sections: [
       {
         id: 'rates-table',
@@ -648,7 +650,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Gacha',
     updatedAt: 'Nov 16, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_018.webp',
-    lead: 'Exact AppMedia wishlist tier list for Cosmic Custom Observation & Standard Custom Observation (updated through Gwen) — who to lock in for Cross Attack, PvP, and Rescue Journey.',
+    lead: 'Recommended wishlist tier list for Cosmic Custom Observation & Standard Custom Observation (updated through Gwen) — who to lock in for Cross Attack, PvP, and Rescue Journey.',
     sections: [
       {
         id: 'wishlist-picks',
@@ -695,7 +697,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'cosmo-gate',
     title: 'Cosmo Gate Season P8 Boss Strategy (Mogulus / Baskervilles / Divergence)',
     category: 'Events',
-    updatedAt: 'Nov 30, 2026',
+    updatedAt: 'Dec 15, 2026',
     lead: 'Cosmo Gate Season P8 (Nov 19–26, 2026 JST — Concluded) boss strategy archive: Star Challenge EX gimmick breakpoints and top-scoring formations against Immortal King Mogulus, Beast of the Baskervilles, and Manifestation of Divergence.',
     sections: [
       {
@@ -799,13 +801,13 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Rescue Journey',
     updatedAt: 'Nov 10, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_030.webp',
-    lead: 'Exact AppMedia Blessing (Inheritance) farming guide: hitting SG Rank (9,000+ pts) in Hard Mode, using the 5x Blessing Reroll feature, and picking innate Skill-potential Saviors.',
+    lead: 'Optimal Blessing (Inheritance) farming guide: hitting SG Rank (9,000+ pts) in Hard Mode, using the 5x Blessing Reroll feature, and picking innate Skill-potential Saviors.',
     sections: [
       {
         id: 'blessing-mechanics',
         heading: 'Optimal Blessing Farming Rules & Best Innate Saviors',
         paragraphs: [
-          'Stat Blessings inherit guaranteed flat stats at Encounter checkpoints, whereas Special Potentials NEVER convert into Blessings! Follow these AppMedia rules when farming parent Archives:',
+          'Stat Blessings inherit guaranteed flat stats at Encounter checkpoints, whereas Special Potentials NEVER convert into Blessings! Follow these rules when farming parent Archives:',
         ],
         bullets: [
           'Aim for Rank SG (9,000+ Evaluation) in Hard Mode: Higher evaluation and capped target stats significantly boost high-tier Blessing odds.',
@@ -823,7 +825,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Rescue Journey',
     updatedAt: 'Nov 10, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_031.webp',
-    lead: 'Verified AppMedia reference chart for Shared Rescue Journey Events across NOA, Aganon, Flora Beach Camp, and Kalide Hot Springs.',
+    lead: 'Complete reference chart for Shared Rescue Journey Events across NOA, Aganon, Flora Beach Camp, and Kalide Hot Springs.',
     sections: [
       {
         id: 'shared-table',
@@ -876,7 +878,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Rescue Journey',
     updatedAt: 'Nov 10, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_033.webp',
-    lead: 'Failing mid-run exams or stuck below SG Rank? Follow these 4 verified AppMedia steps to stabilize clears and push high-score Stellar Archives.',
+    lead: 'Failing mid-run exams or stuck below SG Rank? Follow these 4 essential steps to stabilize clears and push high-score Stellar Archives.',
     sections: [
       {
         id: 'four-fixes',
@@ -957,7 +959,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     title: 'Operations Walkthrough Summary, Re-Ignition Buff & Unlocked Features',
     category: 'Operations',
     updatedAt: 'Nov 10, 2026',
-    lead: 'Complete AppMedia Sector unlock chart from Sector 1-5 through Sector 18-36 (Rescue Journey Hard), plus Re-Ignition Buff scaling (+3% to +25%) and NOA Support Funds.',
+    lead: 'Complete Sector unlock chart from Sector 1-5 through Sector 18-36 (Rescue Journey Hard), plus Re-Ignition Buff scaling (+3% to +25%) and NOA Support Funds.',
     sections: [
       {
         id: 'unlock-table',
@@ -1172,11 +1174,11 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Strategy',
     updatedAt: 'Nov 10, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_048.webp',
-    lead: 'Exact AppMedia strongest 4-unit formations: Amora + Professor M Cross Attack team, Single-Target Boss nuke team, and 80%-Dodge Fei + Gwen Evade-Counter team.',
+    lead: 'Strongest 4-unit formations: Amora + Professor M Cross Attack team, Single-Target Boss nuke team, and 80%-Dodge Fei + Gwen Evade-Counter team.',
     sections: [
       {
         id: 'core-formula',
-        heading: '3 Top-Meta AppMedia PvE & Boss Party Formations',
+        heading: '3 Top-Meta PvE & Boss Party Formations',
         paragraphs: [
           'Place Defenders or Evade tanks in the Front row to absorb enemy targeting while keeping fragile Rangers/Supporters in the Back row:',
         ],
@@ -1272,7 +1274,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Strategy',
     updatedAt: 'Nov 10, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_052.webp',
-    lead: 'Complete AppMedia ranking of all 5 Tactical Analysis Break Skills (unlocked at Sector 5-20): exact multipliers, Domain buffs, and unlock conditions.',
+    lead: 'Complete ranking of all 5 Tactical Analysis Break Skills (unlocked at Sector 5-20): exact multipliers, Domain buffs, and unlock conditions.',
     sections: [
       {
         id: 'break-ranking',
@@ -1366,11 +1368,11 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Strategy',
     updatedAt: 'Nov 10, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_056.webp',
-    lead: 'Exact AppMedia SR Guardian Star Awakening tier list using Morning Star Awakening Stones & Remnant Cores — why Clarissa jumps straight to SS Rank!',
+    lead: 'Complete SR Guardian Star Awakening tier list using Morning Star Awakening Stones & Remnant Cores — why Clarissa jumps straight to SS Rank!',
     sections: [
       {
         id: 'awakening-order',
-        heading: 'AppMedia SR Guardian Star Awakening Tier List',
+        heading: 'SR Guardian Star Awakening Tier List',
         paragraphs: [
           'Guardian Star Awakening uses Morning Star Awakening Stones (farmable in Flashpoint with no permanent account cap) plus SR dupes / Remnant Cores (from Apocalypse Shop -> Observation Reports):',
         ],
@@ -1404,7 +1406,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Strategy',
     updatedAt: 'Nov 10, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_057.webp',
-    lead: 'Exact AppMedia Precision Crafting priority: why Fighting Spirit & Destruction Main-SPD Necklaces (with ATK% / Crit Rate / Crit DMG subs) give the highest fuel ROI.',
+    lead: 'Optimal Precision Crafting priority: why Fighting Spirit & Destruction Main-SPD Necklaces (with ATK% / Crit Rate / Crit DMG subs) give the highest fuel ROI.',
     sections: [
       {
         id: 'crafting-rules',
@@ -1429,13 +1431,13 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Strategy',
     updatedAt: 'Nov 10, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_058.webp',
-    lead: 'Complete tab-by-tab AppMedia Apocalypse Shop guide: Observation Records, Observation Reports (Remnant Core #1!), Gauntlet Cosmic Cubes, and Precision Crafting Fuel.',
+    lead: 'Complete tab-by-tab Apocalypse Shop guide: Observation Records, Observation Reports (Remnant Core #1!), Gauntlet Cosmic Cubes, and Precision Crafting Fuel.',
     sections: [
       {
         id: 'apocalypse-priority',
         heading: 'Apocalypse Shop Tab-by-Tab Exchange Priority',
         paragraphs: [
-          'Never waste scarce currencies on farmable low-tier enhancement stones. Follow AppMedia\'s exact priority per shop tab:',
+          'Never waste scarce currencies on farmable low-tier enhancement stones. Follow this exact priority per shop tab:',
         ],
         table: {
           headers: ['Shop Tab / Currency', '#1 Must-Buy Priority', 'Secondary / Notes'],
@@ -1472,17 +1474,18 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'patch-notes',
     title: 'Latest Maintenance, Update & Balance Patch Notes Summary',
     category: 'Strategy',
-    updatedAt: 'Nov 30, 2026',
+    updatedAt: 'Dec 15, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_061.webp',
-    lead: 'Chronological update log through Nov 30, 2026: Nov 26 Patch (Hunt Quest Lv.22, Apocalypse Box Vol. 6 Lacy: WHAT emote, Lydia pool addition, Willpower Supply +10 Reobserve cap, Lavistar Ep. 22) + Nov 19 Maintenance (Bunnygirl Scarlet PU, Cosmo Gate P8, Overload Cube expansion).',
+    lead: 'Chronological update log through Dec 15, 2026: Dec 10 Maintenance (10:00–13:00 JST) & Bunny Claire (Until Dec 24), Dec 3 New Year Event & Limited Dress Lacy (Until Dec 18), Nov 26 Patch (Hunt Quest Lv.22, Apocalypse Box Vol. 6 Lacy: WHAT emote, Lydia pool addition, Willpower Supply +10 Reobserve cap, Lavistar Ep. 22) + Nov 19 Maintenance (Bunnygirl Scarlet PU, Cosmo Gate P8, Overload Cube expansion).',
     sections: [
       {
         id: 'recent-updates',
-        heading: 'October – November 2026 Official Update & Maintenance Log',
+        heading: 'October – December 2026 Official Update & Maintenance Log',
         paragraphs: [
-          'Verified Star Savior live maintenance deployments, new events, compensation rewards, and bug fixes through November 26–29, 2026:',
+          'Verified Star Savior live maintenance deployments, new events, compensation rewards, and bug fixes through December 15, 2026:',
         ],
         bullets: [
+          'Dec 10, 2026 Scheduled Maintenance (10:00–13:00 JST) & Active Pickups: Deployed Dec 10 server maintenance and Bunny Claire pickup rotation (until Dec 24 JST), alongside ongoing Limited Sun Assassin Dress Lacy pickup (until Dec 18, 04:00 JST) and Dec 17 Limited Dress Carnelia prep.',
           'Nov 26, 2026 Patch & Update (LIVE): Expanded Hunt Quest up to Level 22; transitioned Apocalypse Special Collectible Box from Vol. 5 to Vol. 6 (granting the "Lacy: WHAT" Icon & Emote); added Ready-Made Puppy: Lydia and Arcana to standard observation pools; upgraded 30-Day Willpower Supply to increase maximum Reobserve Blessings by +10 (up to 15 per Journey); released Lavistar Report Episode 22 ("Brand New Days").',
           'Nov 19, 2026 Maintenance (10:00–12:00 JST): Compensation: Starlight Gems ×100 + Standard Savior Observation Tickets ×2. Deployed Bunnygirl Scarlet & "The Great and Amazing Bunny Girl" Pickup Rerun (~Dec 3, 04:00 JST), Cosmo Gate Season P8 (Immortal King Mogulus / Beast of the Baskervilles / Manifestation of Divergence, Nov 19–26), Overload Cube new content expansion, Ruins Exploration Boost Mission (~Nov 26), and coupon code 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniv Special Coins, until Jan 13, 2027).',
           'Nov 19 Bug Fixes & Improvements: Refunded materials affected by the T2 Wendigo Equipment Mold bug; switched Ranked Match & Friendly Match PvP arena map to Dirac\'s Well; upgraded combat/break animations and models for Witch of Favoritism, Despair of Night, and Guile; fixed Arcana rental list/count mismatch ("Rental Complete" bug), missing bottom-left Difficulty/Resonance/Record display on Rescue Journey Savior Selection, Void Pilgrim passive localization, and Raby Star Premium Pass red-dot / text-clipping issues.',
@@ -1502,7 +1505,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Mechanics',
     updatedAt: 'Nov 10, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_063.webp',
-    lead: 'Complete AppMedia verification of Cross Attack: exact holders (Asherah: Waltz of Starlight & Professor M), execution order, Extra-Basic exclusions, and Toughness Break rules.',
+    lead: 'Complete verification of Cross Attack: exact holders (Asherah: Waltz of Starlight & Professor M), execution order, Extra-Basic exclusions, and Toughness Break rules.',
     sections: [
       {
         id: 'cross-verification',
@@ -1528,7 +1531,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Mechanics',
     updatedAt: 'Nov 10, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_064.webp',
-    lead: 'AppMedia verification of Revenge Attack: fires Basic Skill on hit (even on Evade, Defend Forward & AoE!), ignores enemy Defend Forward, and stacks with Gauntlet XX1 (+20%).',
+    lead: 'Verification of Revenge Attack: fires Basic Skill on hit (even on Evade, Defend Forward & AoE!), ignores enemy Defend Forward, and stacks with Gauntlet XX1 (+20%).',
     sections: [
       {
         id: 'revenge-rules',
@@ -1552,13 +1555,13 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Mechanics',
     updatedAt: 'Nov 10, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_065.webp',
-    lead: 'Exact AppMedia verification of Evade: halves damage (never 0!), forces guaranteed non-crit, 100% blocks debuffs & Toughness loss, and stacks additively with Hit Rate Down.',
+    lead: 'Exact verification of Evade: halves damage (never 0!), forces guaranteed non-crit, 100% blocks debuffs & Toughness loss, and stacks additively with Hit Rate Down.',
     sections: [
       {
         id: 'evade-rules',
         heading: 'What Actually Happens On a Successful Evade',
         paragraphs: [
-          'Evade in Star Savior is NOT a 0-damage miss — AppMedia testing verified four exact mechanical effects whenever `EVADE` triggers:',
+          'Evade in Star Savior is NOT a 0-damage miss — combat testing verified four exact mechanical effects whenever `EVADE` triggers:',
         ],
         bullets: [
           '1. 50% Incoming Damage Cut: Damage taken is halved (50%), never reduced to zero.',
@@ -1576,7 +1579,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Mechanics',
     updatedAt: 'Nov 10, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_066.webp',
-    lead: 'AppMedia verification of Defend Forward: intercepting single-target hits for allies, exact providers (Hilde & Nostalgia Strikes Back), and Claire\'s ignore mechanic.',
+    lead: 'Verification of Defend Forward: intercepting single-target hits for allies, exact providers (Hilde & Nostalgia Strikes Back), and Claire\'s ignore mechanic.',
     sections: [
       {
         id: 'defend-forward-rules',
@@ -1623,7 +1626,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     category: 'Mechanics',
     updatedAt: 'Nov 10, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_068.webp',
-    lead: 'AppMedia formula verification: `floor(MaxHP × Multiplier × (1 + HealUp - HealDown))`, why Lifesteal bypasses Star Challenge Constraint: Creation, and Regeneration rules.',
+    lead: 'Formula verification: `floor(MaxHP × Multiplier × (1 + HealUp - HealDown))`, why Lifesteal bypasses Star Challenge Constraint: Creation, and Regeneration rules.',
     sections: [
       {
         id: 'healing-verification',

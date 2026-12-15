@@ -1,6 +1,36 @@
 import React from 'react';
 import Link from 'next/link';
 
+export interface AppMediaPortalHeadingProps {
+  readonly id?: string;
+  readonly children: React.ReactNode;
+  readonly action?: React.ReactNode;
+  readonly accentClass?: string;
+}
+
+export function AppMediaPortalHeading({
+  id,
+  children,
+  action,
+  accentClass = 'bg-[#38bdf8]',
+}: AppMediaPortalHeadingProps) {
+  return (
+    <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-[#243049] pb-2">
+      <h2
+        id={id}
+        className="scroll-mt-24 text-[15.5px] sm:text-[16px] font-black tracking-tight text-[#f8fafc]"
+      >
+        {children}
+      </h2>
+      {action}
+      <span
+        aria-hidden="true"
+        className={`absolute bottom-[-1px] left-0 h-[3px] w-12 rounded-full ${accentClass}`}
+      />
+    </div>
+  );
+}
+
 export interface AppMediaH2Props {
   id?: string;
   children: React.ReactNode;
@@ -11,7 +41,7 @@ export function AppMediaH2({ id, children }: AppMediaH2Props) {
   return (
     <h2
       id={id}
-      className="scroll-mt-24 flex items-center justify-between border-l-4 border-[#3b82f6] bg-gradient-to-r from-[#17223b] to-[#111827] px-3.5 py-2.5 text-[15px] sm:text-[16px] font-extrabold tracking-tight text-[#f8fafc] rounded-r-md border-y border-r border-y-[#24324f] border-r-[#24324f] shadow-sm"
+      className="scroll-mt-24 flex items-center justify-between rounded-none border-0 border-b-[4px] border-[#38bdf8] bg-[#06090f] px-3.5 py-2.5 text-[15.5px] font-black leading-snug tracking-tight text-white"
     >
       <span>{children}</span>
     </h2>
@@ -27,9 +57,8 @@ export function AppMediaH3({ id, children }: AppMediaH3Props) {
   return (
     <h3
       id={id}
-      className="scroll-mt-24 flex items-center gap-2 border-b-2 border-[#253352] bg-[#0f172a]/70 px-3 py-1.5 text-[14px] font-extrabold text-[#93c5fd]"
+      className="scroll-mt-24 flex items-center gap-2 rounded-none border-l-[5px] border-[#38bdf8] border-b border-b-[#232e47] bg-transparent pl-2.5 pr-2 py-1.5 text-[14.5px] font-extrabold leading-snug text-[#f8fafc]"
     >
-      <span className="inline-block h-3.5 w-1.5 rounded-sm bg-[#3b82f6]" />
       <span>{children}</span>
     </h3>
   );

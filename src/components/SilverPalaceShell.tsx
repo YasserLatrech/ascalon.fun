@@ -1,7 +1,16 @@
 import React from 'react';
 import { GameWikiShell, type WikiShellNavItem } from '@/components/GameWikiShell';
 
-export type SilverPalaceNavKey = 'hub' | 'tier-list' | 'characters' | 'gacha-reroll' | 'combat-guide';
+export type SilverPalaceNavKey =
+  | 'hub'
+  | 'tier-list'
+  | 'characters'
+  | 'weapons-gear'
+  | 'teams'
+  | 'guides'
+  | 'gacha-reroll'
+  | 'combat-guide'
+  | 'codes';
 
 interface SilverPalaceShellProps {
   activeNav: SilverPalaceNavKey;
@@ -11,11 +20,15 @@ interface SilverPalaceShellProps {
 
 const NAV_ITEMS: ReadonlyArray<WikiShellNavItem> = [
   { key: 'home', label: 'Home', shortLabel: 'Home', href: '/' },
-  { key: 'hub', label: 'Overview', shortLabel: 'Hub', href: '/silver-palace' },
+  { key: 'hub', label: 'Hub', shortLabel: 'Hub', href: '/silver-palace' },
   { key: 'tier-list', label: 'Tier List', shortLabel: 'Tier List', href: '/silver-palace/tier-list' },
   { key: 'characters', label: 'Characters', shortLabel: 'Chars', href: '/silver-palace/characters' },
-  { key: 'gacha-reroll', label: 'Gacha & Pity', shortLabel: 'Gacha', href: '/silver-palace/gacha-reroll' },
-  { key: 'combat-guide', label: 'Combat Guide', shortLabel: 'Combat', href: '/silver-palace/combat-guide' },
+  { key: 'weapons-gear', label: 'Motives', shortLabel: 'Gear', href: '/silver-palace/weapons-gear' },
+  { key: 'teams', label: 'Teams', shortLabel: 'Teams', href: '/silver-palace/teams' },
+  { key: 'guides', label: 'Guides', shortLabel: 'Guides', href: '/silver-palace/guides' },
+  { key: 'gacha-reroll', label: 'Gacha', shortLabel: 'Gacha', href: '/silver-palace/gacha-reroll' },
+  { key: 'combat-guide', label: 'Combat', shortLabel: 'Combat', href: '/silver-palace/combat-guide' },
+  { key: 'codes', label: 'Codes', shortLabel: 'Codes', href: '/silver-palace/codes' },
 ];
 
 export function SilverPalaceShell({

@@ -12,7 +12,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ascalon.fu
 );
 
 export const SITE_NAME = 'Ascalon.fun';
-export const SITE_LASTMOD_ISO = '2026-11-30T09:30:00.000Z';
+export const SITE_LASTMOD_ISO = '2026-12-15T02:00:00.000Z';
 
 export const MIN_INDEXABLE_GUIDE_UNIQUE_WORDS = 130;
 
@@ -118,7 +118,7 @@ export function buildPageMetadata(input: PageMetadataInput): Metadata {
   const canonicalPath = input.path === '/' ? '/' : input.path.replace(/\/$/, '');
   const canonicalUrl = resolveAbsoluteUrl(canonicalPath);
   const description = truncateMetaDescription(input.description);
-  const imageUrl = resolveAbsoluteUrl(input.ogImage || '/banners/home/en_home_01.webp');
+  const imageUrl = resolveAbsoluteUrl(input.ogImage || '/banners/games/endfield-hero.webp');
   const imageAlt = input.ogImageAlt || input.title;
 
   return {
@@ -188,7 +188,7 @@ export const HOME_PORTAL_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: 'Which strategy wikis are live on Ascalon.fun right now?',
-    a: 'Ascalon.fun hosts five live strategy wiki hubs: Star Savior (Patch v2.4, 59 Saviors, 85 Arcana), Arknights: Endfield (12 operators, AIC Factory guide), Azur Promilia (V1.0 tier list, 90/80 no-50/50 pity & Kibo), Silver Palace (Dec 14 launch hub, CBT2 tier list, 14 units), and ANANTA (Jan 15 launch hub, 11 story-unlocked characters & PC specs).',
+    a: 'Ascalon.fun hosts seven live strategy wiki hubs: Star Savior (Patch v2.4, 61 Saviors, 85 Arcana), Arknights: Endfield (36 operators, AIC Factory guide), Azur Promilia (V1.0 tier list, 90/80 no-50/50 pity, Kibo & AZPR1126 code), NTE (Ver 1.4, 24 Espers & codes), Stella Sora (41 Trekkers, Star Tower Quiz & discs), Silver Palace (Live Dec 14 launch, 6 active codes, 20 builds & 4 meta teams), and ANANTA (Jan 15 launch hub, 11 story-unlocked characters, squads & PC specs).',
   },
   {
     q: 'Which strategy wiki is launching next on Ascalon.fun?',
@@ -314,7 +314,7 @@ export function buildHomePortalJsonLd(): Record<string, unknown> {
           {
             '@type': 'ListItem',
             position: 8,
-            name: 'Star Savior All 59 Characters Lv.200 Database',
+            name: 'Star Savior All 61 Characters Lv.200 Database',
             url: `${SITE_URL}/starsavior/characters`,
           },
           {
@@ -326,7 +326,7 @@ export function buildHomePortalJsonLd(): Record<string, unknown> {
           {
             '@type': 'ListItem',
             position: 10,
-            name: 'Silver Palace Beta Tier List (CBT2 Meta)',
+            name: 'Silver Palace Launch Tier List',
             url: `${SITE_URL}/silver-palace/tier-list`,
           },
           {
@@ -524,8 +524,8 @@ const CHARACTER_PRIMARY_ALIAS: Record<string, string> = {
 const GUIDE_SPECIFIC_FAQS: Record<string, ReadonlyArray<{ q: string; a: string }>> = {
   'promo-codes': [
     {
-      q: 'What are the active Star Savior coupon codes in November 2026?',
-      a: 'All 4 verified active Star Savior codes (Nov 19, 2026) are 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniv Special Coins, until Jan 13, 2027 JST), GIFTREADYANNIV1ST (10 Savior + 10 Arcana Focused Tickets, until Nov 27 JST), ENDOFTHEJOURNEY (2,000 Starlight Gems, until Dec 4 JST), and TOGETHER1STANNIV (3x Singularity Degeneration Reactor + 1x Skill Reset Code, until Dec 10 JST).',
+      q: 'What are the active Star Savior coupon codes in December 2026?',
+      a: 'As of Dec 14, 2026, 26THXCAPTAIN1ST is active through Jan 13, 2027 04:00 JST for 1,120 Starlight Gems + 300 1st Anniversary Special Coins. Earlier anniversary codes ENDOFTHEJOURNEY (Dec 4), TOGETHER1STANNIV (Dec 10), and GIFTREADYANNIV1ST (Nov 27) have recently expired.',
     },
     {
       q: 'How do I redeem Star Savior promo codes on Steam PC, Android, and iOS?',
@@ -547,7 +547,7 @@ const GUIDE_SPECIFIC_FAQS: Record<string, ReadonlyArray<{ q: string; a: string }
   'which-gacha-to-pull': [
     {
       q: 'Which Star Savior gacha banner should I pull right now?',
-      a: 'Prioritize the 1st Anniversary Witch of Favoritism banner (active until Dec 4, 2026 04:00 JST) as she is an SSS Tier Order Striker, followed by Guile dupes (base copy is FREE). Skip the Nov 19 Bunnygirl Scarlet rerun (~Dec 3, rated 2/5) and save Starlight Gems for Limited Sun Assassin Dress Lacy launching Dec 3, 2026.',
+      a: 'With Limited Sun Assassin Dress Lacy live since Dec 3, 2026 (2.0% non-Cosmic featured rate) and Moon Striker Dress Carnelia arriving Dec 17, prioritize Dress Lacy while reserving carry-over mileage for upcoming banners.',
     },
   ],
   'cosmo-gate': [
@@ -592,7 +592,7 @@ const PROMO_CODES_HOWTO_STEPS: ReadonlyArray<{ name: string; text: string }> = [
 export const STAR_SAVIOR_CHARACTERS_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   {
     q: 'How many playable Saviors are in the Star Savior database?',
-    a: 'Ascalon.fun indexes all 59 playable Star Savior units (51 SSR and 8 SR) with exact Lv.200 stats (ATK, HP, DEF, SPD), Attributes (Sun, Moon, Star, Order, Chaos), Classes, Resonance materials, and Voice Actors (CV).',
+    a: 'Ascalon.fun indexes all 61 playable Star Savior units (53 SSR and 8 SR) with exact Lv.200 stats (ATK, HP, DEF, SPD), Attributes (Sun, Moon, Star, Order, Chaos), Classes, Resonance materials, and Voice Actors (CV).',
   },
 ];
 
@@ -822,7 +822,7 @@ export function buildCharacterJsonLd(character: CharacterEntity): Record<string,
       buildBreadcrumbNode([
         { name: 'Ascalon.fun Home', path: '/' },
         { name: 'Star Savior Wiki', path: '/starsavior' },
-        { name: 'All 59 Characters', path: '/starsavior/characters' },
+        { name: 'All 61 Characters', path: '/starsavior/characters' },
         { name: displayName, path },
       ]),
       {
@@ -867,9 +867,9 @@ export function buildCharacterJsonLd(character: CharacterEntity): Record<string,
 
 export function buildGuideMetadata(guide: StarSaviorGuideArticle): Metadata {
   const CUSTOM_GUIDE_TITLES: Record<string, string> = {
-    'promo-codes': 'Star Savior Codes (Nov 2026): 4 Active · 3,120 Gems | Ascalon',
+    'promo-codes': 'Star Savior Codes (Dec 2026): 26THXCAPTAIN1ST · 3,120 Gems Archive',
     'dress-lacy-release-build': 'Dress Lacy Release Date, Kit & Pull Guide (Dec 3) — Star Savior',
-    'which-gacha-to-pull': 'Star Savior Banner Priority (Nov 2026) — Who to Pull? | Ascalon',
+    'which-gacha-to-pull': 'Star Savior Banner Priority (Dec 2026) — Who to Pull? | Ascalon',
     'cosmo-gate': 'Cosmo Gate P8 Boss Guide (Mogulus / Baskervilles) — Star Savior',
     '1st-anniversary-gacha': '1st Anniv Banner Guide: Witch of Favoritism & Guile (Gille)',
   };

@@ -32,7 +32,7 @@ const PRIORITY_ROADMAP_BLUEPRINTS: ReadonlyArray<RoadmapBlueprint> = [
     launchWindow: 'LIVE NOW',
     publisher: 'STUDIOBSIDE',
     roadmapReason:
-      'Flagship active wiki on Ascalon.fun: 59 Saviors, 85 Arcana cards, Tier List, Reroll Guide, promo codes, Event Checker, and verified strategy guides.',
+      'Flagship active wiki on Ascalon.fun: 61 Saviors, 85 Arcana cards, Tier List, Reroll Guide, promo codes, Event Checker, and verified strategy guides.',
   },
   {
     id: 'arknights-endfield',
@@ -46,7 +46,7 @@ const PRIORITY_ROADMAP_BLUEPRINTS: ReadonlyArray<RoadmapBlueprint> = [
     launchWindow: 'LIVE NOW',
     publisher: 'Mountain Contour / GRYPHLINE',
     roadmapReason:
-      'Active strategy hub for published global & Steam tactical RPG: 12-operator live tier list (Laevatain, Ardelia, Yvonne) and Talos-II AIC Factory automation guide.',
+      'Active strategy hub for published global & Steam tactical RPG: 36-operator live tier list (Laevatain, Ardelia, Yvonne) and Talos-II AIC Factory automation guide.',
   },
   {
     id: 'azur-promilia',
@@ -88,7 +88,7 @@ const PRIORITY_ROADMAP_BLUEPRINTS: ReadonlyArray<RoadmapBlueprint> = [
     launchWindow: 'LIVE NOW',
     publisher: 'Yostar',
     roadmapReason:
-      'Active Yostar action RPG wiki: 20-Trekker tier list (SS Origin Seina & Fuyuka), Start Dash reroll picks, 6 elemental 3-Trekker squads & serial code archive.',
+      'Active Yostar action RPG wiki: 41-Trekker tier list (SS Firstlight Noya & Fuyuka), Start Dash reroll picks, 6 elemental 3-Trekker squads & serial code archive.',
   },
   {
     id: 'silver-palace',
@@ -99,10 +99,10 @@ const PRIORITY_ROADMAP_BLUEPRINTS: ReadonlyArray<RoadmapBlueprint> = [
     href: '/silver-palace',
     isInternal: true,
     wikiStatus: 'live',
-    launchWindow: 'LIVE HUB · DEC 14',
+    launchWindow: 'LIVE NOW',
     publisher: 'Elementa / Silver Studio',
     roadmapReason:
-      'Active pre-launch hub for Dec 14, 2026 global release across PC, PS5, iOS & Android: CBT2 beta tier list, 14 playable characters, Revelations 100-pull pity guide & combat mechanics.',
+      'Active Dec 14, 2026 global launch wiki across PC, PS5, iOS & Android: 6 active redeem codes (SILVERPALACE1214), 20 character build guides, 4 meta teams, Revelations 100-pull pity & combat mechanics.',
   },
   {
     id: 'ananta',

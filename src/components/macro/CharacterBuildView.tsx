@@ -1,11 +1,22 @@
 import React from 'react';
 import Link from 'next/link';
+import { AppMediaTocBox, type TocItem } from '@/components/medium/AppMediaTocAndWidgets';
+import {
+  AppMediaH2,
+  AppMediaH3,
+  AppMediaRankIcon,
+} from '@/components/micro/AppMediaHeadings';
+import { PortraitCard } from '@/components/micro/PortraitCard';
 
 export interface BuildWeaponRecommendation {
   readonly name: string;
   readonly rank: string;
   readonly stats: string;
   readonly reason: string;
+  readonly imageUrl?: string;
+  readonly imageAspect?: 'square' | 'card';
+  readonly rarity?: string;
+  readonly href?: string;
 }
 
 export interface BuildGearRecommendation {
@@ -13,6 +24,10 @@ export interface BuildGearRecommendation {
   readonly pieces: string;
   readonly priorityStats: string;
   readonly note: string;
+  readonly imageUrl?: string;
+  readonly imageAspect?: 'square' | 'card';
+  readonly rarity?: string;
+  readonly href?: string;
 }
 
 export interface BuildSkillPriorityItem {
@@ -25,6 +40,18 @@ export interface BuildDupePriorityItem {
   readonly level: string;
   readonly impact: string;
   readonly summary: string;
+}
+
+export interface BuildSlotStatItem {
+  readonly slot: string;
+  readonly stat: string;
+  readonly iconUrl?: string;
+}
+
+export interface BuildRatingMetric {
+  readonly label: string;
+  readonly value: string;
+  readonly isTier?: boolean;
 }
 
 export interface BuildTeamMember {
@@ -52,18 +79,54 @@ export interface CharacterBuildViewProps {
   readonly accentHex: string;
   readonly backHref: string;
   readonly backLabel: string;
-  readonly specs: ReadonlyArray<{ readonly label: string; readonly value: string }>;
+  readonly specs: ReadonlyArray<{
+    readonly label: string;
+    readonly value: string;
+    readonly iconUrl?: string;
+  }>;
   readonly overview: string;
+  readonly ratings?: ReadonlyArray<BuildRatingMetric>;
+  readonly strengths?: ReadonlyArray<string>;
   readonly weaponsTitle: string;
   readonly weapons: ReadonlyArray<BuildWeaponRecommendation>;
+  readonly weaponsCatalogHref?: string;
+  readonly weaponsCatalogLabel?: string;
   readonly gearTitle: string;
   readonly gearSets: ReadonlyArray<BuildGearRecommendation>;
+  readonly mainStatsBySlot?: ReadonlyArray<BuildSlotStatItem>;
+  readonly substatPriority?: string;
   readonly skillPriority: ReadonlyArray<BuildSkillPriorityItem>;
   readonly dupePriority: ReadonlyArray<BuildDupePriorityItem>;
   readonly rotationSteps: ReadonlyArray<string>;
   readonly recommendedTeams: ReadonlyArray<BuildRecommendedTeam>;
   readonly prevChar?: { readonly name: string; readonly href: string };
   readonly nextChar?: { readonly name: string; readonly href: string };
+}
+
+function getRarityBorderClass(rarity?: string): string {
+  if (rarity === 'SS' || rarity === 'SSR' || rarity === '5★' || rarity === '6★') {
+    return 'border-[#eab308]/80';
+  }
+  if (rarity === 'S' || rarity === 'SR' || rarity === '4★') {
+    return 'border-[#a855f7]/80';
+  }
+  return 'border-[#38bdf8]/75';
+}
+
+function extractTierRank(rankStr: string): string | null {
+  const m = rankStr.match(/\b(SSS|SS|S|A|B|C)\b/i);
+  return m ? m[1].toUpperCase() : null;
+}
+
+function getImpactBadgeClass(impact: string): string {
+  const lower = impact.toLowerCase();
+  if (lower.includes('spike') || lower.includes('high') || lower.includes('core')) {
+    return 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+  }
+  if (lower.includes('endgame') || lower.includes('luxury')) {
+    return 'bg-purple-500/20 text-purple-300 border-purple-500/40';
+  }
+  return 'bg-amber-400/20 text-amber-300 border-amber-400/40';
 }
 
 export function CharacterBuildView({
@@ -77,10 +140,16 @@ export function CharacterBuildView({
   backLabel,
   specs,
   overview,
+  ratings,
+  strengths,
   weaponsTitle,
   weapons,
+  weaponsCatalogHref,
+  weaponsCatalogLabel,
   gearTitle,
   gearSets,
+  mainStatsBySlot,
+  substatPriority,
   skillPriority,
   dupePriority,
   rotationSteps,
@@ -89,188 +158,464 @@ export function CharacterBuildView({
   nextChar,
 }: CharacterBuildViewProps) {
   const heroArt = fullArtUrl || portraitUrl;
+  const hasSlotTable = (mainStatsBySlot && mainStatsBySlot.length > 0) || Boolean(substatPriority);
+
+  const tocItems: TocItem[] = [
+    { id: 'evaluation', label: `${name} Evaluation & Basic Info` },
+    { id: 'weapons-build', label: `${name}'s ${weaponsTitle}` },
+    {
+      id: 'gear-sets',
+      label: `${name}'s ${gearTitle}`,
+      subItems: hasSlotTable
+        ? [{ id: 'main-stats', label: 'Recommended Main Stats & Substat Priority' }]
+        : undefined,
+    },
+    ...(recommendedTeams.length > 0
+      ? [{ id: 'recommended-teams', label: `${name}'s Recommended Party Formations` }]
+      : []),
+    { id: 'skills-dupes', label: 'Skill Priority & Dupe Breakpoints' },
+    { id: 'combat-rotation', label: `${name}'s Combat Rotation & Usage` },
+    ...(fullArtUrl ? [{ id: 'illustrations', label: `${name} Standing Artwork` }] : []),
+  ];
+
+  const defaultRatings: ReadonlyArray<BuildRatingMetric> =
+    ratings && ratings.length > 0
+      ? ratings
+      : [
+          { label: 'Overall Tier', value: tier, isTier: ['SSS', 'SS+', 'SS', 'S', 'A', 'B'].includes(tier) },
+          { label: 'Primary Role', value: specs[2]?.value || specs[1]?.value || 'Core', isTier: false },
+          { label: 'F2P Value', value: 'High', isTier: false },
+        ];
+
+  const ratingColsClass =
+    defaultRatings.length >= 4
+      ? 'grid-cols-2 sm:grid-cols-4'
+      : defaultRatings.length === 3
+      ? 'grid-cols-3'
+      : 'grid-cols-2';
 
   return (
-    <div className="space-y-3">
-      {/* Top Character Build Header */}
-      <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4">
-        <div className="grid grid-cols-1 md:grid-cols-[200px_minmax(0,1fr)] gap-4 items-start">
-          <div className="overflow-hidden rounded-xl border border-[#2d3c5c] bg-[#0b111e] aspect-[4/5] md:aspect-auto md:h-[240px]">
-            <img
-              src={heroArt}
-              alt={name}
-              className="h-full w-full object-cover object-top"
-            />
-          </div>
+    <div className="space-y-5">
+      {/* 1. AppMedia Evaluation Header & Basic Info */}
+      <section className="space-y-3">
+        <AppMediaH2 id="evaluation">{`${name} Evaluation & Basic Info`}</AppMediaH2>
 
-          <div className="min-w-0 space-y-3">
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div className="min-w-0">
-                <div className="text-xs font-extrabold uppercase tracking-wide" style={{ color: accentHex }}>
-                  {tier} Tier · Build &amp; Synergy Guide
-                </div>
-                <h1 className="text-xl sm:text-2xl font-black text-white leading-tight mt-0.5">
-                  {name} Build Guide
-                </h1>
-                <div className="text-xs sm:text-[13px] font-semibold text-[#9fb3d1] mt-0.5">
-                  {subtitle}
-                </div>
-              </div>
-
+        <div className="grid grid-cols-1 sm:grid-cols-[190px_minmax(0,1fr)] gap-3 items-start">
+          {/* Standing Portrait & Tier Tag (AppMedia Left Card) */}
+          <div className="flex flex-col items-center rounded-none border border-[#232e47] bg-[#0d1320] p-2.5 space-y-2">
+            <div className="relative flex w-full items-center justify-center overflow-hidden rounded-[2px] border border-[#232e47] bg-[#080b12] p-1">
+              <img
+                src={heroArt}
+                alt={name}
+                className="block h-auto w-full max-h-[300px] object-contain"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <div className="text-center w-full space-y-0.5">
+              <div className="text-[15px] font-black text-white">{name}</div>
+              <div className="text-[11.5px] font-semibold text-[#9fb3d1] leading-snug">{subtitle}</div>
               <Link
                 prefetch={false}
                 href={backHref}
-                className="shrink-0 rounded-lg border border-[#2c3b59] bg-[#161f33] hover:bg-[#1e293b] px-3 py-1.5 text-xs font-bold text-[#93c5fd] hover:text-white transition-colors"
+                className="mt-1 inline-block text-[11.5px] font-bold text-[#60a5fa] hover:underline"
               >
                 {backLabel.startsWith('←') ? backLabel : `← ${backLabel}`}
               </Link>
             </div>
+          </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {/* AppMedia Basic Spec Table + Evaluation Summary */}
+          <div className="min-w-0 space-y-2.5">
+            <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#232e47] text-[12.5px]">
               {specs.map((spec) => (
-                <div
-                  key={spec.label}
-                  className="rounded-lg border border-[#222d44] bg-[#0b111e] px-2.5 py-1.5"
-                >
-                  <div className="text-[10px] font-bold uppercase text-[#8fa3bf]">{spec.label}</div>
-                  <div className="truncate text-xs font-black text-white">{spec.value}</div>
+                <div key={spec.label} className="flex items-stretch">
+                  <div className="w-28 shrink-0 bg-[#161f33] px-2.5 py-2 font-extrabold text-[#93c5fd] border-r border-[#232e47]">
+                    {spec.label}
+                  </div>
+                  <div className="min-w-0 flex-1 px-3 py-2 font-bold text-white leading-snug break-words flex items-center gap-2">
+                    {spec.iconUrl && (
+                      <img
+                        src={spec.iconUrl}
+                        alt=""
+                        width={22}
+                        height={22}
+                        className="h-[22px] w-[22px] shrink-0 object-contain"
+                        loading="eager"
+                        decoding="async"
+                      />
+                    )}
+                    <span>{spec.value}</span>
+                  </div>
                 </div>
               ))}
             </div>
 
-            <p className="text-xs sm:text-[13px] leading-relaxed text-[#dbe7f7]">{overview}</p>
+            {/* Evaluation Summary */}
+            <div className="rounded-none border border-[#232e47] bg-[#0e1422] p-3 space-y-1.5">
+              <p className="text-[12.5px] leading-relaxed text-[#e2e8f0]">{overview}</p>
+              {strengths && strengths.length > 0 && (
+                <ul className="pt-1 space-y-1 text-[12.5px] text-[#dbe7f7] leading-relaxed">
+                  {strengths.map((pt) => (
+                    <li key={pt} className="flex items-start gap-1.5">
+                      <span className="text-[#3b82f6] font-bold">•</span>
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
         </div>
-      </section>
 
-      {/* Weapons / Arc Discs / Loss Records / Anima Table */}
-      <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4 space-y-2.5">
-        <h2 className="text-sm sm:text-base font-black text-white">{weaponsTitle}</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[540px] text-left text-xs border-collapse">
-            <thead>
-              <tr className="border-b border-[#243049] text-[#9fb3d1]">
-                <th className="py-2 pr-3 font-bold">Equipment</th>
-                <th className="py-2 pr-3 font-bold">Priority</th>
-                <th className="py-2 pr-3 font-bold">Core Stats</th>
-                <th className="py-2 font-bold">Build Note</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#1e293b]">
-              {weapons.map((w) => (
-                <tr key={w.name}>
-                  <td className="py-2 pr-3 font-black text-white whitespace-nowrap">{w.name}</td>
-                  <td className="py-2 pr-3 font-bold text-amber-300 whitespace-nowrap">{w.rank}</td>
-                  <td className="py-2 pr-3 text-[#93c5fd] whitespace-nowrap">{w.stats}</td>
-                  <td className="py-2 text-[#cbd5e1]">{w.reason}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        {/* Full-Width AppMedia Tier Rating Box with Real Rank Icons */}
+        <div
+          className={`overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] grid ${ratingColsClass} divide-x divide-y sm:divide-y-0 divide-[#232e47] text-center text-[12.5px]`}
+        >
+          {defaultRatings.map((cell) => {
+            const normTier = cell.value === 'SS+' ? 'SS' : cell.value;
+            return (
+              <div key={cell.label} className="flex flex-col min-w-0">
+                <div className="border-b border-[#232e47] bg-[#161f33] px-2 py-1.5 text-[11px] font-extrabold uppercase tracking-tight text-[#c8d4e6]">
+                  {cell.label}
+                </div>
+                <div className="flex-1 flex items-center justify-center py-2 px-2">
+                  {cell.isTier ? (
+                    <AppMediaRankIcon tier={normTier} size="sm" />
+                  ) : (
+                    <span className="font-black text-[#fbbf24] text-[11.5px] leading-snug break-words">
+                      {cell.value}
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* Gear Sets & Substats */}
-      <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4 space-y-2.5">
-        <h2 className="text-sm sm:text-base font-black text-white">{gearTitle}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-          {gearSets.map((g) => (
-            <div key={g.name} className="rounded-lg border border-[#243049] bg-[#0b111e] p-3 space-y-1.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-black text-white">{g.name}</span>
-                <span className="text-[11px] font-bold" style={{ color: accentHex }}>
-                  {g.pieces}
-                </span>
+      {/* Collapsible AppMedia TOC */}
+      <AppMediaTocBox items={tocItems} title={`${name} Build Guide Contents`} />
+
+      {/* 2. H2: Weapons / Motives / Arc Discs / Loss Records / Anima (Single Responsive Table) */}
+      <section className="space-y-3">
+        <AppMediaH2 id="weapons-build">{`${name}'s ${weaponsTitle}`}</AppMediaH2>
+
+        <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#232e47]">
+          <div className="hidden sm:grid sm:grid-cols-[200px_minmax(0,1fr)] border-b border-[#232e47] bg-[#161f33] text-[12px] font-extrabold text-[#c8d4e6]">
+            <div className="px-3 py-2 border-r border-[#232e47]">Weapon / Equipment</div>
+            <div className="px-3 py-2">Stats &amp; Evaluation</div>
+          </div>
+
+          {weapons.map((w) => {
+            const tierRank = extractTierRank(w.rank);
+            const imgCls =
+              w.imageAspect === 'card'
+                ? 'h-11 w-[72px] object-cover rounded'
+                : 'h-12 w-12 object-contain rounded bg-[#090d16] p-0.5';
+
+            const itemMedia = (
+              <div className="flex items-center gap-2.5">
+                {w.imageUrl && (
+                  <img
+                    src={w.imageUrl}
+                    alt={w.name}
+                    className={`${imgCls} border-2 ${getRarityBorderClass(w.rarity)} shrink-0 shadow-sm`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <div className="min-w-0 space-y-1">
+                  <span className="block font-extrabold text-[13px] leading-snug text-[#60a5fa] group-hover:underline">
+                    {w.name}
+                  </span>
+                  <div>
+                    {tierRank ? (
+                      <AppMediaRankIcon tier={tierRank} size="sm" />
+                    ) : (
+                      <span className="inline-block rounded border border-amber-400/40 bg-amber-400/15 px-1.5 py-0.5 text-[10.5px] font-black text-amber-300">
+                        {w.rank}
+                      </span>
+                    )}
+                  </div>
+                </div>
               </div>
-              <div className="text-[11px] font-semibold text-amber-300">
-                Substats: {g.priorityStats}
+            );
+
+            return (
+              <div
+                key={w.name}
+                className="grid grid-cols-1 sm:grid-cols-[200px_minmax(0,1fr)] hover:bg-[#141d31]/50 transition-colors"
+              >
+                <div className="p-2.5 sm:border-r sm:border-[#243049] border-b sm:border-b-0 border-[#1e293b]">
+                  {w.href ? (
+                    <Link prefetch={false} href={w.href} className="group block">
+                      {itemMedia}
+                    </Link>
+                  ) : (
+                    itemMedia
+                  )}
+                </div>
+                <div className="p-2.5 space-y-1 min-w-0">
+                  <div className="text-[12px] font-bold text-[#93c5fd] leading-snug">{w.stats}</div>
+                  <p className="text-[12.5px] text-[#e2e8f0] leading-relaxed">{w.reason}</p>
+                </div>
               </div>
-              <p className="text-xs leading-relaxed text-[#cbd5e1]">{g.note}</p>
+            );
+          })}
+
+          {weaponsCatalogHref && (
+            <div className="bg-[#151e2e] px-3 py-2 text-center">
+              <Link
+                prefetch={false}
+                href={weaponsCatalogHref}
+                className="text-[12.5px] font-extrabold text-[#60a5fa] hover:text-[#93c5fd] hover:underline"
+              >
+                {weaponsCatalogLabel || 'Full Equipment Tier List →'}
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 3. H2: Recommended Gear Sets & Main Stats */}
+      <section className="space-y-3">
+        <AppMediaH2 id="gear-sets">{`${name}'s ${gearTitle}`}</AppMediaH2>
+
+        <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#232e47] text-[13px]">
+          {gearSets.map((g, idx) => (
+            <div key={g.name}>
+              <div className="border-b border-[#232e47] bg-[#161f33] px-3 py-2 text-[12px] font-extrabold text-[#c8d4e6] flex flex-wrap items-center justify-between gap-2">
+                <span>{idx === 0 ? 'Best-in-Slot Set' : 'Alternative Set'}</span>
+                <span style={{ color: accentHex }}>{g.pieces}</span>
+              </div>
+              <div className="p-3 space-y-2">
+                <div className="flex items-start gap-3 rounded-none border border-[#232e47] bg-[#111827] p-2.5">
+                  {g.imageUrl && (
+                    <img
+                      src={g.imageUrl}
+                      alt={g.name}
+                      className={`h-14 w-14 rounded border-2 ${getRarityBorderClass(
+                        g.rarity,
+                      )} bg-[#090d16] p-0.5 object-contain shrink-0`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1 space-y-1">
+                    {g.href ? (
+                      <Link
+                        prefetch={false}
+                        href={g.href}
+                        className="font-extrabold text-[#60a5fa] hover:underline text-[13.5px] block"
+                      >
+                        {g.name}
+                      </Link>
+                    ) : (
+                      <div className="font-extrabold text-white text-[13.5px]">{g.name}</div>
+                    )}
+                    <div className="text-[12px] font-semibold text-[#fbbf24]">{g.priorityStats}</div>
+                  </div>
+                </div>
+                <p className="text-[12.5px] leading-relaxed text-[#cbd5e1]">{g.note}</p>
+              </div>
             </div>
           ))}
         </div>
+
+        {hasSlotTable && (
+          <>
+            <AppMediaH3 id="main-stats">Recommended Main Stats &amp; Substat Priority</AppMediaH3>
+            <div className="overflow-x-auto rounded-none border border-[#232e47] bg-[#0e1422]">
+              <table className="w-full border-collapse text-left text-[13px]">
+                <tbody className="divide-y divide-[#1e293b]">
+                  {mainStatsBySlot?.map((row) => (
+                    <tr key={row.slot}>
+                      <th className="w-28 sm:w-44 bg-[#161f33] px-3 py-2.5 font-extrabold text-[#93c5fd] border-r border-[#243049]">
+                        <div className="flex items-center gap-2">
+                          {row.iconUrl && (
+                            <img
+                              src={row.iconUrl}
+                              alt={row.slot}
+                              className="h-8 w-8 rounded border border-[#334155] bg-[#090d16] object-contain shrink-0"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          )}
+                          <span>{row.slot}</span>
+                        </div>
+                      </th>
+                      <td className="px-3.5 py-2.5 font-bold text-white">{row.stat}</td>
+                    </tr>
+                  ))}
+                  {substatPriority && (
+                    <tr>
+                      <th className="w-28 sm:w-44 bg-[#161f33] px-3 py-2.5 font-extrabold text-[#93c5fd] border-r border-[#243049]">
+                        Substat Priority
+                      </th>
+                      <td className="px-3.5 py-2.5 font-semibold text-[#fbbf24]">
+                        {substatPriority}
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
       </section>
 
-      {/* Skill Leveling & Awakening / Constellation Priority */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4 space-y-2.5">
-          <h2 className="text-sm sm:text-base font-black text-white">Skill Leveling Priority</h2>
-          <div className="divide-y divide-[#1e293b]">
-            {skillPriority.map((sk) => (
-              <div key={sk.name} className="py-2 first:pt-0 last:pb-0 space-y-0.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-black text-white">{sk.name}</span>
-                  <span className="text-[11px] font-bold text-emerald-300">{sk.priority}</span>
-                </div>
-                <p className="text-xs text-[#cbd5e1]">{sk.note}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4 space-y-2.5">
-          <h2 className="text-sm sm:text-base font-black text-white">Upgrade / Dupe Breakpoints</h2>
-          <div className="divide-y divide-[#1e293b]">
-            {dupePriority.map((dp) => (
-              <div key={dp.level} className="py-2 first:pt-0 last:pb-0 space-y-0.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-black text-white">{dp.level}</span>
-                  <span className="text-[11px] font-bold text-amber-300">{dp.impact}</span>
-                </div>
-                <p className="text-xs text-[#cbd5e1]">{dp.summary}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-      </div>
-
-      {/* Combat Rotation Steps */}
-      <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4 space-y-2">
-        <h2 className="text-sm sm:text-base font-black text-white">Combat Rotation &amp; Usage Tips</h2>
-        <ol className="list-decimal list-inside space-y-1.5 text-xs sm:text-[13px] text-[#dbe7f7]">
-          {rotationSteps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Recommended Teams */}
+      {/* 4. H2: Recommended Party Formations (AppMedia Lineup Grid) */}
       {recommendedTeams.length > 0 && (
-        <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4 space-y-2.5">
-          <h2 className="text-sm sm:text-base font-black text-white">Best Party Formations</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+        <section className="space-y-3">
+          <AppMediaH2 id="recommended-teams">{`${name}'s Recommended Party Formations`}</AppMediaH2>
+          <div className="space-y-3">
             {recommendedTeams.map((team) => (
-              <div key={team.id} className="rounded-lg border border-[#243049] bg-[#0b111e] p-3 space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <Link prefetch={false} href={team.href} className="text-xs font-black text-white hover:underline">
+              <div
+                key={team.id}
+                className="rounded-none border border-[#232e47] bg-[#0e1422] p-3 space-y-2.5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
+                  <Link
+                    prefetch={false}
+                    href={team.href}
+                    className="text-[13.5px] font-extrabold text-[#60a5fa] hover:underline"
+                  >
                     {team.name}
                   </Link>
-                  <span className="text-[10.5px] font-bold" style={{ color: accentHex }}>
+                  <span className="text-[11px] font-bold" style={{ color: accentHex }}>
                     {team.tag}
                   </span>
                 </div>
-                <div className="grid grid-cols-4 gap-1.5">
+                <div className="flex flex-wrap items-start gap-3">
                   {team.members.map((m) => (
-                    <Link
+                    <PortraitCard
                       key={`${team.id}-${m.slug}`}
-                      prefetch={false}
                       href={m.href}
-                      className="group overflow-hidden rounded border border-[#1e293b] hover:border-[#3b82f6] transition-colors"
-                    >
-                      <img
-                        src={m.portraitUrl}
-                        alt={m.name}
-                        className="aspect-square w-full object-cover object-top"
-                      />
-                      <div className="truncate px-1 py-0.5 text-center text-[9.5px] font-bold text-[#cbd5e1] group-hover:text-white">
-                        {m.name}
-                      </div>
-                    </Link>
+                      name={m.name}
+                      imageUrl={m.portraitUrl}
+                      size="appmedia"
+                    />
                   ))}
                 </div>
-                <p className="text-[11px] leading-relaxed text-[#cbd5e1]">{team.summary}</p>
+                <p className="border-t border-[#1e293b] pt-2 text-[12.5px] leading-relaxed text-[#dbe7f7]">
+                  • {team.summary}
+                </p>
               </div>
             ))}
+          </div>
+        </section>
+      )}
+
+      {/* 5. H2: Skill Priority & Dupe Breakpoints (Stacked Full Width for 533px Column) */}
+      <section className="space-y-3">
+        <AppMediaH2 id="skills-dupes">Skill Upgrade Order &amp; Dupe Breakpoints</AppMediaH2>
+        <div className="space-y-3">
+          <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422]">
+            <table className="w-full border-collapse text-left text-[12.5px]">
+              <thead>
+                <tr className="border-b border-[#232e47] bg-[#161f33] text-[#c8d4e6]">
+                  <th className="px-3 py-2 font-extrabold w-24">Order</th>
+                  <th className="px-3 py-2 font-extrabold">Skill &amp; Rationale</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#1e293b]">
+                {skillPriority.map((sk) => (
+                  <tr key={sk.name}>
+                    <td className="px-3 py-2.5 font-extrabold text-emerald-300 whitespace-nowrap align-top">
+                      {sk.priority}
+                    </td>
+                    <td className="px-3 py-2.5 space-y-0.5">
+                      <div className="font-extrabold text-white">{sk.name}</div>
+                      <div className="text-[#cbd5e1]">{sk.note}</div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422]">
+            <table className="w-full border-collapse text-left text-[12.5px]">
+              <thead>
+                <tr className="border-b border-[#232e47] bg-[#161f33] text-[#c8d4e6]">
+                  <th className="px-2.5 py-2 font-extrabold w-24 sm:w-28">Breakpoint</th>
+                  <th className="px-2.5 py-2 font-extrabold w-20">Impact</th>
+                  <th className="px-2.5 py-2 font-extrabold">Effect Summary</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#1e293b]">
+                {dupePriority.map((dp) => (
+                  <tr key={dp.level}>
+                    <td className="px-2.5 py-2.5 font-extrabold text-white align-top">
+                      {dp.level}
+                    </td>
+                    <td className="px-2.5 py-2.5 align-top">
+                      <span
+                        className={`inline-block rounded border px-1.5 py-0.5 text-[10.5px] font-black ${getImpactBadgeClass(
+                          dp.impact,
+                        )}`}
+                      >
+                        {dp.impact}
+                      </span>
+                    </td>
+                    <td className="px-2.5 py-2.5 text-[#cbd5e1] leading-relaxed">{dp.summary}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. H2: Combat Rotation & How to Use */}
+      <section className="space-y-3">
+        <AppMediaH2 id="combat-rotation">{`${name}'s Combat Rotation & How to Use`}</AppMediaH2>
+        <div className="rounded-none border border-[#232e47] bg-[#0e1422] p-3.5 space-y-2 text-[13px] text-[#e2e8f0]">
+          {rotationSteps.map((step, idx) => (
+            <div key={step} className="flex items-start gap-2.5">
+              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[#161f33] border border-[#263452] text-[11px] font-black text-[#93c5fd]">
+                {idx + 1}
+              </span>
+              <span className="leading-relaxed">{step}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {fullArtUrl && (
+        <section className="space-y-3">
+          <AppMediaH2 id="illustrations">{`${name} Standing Artwork & Icon`}</AppMediaH2>
+          <div className="flex flex-col sm:flex-row items-center gap-4 rounded-none border border-[#232e47] bg-[#0e1422] p-3.5">
+            <div className="w-full max-w-[320px] overflow-hidden rounded-[2px] border border-[#232e47] bg-[#080b12] p-1.5 flex items-center justify-center">
+              <img
+                src={fullArtUrl}
+                alt={`${name} Full Standing Illustration`}
+                className="block h-auto w-full max-h-[420px] object-contain"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="flex flex-col items-center sm:items-start gap-2.5 text-xs text-[#cbd5e1]">
+              <div className="flex items-center gap-2.5">
+                <div className="h-[60px] w-[60px] shrink-0 overflow-hidden rounded-md border border-[#334155] bg-[#080b12]">
+                  <img
+                    src={portraitUrl}
+                    alt={`${name} Icon`}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div>
+                  <div className="font-bold text-white">{name}</div>
+                  <div className="text-[11px] text-[#9fb3d1]">{subtitle}</div>
+                </div>
+              </div>
+              <p className="text-[11px] text-[#94a3b8] leading-relaxed">
+                Full uncropped character standing visual paired with the official square roster portrait.
+              </p>
+            </div>
           </div>
         </section>
       )}
@@ -279,13 +624,13 @@ export function CharacterBuildView({
       {(prevChar || nextChar) && (
         <nav
           aria-label="Adjacent unit navigation"
-          className="flex items-center justify-between gap-2 rounded-xl border border-[#243049] bg-[#111726] p-3"
+          className="flex items-center justify-between gap-2 rounded-none border border-[#232e47] bg-[#0e1422] p-3"
         >
           {prevChar ? (
             <Link
               prefetch={false}
               href={prevChar.href}
-              className="text-xs font-bold text-[#93c5fd] hover:text-white transition-colors"
+              className="text-xs font-bold text-[#60a5fa] hover:underline"
             >
               ← {prevChar.name}
             </Link>
@@ -296,7 +641,7 @@ export function CharacterBuildView({
             <Link
               prefetch={false}
               href={nextChar.href}
-              className="text-xs font-bold text-[#93c5fd] hover:text-white transition-colors"
+              className="text-xs font-bold text-[#60a5fa] hover:underline"
             >
               {nextChar.name} →
             </Link>

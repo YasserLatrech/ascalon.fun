@@ -24,22 +24,33 @@ const CORE_SITEMAP_PATHS: readonly string[] = [
   '/silver-palace',
   '/silver-palace/tier-list',
   '/silver-palace/characters',
+  '/silver-palace/weapons-gear',
+  '/silver-palace/teams',
+  '/silver-palace/guides',
   '/silver-palace/gacha-reroll',
   '/silver-palace/combat-guide',
+  '/silver-palace/codes',
   '/ananta',
   '/ananta/characters',
+  '/ananta/weapons-gear',
+  '/ananta/teams',
+  '/ananta/guides',
   '/ananta/gameplay',
   '/ananta/pc-specs',
+  '/ananta/codes',
   '/azur-promilia',
   '/azur-promilia/tier-list',
+  '/azur-promilia/characters',
   '/azur-promilia/reroll',
   '/azur-promilia/teams',
   '/azur-promilia/selectors',
   '/azur-promilia/anima-kibo',
   '/azur-promilia/guides',
   '/azur-promilia/gacha-kibo',
+  '/azur-promilia/codes',
   '/arknights-endfield',
   '/arknights-endfield/tier-list',
+  '/arknights-endfield/operators',
   '/arknights-endfield/reroll',
   '/arknights-endfield/teams',
   '/arknights-endfield/weapons-gear',
@@ -48,6 +59,7 @@ const CORE_SITEMAP_PATHS: readonly string[] = [
   '/arknights-endfield/aic-factory',
   '/nte',
   '/nte/tier-list',
+  '/nte/characters',
   '/nte/reroll',
   '/nte/teams',
   '/nte/weapons-gear',
@@ -55,6 +67,7 @@ const CORE_SITEMAP_PATHS: readonly string[] = [
   '/nte/codes',
   '/stella-sora',
   '/stella-sora/tier-list',
+  '/stella-sora/characters',
   '/stella-sora/reroll',
   '/stella-sora/teams',
   '/stella-sora/discs',
@@ -82,6 +95,8 @@ export function buildStarSaviorSitemapEntries(
     readonly stellaSoraSlugs?: readonly string[];
     readonly endfieldSlugs?: readonly string[];
     readonly azurPromiliaSlugs?: readonly string[];
+    readonly silverPalaceSlugs?: readonly string[];
+    readonly anantaSlugs?: readonly string[];
   }
 ): SitemapUrlEntry[] {
   const seen = new Set<string>();
@@ -114,6 +129,12 @@ export function buildStarSaviorSitemapEntries(
   }
   for (const slug of extraGameSlugs?.azurPromiliaSlugs ?? []) {
     pushPath(`/azur-promilia/characters/${slug}`);
+  }
+  for (const slug of extraGameSlugs?.silverPalaceSlugs ?? []) {
+    pushPath(`/silver-palace/characters/${slug}`);
+  }
+  for (const slug of extraGameSlugs?.anantaSlugs ?? []) {
+    pushPath(`/ananta/characters/${slug}`);
   }
 
   return entries;

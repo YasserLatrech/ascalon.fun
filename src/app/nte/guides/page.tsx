@@ -61,6 +61,21 @@ export default function NteGuidesPage() {
             objectPositionClass="object-center"
           />
 
+          <nav
+            aria-label="Quick guide jump links"
+            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#243049] bg-[#111726] p-2.5"
+          >
+            {NTE_CONTENT_GUIDES.map((g) => (
+              <a
+                key={g.id}
+                href={`#${g.id}`}
+                className="rounded-md border border-[#26334d] bg-[#161f33] px-2.5 py-1 text-[11px] font-bold text-[#e2e8f0] hover:border-purple-400/70 hover:text-purple-300 transition-colors"
+              >
+                {g.category}
+              </a>
+            ))}
+          </nav>
+
           <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
               <h2 className="text-sm sm:text-base font-black text-white">Current Gacha Banner Pull Priority</h2>

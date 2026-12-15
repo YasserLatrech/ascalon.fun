@@ -58,8 +58,8 @@ export default async function FounderAnalyticsPage() {
     process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER_SRC,
     process.env.NEXT_PUBLIC_ADSTERRA_SOCIAL_BAR_SRC,
   ].filter((v) => Boolean(v?.trim())).length;
-  const adsEnabled = process.env.NEXT_PUBLIC_ADSTERRA_ENABLED === '1';
-  const adsterraConfigured = adsEnabled && activeAdUnits > 0;
+  const adsEnabled = process.env.NEXT_PUBLIC_ADSTERRA_ENABLED !== '0';
+  const adsterraConfigured = adsEnabled;
 
   return (
     <div className="min-h-screen bg-[#090d16] text-[#f8fafc] px-4 py-6 sm:px-6">
@@ -211,7 +211,7 @@ export default async function FounderAnalyticsPage() {
             <p className="text-[12.5px] text-[#c8d4e6]">
               {adsterraConfigured
                 ? 'Adsterra display units active with Anti-Adblock telemetry.'
-                : 'Intrusive popunders, social bar overlays, and ad boxes are paused during early SEO indexing for maximum UX & zero Google Safe Browsing risk. Set NEXT_PUBLIC_ADSTERRA_ENABLED=1 when ready.'}
+                : 'Intrusive popunders, social bar overlays, and ad boxes are paused during early SEO indexing for maximum UX & zero Google Safe Browsing risk. Ads are disabled because NEXT_PUBLIC_ADSTERRA_ENABLED=0.'}
             </p>
           </div>
         </div>

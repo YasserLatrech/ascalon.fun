@@ -19,9 +19,9 @@ import { AZUR_PROMILIA_CHARACTERS, AZUR_PROMILIA_GAME } from '@/di/container';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Azur Promilia Tier List (22 Characters · V1.0 AppMedia Sync)',
+  title: 'Azur Promilia Tier List (22 Characters · V1.0)',
   description:
-    'Azur Promilia Version 1.0 character tier list synced with AppMedia: SS Tier-0 (Tushan Xiaoyu, Protagonist), S Tier-1 (Rubina, Shalle, Luruka, Morwyn, Metsa), plus all A & B units.',
+    'Azur Promilia Version 1.0 character tier list (Dec 15, 2026): SS Tier-0 (Tushan Xiaoyu, Rubina, Protagonist), S Tier-1 (Casbel, Luruka, Morwyn, Metsa), plus A, B & C units.',
   path: '/azur-promilia/tier-list',
   ogImage: AZUR_PROMILIA_GAME.bannerUrl,
   ogImageAlt: 'Azur Promilia Version 1.0 Tier List',
@@ -39,6 +39,7 @@ const GROUPS: ReadonlyArray<VisualBoardGroup> = [
   { id: 'S', label: 'S', badgeClass: 'bg-emerald-400 text-slate-950' },
   { id: 'A', label: 'A', badgeClass: 'bg-sky-400 text-slate-950' },
   { id: 'B', label: 'B', badgeClass: 'bg-indigo-400 text-slate-950' },
+  { id: 'C', label: 'C', badgeClass: 'bg-slate-600 text-white' },
 ];
 
 const ELEMENT_TAG_STYLE: Record<string, string> = {
@@ -103,7 +104,7 @@ export default function AzurPromiliaTierListPage() {
             bannerUrl={AZUR_PROMILIA_GAME.bannerUrl}
             bannerAlt="Azur Promilia"
             title="Azur Promilia V1.0 Tier List"
-            badge={`${AZUR_PROMILIA_CHARACTERS.length} Launch Units · AppMedia Sync`}
+            badge={`${AZUR_PROMILIA_CHARACTERS.length} Units`}
             badgeClass="bg-emerald-400 text-slate-950"
             metaNote="Tap icon for kit & elements"
             objectPositionClass="object-[48%_18%]"

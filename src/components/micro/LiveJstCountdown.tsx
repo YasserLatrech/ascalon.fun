@@ -175,7 +175,7 @@ export function LiveJstWallClock({ className = '' }: { className?: string }) {
 
   return (
     <span
-      title="Official Japan Standard Time (UTC+9) reference clock for all AppMedia release timers"
+      title="Japan Standard Time (UTC+9) reference clock for release timers"
       className={`inline-flex items-center gap-1.5 rounded-md border border-emerald-500/40 bg-[#0b1324] px-2.5 py-1 font-mono text-[12.5px] font-extrabold tabular-nums text-emerald-300 ${className}`}
     >
       <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" />

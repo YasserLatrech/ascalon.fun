@@ -65,62 +65,61 @@ export function AppMediaTocBox({ items, title = 'Table of Contents' }: { items: 
 const LATEST_UPDATE_TABS = [
   {
     key: 'coupons',
-    tabLabel: 'Active Codes (Nov 30)',
-    title: 'Active Codes Verified Nov 30: 26THXCAPTAIN1ST, ENDOFTHEJOURNEY & TOGETHER1STANNIV!',
-    badge: 'UPDATED · NOV 30',
+    tabLabel: 'Active Codes (Dec 15)',
+    title: 'Active Codes Verified Dec 15: 26THXCAPTAIN1ST Still Live (~Jan 13)!',
+    badge: 'UPDATED · DEC 15',
     description:
-      'Active: 26THXCAPTAIN1ST (1,120 Gems + 300 1st Anniv Coins, ~Jan 13), ENDOFTHEJOURNEY (2,000 Gems, ~Dec 4), and TOGETHER1STANNIV (3 Reactors + Skill Reset, ~Dec 10). GIFTREADYANNIV1ST & half-anniversary codes expired.',
+      'Active: 26THXCAPTAIN1ST (1,120 Gems + 300 1st Anniv Coins, ~Jan 13 JST). ENDOFTHEJOURNEY (Dec 4), TOGETHER1STANNIV (Dec 10), and GIFTREADYANNIV1ST have expired — enter via Account Settings → Coupon Entry.',
     links: [
       { label: 'All Active Coupon Codes & Redeem Guide', href: '/starsavior/guides/promo-codes' },
       { label: 'How to Reroll Fast Guide', href: '/starsavior/guides/how-to-reroll' },
     ],
   },
   {
-    key: 'livestream',
-    tabLabel: '1st Anniv Live!',
-    title: '1st Anniversary Live: SSS Witch of Favoritism, FREE Guile (Gille) & 70 Free PU Tickets (~Dec 4)!',
-    badge: 'RECOMMENDED',
-    description:
-      '1st Anniversary Pickup banners are LIVE until Dec 4, 04:00 JST! Claim FREE Chaos Caster Guile (Gille) on Day 1 Login + FREE Power SSR Arcana "Endless Dance" (Sector 6) + 70 free anniversary PU tickets from the 7-day Special Login Bonus (~Dec 3).',
-    links: [
-      { label: 'Should You Pull 1st Anniversary Gacha?', href: '/starsavior/guides/1st-anniversary-gacha' },
-      { label: 'Witch of Favoritism Build & Evaluation', href: '/starsavior/characters/witch-of-favoritism' },
-      { label: 'Guile (Gille) Build & Evaluation', href: '/starsavior/characters/guile' },
-    ],
-  },
-  {
     key: 'dress-lacy',
-    tabLabel: 'Dec 3: Dress Lacy!',
-    title: 'Upcoming Dec 3 Limited: Sun Assassin Dress Lacy & Dec 17 Dress Carnelia Prep!',
-    badge: 'UPCOMING · DEC 3',
+    tabLabel: 'Dress Lacy (Until Dec 18)',
+    title: 'Limited Sun Assassin Dress Lacy Pickup Live (~Dec 18, 04:00 JST)!',
+    badge: 'LIVE · LIMITED',
     description:
-      'Limited Sun Assassin Dress Lacy (only the 2nd Limited Savior after Carmen: Eternal Promise, 2.0% featured rate!) launches Dec 3 alongside 300 free New Year pulls, followed by Moon Striker Dress Carnelia on Dec 17.',
+      'Limited Sun Assassin Dress Lacy (★★★★☆ · 2.0% rate!) is live until Dec 18, 04:00 JST! Strong offensive assassin for Cosmic/Sun squads alongside upcoming Limited Moon Striker Dress Carnelia.',
     links: [
       { label: 'Dress Lacy & Dress Carnelia Release & Pull Prep', href: '/starsavior/guides/dress-lacy-release-build' },
+      { label: 'Active Gacha Priority Comparison', href: '/starsavior/guides/which-gacha-to-pull' },
+    ],
+  },
+  {
+    key: 'bunny-claire',
+    tabLabel: 'Bunny Claire (Until Dec 24)',
+    title: 'Bunny Claire & "The Great and Amazing Bunny Girl" Live (~Dec 24 JST)!',
+    badge: 'LIVE · GACHA',
+    description:
+      'Bunny Claire Pickup Banner and Power SSR Arcana rerun run through Dec 24 JST! Check full priority comparison against Limited Dress Lacy (~Dec 18) and Dec 17 Dress Carnelia before spending Starlight Gems.',
+    links: [
       { label: 'Active Gacha Priority Comparison (Save or Pull?)', href: '/starsavior/guides/which-gacha-to-pull' },
+      { label: 'Strongest Character Ranking', href: '/starsavior/tier-list' },
     ],
   },
   {
-    key: 'bunny-scarlet',
-    tabLabel: 'Bunny Scarlet PU',
-    title: 'Nov 19 Rerun: Bunnygirl Scarlet & "The Great and Amazing Bunny Girl" (~Dec 3, Skip!)',
-    badge: 'GACHA · NOV 19',
+    key: 'dress-carnelia',
+    tabLabel: 'Dec 17: Dress Carnelia',
+    title: 'Upcoming Dec 17 Limited: Moon Striker Dress Carnelia & New Year Prep!',
+    badge: 'UPCOMING · DEC 17',
     description:
-      'Bunnygirl Scarlet Pickup (Char ★★☆☆☆ / Arcana ★★☆☆☆) runs Nov 19 – Dec 3, 04:00 JST (replacing Frey: Noble Princess). Both are easy skips — prioritize Witch of Favoritism / Guile or save gems for Limited Dress Lacy releasing Dec 3!',
+      'Limited Moon Striker Dress Carnelia launches Dec 17 alongside holiday event campaigns! Review her kit role and check whether to secure Dress Lacy before Dec 18 or save mileage for Carnelia.',
     links: [
-      { label: 'Active Gacha Priority Comparison (3 Live Banners)', href: '/starsavior/guides/which-gacha-to-pull' },
-      { label: 'Bunnygirl Scarlet Build & Evaluation', href: '/starsavior/characters/bunny-scarlet' },
+      { label: 'Dress Lacy & Dress Carnelia Build & Pull Prep', href: '/starsavior/guides/dress-lacy-release-build' },
+      { label: 'Gacha Rates & Mileage Carryover Guide', href: '/starsavior/guides/gacha-rates' },
     ],
   },
   {
-    key: 'cosmo-p8',
-    tabLabel: 'Nov 26 Patch & Hunt Lv.22',
-    title: 'Nov 26 Update Live: Hunt Quest Lv.22, Vol. 6 Collectible Box & Reobserve Cap +10!',
-    badge: 'PATCH · NOV 26',
+    key: 'dec-maintenance',
+    tabLabel: 'Dec 10 Patch & Maint',
+    title: 'Dec 10 Maintenance (10:00–13:00 JST) & Hunt Lv.22 / Vol. 6 Live!',
+    badge: 'PATCH · DEC 10',
     description:
-      'Hunt Quest expanded up to Lv.22, Apocalypse Box Vol. 6 added the "Lacy: WHAT" Icon & Emote, Ready-Made Puppy: Lydia entered Standard Observation, and Willpower Supply raised max Reobserve Blessings to 15 per Journey. (Cosmo Gate P8 concluded Nov 26 JST.)',
+      'Dec 10 scheduled maintenance (10:00–13:00 JST) deployed active Dec pickup schedules on top of Hunt Quest Lv.22, Apocalypse Box Vol. 6 ("Lacy: WHAT" emote), Lydia standard pool entry, and Reobserve cap +10.',
     links: [
-      { label: 'Nov 26 & Nov 19 Patch Notes Summary', href: '/starsavior/guides/patch-notes' },
+      { label: 'Patch Notes & Maintenance Log', href: '/starsavior/guides/patch-notes' },
       { label: 'Cosmo Gate P8 Boss Guide (Archive)', href: '/starsavior/guides/cosmo-gate' },
     ],
   },
@@ -130,7 +129,7 @@ const LATEST_UPDATE_TABS = [
     title: 'Cosmic & Standard Custom Observation Updated (Gwen Added to Pool!)',
     badge: 'GACHA',
     description:
-      'Gwen has joined the Standard & Custom Observation pool! Lock in LB1+ Asherah: Waltz of Starlight alongside top Cosmic & standard SSRs using Standard Tickets (and wishlist Bunnygirl Scarlet here rather than pulling her PU).',
+      'Gwen has joined the Standard & Custom Observation pool! Lock in LB1+ Asherah: Waltz of Starlight alongside top Cosmic & standard SSRs using Standard Tickets.',
     links: [
       { label: 'Custom Observation Wishlist Priority', href: '/starsavior/guides/custom-observation' },
       { label: 'Reroll Tier List & Stopping Line', href: '/starsavior/reroll' },
@@ -138,11 +137,11 @@ const LATEST_UPDATE_TABS = [
   },
   {
     key: 'tier-update',
-    tabLabel: 'Strongest Ranking!',
-    title: 'Strongest Tier List (Nov 30 Verified) — Witch of Favoritism (SSS), Guile & Gwen (SS)!',
+    tabLabel: 'Strongest Ranking (Dec 14)',
+    title: 'Strongest Tier List (Dec 14 Verified) — Amora #1 / Professor M / Bride Carmen / Bunny Charle!',
     badge: 'RECOMMENDED',
     description:
-      'Order Striker Witch of Favoritism leads Tier-0 SSS alongside Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, and Smile: Sunshine Cat. Gwen promoted to SS Rank alongside free Cosmic Caster Guile and Maid Ceres!',
+      'Amora ranks #1 SSS overall alongside Professor M, Bride Carmen (Eternal Promise), Bunny Charle (Bunnygirl Charlotte), Swimsuit Smile (Sunshine Cat), and Witch of Favoritism!',
     links: [
       { label: 'Strongest Character Ranking', href: '/starsavior/tier-list' },
       { label: 'Gauntlet (PvP) Strongest Ranking', href: '/starsavior/guides/pvp-tier-list' },
@@ -164,10 +163,10 @@ export function AppMediaLatestUpdatesTabs() {
               key={tab.key}
               type="button"
               onClick={() => setActiveKey(tab.key)}
-              className={`shrink-0 whitespace-nowrap rounded border px-3 py-1.5 text-[12.5px] font-extrabold transition-colors ${
+              className={`shrink-0 whitespace-nowrap rounded-none border px-3 py-1.5 text-[12.5px] font-extrabold transition-colors ${
                 isAct
                   ? 'border-[#3b82f6] bg-[#2563eb] text-white shadow-sm'
-                  : 'border-[#243049] bg-[#141c2e] text-[#e8eff8] hover:border-[#3b82f6] hover:text-white'
+                  : 'border-[#232e47] bg-[#141c2e] text-[#e8eff8] hover:border-[#3b82f6] hover:text-white'
               }`}
             >
               {tab.tabLabel}
@@ -176,7 +175,7 @@ export function AppMediaLatestUpdatesTabs() {
         })}
       </div>
 
-      <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-4 space-y-2.5">
+      <div className="rounded-none border border-[#232e47] bg-[#0f1626] p-4 space-y-2.5">
         <h3 className="text-[14px] font-extrabold text-white">{current.title}</h3>
         <p className="text-[13.5px] text-[#e8eff8] leading-relaxed">{current.description}</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
@@ -184,7 +183,7 @@ export function AppMediaLatestUpdatesTabs() {
             <Link prefetch={false}
               key={lnk.href + lnk.label}
               href={lnk.href}
-              className="flex items-center gap-1.5 rounded bg-[#161f33] hover:bg-[#1e293b] border border-[#263452] px-3 py-2 text-[13.5px] font-bold text-[#60a5fa]"
+              className="flex items-center gap-1.5 rounded-none bg-[#161f33] hover:bg-[#1e293b] border border-[#232e47] px-3 py-2 text-[13.5px] font-bold text-[#60a5fa]"
             >
               <span>▶</span>
               <span>{lnk.label}</span>

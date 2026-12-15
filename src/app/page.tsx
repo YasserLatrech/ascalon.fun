@@ -13,7 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     'Mobile & gacha game strategy portal featuring complete English game wikis, upcoming gacha release calendar with reader votes, and daily App Store charts.',
   path: '/',
-  ogImage: '/banners/home/en_home_01.webp',
+  ogImage: '/banners/games/endfield-hero.webp',
   ogImageAlt: 'Ascalon.fun Mobile Game Rankings & Strategy Wiki Portal',
   type: 'website',
   keywords: [

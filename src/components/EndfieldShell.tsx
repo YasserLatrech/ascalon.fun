@@ -1,7 +1,7 @@
 import React from 'react';
 import { GameWikiShell, type WikiShellNavItem } from '@/components/GameWikiShell';
 
-export type EndfieldNavKey = 'hub' | 'tier-list' | 'reroll' | 'teams' | 'weapons-gear' | 'guides' | 'codes' | 'aic-factory';
+export type EndfieldNavKey = 'hub' | 'tier-list' | 'operators' | 'reroll' | 'teams' | 'weapons-gear' | 'guides' | 'codes' | 'aic-factory';
 
 interface EndfieldShellProps {
   activeNav: EndfieldNavKey;
@@ -13,6 +13,7 @@ const NAV_ITEMS: ReadonlyArray<WikiShellNavItem> = [
   { key: 'home', label: 'Home', shortLabel: 'Home', href: '/' },
   { key: 'hub', label: 'Overview', shortLabel: 'Hub', href: '/arknights-endfield' },
   { key: 'tier-list', label: 'Tier List', shortLabel: 'Tier List', href: '/arknights-endfield/tier-list' },
+  { key: 'operators', label: 'Operators', shortLabel: 'Chars', href: '/arknights-endfield/operators' },
   { key: 'reroll', label: 'Reroll', shortLabel: 'Reroll', href: '/arknights-endfield/reroll' },
   { key: 'teams', label: 'Teams', shortLabel: 'Teams', href: '/arknights-endfield/teams' },
   { key: 'weapons-gear', label: 'Weapons & Gear', shortLabel: 'Gear', href: '/arknights-endfield/weapons-gear' },

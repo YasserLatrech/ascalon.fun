@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import {
   SITE_LASTMOD_ISO,
   SITE_URL,
@@ -8,15 +7,16 @@ import {
   buildPageMetadata,
   buildPublisherReference,
 } from '@/application/seo.service';
-import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
+import { GameHubView } from '@/components/macro/GameHubView';
 import { JsonLd } from '@/components/micro/JsonLd';
-import { LiveJstCountdown } from '@/components/micro/LiveJstCountdown';
 import { SilverPalaceShell } from '@/components/SilverPalaceShell';
 import {
   SILVER_PALACE_CHARACTERS,
   SILVER_PALACE_FAQS,
   SILVER_PALACE_GALLERY,
   SILVER_PALACE_GAME,
+  SILVER_PALACE_TEAMS,
+  SILVER_PALACE_WEAPONS,
 } from '@/di/container';
 
 export const revalidate = 300;
@@ -24,7 +24,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPageMetadata({
   title: 'Silver Palace Wiki — Dec 14 Release, Tier List, Gacha & Combat',
   description:
-    'Silver Palace English wiki & Dec 14, 2026 launch guide: CBT2 Beta Tier List (Cinderella, Red Rose, The Detective, Rex), 14 characters, Revelations 100-pull pity, and combat guide.',
+    'Silver Palace English wiki & Dec 14, 2026 launch guide: SS Launch Tier List (Cinderella, Gratia, Tinsley), 20 characters, Revelations 100-pull pity, and combat guide.',
   path: '/silver-palace',
   ogImage: SILVER_PALACE_GAME.bannerUrl,
   ogImageAlt: 'Silver Palace Strategy Wiki & Launch Hub',
@@ -38,18 +38,8 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const ATTR_BADGE: Record<string, string> = {
-  Ignis: 'bg-orange-500 text-white',
-  Glacies: 'bg-cyan-400 text-slate-950',
-  Fulmen: 'bg-violet-500 text-white',
-  Gravitas: 'bg-amber-400 text-slate-950',
-  Variable: 'bg-slate-400 text-slate-950',
-};
-
 export default function SilverPalaceHubPage() {
-  const spotlightUnits = SILVER_PALACE_CHARACTERS.filter(
-    (c) => c.betaTier === 'T0' || c.betaTier === 'T0.5',
-  );
+  const charMap = new Map(SILVER_PALACE_CHARACTERS.map((c) => [c.slug, c]));
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -81,171 +71,129 @@ export default function SilverPalaceHubPage() {
     <>
       <JsonLd data={jsonLd} />
       <SilverPalaceShell activeNav="hub">
-        <div className="space-y-3">
-          {/* Full-Bleed Official Key-Art Hero */}
-          <GameHeaderBanner
-            variant="hub"
-            aspect="video"
-            bannerUrl={SILVER_PALACE_GAME.bannerUrl}
-            bannerAlt="Silver Palace"
-            title="Silver Palace Wiki"
-            badge="Dec 14 Launch"
-            badgeClass="bg-amber-400 text-slate-950"
-            subtitle="14 CBT2 units, 100-pull Revelations pity (no 50/50), and Unreal Engine 5 detective combat."
-            iconUrl={SILVER_PALACE_GAME.iconUrl}
-            iconBorderClass="border-amber-400/70"
-            ctaHref="/silver-palace/tier-list"
-            ctaLabel="Open Tier List →"
-            ctaClass="bg-amber-400 text-slate-950 hover:bg-amber-300"
-            objectPositionClass="object-[50%_20%]"
-          />
-
-          {/* 4 KPI Tiles */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div className="rounded-lg border border-[#243049] bg-[#111726] px-3 py-2">
-              <div className="text-[10px] font-bold uppercase text-[#8fa3bf]">Countdown</div>
-              <div className="text-xs sm:text-sm font-black text-amber-300">
-                <LiveJstCountdown targetIso={SILVER_PALACE_GAME.launchIso} compact />
-              </div>
-            </div>
-            <div className="rounded-lg border border-[#243049] bg-[#111726] px-3 py-2">
-              <div className="text-[10px] font-bold uppercase text-[#8fa3bf]">Cast</div>
-              <div className="text-sm font-black text-white">{SILVER_PALACE_CHARACTERS.length} Units</div>
-            </div>
-            <div className="rounded-lg border border-[#243049] bg-[#111726] px-3 py-2">
-              <div className="text-[10px] font-bold uppercase text-[#8fa3bf]">Banner Pity</div>
-              <div className="text-sm font-black text-amber-300">100 · No 50/50</div>
-            </div>
-            <div className="rounded-lg border border-[#243049] bg-[#111726] px-3 py-2">
-              <div className="text-[10px] font-bold uppercase text-[#8fa3bf]">Engine</div>
-              <div className="text-sm font-black text-white">UE5 Crossplay</div>
-            </div>
-          </div>
-
-          {/* Official Gameplay Screenshots */}
-          <section className="rounded-xl border border-[#243049] bg-[#111726] p-3 space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-black text-white">Official Gameplay Showcase</h2>
-              <span className="text-[11px] font-semibold text-[#9fb3d1]">Unreal Engine 5</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              {SILVER_PALACE_GALLERY.map((shot) => (
-                <div
-                  key={shot.src}
-                  className="relative aspect-video overflow-hidden rounded-lg border border-[#243049] bg-[#0b111e]"
-                >
-                  <img
-                    src={shot.src}
-                    alt={shot.label}
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 to-transparent px-2.5 py-1.5">
-                    <div className="truncate text-[11px] font-bold text-white">{shot.label}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* T0 / T0.5 Priority Strip */}
-          <section className="rounded-xl border border-[#243049] bg-[#111726] p-3 space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-black text-white">T0 / T0.5 Beta Priorities</h2>
-              <Link
-                prefetch={false}
-                href="/silver-palace/tier-list"
-                className="text-xs font-bold text-amber-300 hover:underline"
-              >
-                Full Tier List ({SILVER_PALACE_CHARACTERS.length}) →
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-              {spotlightUnits.map((char) => (
-                <Link
-                  key={char.slug}
-                  prefetch={false}
-                  href="/silver-palace/tier-list"
-                  className="group overflow-hidden rounded-lg border border-[#243049] bg-[#0b111e] hover:border-amber-400/70 transition-colors"
-                >
-                  <div className="relative aspect-square w-full overflow-hidden bg-[#101829]">
-                    {char.portraitUrl && (
-                      <img
-                        src={char.portraitUrl}
-                        alt={char.name}
-                        className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
-                      />
-                    )}
-                    <span className="absolute top-1.5 left-1.5 rounded bg-amber-400 px-1.5 py-0.5 text-[9.5px] font-black text-slate-950 shadow">
-                      {char.betaTier}
-                    </span>
-                    <span
-                      className={`absolute top-1.5 right-1.5 rounded px-1.5 py-0.5 text-[9.5px] font-bold shadow ${
-                        ATTR_BADGE[char.attribute] || 'bg-slate-600 text-white'
-                      }`}
-                    >
-                      {char.attribute}
-                    </span>
-                  </div>
-                  <div className="p-2">
-                    <div className="truncate text-xs font-black text-white">{char.name}</div>
-                    <div className="truncate text-[10.5px] text-[#9fb3d1]">
-                      {char.shortRole || char.role}
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <Link
-              prefetch={false}
-              href="/silver-palace/characters"
-              className="flex items-center justify-between rounded-xl border border-[#243049] bg-[#111726] px-3.5 py-2.5 hover:border-amber-400/70 transition-colors"
-            >
-              <div>
-                <div className="text-sm font-black text-amber-300">Characters (14)</div>
-                <div className="text-xs text-[#9fb3d1]">By style &amp; attribute</div>
-              </div>
-              <span className="text-sm font-black text-amber-300">→</span>
-            </Link>
-            <Link
-              prefetch={false}
-              href="/silver-palace/gacha-reroll"
-              className="flex items-center justify-between rounded-xl border border-[#243049] bg-[#111726] px-3.5 py-2.5 hover:border-amber-400/70 transition-colors"
-            >
-              <div>
-                <div className="text-sm font-black text-amber-300">Gacha &amp; Pity</div>
-                <div className="text-xs text-[#9fb3d1]">100-pull Revelations rules</div>
-              </div>
-              <span className="text-sm font-black text-amber-300">→</span>
-            </Link>
-            <Link
-              prefetch={false}
-              href="/silver-palace/combat-guide"
-              className="flex items-center justify-between rounded-xl border border-[#243049] bg-[#111726] px-3.5 py-2.5 hover:border-amber-400/70 transition-colors"
-            >
-              <div>
-                <div className="text-sm font-black text-amber-300">Combat Guide</div>
-                <div className="text-xs text-[#9fb3d1]">Parry, swaps &amp; executions</div>
-              </div>
-              <span className="text-sm font-black text-amber-300">→</span>
-            </Link>
-          </div>
-
-          <section className="rounded-xl border border-[#243049] bg-[#111726] p-3 space-y-1.5">
-            <h2 className="text-xs font-black uppercase tracking-wide text-[#9fb3d1]">Quick FAQ</h2>
-            {SILVER_PALACE_FAQS.map((faq) => (
-              <details
-                key={faq.q}
-                className="rounded-lg border border-[#222d44] bg-[#0b111e] px-3 py-2 text-xs"
-              >
-                <summary className="cursor-pointer font-bold text-white">{faq.q}</summary>
-                <p className="mt-1.5 text-[#cbd5e1] leading-relaxed">{faq.a}</p>
-              </details>
-            ))}
-          </section>
-        </div>
+        <GameHubView
+          title="Silver Palace Strategy Wiki | Launch Tier List & Guides"
+          updatedAt={SILVER_PALACE_GAME.updatedAt}
+          intro="Complete English strategy wiki for Silver Palace (live globally Dec 14, 2026). Covers SS-A character rankings, 100-pull No-50/50 Revelations gacha pity, signature Motive weapons, Tactical Assault squads, and active redeem codes."
+          menuItems={[
+            {
+              href: '/silver-palace/tier-list',
+              label: 'Character Tier List',
+              imageUrl: '/banners/menu/silver-palace/tier-list.webp',
+            },
+            {
+              href: '/silver-palace/characters',
+              label: `${SILVER_PALACE_CHARACTERS.length} Characters List`,
+              imageUrl: '/banners/menu/silver-palace/characters.webp',
+            },
+            {
+              href: '/silver-palace/gacha-reroll',
+              label: '100-Pity Gacha & Reroll',
+              imageUrl: '/banners/menu/silver-palace/gacha-reroll.webp',
+            },
+            {
+              href: '/silver-palace/weapons-gear',
+              label: 'Motives & Gear',
+              imageUrl: '/banners/menu/silver-palace/weapons-gear.webp',
+            },
+            {
+              href: '/silver-palace/teams',
+              label: 'Best Squad Formations',
+              imageUrl: '/banners/menu/silver-palace/teams.webp',
+            },
+            {
+              href: '/silver-palace/combat-guide',
+              label: 'Combat & Execution Guide',
+              imageUrl: '/banners/menu/silver-palace/combat-guide.webp',
+            },
+          ]}
+          gachaSectionTitle="Active Revelations Gacha Banners"
+          gachaMoreHref="/silver-palace/gacha-reroll"
+          gachaMoreLabel="Full 100-Pity Gacha & Day-1 Reroll Guide →"
+          gachaBanners={[
+            {
+              id: 'sp-repertoires',
+              title: 'Ants of Vengeance (Limited Repertoires)',
+              href: '/silver-palace/gacha-reroll',
+              bannerUrl: '/banners/gacha/silver-palace/ants-of-vengeance.webp',
+              rating: '★★★★★ Must Pull',
+              badge: '100 Pity · No 50/50',
+              period: 'Dec 14, 2026 – Jan 4, 2027',
+              featuredName: 'Cinderella + 4★ Argos & Firtho',
+              featuredHref: '/silver-palace/characters/cinderella',
+              featuredIconUrl: '/banners/portraits/silver-palace/cinderella.webp',
+              note: 'Featured 5★ Ignis Striker Cinderella with rate-up 4★ Argos, Bentham & Firtho. 100 Revelations guarantee with carry-over.',
+            },
+            {
+              id: 'sp-monologues',
+              title: 'Her Heart, The Furnace Core (Limited Motive)',
+              href: '/silver-palace/gacha-reroll#pity-rates',
+              bannerUrl: '/banners/gacha/silver-palace/furnace-core-motive.webp',
+              rating: '★★★★☆ After Unit',
+              badge: '80 Pity Motive',
+              period: 'Dec 14, 2026 – Jan 4, 2027',
+              featuredName: 'Mystery of Flame in Stone (5★)',
+              featuredHref: '/silver-palace/weapons-gear#mystery-of-flame-in-stone',
+              featuredIconUrl: '/banners/equipment/silver-palace/mystery-of-flame-in-stone.webp',
+              note: 'Signature Outlaw Motive tuned for Cinderella; 80-pull hard pity on limited 5★ Motives.',
+            },
+            {
+              id: 'sp-beginner',
+              title: 'A New Opening (Beginner 50-Pull Guarantee)',
+              href: '/silver-palace/gacha-reroll#reroll-tier-list',
+              bannerUrl: '/banners/gacha/silver-palace/new-opening-beginner.webp',
+              rating: '★★★★☆ Starter',
+              badge: '50-Pull ★5 Guarantee',
+              period: 'Dec 14, 2026 – Permanent',
+              featuredName: 'Gratia / Tinsley / Morgane / Rex / Cynthia II',
+              featuredHref: '/silver-palace/characters/gratia',
+              featuredIconUrl: '/banners/portraits/silver-palace/gratia.webp',
+              note: 'Guaranteed 5★ unit within 50 pulls from Gratia, Tinsley, Morgane, Rex, or Cynthia II.',
+            },
+          ]}
+          topCharactersTitle={`All ${SILVER_PALACE_CHARACTERS.length} Characters Roster`}
+          topCharactersHref="/silver-palace/tier-list"
+          allCharactersHref="/silver-palace/characters"
+          allCharactersLabel={`Browse All ${SILVER_PALACE_CHARACTERS.length} Characters Directory →`}
+          characterTierClass="text-amber-300"
+          topCharacters={SILVER_PALACE_CHARACTERS.map((char) => ({
+            slug: char.slug,
+            name: char.name,
+            portraitUrl: char.portraitUrl,
+            href: `/silver-palace/characters/${char.slug}`,
+            tier:
+              char.betaTier === 'T0'
+                ? 'SS'
+                : char.betaTier === 'T0.5'
+                ? 'S'
+                : char.betaTier === 'TBA'
+                ? 'TBA'
+                : 'A',
+          }))}
+          itemStripTitle="Top 5★ Motive Weapons"
+          itemStripHref="/silver-palace/weapons-gear"
+          itemStrip={SILVER_PALACE_WEAPONS.slice(0, 5).map((wp) => ({
+            href: `/silver-palace/weapons-gear#${wp.slug}`,
+            name: wp.name,
+            imageUrl: wp.imageUrl,
+            rank: wp.tier,
+            aspect: 'card',
+          }))}
+          teamsTitle="Best Party Formations"
+          teamsHref="/silver-palace/teams"
+          teams={SILVER_PALACE_TEAMS.slice(0, 3).map((team) => ({
+            id: team.id,
+            name: team.name,
+            href: `/silver-palace/teams#${team.id}`,
+            members: team.memberSlugs
+              .map((slug) => charMap.get(slug))
+              .filter((c): c is NonNullable<typeof c> => Boolean(c))
+              .map((c) => ({ slug: c.slug, name: c.name, portraitUrl: c.portraitUrl })),
+          }))}
+          galleryTitle="Gameplay Gallery"
+          galleryItems={SILVER_PALACE_GALLERY}
+          faqs={SILVER_PALACE_FAQS}
+        />
       </SilverPalaceShell>
     </>
   );

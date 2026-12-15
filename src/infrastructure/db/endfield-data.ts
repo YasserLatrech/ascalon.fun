@@ -35,8 +35,8 @@ export const ENDFIELD_GAME = {
   platforms: ['PC (Steam, Official Client & Epic Games Store)', 'PlayStation 5', 'iOS', 'Android'],
   iconUrl: '/banners/home/icons/portal_icon_012.jpeg',
   bannerUrl: '/banners/games/endfield-hero.webp',
-  updatedAt: 'Nov 30, 2026 (AppMedia Sync)',
-  statusLabel: 'Live Global & Steam (AppMedia Sync)',
+  updatedAt: 'Dec 15, 2026',
+  statusLabel: 'Global & Steam',
 } as const;
 
 export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
@@ -53,6 +53,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Supporter · Greatsword',
     tier: 'SSS',
     portraitUrl: '/banners/portraits/endfield/su.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/su.webp',
     summary:
       'Top Tier-0 supporter amplifying Cryo and Heat while cutting combo cooldowns; adapts infused Arts affinity to the first squad slot and deals strong true damage via combos.',
   },
@@ -68,6 +69,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Supporter · Polearm',
     tier: 'SSS',
     portraitUrl: '/banners/portraits/endfield/lino.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/lino.webp',
     summary:
       'Best-in-slot Electric and Nature supporter featuring a tracking healing field, low SP consumption for smooth rotations, and strong Electric/Nature amplification with Shock.',
   },
@@ -83,6 +85,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Caster · Arts Unit',
     tier: 'SSS',
     portraitUrl: '/banners/portraits/endfield/okugi.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/okugi.webp',
     summary:
       'Universal Nature Caster fitting nearly every Arts squad; skill effects flex by stats between carry and buffer roles with forced Corrosion, SP refund, cooldown reduction, and Arts Fragility.',
   },
@@ -100,6 +103,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Guard · Sword',
     tier: 'SS+',
     portraitUrl: '/banners/portraits/endfield/minho.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/minho.webp',
     summary:
       'Top-tier Electric Guard wielder (6★ Sword) delivering elite melee DPS and rapid reaction uptime in Wuling and endgame Electric teams.',
   },
@@ -115,6 +119,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Striker · Arts Unit',
     tier: 'SS+',
     portraitUrl: '/banners/portraits/endfield/tiphros.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/tiphros.webp',
     summary:
       'Promoted to SS+ (Nov 29) as a premier Nature Striker accelerating Ultimate gauge recovery while inflecting Slow and boosting Nature Explosion damage.',
   },
@@ -130,6 +135,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Striker · Arts Unit',
     tier: 'SS+',
     portraitUrl: '/banners/portraits/endfield/zhuang-fangyi.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/zhuang-fangyi.webp',
     summary:
       'Signature Electric Striker hypercarry pairing with Lino; triggers Shock and rapid Ultimate gauge recovery when heavy or finisher hits strike Electric-afflicted targets.',
   },
@@ -145,6 +151,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Caster · Handcannon',
     tier: 'SS+',
     portraitUrl: '/banners/portraits/endfield/tangtang.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/tangtang.webp',
     summary:
       'Cryo Handcannon Caster applying Cryo Infliction, Arts Fragility, haste/slow tempo control, and hard crowd-control shutdowns.',
   },
@@ -160,6 +167,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Striker · Greatsword',
     tier: 'SS+',
     portraitUrl: '/banners/portraits/endfield/last-rite.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/last-rite.webp',
     summary:
       'High-ceiling Cryo Greatsword Striker chaining Cryo Infliction stacks into rapid Ultimate refills at 3+ Cryo stacks for massive boss burst phases.',
   },
@@ -175,6 +183,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Supporter · Arts Unit',
     tier: 'SS+',
     portraitUrl: '/banners/portraits/endfield/xaihi.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/xaihi.webp',
     summary:
       'Standout 5★ Cryo Supporter combining HP healing, Arts Amplification, and Cryo/Nature buffs via Support Crystal rotations.',
   },
@@ -192,6 +201,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Vanguard · Polearm',
     tier: 'SS',
     portraitUrl: '/banners/portraits/endfield/kay-chan.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/kay-chan.webp',
     summary:
       'Abundant Nature Infliction and SP recovery Vanguard who buffs squad Arts & Nature damage via talents while healing HP alongside SP with her snack skill.',
   },
@@ -207,6 +217,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Vanguard · Polearm',
     tier: 'SS',
     portraitUrl: '/banners/portraits/endfield/camille.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/camille.webp',
     summary:
       'Core Heat Vanguard for Laevatain squads; feeds rapid SP recovery and applies Heat Fragility when Heat stacks are consumed or absorbed.',
   },
@@ -222,6 +233,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Guard · Greatsword',
     tier: 'SS',
     portraitUrl: '/banners/portraits/endfield/mifu.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/mifu.webp',
     summary:
       'Heavy-hitting Physical Greatsword Guard consuming Smash/Crush stacks and applying Physical Fragility & Lift for high-scaling combos.',
   },
@@ -237,6 +249,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Guard · Sword',
     tier: 'SS',
     portraitUrl: '/banners/portraits/endfield/rossi.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/rossi.webp',
     summary:
       'Hybrid Physical & Arts sub-DPS stacking 2 Crush stages on perfect combos and boosting enemy Physical & Heat damage taken.',
   },
@@ -252,6 +265,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Striker · Handcannon',
     tier: 'SS',
     portraitUrl: '/banners/portraits/endfield/yvonne.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/yvonne.webp',
     summary:
       'Ranged Cryo single-target powerhouse scaling steeply with Crit Rate and strong Solidification disruption.',
   },
@@ -267,6 +281,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Supporter · Arts Unit',
     tier: 'SS',
     portraitUrl: '/banners/portraits/endfield/gilberta.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/gilberta.webp',
     summary:
       'Gravity-gathering Supporter providing HP sustain, squad-wide Ultimate acceleration, Slow, Lift, and Arts resistance shred.',
   },
@@ -282,6 +297,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Striker · Sword',
     tier: 'SS',
     portraitUrl: '/banners/portraits/endfield/laevatain.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/laevatain.webp',
     summary:
       'Premier Heat wave-clear & boss DPS ignoring Heat resistance via talents with rapid Ultimate cycling from combo triggers.',
   },
@@ -297,6 +313,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Striker · Polearm',
     tier: 'SS',
     portraitUrl: '/banners/portraits/endfield/avywenna.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/avywenna.webp',
     summary:
       'High-skill-ceiling 5★ Electric Striker placing Thunderlances for massive burst windows, Ultimate acceleration, and Electric Fragility.',
   },
@@ -314,6 +331,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Supporter · Arts Unit',
     tier: 'S',
     portraitUrl: '/banners/portraits/endfield/ardelia.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/ardelia.webp',
     summary:
       'Reliable Nature healer and universal all-res debuffer easily triggering Corrosion alongside solid sub-DPS pressure.',
   },
@@ -329,6 +347,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Guard · Polearm',
     tier: 'S',
     portraitUrl: '/banners/portraits/endfield/lifeng.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/lifeng.webp',
     summary:
       'Physical Polearm Guard applying dedicated Physical res shred, high combo damage, and self-sufficient Ultimate gauge gain.',
   },
@@ -344,6 +363,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Vanguard · Sword',
     tier: 'S',
     portraitUrl: '/banners/portraits/endfield/pogranichnik.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/pogranichnik.webp',
     summary:
       'Physical SP engine boosting squad Physical damage taken on enemies via Breach while providing steady ATK buffs.',
   },
@@ -359,6 +379,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Vanguard · Sword',
     tier: 'S',
     portraitUrl: '/banners/portraits/endfield/arclight.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/arclight.webp',
     summary:
       '5★ Electric Vanguard recovering SP cleanly when hitting Shocked targets in coordinated Electric rotations.',
   },
@@ -374,6 +395,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Guard · Sword',
     tier: 'S',
     portraitUrl: '/banners/portraits/endfield/chen-qianyu.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/chen-qianyu.webp',
     summary:
       'High-multiplier Physical Sword Guard with +40% ATK talent scaling and strong break potential alongside Physical Fragility.',
   },
@@ -389,6 +411,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Caster · Arts Unit',
     tier: 'S',
     portraitUrl: '/banners/portraits/endfield/perlica.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/perlica.webp',
     summary:
       'Accessible 5★ Electric Caster triggering combo Shock reliably off heavy strikes with low Ultimate cost.',
   },
@@ -404,6 +427,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Vanguard · Sword',
     tier: 'S',
     portraitUrl: '/banners/portraits/endfield/akekuri.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/akekuri.webp',
     summary:
       'Standout 4★ Heat Vanguard generating instant SP via combos and Ultimates while applying Link buffs.',
   },
@@ -421,6 +445,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Defender · Greatsword',
     tier: 'A',
     portraitUrl: '/banners/portraits/endfield/ember.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/ember.webp',
     summary:
       'Durable Heat Greatsword Defender shielding allies with Protection, self-healing combos, and up to 50% damage reduction.',
   },
@@ -436,6 +461,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Guard · Sword',
     tier: 'A',
     portraitUrl: '/banners/portraits/endfield/endministrator.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/endministrator.webp',
     summary:
       'Story protagonist whose Potentials scale naturally through progression, backed by easy combo triggers and squad ATK gear.',
   },
@@ -451,6 +477,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Defender · Greatsword',
     tier: 'A',
     portraitUrl: '/banners/portraits/endfield/snowshine.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/snowshine.webp',
     summary:
       'Cryo Counter-Tank negating hits and granting squad Protection alongside fast-cycling HP heals and interrupt control.',
   },
@@ -466,6 +493,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Caster · Handcannon',
     tier: 'A',
     portraitUrl: '/banners/portraits/endfield/wulfgard.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/wulfgard.webp',
     summary:
       'Ranged Heat Caster chaining reactive Heat combos off Arts Infliction with strong Ultimate-to-Skill burst and SP return.',
   },
@@ -481,6 +509,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Supporter · Arts Unit',
     tier: 'A',
     portraitUrl: '/banners/portraits/endfield/antal.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/antal.webp',
     summary:
       'High-value 4★ Supporter amplifying both Electric and Heat damage while healing allies hitting Amplified targets.',
   },
@@ -498,6 +527,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Defender · Sword',
     tier: 'B',
     portraitUrl: '/banners/portraits/endfield/puchiena.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/puchiena.webp',
     summary:
       'Free event-maxable 5★ Physical Sword Defender applying Nature Infliction with RNG-dependent combo/Ultimate triggers.',
   },
@@ -513,6 +543,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Striker · Greatsword',
     tier: 'B',
     portraitUrl: '/banners/portraits/endfield/da-pan.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/da-pan.webp',
     summary:
       'Physical Greatsword Striker dealing bonus damage to Crushed enemies with frequent self-Crush setups.',
   },
@@ -528,6 +559,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Vanguard · Sword',
     tier: 'B',
     portraitUrl: '/banners/portraits/endfield/alesh.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/alesh.webp',
     summary:
       'Cryo Vanguard restoring SP per defeated enemy via Ultimate and applying Forced Freeze in multi-wave stages.',
   },
@@ -543,6 +575,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Caster · Handcannon',
     tier: 'B',
     portraitUrl: '/banners/portraits/endfield/fluorite.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/fluorite.webp',
     summary:
       '4★ ranged Nature Caster layering multi-target Infliction, Slow, and Corrosion-boosted damage.',
   },
@@ -558,6 +591,7 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Guard · Polearm',
     tier: 'B',
     portraitUrl: '/banners/portraits/endfield/estella.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/estella.webp',
     summary:
       'Hybrid 4★ Polearm Guard bridging Cryo and Physical squads with Lift and Physical Fragility on combos.',
   },
@@ -573,8 +607,25 @@ export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
     shortRole: 'Defender · Greatsword',
     tier: 'B',
     portraitUrl: '/banners/portraits/endfield/catcher.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/catcher.webp',
     summary:
       'Budget 4★ tank granting Shield + Protection and enemy ATK debuffs despite narrower combo triggers.',
+  },
+  {
+    slug: 'mimino',
+    name: 'Mimino',
+    jpName: 'ミミノ',
+    rarity: '5★',
+    element: 'Physical',
+    className: 'Supporter',
+    weapon: 'Handcannon',
+    role: 'Physical Fragility & Amp Support',
+    shortRole: 'Supporter · Handcannon',
+    tier: 'A',
+    portraitUrl: '/banners/portraits/endfield/mimino.webp',
+    fullArtUrl: '/banners/portraits/endfield/full/mimino.webp',
+    summary:
+      'Ver 1.7 Physical Handcannon Supporter (VA: Hana Hishikawa) deploying portable units that inflict Crash, Physical Fragility, squad-wide Protection + Physical Amplification zones, and faster stamina regeneration.',
   },
 ];
 
@@ -602,7 +653,7 @@ export const ENDFIELD_SYSTEMS: ReadonlyArray<EndfieldSystemTopic> = [
 export const ENDFIELD_FAQS: ReadonlyArray<EndfieldFaqItem> = [
   {
     q: 'Who are the top SSS Tier-0 operators in Arknights: Endfield right now?',
-    a: 'Per AppMedia live rankings, SSS Tier-0 is led by Su (Cryo/Heat Supporter), Lino (Electric/Nature Healer-Supporter), and Okugi (universal Nature Arts Caster). SS+ includes Minho, Tiphros, Zhuang Fangyi, Tangtang, Last Rite, and Xaihi.',
+    a: 'SSS Tier-0 is led by Su (Cryo/Heat Supporter), Lino (Electric/Nature Healer-Supporter), and Okugi (universal Nature Arts Caster). SS+ includes Minho, Tiphros, Zhuang Fangyi, Tangtang, Last Rite, and Xaihi.',
   },
   {
     q: 'When did Arknights: Endfield launch on PC, Steam, PS5, and mobile?',
@@ -661,6 +712,7 @@ export const ENDFIELD_BANNERS: ReadonlyArray<EndfieldGachaBanner> = [
     id: 'kay-chan-scout',
     title: 'Kay-chan Special Scout',
     kind: 'Operator',
+    bannerUrl: '/banners/gacha/endfield/kay-chan-scout.webp',
     rating: '★★★★☆',
     period: 'ver1.7 · Until Dec 23 11:59 JST',
     featuredSlug: 'kay-chan',
@@ -671,6 +723,7 @@ export const ENDFIELD_BANNERS: ReadonlyArray<EndfieldGachaBanner> = [
     id: 'gilberta-scout',
     title: 'Gilberta Special Scout',
     kind: 'Operator',
+    bannerUrl: '/banners/gacha/endfield/gilberta-scout.webp',
     rating: '★★★★☆',
     period: 'ver1.7 · Until Dec 16 11:59 JST',
     featuredSlug: 'gilberta',
@@ -681,6 +734,7 @@ export const ENDFIELD_BANNERS: ReadonlyArray<EndfieldGachaBanner> = [
     id: 'jade-scroll-weapon',
     title: 'Jade Scroll Weapon Request',
     kind: 'Weapon',
+    bannerUrl: '/banners/gacha/endfield/jade-scroll-weapon.webp',
     rating: '★★★★★',
     period: 'Through 3 Special Scout Cycles',
     featuredSlug: 'su',
@@ -691,6 +745,7 @@ export const ENDFIELD_BANNERS: ReadonlyArray<EndfieldGachaBanner> = [
     id: 'moonlight-reflection-weapon',
     title: 'Moonlight Reflection Weapon Request',
     kind: 'Weapon',
+    bannerUrl: '/banners/gacha/endfield/moonlight-reflection-weapon.webp',
     rating: '★★★★☆',
     period: 'Through 3 Special Scout Cycles',
     featuredSlug: 'minho',
@@ -701,6 +756,7 @@ export const ENDFIELD_BANNERS: ReadonlyArray<EndfieldGachaBanner> = [
     id: 'sweet-deal-weapon',
     title: 'Sweet Deal Weapon Request',
     kind: 'Weapon',
+    bannerUrl: '/banners/gacha/endfield/sweet-deal-weapon.webp',
     rating: '★★★★☆',
     period: 'Through 3 Special Scout Cycles',
     featuredSlug: 'kay-chan',
@@ -711,11 +767,34 @@ export const ENDFIELD_BANNERS: ReadonlyArray<EndfieldGachaBanner> = [
     id: 'mission-accomplished-weapon',
     title: 'Mission Accomplished Weapon Request',
     kind: 'Weapon',
+    bannerUrl: '/banners/gacha/endfield/mission-accomplished-weapon.webp',
     rating: '★★★★☆',
     period: 'ver1.7 · Until Dec 16 11:59 JST',
     featuredSlug: 'gilberta',
     featuredLabel: 'Gilberta Signature Arts Unit',
     note: 'Accelerates Gilberta Ultimate energy and boosts team Arts Fragility uptime.',
+  },
+  {
+    id: 'rossi-scout',
+    title: 'Rossi Special Scout (Upcoming Phase 2)',
+    kind: 'Operator',
+    bannerUrl: '/banners/gacha/endfield/rossi-scout.webp',
+    rating: '★★★★☆',
+    period: 'Dec 16, 2026 12:00 JST – End of Ver 1.7',
+    featuredSlug: 'rossi',
+    featuredLabel: '6★ Rossi Special Pickup',
+    note: 'Upcoming Ver 1.7 Phase 2 Special Scout launching immediately after Gilberta closes Dec 16.',
+  },
+  {
+    id: 'crimson-fang-weapon',
+    title: 'Crimson Fang Weapon Request (Upcoming)',
+    kind: 'Weapon',
+    bannerUrl: '/banners/gacha/endfield/crimson-fang-weapon.webp',
+    rating: '★★★★☆',
+    period: 'Dec 16, 2026 12:00 JST – End of Ver 1.7',
+    featuredSlug: 'rossi',
+    featuredLabel: '6★ Wolfscar Weapon Pickup',
+    note: 'Phase 2 Ver 1.7 Weapon Request arriving alongside Rossi Special Scout on Dec 16 12:00 JST.',
   },
 ];
 

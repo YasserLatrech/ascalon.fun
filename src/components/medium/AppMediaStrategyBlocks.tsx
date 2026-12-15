@@ -192,7 +192,7 @@ export function AppMediaStrategyFooter({
     <div className="cv-auto space-y-6 pt-4">
       {showCharacterRoster && characters && characters.length > 0 && (
         <section className="space-y-3 rounded-lg border border-[#243049] bg-[#111726] p-4">
-          <AppMediaH2 id="related-character-links">Related Character Links (All 59 Saviors)</AppMediaH2>
+          <AppMediaH2 id="related-character-links">Related Character Links (All 61 Saviors)</AppMediaH2>
           <AppMediaH3>SSR Characters ({ssrChars.length})</AppMediaH3>
           <div className="flex flex-wrap gap-2 pt-1">
             {ssrChars.map((c) => (
@@ -263,7 +263,7 @@ export function AppMediaStrategyFooter({
 
         <AppMediaH3>Complete Static Database</AppMediaH3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <AppMediaTableLink href="/starsavior/characters" label="All 59 Characters List (SSR & SR)" badge="59" />
+          <AppMediaTableLink href="/starsavior/characters" label="All 61 Characters List (SSR & SR)" badge="61" />
           <AppMediaTableLink href="/starsavior/guides/character-stats-list" label="All Character Stats Comparison Table" />
           <AppMediaTableLink href="/starsavior/arcana" label="All 85 Arcana Cards Encyclopedia (SSR/SR/R)" badge="85" />
           <AppMediaTableLink href="/starsavior/guides/voice-actors" label="Voice Actors (CV), Birthdays & Skins" />
@@ -275,16 +275,16 @@ export function AppMediaStrategyFooter({
         <AppMediaH2 id="article-author">Author of This Strategy Guide</AppMediaH2>
         <div className="flex items-center gap-3.5 rounded-lg border border-[#1e293b] bg-[#0f1626] p-3.5">
           <img
-            src="https://appmedia.jp/wp-content/themes/appmedia/images/icon/icon_starsavior.webp"
-            alt="Star Savior Strategy Editorial Team"
+            src="/banners/starsavior/icons/icon_002.webp"
+            alt="Star Savior Strategy Team"
             className="h-14 w-14 rounded-lg border border-[#3b82f6]/50 object-cover shrink-0"
             loading="lazy"
             decoding="async"
           />
           <div className="space-y-1">
-            <div className="text-[14.5px] font-extrabold text-white">Star Savior Strategy Editorial Team</div>
+            <div className="text-[14.5px] font-extrabold text-white">Star Savior Strategy Team</div>
             <p className="text-[13.5px] text-[#c8d4e6] leading-relaxed">
-              Dedicated Star Savior verification & meta research team covering all 59 playable Saviors, 85 Arcana cards, Rescue Journey Hard Mode potentials, Cosmo Gate boss clear lineups, and Gauntlet PvP rankings.
+              Dedicated Star Savior verification & meta research team covering all 61 playable Saviors, 85 Arcana cards, Rescue Journey Hard Mode potentials, Cosmo Gate boss clear lineups, and Gauntlet PvP rankings.
             </p>
           </div>
         </div>

@@ -120,10 +120,16 @@ export default async function AzurPromiliaCharacterDetailPage({
             { label: 'Specialty', value: ch.shortRole },
           ]}
           overview={build.overview}
+          ratings={build.ratings}
+          strengths={build.strengths}
           weaponsTitle="Best Anima Weapons"
           weapons={build.bestAnimas}
+          weaponsCatalogHref="/azur-promilia/anima-kibo"
+          weaponsCatalogLabel="All Animas, Sigils & Kibos →"
           gearTitle="Optimal Sigils & Kibo Pairings"
           gearSets={build.sigilAndKibo}
+          mainStatsBySlot={build.mainStatsBySlot}
+          substatPriority={build.substatPriority}
           skillPriority={build.skillPriority}
           dupePriority={build.dupePriority}
           rotationSteps={build.rotationSteps}

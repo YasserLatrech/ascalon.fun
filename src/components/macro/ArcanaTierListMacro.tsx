@@ -146,14 +146,14 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
           Strongest Arcana Ranking (By Training Tag)
         </AppMediaH2>
 
-        {/* Mobile/Tablet View Switcher (< lg): Compact Zero-Overflow Rows vs Full 5-Tag Matrix */}
-        <div className="lg:hidden flex items-center justify-between gap-2 rounded-lg border border-[#243049] bg-[#0f1626] px-3 py-2">
+        {/* View Switcher: Compact Zero-Overflow Rows vs Scrollable 5-Tag Matrix */}
+        <div className="flex items-center justify-between gap-2 rounded-none border border-[#232e47] bg-[#0e1422] px-3 py-2">
           <span className="text-[12.5px] font-extrabold text-[#c8d4e6]">Layout:</span>
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => setMobileMatrixView(false)}
-              className={`rounded px-2.5 py-1 text-[12.5px] font-extrabold transition-colors ${
+              className={`rounded-none px-2.5 py-1 text-[12.5px] font-extrabold transition-colors ${
                 !mobileMatrixView
                   ? 'bg-[#2563eb] text-white'
                   : 'bg-[#161f33] text-[#e8eff8]'
@@ -164,7 +164,7 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
             <button
               type="button"
               onClick={() => setMobileMatrixView(true)}
-              className={`rounded px-2.5 py-1 text-[12.5px] font-extrabold transition-colors ${
+              className={`rounded-none px-2.5 py-1 text-[12.5px] font-extrabold transition-colors ${
                 mobileMatrixView
                   ? 'bg-[#2563eb] text-white'
                   : 'bg-[#161f33] text-[#e8eff8]'
@@ -175,9 +175,9 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
           </div>
         </div>
 
-        {/* Mobile/Tablet Compact SSR Arcana Tier Rows (< lg, when !mobileMatrixView) */}
-        {!mobileMatrixView && (
-          <div className="lg:hidden overflow-x-auto rounded-lg border border-[#243049] bg-[#0b101b]">
+        {/* Single-Mounted SSR Arcana Tier View */}
+        {!mobileMatrixView ? (
+          <div className="overflow-x-clip rounded-none border border-[#232e47] bg-[#0e1422]">
             <table className="w-full border-collapse">
               <tbody>
                 {(['SS', 'S', 'A', 'B', 'C'] as const).map((tierKey, idx) => {
@@ -187,7 +187,7 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
                   const tStyle = TIER_COLOR_STYLES[tierKey];
                   return (
                     <tr key={tierKey} className="border-b last:border-b-0 border-[#1e293b]">
-                      <td className={`w-20 p-2 text-center align-middle border-r border-[#243049] ${tStyle.bg}/20`}>
+                      <td className={`w-20 p-2 text-center align-middle border-r border-[#232e47] ${tStyle.bg}/20`}>
                         <AppMediaRankIcon tier={tierKey} size="sm" subLabel={`Tier ${idx + 1}`} />
                       </td>
                       <td className="p-2.5">
@@ -216,64 +216,60 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
               </tbody>
             </table>
           </div>
+        ) : (
+          <div className="overflow-x-auto max-w-full rounded-none border border-[#232e47] bg-[#0e1422]">
+            <table className="w-full min-w-[780px] border-collapse">
+              <thead>
+                <tr className="border-b border-[#232e47] bg-[#161f33] text-[12.5px] font-extrabold text-[#e8eff8]">
+                  <th className="w-24 px-2 py-2.5 text-center border-r border-[#232e47]">RANK</th>
+                  {TAG_COLUMNS.map((tag) => (
+                    <th key={tag} className="px-2.5 py-2.5 text-center border-r last:border-r-0 border-[#232e47]">
+                      {tag} Tag
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#1e293b]">
+                {(['SS', 'S', 'A', 'B', 'C'] as const).map((tierKey, idx) => {
+                  const rowCards = ssrArcana.filter((a) => (a.staticData?.appMediaTier || a.tier) === tierKey);
+                  const tStyle = TIER_COLOR_STYLES[tierKey];
+                  return (
+                    <tr key={tierKey} className="hover:bg-[#111827]/60">
+                      <td className={`p-2 text-center align-middle border-r border-[#232e47] ${tStyle.bg}/20`}>
+                        <AppMediaRankIcon tier={tierKey} size="md" subLabel={`Tier ${idx + 1}`} />
+                      </td>
+                      {TAG_COLUMNS.map((tag) => {
+                        const cellCards = rowCards.filter((a) => (a.staticData?.statTag || 'Power') === tag);
+                        return (
+                          <td key={tag} className="p-2.5 align-top border-r last:border-r-0 border-[#1e293b]">
+                            {cellCards.length === 0 ? (
+                              <div className="py-4 text-center text-[12.5px] text-[#475569]">—</div>
+                            ) : (
+                              <div className="flex flex-wrap gap-2">
+                                {cellCards.map((a) => (
+                                  <AppMediaIconCell
+                                    key={a.slug}
+                                    href={`#${a.slug}`}
+                                    name={a.name}
+                                    imageUrl={a.imageUrl}
+                                    rarity="SSR"
+                                    topLeftIconUrl={a.staticData?.statTagIconUrl}
+                                    badgeText={a.staticData?.appMediaTier || a.tier}
+                                    size="md"
+                                  />
+                                ))}
+                              </div>
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
-
-        <div
-          className={`${
-            mobileMatrixView ? 'block' : 'hidden lg:block'
-          } overflow-x-auto rounded-lg border border-[#243049] bg-[#0b101b]`}
-        >
-          <table className="w-full min-w-[780px] border-collapse">
-            <thead>
-              <tr className="border-b border-[#243049] bg-[#161f33] text-[12.5px] font-extrabold text-[#e8eff8]">
-                <th className="w-24 px-2 py-2.5 text-center border-r border-[#243049]">RANK</th>
-                {TAG_COLUMNS.map((tag) => (
-                  <th key={tag} className="px-2.5 py-2.5 text-center border-r last:border-r-0 border-[#243049]">
-                    {tag} Tag
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#1e293b]">
-              {(['SS', 'S', 'A', 'B', 'C'] as const).map((tierKey, idx) => {
-                const rowCards = ssrArcana.filter((a) => (a.staticData?.appMediaTier || a.tier) === tierKey);
-                const tStyle = TIER_COLOR_STYLES[tierKey];
-                return (
-                  <tr key={tierKey} className="hover:bg-[#111827]/60">
-                    <td className={`p-2 text-center align-middle border-r border-[#243049] ${tStyle.bg}/20`}>
-                      <AppMediaRankIcon tier={tierKey} size="md" subLabel={`Tier ${idx + 1}`} />
-                    </td>
-                    {TAG_COLUMNS.map((tag) => {
-                      const cellCards = rowCards.filter((a) => (a.staticData?.statTag || 'Power') === tag);
-                      return (
-                        <td key={tag} className="p-2.5 align-top border-r last:border-r-0 border-[#1e293b]">
-                          {cellCards.length === 0 ? (
-                            <div className="py-4 text-center text-[12.5px] text-[#475569]">—</div>
-                          ) : (
-                            <div className="flex flex-wrap gap-2">
-                              {cellCards.map((a) => (
-                                <AppMediaIconCell
-                                  key={a.slug}
-                                  href={`#${a.slug}`}
-                                  name={a.name}
-                                  imageUrl={a.imageUrl}
-                                  rarity="SSR"
-                                  topLeftIconUrl={a.staticData?.statTagIconUrl}
-                                  badgeText={a.staticData?.appMediaTier || a.tier}
-                                  size="md"
-                                />
-                              ))}
-                            </div>
-                          )}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
 
         <AppMediaH3 id="arcana-top-tyria">
           The Strongest Arcana is &quot;Customized Training to Cover Weaknesses&quot;
@@ -381,218 +377,145 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
           />
         </div>
 
-        {/* Mobile Card Encyclopedia (< md) */}
-        <div className="md:hidden space-y-3">
+        {/* Single Responsive AppMedia 2-Column Encyclopedia (Zero Duplication & Zero Overflow) */}
+        <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#232e47]">
+          <div className="hidden sm:grid sm:grid-cols-[195px_minmax(0,1fr)] border-b border-[#232e47] bg-[#161f33] text-[12px] font-extrabold text-[#c8d4e6]">
+            <div className="px-3 py-2 border-r border-[#232e47]">Arcana Card ({filteredDatabase.length})</div>
+            <div className="px-3 py-2">Unique Effect, Potentials &amp; Journey Events</div>
+          </div>
+
           {filteredDatabase.map((a) => (
-            <div
-              key={`mob-${a.slug}`}
-              id={`mob-${a.slug}`}
-              className="rounded-lg border border-[#243049] bg-[#0f1626] p-3 space-y-2.5"
+            <article
+              key={a.slug}
+              id={a.slug}
+              className="scroll-mt-24 grid grid-cols-1 sm:grid-cols-[195px_minmax(0,1fr)] divide-y sm:divide-y-0 sm:divide-x divide-[#232e47] hover:bg-[#141d30] transition-colors"
             >
-              <div className="flex items-start gap-3">
-                <img
-                  src={a.imageUrl}
-                  alt={a.name}
-                  className="h-16 w-16 rounded-lg border-2 border-[#eab308]/70 object-cover shrink-0 bg-[#090d16]"
-                  loading="lazy"
-                />
-                <div className="min-w-0 flex-1 space-y-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <AppMediaTierBadge tier={a.staticData?.appMediaTier || a.tier} />
-                    <span className="rounded bg-[#eab308]/15 border border-[#eab308]/50 px-1.5 py-0.5 text-[11.5px] font-black text-[#fbbf24]">
-                      {a.rarity}
-                    </span>
-                    <span className="inline-flex items-center gap-1 rounded bg-[#161f33] border border-[#263452] px-1.5 py-0.5 text-[11.5px] font-bold text-white">
-                      {a.staticData?.statTagIconUrl && (
-                        <img src={a.staticData.statTagIconUrl} alt="" className="h-3.5 w-3.5 object-contain" loading="lazy" />
-                      )}
-                      <span>{a.staticData?.statTag || 'Power'}</span>
-                    </span>
-                  </div>
-                  <div className="font-extrabold text-white text-[14.5px] leading-snug">{a.name}</div>
-                  <div className="text-[12.5px] font-semibold text-[#60a5fa]">
-                    {a.staticData?.classBonus || 'Universal Bonus'}
-                    {a.staticData?.characterName && a.staticData.characterName !== '-'
-                      ? ` · ${a.staticData.characterName}`
-                      : ''}
-                  </div>
-                </div>
-              </div>
-
-              {a.staticData?.uniqueEffect && (
-                <div className="rounded border border-[#eab308]/40 bg-[#eab308]/10 px-2.5 py-1.5 text-[12.5px]">
-                  <span className="font-extrabold text-[#fde047]">
-                    Unique ({a.staticData.uniqueEffect.unlockLevel}):{' '}
-                  </span>
-                  <span className="text-white font-semibold">{a.staticData.uniqueEffect.effect}</span>
-                </div>
-              )}
-
-              {(a.staticData?.potentials || []).length > 0 ? (
-                <div className="space-y-1">
-                  {a.staticData?.potentials?.map((p, i) => (
-                    <div key={i} className="text-[12.5px] text-[#e2e8f0]">
-                      <span className="font-extrabold text-[#93c5fd]">[{p.name}]</span>{' '}
-                      <span>{p.effect}</span>
+              <div className="p-2.5 space-y-1.5 bg-[#0c1220]/70">
+                <div className="flex items-start gap-2.5">
+                  <img
+                    src={a.imageUrl}
+                    alt={a.name}
+                    className="h-14 w-14 rounded-[2px] border border-[#eab308]/70 object-cover shrink-0 bg-[#090d16]"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-center gap-1">
+                      <AppMediaTierBadge tier={a.staticData?.appMediaTier || a.tier} />
+                      <span className="rounded-[2px] bg-[#eab308]/15 border border-[#eab308]/50 px-1 py-0.2 text-[10.5px] font-black text-[#fbbf24]">
+                        {a.rarity}
+                      </span>
                     </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="text-[12.5px] text-[#e8eff8]">{a.effectSummary}</div>
-              )}
-
-              {a.staticData?.journeyEvents && a.staticData.journeyEvents.length > 0 && (
-                <details className="rounded border border-[#1e293b] bg-[#0b101b] p-2 text-[12.5px]">
-                  <summary className="cursor-pointer font-extrabold text-[#60a5fa] select-none">
-                    Rescue Journey Events & Choices ({a.staticData.journeyEvents.length})
-                  </summary>
-                  <div className="mt-2 space-y-2 border-t border-[#1e293b] pt-2">
-                    {a.staticData.journeyEvents.map((ev, eIdx) => (
-                      <div key={eIdx} className="space-y-1">
-                        <div className="font-extrabold text-[#fbbf24]">{ev.eventTitle}</div>
-                        <div className="space-y-1 pl-2 border-l-2 border-[#243049]">
-                          {ev.choices.map((ch, cIdx) => (
-                            <div key={cIdx} className="text-[11.5px]">
-                              <span className="font-bold text-[#93c5fd]">{ch.choice}: </span>
-                              <span className="text-[#e8eff8]">{ch.outcomes.join(' / ')}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
+                    <span className="inline-flex items-center gap-1 rounded-[2px] bg-[#161f33] border border-[#263452] px-1.5 py-0.5 text-[10.5px] font-bold text-white">
+                      {a.staticData?.statTagIconUrl && (
+                        <img
+                          src={a.staticData.statTagIconUrl}
+                          alt=""
+                          className="h-3.5 w-3.5 object-contain"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      )}
+                      <span>{a.staticData?.statTag || 'Power'} Tag</span>
+                    </span>
                   </div>
-                </details>
-              )}
-            </div>
-          ))}
-        </div>
+                </div>
 
-        <div className="hidden md:block overflow-x-auto rounded-lg border border-[#243049] bg-[#0f1626]">
-          <table className="w-full border-collapse text-left text-[13.5px]">
-            <thead>
-              <tr className="border-b border-[#243049] bg-[#161f33] text-[12.5px] font-extrabold text-[#c8d4e6]">
-                <th className="w-64 px-3.5 py-2.5 border-r border-[#243049]">Arcana Card ({filteredDatabase.length})</th>
-                <th className="w-24 px-3 py-2.5 text-center border-r border-[#243049]">Rarity / Rank</th>
-                <th className="w-40 px-3 py-2.5 border-r border-[#243049]">Tag & Savior</th>
-                <th className="px-3.5 py-2.5">Unique Effect, Potentials, Journey Bonuses & Events</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#1e293b]">
-              {filteredDatabase.map((a) => (
-                <tr key={a.slug} id={a.slug} className="hover:bg-[#141d30] scroll-mt-24 align-top">
-                  <td className="p-3 border-r border-[#1e293b]">
-                    <div className="flex items-start gap-3">
+                <div className="font-extrabold text-white text-[13px] leading-snug">{a.name}</div>
+                <div className="text-[11px] font-semibold text-[#60a5fa] leading-snug">
+                  {a.staticData?.classBonus || 'Universal Bonus'} · {a.staticData?.statBonusType || 'Stat Bonus'}
+                </div>
+
+                {a.staticData?.characterName && a.staticData.characterName !== '-' && (
+                  <div className="flex items-center gap-1.5 pt-0.5 text-[11.5px] font-bold text-[#e8eff8]">
+                    {a.staticData.characterIconUrl && (
                       <img
-                        src={a.imageUrl}
-                        alt={a.name}
-                        className="h-[68px] w-[68px] rounded-lg border-2 border-[#eab308]/70 object-cover shrink-0 bg-[#090d16]"
+                        src={a.staticData.characterIconUrl}
+                        alt=""
+                        className="h-5 w-5 rounded-full object-cover border border-[#334155] shrink-0"
                         loading="lazy"
                         decoding="async"
                       />
-                      <div className="space-y-1">
-                        <div className="font-extrabold text-white text-[14.5px]">{a.name}</div>
-                        <div className="text-[12.5px] font-semibold text-[#60a5fa]">
-                          {a.staticData?.classBonus || 'Universal Bonus'} · {a.staticData?.statBonusType || 'Stat Bonus'}
-                        </div>
-                        {a.staticData?.evalBullets && a.staticData.evalBullets.length > 0 && (
-                          <ul className="space-y-0.5 text-[11.5px] text-[#e8eff8] pt-0.5">
-                            {a.staticData.evalBullets.map((eb, idx) => (
-                              <li key={idx}>• {eb}</li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    </div>
-                  </td>
-                  <td className="p-3 text-center border-r border-[#1e293b] space-y-1">
-                    <div><AppMediaTierBadge tier={a.staticData?.appMediaTier || a.tier} /></div>
-                    <div className="text-[12.5px] font-extrabold text-[#fbbf24]">{a.rarity}</div>
-                  </td>
-                  <td className="p-3 border-r border-[#1e293b] space-y-1.5">
-                    <div className="inline-flex items-center gap-1.5 rounded bg-[#161f33] border border-[#263452] px-2 py-0.5 text-[12.5px] font-bold text-white">
-                      {a.staticData?.statTagIconUrl && (
-                        <img src={a.staticData.statTagIconUrl} alt="" className="h-4 w-4 object-contain" loading="lazy" decoding="async" />
-                      )}
-                      <span>{a.staticData?.statTag || 'Power'} Tag</span>
-                    </div>
-                    {a.staticData?.characterName && a.staticData.characterName !== '-' && (
-                      <div className="flex items-center gap-2 text-[12.5px] font-bold text-[#e8eff8]">
-                        {a.staticData.characterIconUrl && (
-                          <img src={a.staticData.characterIconUrl} alt="" className="h-6 w-6 rounded-full object-cover border border-[#334155]" loading="lazy" decoding="async" />
-                        )}
-                        <span>{a.staticData.characterName}</span>
-                      </div>
                     )}
-                  </td>
-                  <td className="p-3 space-y-2">
-                    {/* Unique Effect (固有効果) */}
-                    {a.staticData?.uniqueEffect && (
-                      <div className="rounded border border-[#eab308]/40 bg-[#eab308]/10 px-2.5 py-1.5 text-[12.5px]">
-                        <span className="font-extrabold text-[#fde047]">
-                          Unique Effect (Unlock {a.staticData.uniqueEffect.unlockLevel}):{' '}
-                        </span>
-                        <span className="text-white font-semibold">{a.staticData.uniqueEffect.effect}</span>
-                      </div>
-                    )}
+                    <span className="truncate">{a.staticData.characterName}</span>
+                  </div>
+                )}
 
-                    {/* Potentials (獲得潜在力) */}
-                    {(a.staticData?.potentials || []).length > 0 ? (
-                      <div className="space-y-1">
-                        {a.staticData?.potentials?.map((p, i) => (
-                          <div key={i} className="text-[12.5px] text-[#e2e8f0]">
-                            <span className="font-extrabold text-[#93c5fd]">[{p.name}]</span>{' '}
-                            <span>{p.effect}</span>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="text-[12.5px] text-[#e8eff8]">{a.effectSummary}</div>
-                    )}
+                {a.staticData?.evalBullets && a.staticData.evalBullets.length > 0 && (
+                  <ul className="space-y-0.5 text-[11px] text-[#cbd5e1] pt-0.5">
+                    {a.staticData.evalBullets.map((eb, idx) => (
+                      <li key={idx}>• {eb}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
 
-                    {/* Support Bonuses (旅の効果) */}
-                    {(a.staticData?.supportBonuses || []).length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 pt-0.5">
-                        {a.staticData?.supportBonuses?.map((sb, i) => (
-                          <span key={i} className="rounded bg-[#161f33] border border-[#243049] px-1.5 py-0.5 text-[11.5px] text-[#c8d4e6]">
-                            {sb.label}: <strong className="text-white">{sb.value}</strong>
-                          </span>
-                        ))}
-                      </div>
-                    )}
+              <div className="p-2.5 space-y-2 min-w-0">
+                {a.staticData?.uniqueEffect && (
+                  <div className="rounded-[2px] border border-[#eab308]/40 bg-[#eab308]/10 px-2.5 py-1.5 text-[12px]">
+                    <span className="font-extrabold text-[#fde047]">
+                      Unique Effect (Unlock {a.staticData.uniqueEffect.unlockLevel}):{' '}
+                    </span>
+                    <span className="text-white font-semibold">{a.staticData.uniqueEffect.effect}</span>
+                  </div>
+                )}
 
-                    {/* Journey Events & Choices (イベント効果と選択肢) */}
-                    {a.staticData?.journeyEvents && a.staticData.journeyEvents.length > 0 && (
-                      <details className="rounded border border-[#1e293b] bg-[#0b101b] p-2 text-[12.5px]">
-                        <summary className="cursor-pointer font-extrabold text-[#60a5fa] select-none">
-                          Rescue Journey Events & Choices ({a.staticData.journeyEvents.length} Events)
-                        </summary>
-                        <div className="mt-2 space-y-2 border-t border-[#1e293b] pt-2">
-                          {a.staticData.journeyEvents.map((ev, eIdx) => (
-                            <div key={eIdx} className="space-y-1">
-                              <div className="font-extrabold text-[#fbbf24]">{ev.eventTitle}</div>
-                              <div className="space-y-1 pl-2 border-l-2 border-[#243049]">
-                                {ev.choices.map((ch, cIdx) => (
-                                  <div key={cIdx} className="text-[11.5px]">
-                                    <span className="font-bold text-[#93c5fd]">{ch.choice}: </span>
-                                    <span className="text-[#e8eff8]">{ch.outcomes.join(' / ')}</span>
-                                  </div>
-                                ))}
+                {(a.staticData?.potentials || []).length > 0 ? (
+                  <div className="space-y-1">
+                    {a.staticData?.potentials?.map((p, i) => (
+                      <div key={i} className="text-[12.5px] text-[#e2e8f0] leading-snug">
+                        <span className="font-extrabold text-[#93c5fd]">[{p.name}]</span>{' '}
+                        <span>{p.effect}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-[12.5px] text-[#e8eff8] leading-snug">{a.effectSummary}</div>
+                )}
+
+                {(a.staticData?.supportBonuses || []).length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-0.5">
+                    {a.staticData?.supportBonuses?.map((sb, i) => (
+                      <span
+                        key={i}
+                        className="rounded-[2px] bg-[#161f33] border border-[#232e47] px-1.5 py-0.5 text-[11px] text-[#c8d4e6]"
+                      >
+                        {sb.label}: <strong className="text-white">{sb.value}</strong>
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {a.staticData?.journeyEvents && a.staticData.journeyEvents.length > 0 && (
+                  <details className="rounded-[2px] border border-[#1e293b] bg-[#0b101b] p-2 text-[12px]">
+                    <summary className="cursor-pointer font-extrabold text-[#60a5fa] select-none">
+                      Rescue Journey Events &amp; Choices ({a.staticData.journeyEvents.length} Events)
+                    </summary>
+                    <div className="mt-2 space-y-2 border-t border-[#1e293b] pt-2">
+                      {a.staticData.journeyEvents.map((ev, eIdx) => (
+                        <div key={eIdx} className="space-y-1">
+                          <div className="font-extrabold text-[#fbbf24]">{ev.eventTitle}</div>
+                          <div className="space-y-1 pl-2 border-l-2 border-[#232e47]">
+                            {ev.choices.map((ch, cIdx) => (
+                              <div key={cIdx} className="text-[11.5px]">
+                                <span className="font-bold text-[#93c5fd]">{ch.choice}: </span>
+                                <span className="text-[#e8eff8]">{ch.outcomes.join(' / ')}</span>
                               </div>
-                            </div>
-                          ))}
+                            ))}
+                          </div>
                         </div>
-                      </details>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                      ))}
+                    </div>
+                  </details>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
       {/* H2: Strongest Arcana Evaluation Criteria */}
-      <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 space-y-3 text-[13.5px] text-[#e8eff8] leading-relaxed">
+      <section className="space-y-3 text-[13.5px] text-[#e8eff8] leading-relaxed">
         <AppMediaH2 id="arcana-evaluation-criteria">Strongest Arcana Evaluation Criteria</AppMediaH2>
         <AppMediaH3>Overall Adoption Rate Across Decks is the Core Metric</AppMediaH3>
         <p>

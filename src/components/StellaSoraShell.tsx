@@ -1,7 +1,7 @@
 import React from 'react';
 import { GameWikiShell, type WikiShellNavItem } from '@/components/GameWikiShell';
 
-export type StellaSoraNavKey = 'hub' | 'tier-list' | 'reroll' | 'teams' | 'discs' | 'guides' | 'codes';
+export type StellaSoraNavKey = 'hub' | 'tier-list' | 'characters' | 'reroll' | 'teams' | 'discs' | 'guides' | 'codes';
 
 interface StellaSoraShellProps {
   activeNav: StellaSoraNavKey;
@@ -13,6 +13,7 @@ const NAV_ITEMS: ReadonlyArray<WikiShellNavItem> = [
   { key: 'home', label: 'Home', shortLabel: 'Home', href: '/' },
   { key: 'hub', label: 'Overview', shortLabel: 'Hub', href: '/stella-sora' },
   { key: 'tier-list', label: 'Tier List', shortLabel: 'Tier List', href: '/stella-sora/tier-list' },
+  { key: 'characters', label: 'Trekkers', shortLabel: 'Chars', href: '/stella-sora/characters' },
   { key: 'reroll', label: 'Reroll', shortLabel: 'Reroll', href: '/stella-sora/reroll' },
   { key: 'teams', label: 'Teams', shortLabel: 'Teams', href: '/stella-sora/teams' },
   { key: 'discs', label: 'Loss Records', shortLabel: 'Discs', href: '/stella-sora/discs' },

@@ -54,8 +54,8 @@ export default function SilverPalaceCombatGuidePage() {
         <div className="space-y-3">
           <GameHeaderBanner
             variant="subpage"
-            aspect="video"
-            bannerUrl={SILVER_PALACE_GAME.bannerUrl}
+            aspect="wide"
+            bannerUrl="/banners/games/silver-palace-wiki-hero.webp"
             bannerAlt="Silver Palace Combat"
             eyebrow="Action & Investigation"
             eyebrowClass="text-amber-300"

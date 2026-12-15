@@ -8,12 +8,16 @@ import type {
 
 export type {
   AnantaCharacter,
+  AnantaCharacterBuild,
   AnantaCharacterStatus,
+  AnantaContentGuide,
   AnantaFaction,
   AnantaFaqItem,
   AnantaPcSpecRow,
+  AnantaRedeemCode,
   AnantaSearchDataset,
   AnantaSystemTopic,
+  AnantaTeamComp,
 } from '../../domain/ananta';
 
 export const ANANTA_GAME = {
@@ -29,7 +33,7 @@ export const ANANTA_GAME = {
   cities: ['Nova City', 'Chongxiao (Lingyun)'],
   iconUrl: '/banners/home/icons/portal_icon_116.webp',
   bannerUrl: '/banners/games/ananta-official-en.webp',
-  updatedAt: 'Nov 30, 2026 (AppMedia Sync)',
+  updatedAt: 'Dec 15, 2026',
   statusLabel: 'Global Launch Hub · Jan 15, 2027',
 } as const;
 

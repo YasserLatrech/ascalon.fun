@@ -140,7 +140,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
         rank: i + 1,
         slug: d.slug,
         name: found?.name || d.name,
-        imageUrl: found?.imageUrl || 'https://appmedia.jp/wp-content/themes/appmedia/lib/starsavior/img/VOYAGER_AMORA_icon.webp',
+        imageUrl: found?.imageUrl || '/banners/starsavior/icons/amora_icon.webp',
         votes: d.votes,
         percent: d.percent,
       };
@@ -165,7 +165,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
           <div>
             <div className="text-[12.5px] font-bold text-[#93c5fd]">
               Last Updated:{' '}
-              <time dateTime="2026-11-30T00:00:00Z">Nov 30, 2026</time> · {game.patchVersion}
+              <time dateTime="2026-12-15T00:00:00Z">Dec 15, 2026</time> · {game.patchVersion}
             </div>
             <h1 className="mt-0.5 text-lg sm:text-xl font-black text-white">
               Star Savior Strongest Character Ranking &amp; Tier List (v2.4)
@@ -180,7 +180,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
 
         <div className="geo-summary rounded-lg border border-[#2b3f66] bg-[#0d1526] p-3 text-[13.5px] text-[#e8eff8] leading-relaxed">
           <strong className="text-[#93c5fd]">Patch v2.4 Meta Verdict:</strong> All{' '}
-          <strong className="text-white">59 playable Star Savior units</strong> ranked across SSS–C tiers for PvE story, Cube Palace bosses, and Gauntlet PvP. The 6{' '}
+          <strong className="text-white">61 playable Star Savior units</strong> ranked across SSS–C tiers for PvE story, Cube Palace bosses, and Gauntlet PvP. The 6{' '}
           <strong className="text-[#fbbf24]">SSS (Tier 0)</strong> Saviors are{' '}
           <strong className="text-white">Witch of Favoritism</strong>,{' '}
           <strong className="text-white">Amora</strong>,{' '}
@@ -219,7 +219,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
 
       {/* H2: スターセイヴァー最強キャラランキング */}
       <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 space-y-4">
-        <AppMediaH2 id="tier-ranking-matrix" badge="59 SAVIORS">
+        <AppMediaH2 id="tier-ranking-matrix" badge="61 SAVIORS">
           Star Savior Strongest Character Ranking
         </AppMediaH2>
 
@@ -306,14 +306,14 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
           </div>
         </div>
 
-        {/* Mobile/Tablet View Switcher (< lg): Compact Zero-Overflow Rows vs Full 5-Role Matrix */}
-        <div className="lg:hidden flex items-center justify-between gap-2 rounded-lg border border-[#243049] bg-[#0f1626] px-3 py-2">
+        {/* View Switcher: Compact Zero-Overflow Rows vs Scrollable 5-Role Matrix */}
+        <div className="flex items-center justify-between gap-2 rounded-none border border-[#232e47] bg-[#0e1422] px-3 py-2">
           <span className="text-[12.5px] font-extrabold text-[#c8d4e6]">Layout:</span>
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => setMobileMatrixView(false)}
-              className={`rounded px-2.5 py-1 text-[12.5px] font-extrabold transition-colors ${
+              className={`rounded-none px-2.5 py-1 text-[12.5px] font-extrabold transition-colors ${
                 !mobileMatrixView
                   ? 'bg-[#2563eb] text-white'
                   : 'bg-[#161f33] text-[#e8eff8]'
@@ -324,7 +324,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
             <button
               type="button"
               onClick={() => setMobileMatrixView(true)}
-              className={`rounded px-2.5 py-1 text-[12.5px] font-extrabold transition-colors ${
+              className={`rounded-none px-2.5 py-1 text-[12.5px] font-extrabold transition-colors ${
                 mobileMatrixView
                   ? 'bg-[#2563eb] text-white'
                   : 'bg-[#161f33] text-[#e8eff8]'
@@ -335,9 +335,9 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
           </div>
         </div>
 
-        {/* Mobile/Tablet Compact Tier Rows (< lg, when !mobileMatrixView) */}
-        {!mobileMatrixView && (
-          <div className="lg:hidden overflow-x-clip rounded-lg border border-[#243049] bg-[#0b101b]">
+        {/* Single-Mounted Tier View (Zero Hidden Duplicates & Fits 573px Column) */}
+        {!mobileMatrixView ? (
+          <div className="overflow-x-clip rounded-none border border-[#232e47] bg-[#0e1422]">
             <table className="w-full border-collapse">
               <tbody>
                 {tiersOrder.map((tierKey) => {
@@ -353,7 +353,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
                   };
                   return (
                     <tr key={tierKey} className="border-b last:border-b-0 border-[#1e293b]">
-                      <td className={`w-16 sm:w-20 p-2 pt-3 text-center align-top border-r border-[#243049] ${tStyle.bg}/20`}>
+                      <td className={`w-16 sm:w-20 p-2 pt-3 text-center align-top border-r border-[#232e47] ${tStyle.bg}/20`}>
                         <div className="sticky top-24">
                           <AppMediaRankIcon tier={tierKey} size="sm" subLabel={tStyle.label} />
                         </div>
@@ -385,69 +385,64 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
               </tbody>
             </table>
           </div>
+        ) : (
+          <div className="overflow-x-auto max-w-full rounded-none border border-[#232e47] bg-[#0e1422]">
+            <table className="w-full min-w-[780px] border-collapse">
+              <thead>
+                <tr className="border-b border-[#232e47] bg-[#161f33] text-[12.5px] font-extrabold text-[#e8eff8]">
+                  <th className="w-24 px-2 py-2.5 text-center border-r border-[#232e47]">RANK</th>
+                  {ROLE_COLUMNS.map((col) => (
+                    <th key={col.key} className="px-2.5 py-2.5 text-center border-r last:border-r-0 border-[#232e47]">
+                      {col.label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#1e293b]">
+                {tiersOrder.map((tierKey) => {
+                  const rowChars = filteredCharacters.filter((c) => resolveDisplayTier(c) === tierKey);
+                  const tStyle = TIER_COLOR_STYLES[tierKey];
+                  return (
+                    <tr key={tierKey} className="hover:bg-[#111827]/60">
+                      <td className={`p-2 text-center align-middle border-r border-[#232e47] ${tStyle.bg}/20`}>
+                        <AppMediaRankIcon tier={tierKey} size="md" subLabel={tStyle.label} />
+                      </td>
+                      {ROLE_COLUMNS.map((col) => {
+                        const cellChars = rowChars.filter((c) => col.roles.includes(c.role));
+                        return (
+                          <td
+                            key={col.key}
+                            className="p-2.5 align-top border-r last:border-r-0 border-[#1e293b]"
+                          >
+                            {cellChars.length === 0 ? (
+                              <div className="py-4 text-center text-[12.5px] text-[#475569]">—</div>
+                            ) : (
+                              <div className="flex flex-wrap gap-2">
+                                {cellChars.map((c) => (
+                                  <AppMediaIconCell
+                                    key={c.slug}
+                                    href={`/starsavior/characters/${c.slug}`}
+                                    name={c.name}
+                                    imageUrl={c.imageUrl}
+                                    rarity={c.rarity}
+                                    topLeftIconUrl={c.staticData?.attributeIconUrl}
+                                    topRightIconUrl={c.staticData?.classIconUrl}
+                                    badgeText={resolveDisplayTier(c)}
+                                    size="md"
+                                  />
+                                ))}
+                              </div>
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
-
-        {/* AppMedia SSS–C Tier Matrix Table (スタセイ最強キャラランキング) */}
-        <div
-          className={`${
-            mobileMatrixView ? 'block' : 'hidden lg:block'
-          } overflow-x-auto rounded-lg border border-[#243049] bg-[#0b101b]`}
-        >
-          <table className="w-full min-w-[780px] border-collapse">
-            <thead>
-              <tr className="border-b border-[#243049] bg-[#161f33] text-[12.5px] font-extrabold text-[#e8eff8]">
-                <th className="w-24 px-2 py-2.5 text-center border-r border-[#243049]">RANK</th>
-                {ROLE_COLUMNS.map((col) => (
-                  <th key={col.key} className="px-2.5 py-2.5 text-center border-r last:border-r-0 border-[#243049]">
-                    {col.label}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#1e293b]">
-              {tiersOrder.map((tierKey) => {
-                const rowChars = filteredCharacters.filter((c) => resolveDisplayTier(c) === tierKey);
-                const tStyle = TIER_COLOR_STYLES[tierKey];
-                return (
-                  <tr key={tierKey} className="hover:bg-[#111827]/60">
-                    <td className={`p-2 text-center align-middle border-r border-[#243049] ${tStyle.bg}/20`}>
-                      <AppMediaRankIcon tier={tierKey} size="md" subLabel={tStyle.label} />
-                    </td>
-                    {ROLE_COLUMNS.map((col) => {
-                      const cellChars = rowChars.filter((c) => col.roles.includes(c.role));
-                      return (
-                        <td
-                          key={col.key}
-                          className="p-2.5 align-top border-r last:border-r-0 border-[#1e293b]"
-                        >
-                          {cellChars.length === 0 ? (
-                            <div className="py-4 text-center text-[12.5px] text-[#475569]">—</div>
-                          ) : (
-                            <div className="flex flex-wrap gap-2">
-                              {cellChars.map((c) => (
-                                <AppMediaIconCell
-                                  key={c.slug}
-                                  href={`/starsavior/characters/${c.slug}`}
-                                  name={c.name}
-                                  imageUrl={c.imageUrl}
-                                  rarity={c.rarity}
-                                  topLeftIconUrl={c.staticData?.attributeIconUrl}
-                                  topRightIconUrl={c.staticData?.classIconUrl}
-                                  badgeText={resolveDisplayTier(c)}
-                                  size="md"
-                                />
-                              ))}
-                            </div>
-                          )}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
 
         {/* H3: Rank Evaluation Criteria Quick Reference Table */}
         <AppMediaH3 id="rank-criteria-quick-table">Rank Evaluation Criteria Quick Reference Table</AppMediaH3>
@@ -724,9 +719,9 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
         />
       </section>
 
-      {/* H2: 最強キャラの簡易紹介 (All 59 Characters Detailed Breakdown by Tier!) */}
+      {/* H2: 最強キャラの簡易紹介 (All 61 Characters Detailed Breakdown by Tier!) */}
       <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 space-y-5">
-        <AppMediaH2 id="tier-brief-overviews" badge="ALL 59 SAVIORS">
+        <AppMediaH2 id="tier-brief-overviews" badge="ALL 61 SAVIORS">
           Brief Overview of Strongest Characters by Rank
         </AppMediaH2>
 

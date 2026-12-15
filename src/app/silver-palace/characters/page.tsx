@@ -19,9 +19,9 @@ import { SILVER_PALACE_CHARACTERS, SILVER_PALACE_GAME } from '@/di/container';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Silver Palace Characters List (14 Units) — Factions & Reactors',
+  title: 'Silver Palace Characters List (20 Units) — Factions & Reactors',
   description:
-    'All 14 playable characters confirmed across Silver Palace beta testing: factions in Silvernia, Combat Styles, Reactor Attributes (Ignis, Glacies, Fulmen, Gravitas, Alba, Radiatio), and beta tiers.',
+    'All 20 Silver Palace characters: factions in Silvernia, Combat Styles, Reactor Attributes (Ignis, Glacies, Fulmen, Gravitas, Alba, Radiatio, Ferrugo), and launch tiers.',
   path: '/silver-palace/characters',
   ogImage: SILVER_PALACE_GAME.bannerUrl,
   ogImageAlt: 'Silver Palace Characters & Factions Database',
@@ -31,6 +31,7 @@ export const metadata: Metadata = buildPageMetadata({
     'Silver Palace factions',
     'Silver Palace Cinderella',
     'Silver Palace The Detective',
+    'Silver Palace Tinsley Morgane',
   ],
 });
 
@@ -50,6 +51,7 @@ const ATTRIBUTE_TAG_STYLE: Record<string, string> = {
   Gravitas: 'bg-amber-400/90 text-slate-950 border border-amber-100/40',
   Alba: 'bg-slate-200/90 text-slate-950 border border-white/40',
   Radiatio: 'bg-yellow-300/90 text-slate-950 border border-yellow-100/40',
+  Ferrugo: 'bg-emerald-500/85 text-slate-950 border border-emerald-200/40',
   Variable: 'bg-slate-700/90 text-slate-100 border border-white/20',
 };
 
@@ -60,6 +62,7 @@ const ATTRIBUTE_GRADIENT: Record<string, string> = {
   Gravitas: 'from-amber-950 via-stone-900 to-slate-950',
   Alba: 'from-slate-700 via-slate-900 to-slate-950',
   Radiatio: 'from-yellow-950 via-amber-950 to-slate-950',
+  Ferrugo: 'from-emerald-950 via-teal-950 to-slate-950',
   Variable: 'from-slate-800 via-slate-900 to-slate-950',
 };
 
@@ -75,8 +78,9 @@ export default function SilverPalaceCharactersPage() {
     fullArtUrl: char.fullArtUrl,
     accentGradient: ATTRIBUTE_GRADIENT[char.attribute],
     summary: char.summary,
+    detailHref: `/silver-palace/characters/${char.slug}`,
     meta: [
-      { label: 'Beta Tier', value: char.betaTier },
+      { label: 'Tier', value: char.betaTier },
       { label: 'Attribute', value: char.attribute },
       { label: 'Combat Style', value: char.role },
       { label: 'Faction', value: char.faction },
@@ -95,7 +99,7 @@ export default function SilverPalaceCharactersPage() {
       buildBreadcrumbNode([
         { name: 'Ascalon.fun', path: '/' },
         { name: 'Silver Palace Wiki', path: '/silver-palace' },
-        { name: 'Characters (14)', path: '/silver-palace/characters' },
+        { name: 'Characters (20)', path: '/silver-palace/characters' },
       ]),
     ],
   };
@@ -107,11 +111,11 @@ export default function SilverPalaceCharactersPage() {
         <div className="space-y-3">
           <GameHeaderBanner
             variant="subpage"
-            aspect="video"
-            bannerUrl={SILVER_PALACE_GAME.bannerUrl}
+            aspect="wide"
+            bannerUrl="/banners/games/silver-palace-wiki-hero.webp"
             bannerAlt="Silver Palace Characters"
             title="Silver Palace Characters"
-            badge={`${SILVER_PALACE_CHARACTERS.length} Beta Units`}
+            badge={`${SILVER_PALACE_CHARACTERS.length} Units`}
             badgeClass="bg-amber-400 text-slate-950"
             metaNote="Grouped by Combat Style"
             objectPositionClass="object-[50%_20%]"

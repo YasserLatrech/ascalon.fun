@@ -16,6 +16,7 @@ export interface EndfieldOperator {
   readonly shortRole: string;
   readonly tier: EndfieldTier;
   readonly portraitUrl: string;
+  readonly fullArtUrl?: string;
   readonly summary: string;
 }
 
@@ -53,6 +54,7 @@ export interface EndfieldGachaBanner {
   readonly id: string;
   readonly title: string;
   readonly kind: 'Operator' | 'Weapon';
+  readonly bannerUrl: string;
   readonly rating: string;
   readonly period: string;
   readonly featuredSlug?: string;
@@ -75,10 +77,12 @@ export interface EndfieldSearchDataset {
 }
 
 export interface EndfieldWeaponEntry {
+  readonly slug: string;
   readonly name: string;
   readonly tier: 'SS' | 'S' | 'A';
   readonly weaponType: EndfieldWeapon;
   readonly signatureFor: string;
+  readonly imageUrl: string;
   readonly summary: string;
 }
 
@@ -87,6 +91,7 @@ export interface EndfieldGearSetEntry {
   readonly name: string;
   readonly pieces: string;
   readonly focus: string;
+  readonly imageUrl: string;
   readonly bestUsers: string;
   readonly priorityStats: string;
 }
@@ -101,18 +106,36 @@ export interface EndfieldContentGuide {
 
 export interface EndfieldOperatorBuild {
   readonly overview: string;
+  readonly ratings?: ReadonlyArray<{
+    readonly label: string;
+    readonly value: string;
+    readonly isTier?: boolean;
+  }>;
+  readonly strengths?: ReadonlyArray<string>;
   readonly bestWeapons: ReadonlyArray<{
     readonly name: string;
     readonly rank: string;
     readonly stats: string;
     readonly reason: string;
+    readonly imageUrl?: string;
+    readonly rarity?: string;
+    readonly href?: string;
   }>;
   readonly gearSets: ReadonlyArray<{
     readonly name: string;
     readonly pieces: string;
     readonly priorityStats: string;
     readonly note: string;
+    readonly imageUrl?: string;
+    readonly rarity?: string;
+    readonly href?: string;
   }>;
+  readonly mainStatsBySlot?: ReadonlyArray<{
+    readonly slot: string;
+    readonly stat: string;
+    readonly iconUrl?: string;
+  }>;
+  readonly substatPriority?: string;
   readonly skillPriority: ReadonlyArray<{
     readonly name: string;
     readonly priority: string;

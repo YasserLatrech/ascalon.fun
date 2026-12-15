@@ -2,7 +2,7 @@
 // ZERO INVENTED STATISTICS OR FALLBACKS
 
 export const APPMEDIA_HOME_PORTAL_DATA = {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-15",
   "strategyWikis": [
     {
       "href": "/starsavior",
@@ -1955,173 +1955,173 @@ export const APPMEDIA_HOME_PORTAL_DATA = {
   "appStoreFreeRanking": [
     {
       "rank": 1,
-      "title": "Monster Hunter Outlanders",
-      "titleJa": "モンスターハンターアウトランダーズ",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/00/73/e0/0073e0c8-a9e4-1956-8966-f83a136ee71e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.png",
-      "storeUrl": "https://apps.apple.com/jp/app/%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%8F%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%A2%E3%82%A6%E3%83%88%E3%83%A9%E3%83%B3%E3%83%80%E3%83%BC%E3%82%BA/id6444520814?uo=2"
+      "title": "Room Tidy Up!",
+      "titleJa": "お部屋片付け！",
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/26/79/43/26794367-1567-e316-b643-0ae8206f236b/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.png",
+      "storeUrl": "https://apps.apple.com/jp/app/%E3%81%8A%E9%83%A8%E5%B1%8B%E7%89%87%E4%BB%98%E3%81%91/id6831317859?uo=2"
     },
     {
       "rank": 2,
-      "title": "Meowdoku!",
-      "titleJa": "Meowdoku!",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a3/8d/f3/a38df3ae-b984-a8f6-4a54-ee48e4074dbc/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/120x120bb.png",
-      "storeUrl": "https://apps.apple.com/jp/app/meowdoku/id6761760135?uo=2"
+      "title": "Tidy House - Storage Puzzle",
+      "titleJa": "Tidy House - 収納アイテム探しゲーム",
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/ab/87/d3ab8749-a719-4209-8a1e-24ad4f38ed7d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.png",
+      "storeUrl": "https://apps.apple.com/jp/app/tidy-house-%E5%8F%8E%E7%B4%8D%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0%E6%8E%A2%E3%81%97%E3%82%B2%E3%83%BC%E3%83%A0/id6829605223?uo=2"
     },
     {
       "rank": 3,
-      "title": "Warline: Sniper",
-      "titleJa": "Warline: スナイパー",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e6/da/be/e6dabe74-dc92-76c8-e9ba-a5e6e161b5b2/AppIcon-Global-0-0-1x_U007epad-0-1-85-220.png/120x120bb.png",
-      "storeUrl": "https://apps.apple.com/jp/app/warline-%E3%82%B9%E3%83%8A%E3%82%A4%E3%83%91%E3%83%BC/id6742809194?uo=2"
+      "title": "Silver Palace",
+      "titleJa": "白銀の城",
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ab/53/2d/ab532d4c-7950-9ce0-b6f6-2814953d8805/AppIcon-0-0-1x_U007emarketing-0-4-85-220.png/120x120bb.png",
+      "storeUrl": "https://apps.apple.com/jp/app/%E7%99%BD%E9%8A%80%E3%81%AE%E5%9F%8E/id6758292278?uo=2"
     },
     {
       "rank": 4,
-      "title": "Bus Fever Party: Traffic Jam Escape Puzzle",
-      "titleJa": "Bus Fever Party: バスゲーム渋滞脱出パズル",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/18/0d/51/180d51ee-3b79-22fc-e7af-d640c4e1a1cb/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.png",
-      "storeUrl": "https://apps.apple.com/jp/app/bus-fever-party-%E3%83%90%E3%82%B9%E3%82%B2%E3%83%BC%E3%83%A0%E6%B8%8B%E6%BB%9E%E8%84%B1%E5%87%BA%E3%83%91%E3%82%BA%E3%83%AB/id6746743297?uo=2"
+      "title": "Meowdoku!",
+      "titleJa": "Meowdoku!",
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/cc/29/4acc29b5-307e-78e9-39e1-c08a2d176aa5/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/120x120bb.png",
+      "storeUrl": "https://apps.apple.com/jp/app/meowdoku/id6761760135?uo=2"
     },
     {
       "rank": 5,
-      "title": "Block Out! - Color Sort Puzzle",
-      "titleJa": "Block Out! - Color Sort Puzzle",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/eb/94/bd/eb94bd83-7267-d1a5-17c5-98f0007bf083/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.png",
-      "storeUrl": "https://apps.apple.com/jp/app/block-out-color-sort-puzzle/id6752672568?uo=2"
+      "title": "Mahjong Blast",
+      "titleJa": "麻雀ブラスト (Mahjong Blast)",
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/47/f3/99/47f399c9-ce08-a902-b0fd-102167d563c2/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/120x120bb.png",
+      "storeUrl": "https://apps.apple.com/jp/app/%E9%BA%BB%E9%9B%80%E3%83%96%E3%83%A9%E3%82%B9%E3%83%88-mahjong-blast/id6747492600?uo=2"
     }
   ],
   "appStoreSalesRanking": [
     {
       "rank": 1,
-      "title": "Pokémon GO",
-      "titleJa": "Pokémon GO",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1b/f1/01/1bf101d5-4429-5f54-fc50-95e0b4b2e34b/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "storeUrl": "https://appmedia.jp/app_review/5442991"
-    },
-    {
-      "rank": 2,
       "title": "eFootball™",
       "titleJa": "eFootball™",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f2/98/c4/f298c428-1e55-a238-3c3c-a2c59b50523a/PesMobile-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/97/cc/aa/97ccaaa3-07e6-e386-482a-d50dd4f5a6bd/PesMobile-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
       "storeUrl": "https://appmedia.jp/app_review/5442865"
     },
     {
+      "rank": 2,
+      "title": "Whiteout Survival",
+      "titleJa": "ホワイトアウト・サバイバル",
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e6/9e/98/e69e9840-fa2b-7b53-c7f9-75a75021de26/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "storeUrl": "https://appmedia.jp/app_review/76788296"
+    },
+    {
       "rank": 3,
+      "title": "Gossip Harbor: Merge & Story",
+      "titleJa": "ゴシップハーバー：マージ & ストーリー",
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6f/bd/dc/6fbddcde-bc51-664f-629a-c877ac2d0b5e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "storeUrl": "https://appmedia.jp/app_review/78279680"
+    },
+    {
+      "rank": 4,
+      "title": "Silver Palace",
+      "titleJa": "白銀の城",
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ab/53/2d/ab532d4c-7950-9ce0-b6f6-2814953d8805/AppIcon-0-0-1x_U007emarketing-0-4-85-220.png/100x100bb.png",
+      "storeUrl": "https://appmedia.jp/app_review/80649784"
+    },
+    {
+      "rank": 5,
       "title": "Monster Hunter Outlanders",
       "titleJa": "モンスターハンターアウトランダーズ",
       "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/00/73/e0/0073e0c8-a9e4-1956-8966-f83a136ee71e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
       "storeUrl": "https://appmedia.jp/app_review/80525695"
-    },
-    {
-      "rank": 4,
-      "title": "Puzzle & Dragons",
-      "titleJa": "パズル＆ドラゴンズ",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1d/80/12/1d801273-3bc9-09d3-5d9a-f85d17230f3e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "storeUrl": "https://appmedia.jp/app_review/5443561"
-    },
-    {
-      "rank": 5,
-      "title": "Goddess of Victory: NIKKE",
-      "titleJa": "勝利の女神：NIKKE",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f3/76/62/f376627d-7f96-b269-c635-34ddb704ec48/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "storeUrl": "https://appmedia.jp/app_review/76177081"
     }
   ],
   "featuredArticles": [
     {
-      "url": "https://appmedia.jp/fategrandorder/80548351",
-      "thumbUrl": "/banners/home/en_home_01.webp",
-      "title": "[FGO] 100M Downloads Breakthrough Campaign Guide & Efficient Mission Routes",
-      "titleJa": "【FGO】1億ダウンロード突破キャンペーン最新情報とミッションの効率の良い達成方法"
+      "url": "https://ascalon.fun/silver-palace",
+      "thumbUrl": "/banners/games/silver-palace-hero-detective.jpg",
+      "title": "[Silver Palace] Global Launch Hub, Active Codes & Complete Beginner Roadmap",
+      "titleJa": "Silver Palace Global Launch Guide"
     },
     {
-      "url": "https://appmedia.jp/fategrandorder/80548135",
-      "thumbUrl": "/banners/home/en_home_02.webp",
-      "title": "[FGO] Best Free ★5 SSR Servant Ticket Recommendations",
-      "titleJa": "【FGO】星5配布のおすすめサーヴァント"
+      "url": "https://ascalon.fun/silver-palace/tier-list",
+      "thumbUrl": "/banners/games/silver-palace-2.webp",
+      "title": "[Silver Palace] Launch Tier List & Best Team Comps (T0 Cinderella / Gratia)",
+      "titleJa": "Silver Palace Tier List"
     },
     {
-      "url": "https://appmedia.jp/fategrandorder/80547502",
-      "thumbUrl": "/banners/home/en_home_03.webp",
-      "title": "[FGO] Should You Pull on the Global 100M DL Commemorative Pickup Banners?",
-      "titleJa": "【FGO】全世界1億DL記念ピックアップは引くべき？"
+      "url": "https://ascalon.fun/silver-palace/gacha-reroll",
+      "thumbUrl": "/banners/games/silver-palace-4.webp",
+      "title": "[Silver Palace] 100-Pull No-50/50 Revelations Gacha & Fast Reroll Route",
+      "titleJa": "Silver Palace Gacha & Reroll"
     },
     {
-      "url": "https://appmedia.jp/fategrandorder/1351236",
-      "thumbUrl": "/banners/home/en_home_04.webp",
-      "title": "[FGO] Strongest Servant Tier List (AppMedia)",
-      "titleJa": "【FGO】最強サーヴァントランキング"
+      "url": "https://ascalon.fun/starsavior/guides/dress-lacy-release-build",
+      "thumbUrl": "/banners/starsavior/eyecatch/golden_fantasia.webp",
+      "title": "[Star Savior] Limited Dress Lacy Banner Evaluation & Dec 17 Dress Carnelia Prep",
+      "titleJa": "Star Savior Dress Lacy & Carnelia Guide"
     },
     {
-      "url": "https://appmedia.jp/fategrandorder/80546191",
-      "thumbUrl": "/banners/home/en_home_05.webp",
-      "title": "[FGO] GUDAGUDA Punipuni Wars Event Schedule & Release Date",
-      "titleJa": "【FGO】ぐだぐだぷにぷにウォーズの開幕はいつ？"
+      "url": "https://ascalon.fun/starsavior/tier-list",
+      "thumbUrl": "/banners/starsavior/eyecatch/rank_chars.webp",
+      "title": "[Star Savior] Patch v2.4 Strongest Character Tier List — All 61 Saviors Ranked",
+      "titleJa": "Star Savior Tier List"
     },
     {
-      "url": "https://appmedia.jp/spalik/80517526",
-      "thumbUrl": "/banners/home/en_home_06.webp",
-      "title": "[Sparklink Stars] Reroll Tier List & Best Starting Characters",
-      "titleJa": "【スパリク】リセマラ当たりランキング"
+      "url": "https://ascalon.fun/starsavior/reroll",
+      "thumbUrl": "/banners/starsavior/eyecatch/rank_reroll.webp",
+      "title": "[Star Savior] 10-Minute Fast Reroll Method & Stopping Line",
+      "titleJa": "Star Savior Reroll Guide"
     },
     {
-      "url": "https://appmedia.jp/spalik/80538658",
-      "thumbUrl": "/banners/home/en_home_07.webp",
-      "title": "[Sparklink Stars] Fast Reroll Method & Time Required",
-      "titleJa": "【スパリク】高速リセマラのやり方と所要時間"
+      "url": "https://ascalon.fun/starsavior/arcana",
+      "thumbUrl": "/banners/starsavior/eyecatch/rank_arcana.webp",
+      "title": "[Star Savior] Strongest SSR/SR/R Arcana Cards Tier List & Deck Synergies",
+      "titleJa": "Star Savior Arcana Tier List"
     },
     {
-      "url": "https://appmedia.jp/spalik/80516932",
-      "thumbUrl": "/banners/home/en_home_08.webp",
-      "title": "[Sparklink Stars] Strongest Character Tier List",
-      "titleJa": "【スパリク】最強キャラランキング"
+      "url": "https://ascalon.fun/starsavior/guides/pvp-tier-list",
+      "thumbUrl": "/banners/starsavior/eyecatch/rank_pvp.webp",
+      "title": "[Star Savior] Gauntlet PvP Speed Meta & Defensive Counter Rankings",
+      "titleJa": "Star Savior PvP Tier List"
     },
     {
-      "url": "https://appmedia.jp/spalik/80539765",
-      "thumbUrl": "/banners/home/en_home_09.webp",
-      "title": "[Sparklink Stars] Account Linking & Data Transfer Guide",
-      "titleJa": "【スパリク】アカウント連携と引き継ぎのやり方"
+      "url": "https://ascalon.fun/arknights-endfield/tier-list",
+      "thumbUrl": "/banners/games/endfield-hero.webp",
+      "title": "[Arknights: Endfield] Ver 1.7 Operator Tier List & Rossi / Crimson Fang Prep",
+      "titleJa": "Arknights Endfield Tier List"
     },
     {
-      "url": "https://appmedia.jp/spalik/80539981",
-      "thumbUrl": "/banners/home/en_home_10.webp",
-      "title": "[Sparklink Stars] Gacha Animations & Guaranteed SSR Tells",
-      "titleJa": "【スパリク】ガチャの確定演出まとめ"
+      "url": "https://ascalon.fun/arknights-endfield/reroll",
+      "thumbUrl": "/banners/games/endfield-hero.webp",
+      "title": "[Arknights: Endfield] Active Headhunting Banners, Weapon Requests & Reroll Guide",
+      "titleJa": "Arknights Endfield Reroll & Banners"
     },
     {
-      "url": "https://appmedia.jp/bleach-mh/80520532",
-      "thumbUrl": "/banners/home/en_home_11.webp",
-      "title": "[BLEACH Mirrors High] Reroll Tier List & Best Starting Characters",
-      "titleJa": "【ミラハイ】リセマラ当たりランキング"
+      "url": "https://ascalon.fun/azur-promilia/tier-list",
+      "thumbUrl": "/banners/games/azur-promilia-official.webp",
+      "title": "[Azur Promilia] V1.0 Character Tier List, Sigils & 90/80 Observations Pity",
+      "titleJa": "Azur Promilia Tier List"
     },
     {
-      "url": "https://appmedia.jp/bleach-mh/80520952",
-      "thumbUrl": "/banners/home/en_home_12.webp",
-      "title": "[BLEACH Mirrors High] Fast Reroll Step-by-Step Guide",
-      "titleJa": "【ミラハイ】高速リセマラのやり方と手順"
+      "url": "https://ascalon.fun/nte",
+      "thumbUrl": "/banners/games/nte-official-en.webp",
+      "title": "[NTE] Ver 1.4 Esper Builds, Arc Discs & Esper Link Squad Compositions",
+      "titleJa": "NTE Strategy Wiki"
     },
     {
-      "url": "https://appmedia.jp/bleach-mh/80519308",
-      "thumbUrl": "/banners/home/en_home_13.webp",
-      "title": "[BLEACH Mirrors High] Strongest Character Tier List",
-      "titleJa": "【ミラハイ】最強キャラランキング"
+      "url": "https://ascalon.fun/stella-sora",
+      "thumbUrl": "/banners/games/stella-sora-official.webp",
+      "title": "[Stella Sora] 41 Trekkers, Loss Records & Star Tower Quiz Solver",
+      "titleJa": "Stella Sora Strategy Wiki"
     },
     {
-      "url": "https://appmedia.jp/bleach-mh/80521930",
-      "thumbUrl": "/banners/home/en_home_14.webp",
-      "title": "[BLEACH Mirrors High] Best Tutorial Redraw Gacha Recommendations",
-      "titleJa": "【ミラハイ】引き直しガチャのおすすめ"
+      "url": "https://ascalon.fun/ananta",
+      "thumbUrl": "/banners/games/ananta-official-en.webp",
+      "title": "[ANANTA] Story-Unlocked Roster (No Character Gacha) & Jan 15 Launch Hub",
+      "titleJa": "ANANTA Strategy Wiki"
     },
     {
-      "url": "https://appmedia.jp/bleach-mh/80521258",
-      "thumbUrl": "/banners/home/en_home_15.webp",
-      "title": "[BLEACH Mirrors High] Invite Code Exchange Board",
-      "titleJa": "【ミラハイ】招待コード掲示板"
+      "url": "https://ascalon.fun/ananta/characters",
+      "thumbUrl": "/banners/games/ananta-2.webp",
+      "title": "[ANANTA] All 11 Playable Characters, Swap Squads & Traversal Builds",
+      "titleJa": "ANANTA Characters"
     },
     {
-      "url": "https://appmedia.jp/onimusha_ws/80369761",
-      "thumbUrl": "/banners/home/en_home_16.webp",
-      "title": "[Onimusha: Way of the Sword] Strongest Omamori Talismans & Best Loadouts",
-      "titleJa": "【鬼武者WS】最強の御守とおすすめの組み合わせ"
+      "url": "https://ascalon.fun/ananta/pc-specs",
+      "thumbUrl": "/banners/games/ananta-3.webp",
+      "title": "[ANANTA] PC Hardware Requirements, Console Release & SSD Tuning Guide",
+      "titleJa": "ANANTA PC Specs"
     }
   ]
 } as const;

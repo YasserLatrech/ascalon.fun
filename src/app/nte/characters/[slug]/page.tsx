@@ -106,10 +106,16 @@ export default async function NteCharacterDetailPage({
             { label: 'Arc Disc', value: ch.arcDisc },
           ]}
           overview={build.overview}
+          ratings={build.ratings}
+          strengths={build.strengths}
           weaponsTitle="Best Arc Disc Weapons"
           weapons={build.bestWeapons}
+          weaponsCatalogHref="/nte/weapons-gear"
+          weaponsCatalogLabel="All Arc Discs & Gear Sets →"
           gearTitle="Optimal Gear Sets & Stats"
           gearSets={build.gearSets}
+          mainStatsBySlot={build.mainStatsBySlot}
+          substatPriority={build.substatPriority}
           skillPriority={build.skillPriority}
           dupePriority={build.dupePriority}
           rotationSteps={build.rotationSteps}

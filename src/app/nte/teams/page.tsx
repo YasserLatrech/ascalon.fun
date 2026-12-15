@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import {
   SITE_LASTMOD_ISO,
   SITE_URL,
@@ -8,7 +7,7 @@ import {
   buildPageMetadata,
   buildPublisherReference,
 } from '@/application/seo.service';
-import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
+import { TeamFormationsView } from '@/components/macro/TeamFormationsView';
 import { JsonLd } from '@/components/micro/JsonLd';
 import { NteShell } from '@/components/NteShell';
 import { NTE_CHARACTERS, NTE_GAME, NTE_TEAMS } from '@/di/container';
@@ -52,85 +51,43 @@ export default function NteTeamsPage() {
     <>
       <JsonLd data={jsonLd} />
       <NteShell activeNav="teams" breadcrumbLabel="Best Teams">
-        <div className="space-y-3">
-          <GameHeaderBanner
-            variant="subpage"
-            aspect="video"
-            bannerUrl={NTE_GAME.bannerUrl}
-            bannerAlt="NTE Best Party Formations"
-            title="NTE Best 4-Esper Party Formations"
-            metaNote="Meta Esper Link reaction squads synced with Ver 1.4 endgame clears."
-            objectPositionClass="object-center"
-          />
-
-          <div className="space-y-3">
-            {NTE_TEAMS.map((team) => {
-              const subChar = team.substituteSlug ? charMap.get(team.substituteSlug) : undefined;
-              return (
-                <section
-                  key={team.id}
-                  id={team.id}
-                  className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-3"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
-                    <div>
-                      <h2 className="text-sm sm:text-base font-black text-white">{team.name}</h2>
-                      <div className="text-xs font-semibold text-purple-300">{team.reactionFocus}</div>
-                    </div>
-                    <span className="text-xs font-bold text-[#9fb3d1]">{team.elementFocus} Core</span>
-                  </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {team.memberSlugs.map((slug) => {
-                      const ch = charMap.get(slug);
-                      if (!ch) return null;
-                      return (
-                        <Link
-                          key={slug}
-                          prefetch={false}
-                          href={`/nte/characters/${ch.slug}`}
-                          className="group flex items-center gap-2 rounded-lg border border-[#243049] bg-[#0b111e] p-2 hover:border-purple-400/70 transition-colors"
-                        >
-                          <img
-                            src={ch.portraitUrl}
-                            alt={ch.name}
-                            className="h-11 w-11 rounded-md border border-[#334155] object-cover object-top shrink-0"
-                          />
-                          <div className="min-w-0">
-                            <div className="truncate text-xs font-black text-white group-hover:text-purple-300">
-                              {ch.name}
-                            </div>
-                            <div className="truncate text-[10px] text-[#9fb3d1]">
-                              {ch.element} · {ch.role}
-                            </div>
-                          </div>
-                        </Link>
-                      );
-                    })}
-                  </div>
-
-                  <p className="text-xs leading-relaxed text-[#dbe7f7]">{team.rotationSummary}</p>
-
-                  {team.substituteNote && (
-                    <div className="flex items-center gap-2.5 rounded-lg border border-[#1e293b] bg-[#0b111e] p-2.5 text-xs text-[#cbd5e1]">
-                      {subChar && (
-                        <img
-                          src={subChar.portraitUrl}
-                          alt={subChar.name}
-                          className="h-8 w-8 rounded border border-[#334155] object-cover object-top shrink-0"
-                        />
-                      )}
-                      <div>
-                        <strong className="text-amber-300">Substitute Option: </strong>
-                        <span>{team.substituteNote}</span>
-                      </div>
-                    </div>
-                  )}
-                </section>
-              );
-            })}
-          </div>
-        </div>
+        <TeamFormationsView
+          banner={{
+            variant: 'subpage',
+            aspect: 'video',
+            bannerUrl: NTE_GAME.bannerUrl,
+            bannerAlt: 'NTE Best Party Formations',
+            title: 'NTE Best 4-Esper Party Formations',
+            objectPositionClass: 'object-center',
+          }}
+          teams={NTE_TEAMS.map((team) => {
+            const subChar = team.substituteSlug ? charMap.get(team.substituteSlug) : undefined;
+            return {
+              id: team.id,
+              name: team.name,
+              metaLabel: team.elementFocus,
+              metaClass: 'text-purple-300',
+              summary: team.rotationSummary,
+              members: team.memberSlugs
+                .map((slug) => charMap.get(slug))
+                .filter((c): c is NonNullable<typeof c> => Boolean(c))
+                .map((ch) => ({
+                  slug: ch.slug,
+                  name: ch.name,
+                  portraitUrl: ch.portraitUrl,
+                  href: `/nte/characters/${ch.slug}`,
+                })),
+              substitute: team.substituteNote
+                ? {
+                    name: subChar?.name || 'Substitute',
+                    portraitUrl: subChar?.portraitUrl,
+                    note: team.substituteNote,
+                    label: 'Flex Swap',
+                  }
+                : undefined,
+            };
+          })}
+        />
       </NteShell>
     </>
   );

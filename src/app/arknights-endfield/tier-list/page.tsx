@@ -19,9 +19,9 @@ import { ENDFIELD_GAME, ENDFIELD_OPERATORS } from '@/di/container';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Arknights: Endfield Tier List (35 Operators · AppMedia Sync)',
+  title: 'Arknights: Endfield Tier List (36 Operators)',
   description:
-    'Live Arknights: Endfield operator tier list synced with AppMedia rankings: SSS Tier-0 (Su, Lino, Okugi), SS+ Tier-1 (Minho, Tiphros, Zhuang Fangyi, Tangtang, Last Rite, Xaihi), plus all SS, S, A & B operators.',
+    'Live Arknights: Endfield operator tier list: SSS Tier-0 (Su, Lino, Okugi), SS+ Tier-1 (Minho, Tiphros, Zhuang Fangyi, Tangtang, Last Rite, Xaihi), plus all SS, S, A & B operators.',
   path: '/arknights-endfield/tier-list',
   ogImage: ENDFIELD_GAME.bannerUrl,
   ogImageAlt: 'Arknights: Endfield Operator Tier List',
@@ -68,7 +68,6 @@ export default function EndfieldTierListPage() {
       { label: 'Element', value: op.element },
       { label: 'Class', value: op.className },
       { label: 'Weapon', value: op.weapon },
-      { label: 'JP Name', value: op.jpName },
     ],
   }));
 
@@ -77,14 +76,14 @@ export default function EndfieldTierListPage() {
     '@graph': [
       {
         '@type': 'Article',
-        headline: 'Arknights: Endfield Live Operator Tier List (35 Operators)',
+        headline: 'Arknights: Endfield Live Operator Tier List (36 Operators)',
         url: `${SITE_URL}/arknights-endfield/tier-list`,
         dateModified: SITE_LASTMOD_ISO,
       },
       buildBreadcrumbNode([
         { name: 'Ascalon.fun', path: '/' },
         { name: 'Arknights: Endfield Wiki', path: '/arknights-endfield' },
-        { name: 'Tier List (35)', path: '/arknights-endfield/tier-list' },
+        { name: 'Tier List (36)', path: '/arknights-endfield/tier-list' },
       ]),
     ],
   };
@@ -100,7 +99,7 @@ export default function EndfieldTierListPage() {
             bannerUrl={ENDFIELD_GAME.bannerUrl}
             bannerAlt="Arknights: Endfield"
             title="Arknights: Endfield Tier List"
-            badge={`${ENDFIELD_OPERATORS.length} Operators · AppMedia Sync`}
+            badge={`${ENDFIELD_OPERATORS.length} Operators`}
             badgeClass="bg-yellow-400 text-slate-950"
             metaNote="Tap icon for skills & weapon"
             objectPositionClass="object-[50%_22%]"
@@ -110,7 +109,7 @@ export default function EndfieldTierListPage() {
             groups={GROUPS}
             items={items}
             filterLabel="All Elements"
-            searchPlaceholder="Search operator, class, JP..."
+            searchPlaceholder="Search operator, class, weapon..."
           />
         </div>
       </EndfieldShell>

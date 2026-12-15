@@ -100,6 +100,7 @@ export default async function EndfieldOperatorDetailPage({
           tier={op.tier}
           subtitle={`${op.rarity} · ${op.element} · ${op.className} · ${op.weapon}`}
           portraitUrl={op.portraitUrl}
+          fullArtUrl={op.fullArtUrl}
           accentHex="#eab308"
           backHref="/arknights-endfield/tier-list"
           backLabel="← Back to Endfield Tier List"
@@ -110,10 +111,16 @@ export default async function EndfieldOperatorDetailPage({
             { label: 'Weapon Type', value: op.weapon },
           ]}
           overview={build.overview}
+          ratings={build.ratings}
+          strengths={build.strengths}
           weaponsTitle={`Best ${op.weapon} Weapons`}
           weapons={build.bestWeapons}
+          weaponsCatalogHref="/arknights-endfield/weapons-gear"
+          weaponsCatalogLabel="All Weapons & Talos-II Gear →"
           gearTitle="Optimal Forged Gear Sets & Stats"
           gearSets={build.gearSets}
+          mainStatsBySlot={build.mainStatsBySlot}
+          substatPriority={build.substatPriority}
           skillPriority={build.skillPriority}
           dupePriority={build.dupePriority}
           rotationSteps={build.rotationSteps}

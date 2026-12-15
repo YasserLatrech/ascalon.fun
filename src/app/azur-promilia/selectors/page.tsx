@@ -70,7 +70,7 @@ export default function AzurPromiliaSelectorsPage() {
             aspect="wide"
             bannerUrl={AZUR_PROMILIA_GAME.bannerUrl}
             bannerAlt="Azur Promilia 5-Star Selectors"
-            eyebrow="AppMedia Sync · V1.0 Exchange"
+            eyebrow="V1.0 Exchange"
             eyebrowClass="text-emerald-300"
             title="5★ Character & Anima Selector Guide"
             badge="Order Observation Milestones"

@@ -21,9 +21,9 @@ import type { StellaSoraElement } from '@/domain/stella-sora';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Stella Sora Tier List — All 20 Trekkers Ranked SS to B',
+  title: 'Stella Sora Tier List — All 41 Trekkers Ranked SS to D',
   description:
-    'AppMedia-synced Stella Sora Main Trekker Tier List across SS (Firstlight Noya, Fuyuka), S (Chitose, Shia, Nazuna, Nazuka, Sparkla, Chaton, Karin, Allie), A, and B.',
+    'Stella Sora Main Trekker Tier List across all 41 Trekkers: SS (Firstlight Noya, Fuyuka), S (Chitose, Shia, Nazuna, Nazuka, Sparkla, Chaton, Karin, Allie), A, B, C, and D.',
   path: '/stella-sora/tier-list',
   ogImage: STELLA_SORA_GAME.bannerUrl,
   ogImageAlt: 'Stella Sora Trekker Tier List',
@@ -36,6 +36,8 @@ const TIER_GROUPS: ReadonlyArray<VisualBoardGroup> = [
   { id: 'S', label: 'S', badgeClass: 'bg-amber-400 text-slate-950' },
   { id: 'A', label: 'A', badgeClass: 'bg-emerald-400 text-slate-950' },
   { id: 'B', label: 'B', badgeClass: 'bg-sky-400 text-slate-950' },
+  { id: 'C', label: 'C', badgeClass: 'bg-indigo-400 text-slate-950' },
+  { id: 'D', label: 'D', badgeClass: 'bg-slate-400 text-slate-950' },
 ];
 
 const ELEMENT_BADGES: Record<StellaSoraElement, string> = {
@@ -60,6 +62,7 @@ export default function StellaSoraTierListPage() {
     detailHref: `/stella-sora/characters/${ch.slug}`,
     meta: [
       { label: 'Tier', value: `${ch.tier} Tier` },
+      { label: 'Rarity', value: ch.rarity ?? '5★' },
       { label: 'Element', value: ch.element },
       { label: 'Role', value: ch.role },
       { label: 'Range', value: ch.attackType },
@@ -72,7 +75,7 @@ export default function StellaSoraTierListPage() {
       buildPublisherReference(),
       {
         '@type': 'Article',
-        headline: 'Stella Sora Live Trekker Tier List — 20 Units',
+        headline: 'Stella Sora Live Trekker Tier List — 41 Units',
         url: `${SITE_URL}/stella-sora/tier-list`,
         dateModified: SITE_LASTMOD_ISO,
         isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -96,7 +99,7 @@ export default function StellaSoraTierListPage() {
             bannerUrl={STELLA_SORA_GAME.bannerUrl}
             bannerAlt="Stella Sora Tier List"
             title="Stella Sora Trekker Tier List"
-            metaNote="20 Trekkers ranked by Star Tower & boss clear efficiency. Tap any portrait to zoom."
+            metaNote="41 Trekkers (25 5★ + 16 4★) ranked by Star Tower & boss clear efficiency. Tap any portrait to zoom."
             objectPositionClass="object-center"
           />
 

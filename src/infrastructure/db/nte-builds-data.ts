@@ -14,59 +14,76 @@ export const NTE_WEAPONS: ReadonlyArray<NteWeaponEntry> = [
     tier: 'SS',
     arcDisc: 'Liquid',
     mainStats: 'ATK 570 · Crit Rate & Skill DMG',
+    imageUrl: '/banners/equipment/nte/b-side-of-the-moon.webp',
     bestUsers: ['akane-rin'],
     summary:
       'Akane Rin signature Ver 1.4 5-Star Liquid Arc Disc from the Sun-Moon-Star Special Scout. Maximizes wide-area Propagation burst and empowers enhanced skill rotations.',
   },
   {
-    slug: 'crimson-flash',
-    name: 'Crimson Flash',
+    slug: 'swift-cotton',
+    name: 'Swift Cotton',
     tier: 'SS',
     arcDisc: 'Liquid',
     mainStats: 'ATK 512 · Crit Rate & Dodge Buff',
+    imageUrl: '/banners/equipment/nte/swift-cotton.webp',
     bestUsers: ['akane-rin', 'daffodil'],
     summary:
-      'High-value 4-Star/standard Liquid alternative praised on AppMedia for fluid handling and reliable Phase/Dark normal + skill uptime.',
+      'Top accessible Liquid alternative for Akane Rin and Phase/Dark carries, boosting fluid handling and enhanced skill uptime.',
   },
   {
-    slug: 'eclipse-nocturne',
-    name: 'Eclipse Nocturne',
-    tier: 'SS',
-    arcDisc: 'Solid',
-    mainStats: 'ATK 564 · Curse & Finisher DMG',
-    bestUsers: ['zanko', 'kurobane', 'shinku'],
-    summary:
-      'Premier Solid Arc Disc accelerating Finisher charge and scaling Curse/Light heavy-hit combos across boss phases.',
-  },
-  {
-    slug: 'dawn-requiem',
-    name: 'Dawn Requiem',
-    tier: 'SS',
-    arcDisc: 'Liquid',
-    mainStats: 'ATK 560 · Anomaly Mastery',
-    bestUsers: ['lacrimosa', 'irohi'],
-    summary:
-      'Top Liquid Arc Disc amplifying Esper Link reaction multipliers for Sigil Overlay hypercarries and high-frequency healers.',
-  },
-  {
-    slug: 'spirit-lantern-arc',
-    name: 'Spirit Lantern Arc',
+    slug: 'heart-eating-blade',
+    name: 'Heart-Eating Blade',
     tier: 'SS',
     arcDisc: 'Gas',
-    mainStats: 'ATK 498 · Team ATK & Energy Regen',
-    bestUsers: ['rinko', 'zero', 'sagiri'],
+    mainStats: 'ATK 564 · Curse & Mudburn DMG',
+    imageUrl: '/banners/equipment/nte/heart-eating-blade.webp',
+    bestUsers: ['zanko', 'kurobane'],
     summary:
-      'Best-in-slot Gas support Arc Disc generating team Esper energy after triggering any Mudburn or Surge Charge reaction.',
+      'Zankou signature Gas Arc Disc accelerating Finisher charge and scaling stacked Curse Mudburn bursts across boss phases.',
   },
   {
-    slug: 'surge-capacitor',
-    name: 'Surge Capacitor',
-    tier: 'S',
-    arcDisc: 'Plasma',
-    mainStats: 'ATK 540 · Delay & Crit DMG',
-    bestUsers: ['chaos', 'hathor', 'nanally', 'shade'],
+    slug: 'crime-and-punishment',
+    name: 'Crime and Punishment',
+    tier: 'SS',
+    arcDisc: 'Gas',
+    mainStats: 'ATK 560 · Sub-DPS & Follow-Up Amp',
+    imageUrl: '/banners/equipment/nte/crime-and-punishment.webp',
+    bestUsers: ['kurobane', 'lacrimosa'],
     summary:
-      'Consistent Plasma Arc Disc rewarding frequent dodge counters and Finisher triggers with stacking Crit DMG.',
+      'Blackbird signature Gas Arc Disc multiplying off-field follow-up bursts and Esper Link reaction chains.',
+  },
+  {
+    slug: 'astro-caller',
+    name: 'Astro Caller',
+    tier: 'SS',
+    arcDisc: 'Plasma',
+    mainStats: 'ATK 498 · Team ATK & Energy Regen',
+    imageUrl: '/banners/equipment/nte/astro-caller.webp',
+    bestUsers: ['rinko', 'zero', 'sagiri'],
+    summary:
+      'Linko signature Plasma Arc Disc generating team Esper energy after triggering Mudburn or Surge Charge reactions.',
+  },
+  {
+    slug: 'crimson-mirage',
+    name: 'Crimson Mirage',
+    tier: 'SS',
+    arcDisc: 'Collect',
+    mainStats: 'ATK 562 · Light / Finisher Amp',
+    imageUrl: '/banners/equipment/nte/crimson-mirage.webp',
+    bestUsers: ['shinku', 'irohi', 'chaos'],
+    summary:
+      'Shinku signature Collective Arc Disc surging Surge Charge rotations and Finisher burst multipliers.',
+  },
+  {
+    slug: 'omni-desire',
+    name: 'Omni-Desire',
+    tier: 'S',
+    arcDisc: 'Collect',
+    mainStats: 'ATK 545 · Anomaly Mastery & CRIT',
+    imageUrl: '/banners/equipment/nte/omni-desire.webp',
+    bestUsers: ['lacrimosa', 'irohi', 'hathor'],
+    summary:
+      'Universal Collective S-rank Arc Disc amplifying Esper Link multipliers for hypercarries and healers.',
   },
   {
     slug: 'pitch-black-youth',
@@ -74,87 +91,108 @@ export const NTE_WEAPONS: ReadonlyArray<NteWeaponEntry> = [
     tier: 'S',
     arcDisc: 'Liquid',
     mainStats: 'ATK 490 · Flat ATK Scaling',
+    imageUrl: '/banners/equipment/nte/pitch-black-youth.webp',
     bestUsers: ['akane-rin', 'lacrimosa'],
     summary:
       'Accessible F2P Liquid fallback delivering straightforward ATK% scaling until you acquire B-Side of the Moon.',
   },
   {
-    slug: 'cursebound-prism',
-    name: 'Cursebound Prism',
+    slug: 'walkies-doggo',
+    name: 'Walkies Doggo',
     tier: 'S',
     arcDisc: 'Gas',
-    mainStats: 'ATK 485 · DEF Shred & Shielding',
-    bestUsers: ['adler', 'hania', 'xun'],
+    mainStats: 'ATK 505 · Sub-DPS & Break Amp',
+    imageUrl: '/banners/equipment/nte/walkies-doggo.webp',
+    bestUsers: ['kurobane', 'zanko', 'adler'],
     summary:
-      'Versatile Gas utility disc strengthening party shields and extending enemy DEF-down windows during Mudburn loops.',
+      'High-refinement Gas utility disc praising easy activation and reliable boss-stagger bonus damage.',
   },
   {
-    slug: 'breaker-core-mk4',
-    name: 'Breaker Core Mk.IV',
+    slug: 'flame-soul-hurricane',
+    name: 'Flame Soul Hurricane',
     tier: 'S',
+    arcDisc: 'Plasma',
+    mainStats: 'ATK 520 · Surge & Delay Crit',
+    imageUrl: '/banners/equipment/nte/flame-soul-hurricane.webp',
+    bestUsers: ['chaos', 'hathor', 'nanally', 'rinko'],
+    summary:
+      'Consistent Plasma Arc Disc rewarding frequent dodge counters and Finisher triggers with stacking Crit DMG.',
+  },
+  {
+    slug: 'indomitable-brocade',
+    name: 'Indomitable Brocade',
+    tier: 'S',
+    arcDisc: 'Plasma',
+    mainStats: 'ATK 495 · Team Support & Shield',
+    imageUrl: '/banners/equipment/nte/indomitable-brocade.webp',
+    bestUsers: ['rinko', 'hania', 'xun'],
+    summary:
+      'Reliable Plasma support disc boosting party barrier potency and Energy Regen on Link swaps.',
+  },
+  {
+    slug: 'false-gate',
+    name: 'False Gate',
+    tier: 'A',
     arcDisc: 'Solid',
-    mainStats: 'ATK 510 · Boss Break Efficiency',
+    mainStats: 'ATK 480 · Stagger & Guard Break',
+    imageUrl: '/banners/equipment/nte/false-gate.webp',
     bestUsers: ['hakuzo', 'taygedo', 'jiuyuan'],
     summary:
-      'Dedicated stagger Solid Arc Disc built for Sub-DPS and frontline brawlers breaking elite shields quickly.',
-  },
-  {
-    slug: 'hethereau-standard-disc',
-    name: 'Hethereau Standard Disc',
-    tier: 'A',
-    arcDisc: 'Gas',
-    mainStats: 'ATK 455 · HP & Early Clear',
-    bestUsers: ['mint', 'edgar', 'skia'],
-    summary:
-      'Dependable early-story progression disc easily refinable while completing Hethereau anomaly commissions.',
+      'Dependable progression Solid disc built for frontline brawlers shattering elite armor gauges.',
   },
 ];
 
 export const NTE_GEAR_SETS: ReadonlyArray<NteGearSetEntry> = [
   {
-    id: 'propagation-edge',
-    name: 'Phase Propagation Edge',
-    bonus: '2pc: Phase DMG +12% · 4pc: +24% Skill & Propagation DMG after Esper Link',
+    id: 'street-fist-king',
+    name: 'Street Fist King (Drive Core)',
+    bonus: '2pc: Phase/ATK +12% · 4pc: +26% Enhanced Skill & Propagation DMG after Esper Link',
     mainStats: 'Body: Crit Rate/DMG · Core: Phase DMG% · Drive: ATK%',
     substats: 'Crit Rate > Crit DMG > ATK% > Anomaly Charge',
+    imageUrl: '/banners/equipment/nte/street-fist-king.webp',
     recommendedFor: 'Akane Rin, Chaos, Hathor, Aurelia',
   },
   {
-    id: 'mudburn-echo',
-    name: 'Mudburn Echo Regiment',
+    id: 'devils-blood-curse',
+    name: 'Devil’s Blood: Curse Regiment',
     bonus: '2pc: Curse/Dark DMG +12% · 4pc: +30% Mudburn & Sigil Overlay reaction scaling',
     mainStats: 'Body: Crit Rate/DMG · Core: Curse/Dark DMG% · Drive: ATK% / Mastery',
     substats: 'Crit DMG > Crit Rate > Anomaly Mastery > ATK%',
-    recommendedFor: 'Zankou, Lacrimosa, Blackbird, Fadia',
+    imageUrl: '/banners/equipment/nte/devils-blood-curse.webp',
+    recommendedFor: 'Zankou, Blackbird, Lacrimosa, Fadia',
   },
   {
-    id: 'surge-resonance',
-    name: 'Surge Resonance Circuit',
+    id: 'lost-light',
+    name: 'Lost Light Drive Circuit',
     bonus: '2pc: Light DMG +12% · 4pc: Refills 18% Finisher Gauge on Genesis / Surge Charge',
     mainStats: 'Body: Crit Rate · Core: Light DMG% · Drive: ATK%',
     substats: 'Crit Rate > Energy Regen > ATK% > Crit DMG',
+    imageUrl: '/banners/equipment/nte/lost-light.webp',
     recommendedFor: 'Shinku, Esper Zero, Hotori',
   },
   {
-    id: 'spirit-sanctuary',
-    name: 'Spirit Sanctuary Attire',
+    id: 'forest-firefly-heart',
+    name: 'Forest Firefly Heart Attire',
     bonus: '2pc: Healing & Shield +15% · 4pc: +20% Team ATK for 12s after Support Skill',
     mainStats: 'Body: Healing% / HP% · Core: HP% / Energy · Drive: Energy Regen',
     substats: 'Energy Regen > HP% > DEF% > Effect Hit',
+    imageUrl: '/banners/equipment/nte/forest-firefly-heart.webp',
     recommendedFor: 'Iroi, Linko, Sakiri, Adler, Haniel',
   },
   {
-    id: 'breaker-impact',
-    name: 'Anomaly Breaker Harness',
+    id: 'sonic-hedgehog',
+    name: 'Sonic Hedgehog Drive Block',
     bonus: '2pc: Break Efficiency +15% · 4pc: Team Crit DMG +18% when target Staggers',
     mainStats: 'Body: Crit Rate · Core: Break% / ATK% · Drive: ATK%',
     substats: 'Break Efficiency > Crit Rate > ATK% > Crit DMG',
-    recommendedFor: 'Daffodil, Jiuyuan, Baicang, Chiz',
+    imageUrl: '/banners/equipment/nte/sonic-hedgehog.webp',
+    recommendedFor: 'Daffodil, Baizan, Jiuyuan, Baicang',
   },
 ];
 
 export const NTE_GACHA_BANNERS: ReadonlyArray<{
   readonly title: string;
+  readonly bannerUrl: string;
   readonly priority: string;
   readonly window: string;
   readonly featured: string;
@@ -162,6 +200,7 @@ export const NTE_GACHA_BANNERS: ReadonlyArray<{
 }> = [
   {
     title: 'Akane Rin Limited Pickup Scout',
+    bannerUrl: '/banners/gacha/nte/akane-rin.webp',
     priority: '★★★★★ Pull Priority',
     window: 'Ver 1.4 Featured Rotation',
     featured: 'Akane Rin (SS Phase Main DPS)',
@@ -170,6 +209,7 @@ export const NTE_GACHA_BANNERS: ReadonlyArray<{
   },
   {
     title: 'Sun-Moon-Star Special Arc Disc Scout',
+    bannerUrl: '/banners/gacha/nte/arc-disc.webp',
     priority: '★★★★☆ Weapon Priority',
     window: 'Ver 1.4 Featured Rotation',
     featured: 'B-Side of the Moon (Signature Liquid Arc Disc)',
@@ -187,7 +227,7 @@ export const NTE_CONTENT_GUIDES: ReadonlyArray<NteContentGuide> = [
       'Bi-weekly high-difficulty boss challenge rewarding Square Stones and upgrade mats; weak to Light and Phase anomalies.',
     bullets: [
       'Stage Conditions: Lv.65 bosses Weak to Light & Phase — deploy Akane Rin Phase or Shinku Surge Charge cores.',
-      'Recommended AppMedia Squad: Chaos + Hathor + Hotori + Haniel (Swap Fadia for sustain or Esper Zero for instant Esper Link).',
+      'Recommended Squad: Chaos + Hathor + Hotori + Haniel (Swap Fadia for sustain or Esper Zero for instant Esper Link).',
       'Always trigger Delay reactions right before elite charge attacks to extend your damage window.',
     ],
   },
@@ -224,29 +264,67 @@ export const NTE_CONTENT_GUIDES: ReadonlyArray<NteContentGuide> = [
       'Invest resources strictly in 1 core 4-Esper squad (1 Main DPS, 1 Sub-DPS, 1 Reaction Enabler, 1 Healer/Buffer) until Level 50.',
     ],
   },
+  {
+    id: 'reroll-stopping-line',
+    title: '1-Hour Reroll Strategy & S-Rank Stopping Line',
+    category: 'Reroll Strategy',
+    summary:
+      'How to evaluate Ver 1.4 opening pulls across the ~1-hour tutorial route and when to lock in your account immediately.',
+    bullets: [
+      'Because each full NTE reroll takes up to ~1 hour through opening Hethereau City missions, stop immediately once you pull 1 SS-Tier anchor (Akane Rin, Exe, or Iroi).',
+      'Pairing Akane Rin with a universal S-Tier Standard pickup (Sakiri, Hathor, or Daffodil) is the gold-standard Ver 1.4 starting line.',
+      'Redeem NTEGIFT and COMEBACK as soon as Menu unlocks to squeeze extra Square Stones and Void Dice into your opening banner.',
+    ],
+  },
+  {
+    id: 'hethereau-urban-economy',
+    title: 'Hethereau Urban Economy, Property & Vehicle Upgrades',
+    category: 'City Systems',
+    summary:
+      'Converting Beetle Coins, Fans, and Hethereau real estate shops into steady Square Stones and upgrade mats.',
+    bullets: [
+      'Redeem Fans & Beetle Coin promo codes early to unlock shop tiers and vehicle tuning in Hethereau districts.',
+      'Complete weekly city commissions and vehicle challenges alongside Stamina spending so your 4-Esper squad stays funded for Level 60+ ascensions.',
+    ],
+  },
 ];
 
 const NTE_SIGNATURE_OVERRIDES: Record<string, Partial<NteCharacterBuild>> = {
   'akane-rin': {
     overview:
       'Akane Rin is Ver 1.4 best Phase Main DPS. Once your team triggers a Delay Esper Link, her Harmonize and Live-Area skills refresh Delay automatically every 3s for nonstop wide-area annihilation.',
+    ratings: [
+      { label: 'Overall Tier', value: 'SS', isTier: true },
+      { label: 'Off-Orbit Boss', value: 'SS', isTier: true },
+      { label: 'Pixel Overflow', value: 'SS', isTier: true },
+      { label: 'C0 Strength', value: 'Complete', isTier: false },
+    ],
     bestWeapons: [
       {
         name: 'B-Side of the Moon',
         rank: 'SS (BiS)',
         stats: 'ATK 570 · Crit Rate',
+        imageUrl: '/banners/equipment/nte/b-side-of-the-moon.webp',
+        rarity: 'SS',
+        href: '/nte/weapons-gear#b-side-of-the-moon',
         reason: 'Signature Liquid disc maximizing Propagation skill bursts and enhanced slash scaling.',
       },
       {
-        name: 'Crimson Flash',
+        name: 'Swift Cotton',
         rank: 'S',
         stats: 'ATK 512 · Crit DMG',
-        reason: 'Best non-signature 4-Star option for fluid combo speed and consistent Phase DPS.',
+        imageUrl: '/banners/equipment/nte/swift-cotton.webp',
+        rarity: 'SS',
+        href: '/nte/weapons-gear#swift-cotton',
+        reason: 'Top non-signature 4-Star option for fluid combo speed and consistent Phase DPS.',
       },
       {
         name: 'Pitch-Black Youth Fantasy',
         rank: 'A (F2P)',
         stats: 'ATK 490 · ATK%',
+        imageUrl: '/banners/equipment/nte/pitch-black-youth.webp',
+        rarity: 'S',
+        href: '/nte/weapons-gear#pitch-black-youth',
         reason: 'Easy-to-refine starter Liquid disc until signature upgrade.',
       },
     ],
@@ -260,16 +338,48 @@ const NTE_SIGNATURE_OVERRIDES: Record<string, Partial<NteCharacterBuild>> = {
     overview:
       'Iroi is NTE premier Spirit Support, combining full-team healing, emergency revive utility, and fast Finisher rotation support across every endgame team.',
     bestWeapons: [
-      { name: 'Dawn Requiem', rank: 'SS (BiS)', stats: 'ATK 560 · Mastery', reason: 'Amplifies Spirit Link sustain and buff duration.' },
-      { name: 'Spirit Lantern Arc', rank: 'S', stats: 'ATK 498 · Energy', reason: 'Smooths team Ultimate cycling inside Surge Charge comps.' },
+      {
+        name: 'Omni-Desire',
+        rank: 'SS (BiS)',
+        stats: 'ATK 545 · Mastery',
+        imageUrl: '/banners/equipment/nte/omni-desire.webp',
+        rarity: 'SS',
+        href: '/nte/weapons-gear#omni-desire',
+        reason: 'Amplifies Spirit Link sustain and team buff duration.',
+      },
+      {
+        name: 'Astro Caller',
+        rank: 'S',
+        stats: 'ATK 498 · Energy',
+        imageUrl: '/banners/equipment/nte/astro-caller.webp',
+        rarity: 'SS',
+        href: '/nte/weapons-gear#astro-caller',
+        reason: 'Smooths team Ultimate cycling inside Surge Charge comps.',
+      },
     ],
   },
   zanko: {
     overview:
       'Zankou anchors Curse Mudburn squads by allowing Mudburn reaction stacks to layer directly onto bosses when paired with Linko and Sakiri.',
     bestWeapons: [
-      { name: 'Eclipse Nocturne', rank: 'SS (BiS)', stats: 'ATK 564 · Curse DMG', reason: 'Maximizes stacked Mudburn & Finisher burst output.' },
-      { name: 'Breaker Core Mk.IV', rank: 'S', stats: 'ATK 510 · Break', reason: 'Strong backup Solid disc for break-heavy Dusk Ring Line bosses.' },
+      {
+        name: 'Heart-Eating Blade',
+        rank: 'SS (BiS)',
+        stats: 'ATK 564 · Curse DMG',
+        imageUrl: '/banners/equipment/nte/heart-eating-blade.webp',
+        rarity: 'SS',
+        href: '/nte/weapons-gear#heart-eating-blade',
+        reason: 'Maximizes stacked Mudburn & Finisher burst output.',
+      },
+      {
+        name: 'Walkies Doggo',
+        rank: 'S',
+        stats: 'ATK 505 · Sub-DPS',
+        imageUrl: '/banners/equipment/nte/walkies-doggo.webp',
+        rarity: 'S',
+        href: '/nte/weapons-gear#walkies-doggo',
+        reason: 'Strong backup Gas disc for break-heavy Dusk Ring Line bosses.',
+      },
     ],
   },
 };
@@ -279,32 +389,52 @@ export function getNteCharacterBuild(slug: string): NteCharacterBuild | null {
   if (!ch) return null;
 
   const isSupport = ch.role === 'Support';
+  const primarySet = isSupport
+    ? NTE_GEAR_SETS[3]
+    : ch.element === 'Curse' || ch.element === 'Dark'
+    ? NTE_GEAR_SETS[1]
+    : ch.element === 'Light'
+    ? NTE_GEAR_SETS[2]
+    : NTE_GEAR_SETS[0];
+
   const defaultGear = isSupport
     ? [
         {
-          name: 'Spirit Sanctuary Attire',
+          name: primarySet.name,
           pieces: '4-Piece Set',
-          priorityStats: 'Energy Regen > HP% > Effect Hit > DEF%',
+          priorityStats: primarySet.substats,
+          imageUrl: primarySet.imageUrl,
+          rarity: 'SS',
+          href: `/nte/weapons-gear#${primarySet.id}`,
           note: `Empowers ${ch.name} party sustain and triggers +20% Team ATK buffs on Support Skill activation.`,
         },
         {
-          name: 'Anomaly Breaker Harness (2pc Flex)',
+          name: NTE_GEAR_SETS[4].name,
           pieces: '2-Piece + 2-Piece',
           priorityStats: 'Energy Regen > Break% > HP%',
-          note: 'Viable budget mix while farming a full 4pc Spirit Sanctuary set.',
+          imageUrl: NTE_GEAR_SETS[4].imageUrl,
+          rarity: 'S',
+          href: `/nte/weapons-gear#${NTE_GEAR_SETS[4].id}`,
+          note: `Viable budget mix while farming a full 4pc ${primarySet.name} set.`,
         },
       ]
     : [
         {
-          name: ch.element === 'Curse' || ch.element === 'Dark' ? 'Mudburn Echo Regiment' : ch.element === 'Light' ? 'Surge Resonance Circuit' : 'Phase Propagation Edge',
+          name: primarySet.name,
           pieces: '4-Piece Set',
-          priorityStats: 'Crit Rate > Crit DMG > ATK% > Anomaly Mastery',
+          priorityStats: primarySet.substats,
+          imageUrl: primarySet.imageUrl,
+          rarity: 'SS',
+          href: `/nte/weapons-gear#${primarySet.id}`,
           note: `Best-in-slot 4pc gear set tuned for ${ch.element} ${ch.role} multipliers and Esper Link bursts.`,
         },
         {
-          name: 'Anomaly Breaker Harness',
+          name: NTE_GEAR_SETS[4].name,
           pieces: '2-Piece Combo',
           priorityStats: 'Crit Rate > Break Efficiency > ATK%',
+          imageUrl: NTE_GEAR_SETS[4].imageUrl,
+          rarity: 'S',
+          href: `/nte/weapons-gear#${NTE_GEAR_SETS[4].id}`,
           note: 'Strong 2pc pairing when fighting high-shield Dusk Ring Line bosses.',
         },
       ];
@@ -312,21 +442,44 @@ export function getNteCharacterBuild(slug: string): NteCharacterBuild | null {
   const matchingDiscs = NTE_WEAPONS.filter(
     (w) => w.arcDisc === ch.arcDisc || w.bestUsers.includes(ch.slug)
   );
-  const discList = (matchingDiscs.length >= 2 ? matchingDiscs : NTE_WEAPONS.slice(0, 3))
-    .slice(0, 3)
-    .map((w, idx) => ({
-      name: w.name,
-      rank: idx === 0 ? 'BiS Pick' : w.tier === 'SS' ? 'Alt SS' : `${w.tier} Option`,
-      stats: w.mainStats,
-      reason: w.summary,
-    }));
+  const discPool = matchingDiscs.length >= 2 ? matchingDiscs : [
+    ...(matchingDiscs.length > 0 ? matchingDiscs : []),
+    ...NTE_WEAPONS.filter((w) => !matchingDiscs.includes(w)),
+  ];
+  const discList = discPool.slice(0, 3).map((w, idx) => ({
+    name: w.name,
+    rank: idx === 0 ? 'BiS Pick' : w.tier === 'SS' ? 'Alt SS' : `${w.tier} Option`,
+    stats: w.mainStats,
+    imageUrl: w.imageUrl,
+    rarity: w.tier,
+    href: `/nte/weapons-gear#${w.slug}`,
+    reason: w.summary,
+  }));
 
   const override = NTE_SIGNATURE_OVERRIDES[ch.slug];
 
   return {
     overview: override?.overview ?? `${ch.summary} Excels inside ${ch.element} Esper Link setups using ${ch.arcDisc} Arc Discs.`,
+    ratings: override?.ratings ?? [
+      { label: 'Overall Tier', value: ch.tier, isTier: true },
+      { label: 'Dusk Ring Boss', value: ch.tier === 'SS' ? 'SS' : 'S', isTier: true },
+      { label: 'Wave Clear', value: isSupport ? 'S' : ch.tier, isTier: true },
+      { label: 'Arc Disc Synergy', value: ch.arcDisc, isTier: false },
+    ],
+    strengths: [
+      `Matches ${ch.arcDisc} Arc Disc passives—refining strong 4-Star A-rank discs competes closely with base S-ranks.`,
+      `4pc ${primarySet.name} maximizes ${ch.element} Esper Link reaction damage windows.`,
+      'Coordinate swaps so Finishers land immediately after Mudburn, Delay, or Surge Charge procs.',
+    ],
     bestWeapons: override?.bestWeapons ?? discList,
     gearSets: override?.gearSets ?? defaultGear,
+    mainStatsBySlot: [
+      { slot: 'Drive Core (4pc)', stat: primarySet.name, iconUrl: primarySet.imageUrl },
+      { slot: 'Body Piece', stat: isSupport ? 'Healing Bonus% / HP%' : 'Crit Rate / Crit DMG' },
+      { slot: 'Drive Block', stat: isSupport ? 'Energy Regen' : `${ch.element} DMG% / Anomaly Mastery`, iconUrl: NTE_GEAR_SETS[4].imageUrl },
+      { slot: 'Arc Disc Slot', stat: `${ch.arcDisc} Signature Resonance`, iconUrl: (override?.bestWeapons?.[0] ?? discList[0])?.imageUrl },
+    ],
+    substatPriority: primarySet.substats,
     skillPriority: [
       {
         name: isSupport ? 'Special Skill & Team Buffs' : 'Enhanced Skill & Main Combo',

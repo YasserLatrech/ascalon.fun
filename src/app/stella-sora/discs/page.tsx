@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import {
   SITE_LASTMOD_ISO,
   SITE_URL,
@@ -8,39 +7,23 @@ import {
   buildPageMetadata,
   buildPublisherReference,
 } from '@/application/seo.service';
-import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
+import { EquipmentCatalogView } from '@/components/macro/EquipmentCatalogView';
 import { JsonLd } from '@/components/micro/JsonLd';
 import { StellaSoraShell } from '@/components/StellaSoraShell';
-import { STELLA_SORA_DISCS, STELLA_SORA_GAME } from '@/di/container';
-import type { StellaSoraElement } from '@/domain/stella-sora';
+import { STELLA_SORA_DISCS, STELLA_SORA_EMBLEMS, STELLA_SORA_GAME } from '@/di/container';
 
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Stella Sora Best Loss Records (Discs) Tier List — Complete Guide',
+  title: 'Stella Sora Best Loss Records (Discs) & Emblems — Complete Guide',
   description:
-    'Complete Stella Sora Loss Record / Disc tier list (SS, S, A): element pairings, main stats, acquisition sources & endgame Star Tower disc setups.',
+    'Stella Sora Loss Record / Disc tier list (SS, S, A) with official Loss Record card art and Level 70+ Element Emblem priorities.',
   path: '/stella-sora/discs',
   ogImage: STELLA_SORA_GAME.bannerUrl,
-  ogImageAlt: 'Stella Sora Best Loss Records Tier List',
+  ogImageAlt: 'Stella Sora Best Loss Records and Emblems Tier List',
   type: 'article',
-  keywords: ['Stella Sora Loss Records', 'Stella Sora best discs', 'Stella Sora disc tier list'],
+  keywords: ['Stella Sora Loss Records', 'Stella Sora best discs', 'Stella Sora Emblems', 'Stella Sora disc tier list'],
 });
-
-const TIER_BADGES: Record<'SS' | 'S' | 'A', string> = {
-  SS: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
-  S: 'bg-amber-400/20 text-amber-300 border-amber-400/40',
-  A: 'bg-emerald-400/20 text-emerald-300 border-emerald-400/40',
-};
-
-const ELEMENT_COLORS: Record<StellaSoraElement, string> = {
-  Light: 'text-amber-300',
-  Fire: 'text-rose-300',
-  Water: 'text-sky-300',
-  Earth: 'text-yellow-300',
-  Wind: 'text-emerald-300',
-  Dark: 'text-purple-300',
-};
 
 export default function StellaSoraDiscsPage() {
   const jsonLd = {
@@ -49,7 +32,7 @@ export default function StellaSoraDiscsPage() {
       buildPublisherReference(),
       {
         '@type': 'Article',
-        headline: 'Stella Sora Best Loss Records (Discs) Tier List',
+        headline: 'Stella Sora Best Loss Records (Discs) & Emblem Sets',
         url: `${SITE_URL}/stella-sora/discs`,
         dateModified: SITE_LASTMOD_ISO,
         isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -66,60 +49,53 @@ export default function StellaSoraDiscsPage() {
     <>
       <JsonLd data={jsonLd} />
       <StellaSoraShell activeNav="discs" breadcrumbLabel="Best Discs">
-        <div className="space-y-4">
-          <GameHeaderBanner
-            variant="subpage"
-            aspect="video"
-            bannerUrl={STELLA_SORA_GAME.bannerUrl}
-            bannerAlt="Stella Sora Best Loss Records"
-            title="Stella Sora Best Loss Records (Discs)"
-            metaNote="Ranked Loss Record discs by element synergy, stats & Star Tower pickup value."
-            objectPositionClass="object-center"
-          />
-
-          <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
-              <h2 className="text-sm sm:text-base font-black text-white">Loss Record Tier List (SS – A)</h2>
-              <Link prefetch={false} href="/stella-sora/tier-list" className="text-xs font-bold text-rose-300 hover:underline">
-                View Trekker Builds →
-              </Link>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[680px] border-collapse text-left text-xs">
-                <thead>
-                  <tr className="border-b border-[#243049] text-[10px] font-black uppercase text-[#9fb3d1]">
-                    <th className="py-2 pr-3">Tier</th>
-                    <th className="py-2 pr-3">Loss Record</th>
-                    <th className="py-2 pr-3">Element</th>
-                    <th className="py-2 pr-3">Main Stats</th>
-                    <th className="py-2 pr-3">Source</th>
-                    <th className="py-2">Meta Note</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#1e293b]">
-                  {STELLA_SORA_DISCS.map((disc) => (
-                    <tr key={disc.slug} className="align-top">
-                      <td className="py-2.5 pr-3">
-                        <span
-                          className={`inline-block rounded border px-1.5 py-0.5 text-[10px] font-black ${TIER_BADGES[disc.tier]}`}
-                        >
-                          {disc.tier}
-                        </span>
-                      </td>
-                      <td className="py-2.5 pr-3 font-black text-white whitespace-nowrap">{disc.name}</td>
-                      <td className={`py-2.5 pr-3 font-bold whitespace-nowrap ${ELEMENT_COLORS[disc.element]}`}>
-                        {disc.element}
-                      </td>
-                      <td className="py-2.5 pr-3 text-[#dbe7f7] whitespace-nowrap">{disc.mainStats}</td>
-                      <td className="py-2.5 pr-3 text-[#9fb3d1] whitespace-nowrap">{disc.source}</td>
-                      <td className="py-2.5 text-[#cbd5e1] leading-relaxed">{disc.summary}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        </div>
+        <EquipmentCatalogView
+          banner={{
+            variant: 'subpage',
+            aspect: 'video',
+            bannerUrl: STELLA_SORA_GAME.bannerUrl,
+            bannerAlt: 'Stella Sora Best Loss Records',
+            title: 'Stella Sora Best Loss Records & Emblems',
+            objectPositionClass: 'object-center',
+          }}
+          tocTitle="Stella Sora Discs & Emblems Contents"
+          tierBoardId="discs-board"
+          tierBoardTitle="Loss Record Tier Ranking Board (SS – A)"
+          catalogHref="/stella-sora/tier-list"
+          catalogLabel="Trekker Builds →"
+          detailsId="loss-records"
+          detailsTitle="Loss Record Evaluations & Sources"
+          itemColumnLabel="Loss Record"
+          statsColumnLabel="Main Stats"
+          usersColumnLabel="Source"
+          summaryColumnLabel="Meta Note"
+          items={STELLA_SORA_DISCS.map((disc) => ({
+            slug: disc.slug,
+            name: disc.name,
+            tier: disc.tier,
+            imageUrl: disc.imageUrl,
+            imageAspect: 'square',
+            category: disc.element,
+            stats: disc.mainStats,
+            usersText: disc.source,
+            summary: disc.summary,
+          }))}
+          gearSectionId="emblem-sets"
+          gearSectionTitle="Endgame Level 70+ Element Emblems & Trait Priorities"
+          gearColumnLabel="Element Emblem"
+          gearBonusLabel="Emblem Slots (Lv.70+)"
+          gearUsersLabel="Best Trekkers"
+          gearPriorityLabel="Trait Roll Priority"
+          gearSets={STELLA_SORA_EMBLEMS.map((emb) => ({
+            id: emb.id,
+            name: emb.name,
+            subtitle: `${emb.element} Core`,
+            imageUrl: emb.imageUrl,
+            bonus: emb.slotFocus,
+            users: emb.bestUsers,
+            priorityStats: emb.priorityStats,
+          }))}
+        />
       </StellaSoraShell>
     </>
   );

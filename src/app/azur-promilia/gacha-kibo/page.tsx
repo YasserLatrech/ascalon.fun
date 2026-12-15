@@ -6,10 +6,12 @@ import {
   buildBreadcrumbNode,
   buildPageMetadata,
 } from '@/application/seo.service';
-import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
-import { JsonLd } from '@/components/micro/JsonLd';
 import { AzurPromiliaShell } from '@/components/AzurPromiliaShell';
+import { GachaGuideView } from '@/components/macro/GachaGuideView';
+import { JsonLd } from '@/components/micro/JsonLd';
 import {
+  AZUR_PROMILIA_ANIMAS,
+  AZUR_PROMILIA_CHARACTERS,
   AZUR_PROMILIA_GACHA_SPECS,
   AZUR_PROMILIA_GAME,
   AZUR_PROMILIA_SYSTEMS,
@@ -34,6 +36,11 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function AzurPromiliaGachaKiboPage() {
+  const charMap = new Map(AZUR_PROMILIA_CHARACTERS.map((c) => [c.slug, c]));
+  const tushan = charMap.get('tushan-xiaoyu');
+  const rubina = charMap.get('rubina');
+  const sigAnima = AZUR_PROMILIA_ANIMAS[0];
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -55,57 +62,80 @@ export default function AzurPromiliaGachaKiboPage() {
     <>
       <JsonLd data={jsonLd} />
       <AzurPromiliaShell activeNav="gacha-kibo" breadcrumbLabel="Gacha & Kibo">
-        <div className="space-y-3">
-          <GameHeaderBanner
-            variant="subpage"
-            aspect="wide"
-            bannerUrl={AZUR_PROMILIA_GAME.bannerUrl}
-            bannerAlt="Azur Promilia Gacha & Kibo"
-            eyebrow={AZUR_PROMILIA_GACHA_SPECS.systemName}
-            eyebrowClass="text-emerald-300"
-            title="No-50/50 Gacha & Kibo Systems"
-            objectPositionClass="object-[48%_18%]"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-            <div className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-1">
-              <div className="text-[10px] font-black uppercase text-emerald-300">90-Pull Hard Pity</div>
-              <div className="text-sm font-black text-white">Character Banner</div>
-              <p className="text-xs text-[#cbd5e1] leading-relaxed">
-                {AZUR_PROMILIA_GACHA_SPECS.characterBanner}
-              </p>
-            </div>
-            <div className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-1">
-              <div className="text-[10px] font-black uppercase text-emerald-300">80-Pull Hard Pity</div>
-              <div className="text-sm font-black text-white">Anima Banner</div>
-              <p className="text-xs text-[#cbd5e1] leading-relaxed">
-                {AZUR_PROMILIA_GACHA_SPECS.animaBanner}
-              </p>
-            </div>
-            <div className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-1">
-              <div className="text-[10px] font-black uppercase text-emerald-300">Selector Milestones</div>
-              <div className="text-sm font-black text-white">Standard &amp; Beginner</div>
-              <p className="text-xs text-[#cbd5e1] leading-relaxed">
-                {AZUR_PROMILIA_GACHA_SPECS.standardBanner}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-            {AZUR_PROMILIA_SYSTEMS.map((sys, idx) => (
-              <section
-                key={sys.id}
-                className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-1.5"
-              >
-                <div className="text-[10px] font-black uppercase text-emerald-300">
-                  0{idx + 1} · Loop
-                </div>
-                <h2 className="text-sm font-black text-white">{sys.title}</h2>
-                <p className="text-xs text-[#cbd5e1] leading-relaxed">{sys.summary}</p>
-              </section>
-            ))}
-          </div>
-        </div>
+        <GachaGuideView
+          eyebrow={`[Azur Promilia] ${AZUR_PROMILIA_GACHA_SPECS.systemName} System`}
+          title="No-50/50 Observations Gacha, Pity Ceilings & Kibo Capture"
+          updatedAt={AZUR_PROMILIA_GAME.updatedAt}
+          eyecatchUrl={AZUR_PROMILIA_GAME.bannerUrl}
+          eyecatchAlt="Azur Promilia Gacha and Kibo Guide"
+          eyecatchObjectPosition="object-[35%_center]"
+          intro="Complete guide to Azur Promilia's zero-50/50 Observations gacha banners, 50/200-pull Order selector milestones, Anima weapon pools, and 100% open-world Kibo companion catching."
+          gachaBanners={[
+            {
+              id: 'destiny-obs',
+              title: "Destiny Observation (Light's Memory)",
+              href: '/azur-promilia/reroll',
+              bannerUrl: '/banners/gacha/azur-promilia/peach-blossom-pact.webp',
+              rating: '★★★★★ Priority Pull',
+              badge: '90 Pity · Zero 50/50',
+              period: 'V1.0 Featured Limited Rotation',
+              featuredName: 'Tushan Xiaoyu (SS Wind/Light Assault)',
+              featuredHref: '/azur-promilia/characters/tushan-xiaoyu',
+              featuredIconUrl: tushan?.portraitUrl,
+              note: AZUR_PROMILIA_GACHA_SPECS.characterBanner,
+            },
+            {
+              id: 'bond-obs',
+              title: "Bond Observation (Dream's Memory)",
+              href: '/azur-promilia/anima-kibo',
+              bannerUrl: '/banners/gacha/azur-promilia/dreams-memory-anima.webp',
+              rating: '★★★★☆ Anima Spirits',
+              badge: '80 Pity · No 50/50',
+              period: 'Ongoing Limited Anima Banner',
+              featuredName: sigAnima?.name || 'Secret Ritual Under the Moon',
+              featuredHref: '/azur-promilia/anima-kibo',
+              featuredIconUrl: sigAnima?.imageUrl,
+              note: AZUR_PROMILIA_GACHA_SPECS.animaBanner,
+            },
+            {
+              id: 'order-obs',
+              title: "Order Observation (Star's Memory)",
+              href: '/azur-promilia/selectors',
+              bannerUrl: '/banners/gacha/azur-promilia/order-observation.webp',
+              rating: '★★★☆☆ Selector Milestones',
+              badge: '50 & 200 Pull Pick',
+              period: 'Permanent Standard & Beginner Banner',
+              featuredName: '5★ Selector (Rubina / Shalle / Luruka / Morwyn)',
+              featuredHref: '/azur-promilia/selectors',
+              featuredIconUrl: rubina?.portraitUrl,
+              note: AZUR_PROMILIA_GACHA_SPECS.standardBanner,
+            },
+          ]}
+          recommendTitle="Observations Gacha Key Takeaways"
+          recommendPoints={[
+            {
+              highlight: 'Zero 50/50 Coin-Flip:',
+              text: 'Your first 5★ on limited Destiny Observation banners is 100% guaranteed to be the featured character.',
+            },
+            {
+              highlight: 'Beginner Discount + Selector:',
+              text: 'Clear Beginner discount pulls (30 pulls for 24 tickets) and unlock Standard 5★ selector rewards at 50 & 200 pulls.',
+            },
+            {
+              highlight: 'Zero Gacha for Kibo:',
+              text: 'Kibo companions are caught natively with Starlink & Stella Cards in the world and never dilute gacha pools.',
+            },
+          ]}
+          pityHeaders={['Observation Banner', 'Hard Pity', '50/50 Rule', 'Highlights']}
+          pityRows={[
+            ['Destiny (Character)', '90 Pulls', 'No 50/50 (Guaranteed Featured)', '~0.8% base 5★ rate'],
+            ['Bond (Anima)', '80 Pulls', 'No 50/50 (Guaranteed Featured)', 'Focused limited Anima equipment'],
+            ['Order (Standard)', 'Selector @ 50 & 200', 'Permanent Standard Pool', 'Beginner 30-pull discount for 24 tickets'],
+          ]}
+          extraTableTitle="Core Combat, Sigil & Kibo Companion Systems"
+          extraTableHeaders={['Gameplay System', 'How It Works in Azur Promilia']}
+          extraTableRows={AZUR_PROMILIA_SYSTEMS.map((sys) => [sys.title, sys.summary])}
+        />
       </AzurPromiliaShell>
     </>
   );

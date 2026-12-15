@@ -32,7 +32,7 @@ async function loadSearchItemsOnce(): Promise<GlobalSearchItem[]> {
 const CATEGORY_TABS: ReadonlyArray<{ key: 'ALL' | GlobalSearchCategory; label: string }> = [
   { key: 'ALL', label: 'All' },
   { key: 'Hub', label: 'Wikis' },
-  { key: 'Savior', label: 'Saviors (59)' },
+  { key: 'Savior', label: 'Saviors (61)' },
   { key: 'Arcana', label: 'Arcana (85)' },
   { key: 'Guide', label: 'Guides' },
   { key: 'Upcoming', label: 'Upcoming Games' },
@@ -142,31 +142,27 @@ export function GlobalOmniSearch() {
           type="button"
           onClick={openModal}
           aria-label="Search Saviors, Arcana, Guides & Games"
-          className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-[#2c3a57] bg-[#0b101b] hover:border-[#60a5fa] px-2.5 sm:px-3 py-1.5 text-left transition-colors"
+          className="flex w-[180px] sm:w-[240px] md:w-[285px] shrink-0 items-stretch justify-between overflow-hidden rounded-full border border-[#2c3a57] bg-[#101624] hover:border-[#38bdf8] text-left transition-colors"
         >
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#93c5fd"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="shrink-0"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
-          <span className="hidden 2xl:inline text-[12.5px] font-semibold text-[#c8d4e6]">
-            Search Saviors, Guides…
+          <span className="truncate px-3.5 py-1.5 text-[12px] font-medium text-[#94a3b8]">
+            Search guides, wikis...
           </span>
-          <span className="hidden sm:inline 2xl:hidden text-[12.5px] font-bold text-[#c8d4e6]">
-            Search
+          <span className="flex shrink-0 items-center justify-center bg-[#38bdf8] px-3 py-1.5 text-[#04111f]">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="shrink-0"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
           </span>
-          <kbd className="hidden md:inline-block rounded border border-[#334155] bg-[#162033] px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-[#93c5fd]">
-            Ctrl K
-          </kbd>
         </button>
 
       {open && (

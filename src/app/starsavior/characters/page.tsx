@@ -13,16 +13,16 @@ import { JsonLd } from '@/components/micro/JsonLd';
 
 export const revalidate = 300;
 
-const PAGE_TITLE = 'Star Savior Characters List — All 59 SSR & SR Lv.200 Stats';
+const PAGE_TITLE = 'Star Savior Characters List — All 61 SSR & SR Lv.200 Stats';
 const PAGE_DESC =
-  'Complete Star Savior database of all 59 playable SSR & SR Saviors. Filter by Attribute, Class, Rarity & Pool to compare Lv.200 stats, Voice Actors (CV) & builds.';
+  'Complete Star Savior database of all 61 playable SSR & SR Saviors. Filter by Attribute, Class, Rarity & Pool to compare Lv.200 stats, Voice Actors (CV) & builds.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESC,
   path: '/starsavior/characters',
   ogImage: '/banners/starsavior/h2/h2_093_characters.webp',
-  ogImageAlt: 'Star Savior All 59 Characters List & Lv.200 Stats',
+  ogImageAlt: 'Star Savior All 61 Characters List & Lv.200 Stats',
   type: 'website',
   keywords: [
     'Star Savior characters',
@@ -43,15 +43,15 @@ export default async function CharacterDatabasePage() {
           title: PAGE_TITLE,
           description: PAGE_DESC,
           path: '/starsavior/characters',
-          breadcrumbLabel: 'All 59 Characters List',
+          breadcrumbLabel: 'All 61 Characters List',
           image: '/banners/starsavior/h2/h2_093_characters.webp',
           schemaType: 'CollectionPage',
           topCharacters: dataset.characters,
           faqs: STAR_SAVIOR_CHARACTERS_FAQS,
           datasetSchema: {
-            name: 'Star Savior All 59 Playable Characters Lv.200 Stats Dataset',
+            name: 'Star Savior All 61 Playable Characters Lv.200 Stats Dataset',
             description:
-              'Complete structured character stat, tier rating, attribute, class, Resonance material, and Voice Actor dataset for all 59 Star Savior units.',
+              'Complete structured character stat, tier rating, attribute, class, Resonance material, and Voice Actor dataset for all 61 Star Savior units.',
             variableMeasured: [
               'Lv.200 ATK',
               'Lv.200 HP',
@@ -70,7 +70,7 @@ export default async function CharacterDatabasePage() {
         game={dataset.game}
         topCharacters={topUnits}
         activeNav="characters"
-        breadcrumbLabel="All 59 Characters List"
+        breadcrumbLabel="All 61 Characters List"
       >
         <CharacterDatabaseMacro dataset={toCharacterDbClientDataset(dataset)} />
       </WikiShell>

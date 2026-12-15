@@ -13,9 +13,9 @@ import { JsonLd } from '@/components/micro/JsonLd';
 
 export const revalidate = 300;
 
-const PAGE_TITLE = 'Star Savior Tier List (Nov 2026 · v2.4) — All 59 Ranked';
+const PAGE_TITLE = 'Star Savior Tier List (Dec 2026 · v2.4) — All 61 Ranked';
 const PAGE_DESC =
-  'Nov 2026 Star Savior Tier List (v2.4): all 59 Saviors ranked SSS–C. Tier 0 led by Witch of Favoritism, Amora, Professor M, Carmen & Guile (Gille).';
+  'Dec 2026 Star Savior Tier List (v2.4): all 61 Saviors ranked SSS–C. Tier 0 led by Witch of Favoritism, Amora, Professor M, Carmen & Guile (Gille).';
 
 export const metadata: Metadata = buildPageMetadata({
   title: `${PAGE_TITLE} | Ascalon`,

@@ -14,8 +14,9 @@ import {
 } from '@/domain/ad-shield';
 
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? 'G-MPFLWWY7TP';
-const ADSTERRA_BANNERS_ENABLED = process.env.NEXT_PUBLIC_ADSTERRA_ENABLED === '1';
-const ADSTERRA_INTRUSIVE_ENABLED = process.env.NEXT_PUBLIC_ADSTERRA_ENABLE_INTRUSIVE === '1';
+// Ads are ON by default; set the env var to '0' on the host to switch a group off.
+const ADSTERRA_BANNERS_ENABLED = process.env.NEXT_PUBLIC_ADSTERRA_ENABLED !== '0';
+const ADSTERRA_INTRUSIVE_ENABLED = process.env.NEXT_PUBLIC_ADSTERRA_ENABLE_INTRUSIVE !== '0';
 const ADSTERRA_BANNER_BASE_URL =
   process.env.NEXT_PUBLIC_ADSTERRA_BANNER_BASE_URL ?? 'https://bauval.org/22';
 const ADSTERRA_POPUNDER_SRC =

@@ -57,6 +57,7 @@ export interface NteWeaponEntry {
   readonly tier: 'SS' | 'S' | 'A';
   readonly arcDisc: string;
   readonly mainStats: string;
+  readonly imageUrl: string;
   readonly bestUsers: ReadonlyArray<string>;
   readonly summary: string;
 }
@@ -67,6 +68,7 @@ export interface NteGearSetEntry {
   readonly bonus: string;
   readonly mainStats: string;
   readonly substats: string;
+  readonly imageUrl: string;
   readonly recommendedFor: string;
 }
 
@@ -80,18 +82,36 @@ export interface NteContentGuide {
 
 export interface NteCharacterBuild {
   readonly overview: string;
+  readonly ratings?: ReadonlyArray<{
+    readonly label: string;
+    readonly value: string;
+    readonly isTier?: boolean;
+  }>;
+  readonly strengths?: ReadonlyArray<string>;
   readonly bestWeapons: ReadonlyArray<{
     readonly name: string;
     readonly rank: string;
     readonly stats: string;
     readonly reason: string;
+    readonly imageUrl?: string;
+    readonly rarity?: string;
+    readonly href?: string;
   }>;
   readonly gearSets: ReadonlyArray<{
     readonly name: string;
     readonly pieces: string;
     readonly priorityStats: string;
     readonly note: string;
+    readonly imageUrl?: string;
+    readonly rarity?: string;
+    readonly href?: string;
   }>;
+  readonly mainStatsBySlot?: ReadonlyArray<{
+    readonly slot: string;
+    readonly stat: string;
+    readonly iconUrl?: string;
+  }>;
+  readonly substatPriority?: string;
   readonly skillPriority: ReadonlyArray<{
     readonly name: string;
     readonly priority: string;

@@ -108,10 +108,16 @@ export default async function StellaSoraCharacterDetailPage({
             { label: 'Attack Type', value: ch.attackType },
           ]}
           overview={build.overview}
+          ratings={build.ratings}
+          strengths={build.strengths}
           weaponsTitle="Best Loss Record Discs"
           weapons={build.bestDiscs}
+          weaponsCatalogHref="/stella-sora/discs"
+          weaponsCatalogLabel="All Loss Records & Emblems →"
           gearTitle="Optimal Emblem & Note Sets"
           gearSets={build.emblemSets}
+          mainStatsBySlot={build.mainStatsBySlot}
+          substatPriority={build.substatPriority}
           skillPriority={build.skillPriority}
           dupePriority={build.dupePriority}
           rotationSteps={build.rotationSteps}

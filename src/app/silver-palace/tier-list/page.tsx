@@ -19,25 +19,26 @@ import { SILVER_PALACE_CHARACTERS, SILVER_PALACE_GAME } from '@/di/container';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Silver Palace Tier List (CBT2 Beta) — Best Characters & Roles',
+  title: 'Silver Palace Tier List (Dec 2026 Launch) — Best Characters & Roles',
   description:
-    'Silver Palace beta tier list: T0 Cinderella, Red Rose, The Detective, Rex; T0.5 Bentham & Gucia; and T1 Faction supports (Argos, Alf, Firtho, Gratia) ranked ahead of Dec 14 launch.',
+    'Silver Palace launch tier list across all 20 characters: SS Cinderella, Gratia & Tinsley; S The Detective, Cynthia II, Rex, Morgane, Firtho, Captain Kaboom & Cordelia; plus A-rank and Upcoming roster.',
   path: '/silver-palace/tier-list',
   ogImage: SILVER_PALACE_GAME.bannerUrl,
-  ogImageAlt: 'Silver Palace CBT2 Beta Tier List',
+  ogImageAlt: 'Silver Palace Launch Tier List',
   type: 'article',
   keywords: [
     'Silver Palace tier list',
     'Silver Palace best characters',
-    'Silver Palace Cinderella tier',
-    'Silver Palace Red Rose',
+    'Silver Palace Cinderella Gratia Tinsley',
+    'Silver Palace characters',
   ],
 });
 
 const GROUPS: ReadonlyArray<VisualBoardGroup> = [
-  { id: 'T0', label: 'T0', badgeClass: 'bg-amber-400 text-slate-950' },
-  { id: 'T0.5', label: 'T0.5', badgeClass: 'bg-sky-400 text-slate-950' },
-  { id: 'T1', label: 'T1', badgeClass: 'bg-slate-400 text-slate-950' },
+  { id: 'T0', label: 'SS', badgeClass: 'bg-amber-400 text-slate-950' },
+  { id: 'T0.5', label: 'S', badgeClass: 'bg-sky-400 text-slate-950' },
+  { id: 'T1', label: 'A', badgeClass: 'bg-slate-400 text-slate-950' },
+  { id: 'TBA', label: 'Upcoming', badgeClass: 'bg-slate-600 text-white' },
 ];
 
 const ATTRIBUTE_TAG_STYLE: Record<string, string> = {
@@ -47,6 +48,7 @@ const ATTRIBUTE_TAG_STYLE: Record<string, string> = {
   Gravitas: 'bg-amber-400/90 text-slate-950 border border-amber-100/40',
   Alba: 'bg-slate-200/90 text-slate-950 border border-white/40',
   Radiatio: 'bg-yellow-300/90 text-slate-950 border border-yellow-100/40',
+  Ferrugo: 'bg-emerald-500/85 text-slate-950 border border-emerald-200/40',
   Variable: 'bg-slate-700/90 text-slate-100 border border-white/20',
 };
 
@@ -57,6 +59,7 @@ const ATTRIBUTE_GRADIENT: Record<string, string> = {
   Gravitas: 'from-amber-950 via-stone-900 to-slate-950',
   Alba: 'from-slate-700 via-slate-900 to-slate-950',
   Radiatio: 'from-yellow-950 via-amber-950 to-slate-950',
+  Ferrugo: 'from-emerald-950 via-teal-950 to-slate-950',
   Variable: 'from-slate-800 via-slate-900 to-slate-950',
 };
 
@@ -72,8 +75,9 @@ export default function SilverPalaceTierListPage() {
     fullArtUrl: char.fullArtUrl,
     accentGradient: ATTRIBUTE_GRADIENT[char.attribute],
     summary: char.summary,
+    detailHref: `/silver-palace/characters/${char.slug}`,
     meta: [
-      { label: 'Beta Tier', value: char.betaTier },
+      { label: 'Tier', value: char.betaTier },
       { label: 'Attribute', value: char.attribute },
       { label: 'Style', value: char.role },
       { label: 'Faction', value: char.faction },
@@ -85,14 +89,14 @@ export default function SilverPalaceTierListPage() {
     '@graph': [
       {
         '@type': 'Article',
-        headline: 'Silver Palace CBT2 Beta Tier List & Character Power Rankings',
+        headline: 'Silver Palace Launch Tier List & Character Power Rankings',
         url: `${SITE_URL}/silver-palace/tier-list`,
         dateModified: SITE_LASTMOD_ISO,
       },
       buildBreadcrumbNode([
         { name: 'Ascalon.fun', path: '/' },
         { name: 'Silver Palace Wiki', path: '/silver-palace' },
-        { name: 'Beta Tier List', path: '/silver-palace/tier-list' },
+        { name: 'Tier List', path: '/silver-palace/tier-list' },
       ]),
     ],
   };
@@ -104,11 +108,11 @@ export default function SilverPalaceTierListPage() {
         <div className="space-y-3">
           <GameHeaderBanner
             variant="subpage"
-            aspect="video"
-            bannerUrl={SILVER_PALACE_GAME.bannerUrl}
+            aspect="wide"
+            bannerUrl="/banners/games/silver-palace-wiki-hero.webp"
             bannerAlt="Silver Palace"
-            title="Silver Palace Beta Tier List"
-            badge={`${SILVER_PALACE_CHARACTERS.length} CBT2 Units`}
+            title="Silver Palace Tier List"
+            badge={`${SILVER_PALACE_CHARACTERS.length} Units`}
             badgeClass="bg-amber-400 text-slate-950"
             metaNote="Tap unit for kit & full art"
             objectPositionClass="object-[50%_20%]"

@@ -57,6 +57,7 @@ export default function AnantaCharactersPage() {
     fullArtUrl: char.fullArtUrl,
     accentGradient: 'from-slate-800 via-sky-950 to-slate-950',
     summary: char.summary,
+    detailHref: `/ananta/characters/${char.slug}`,
     meta: [
       { label: 'Status', value: char.status },
       { label: 'City', value: char.city },

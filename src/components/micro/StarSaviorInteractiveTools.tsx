@@ -94,7 +94,7 @@ export function CharacterTierMakerTool({ characters }: { characters: CharacterEn
             onClick={loadAppMediaPreset}
             className="rounded bg-[#1e293b] hover:bg-[#334155] border border-[#3b82f6]/50 px-2.5 py-1 text-[12.5px] font-bold text-[#93c5fd]"
           >
-            Load AppMedia Preset
+            Load Default Preset
           </button>
           <button
             type="button"

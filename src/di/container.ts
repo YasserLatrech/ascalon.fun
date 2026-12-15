@@ -17,7 +17,16 @@ import {
   ANANTA_SYSTEMS,
 } from '../infrastructure/db/ananta-data';
 import {
+  ANANTA_CODES,
+  ANANTA_CONTENT_GUIDES,
+  ANANTA_GEAR_SETS,
+  ANANTA_TEAMS,
+  ANANTA_WEAPONS,
+  getAnantaCharacterBuild,
+} from '../infrastructure/db/ananta-builds-data';
+import {
   AZUR_PROMILIA_CHARACTERS,
+  AZUR_PROMILIA_CODES,
   AZUR_PROMILIA_FAQS,
   AZUR_PROMILIA_GACHA_SPECS,
   AZUR_PROMILIA_GAME,
@@ -30,6 +39,7 @@ import {
   AZUR_PROMILIA_ANIMAS,
   AZUR_PROMILIA_CONTENT_GUIDES,
   AZUR_PROMILIA_KIBO_GUIDE,
+  AZUR_PROMILIA_SIGIL_SETS,
   getAzurPromiliaCharacterBuild,
 } from '../infrastructure/db/azur-promilia-builds-data';
 import {
@@ -74,6 +84,7 @@ import {
 import {
   STELLA_SORA_CONTENT_GUIDES,
   STELLA_SORA_DISCS,
+  STELLA_SORA_EMBLEMS,
   STELLA_SORA_STAR_TOWER_QUIZ,
   STELLA_SORA_TOWER_RESEARCH,
   getStellaSoraCharacterBuild,
@@ -88,6 +99,14 @@ import {
   SILVER_PALACE_GAME,
   SILVER_PALACE_PILLARS,
 } from '../infrastructure/db/silver-palace-data';
+import {
+  SILVER_PALACE_CODES,
+  SILVER_PALACE_CONTENT_GUIDES,
+  SILVER_PALACE_GEAR_SETS,
+  SILVER_PALACE_TEAMS,
+  SILVER_PALACE_WEAPONS,
+  getSilverPalaceCharacterBuild,
+} from '../infrastructure/db/silver-palace-builds-data';
 
 const wikiRepository = new NeonWikiRepository();
 const voteRepository = new NeonVoteRepository();
@@ -141,14 +160,20 @@ export function buildSearchItemsFromDataset(dataset: GameWikiDataset): GlobalSea
 
 export {
   ANANTA_CHARACTERS,
+  ANANTA_CODES,
+  ANANTA_CONTENT_GUIDES,
   ANANTA_FACTIONS,
   ANANTA_FAQS,
   ANANTA_GALLERY,
   ANANTA_GAME,
+  ANANTA_GEAR_SETS,
   ANANTA_PC_SPECS,
   ANANTA_SYSTEMS,
+  ANANTA_TEAMS,
+  ANANTA_WEAPONS,
   AZUR_PROMILIA_ANIMAS,
   AZUR_PROMILIA_CHARACTERS,
+  AZUR_PROMILIA_CODES,
   AZUR_PROMILIA_CONTENT_GUIDES,
   AZUR_PROMILIA_FAQS,
   AZUR_PROMILIA_GACHA_SPECS,
@@ -156,6 +181,7 @@ export {
   AZUR_PROMILIA_KIBO_GUIDE,
   AZUR_PROMILIA_REROLL_ENTRIES,
   AZUR_PROMILIA_SELECTORS,
+  AZUR_PROMILIA_SIGIL_SETS,
   AZUR_PROMILIA_SYSTEMS,
   AZUR_PROMILIA_TEAMS,
   ENDFIELD_BANNERS,
@@ -169,9 +195,11 @@ export {
   ENDFIELD_SYSTEMS,
   ENDFIELD_TEAMS,
   ENDFIELD_WEAPONS,
+  getAnantaCharacterBuild,
   getAzurPromiliaCharacterBuild,
   getEndfieldOperatorBuild,
   getNteCharacterBuild,
+  getSilverPalaceCharacterBuild,
   getStellaSoraCharacterBuild,
   NTE_CHARACTERS,
   NTE_CODES,
@@ -185,16 +213,22 @@ export {
   NTE_WEAPONS,
   resolveCharacterSlug,
   SILVER_PALACE_CHARACTERS,
+  SILVER_PALACE_CODES,
   SILVER_PALACE_COMBAT_MECHANICS,
+  SILVER_PALACE_CONTENT_GUIDES,
   SILVER_PALACE_FAQS,
   SILVER_PALACE_GACHA_SPECS,
   SILVER_PALACE_GALLERY,
   SILVER_PALACE_GAME,
+  SILVER_PALACE_GEAR_SETS,
   SILVER_PALACE_PILLARS,
+  SILVER_PALACE_TEAMS,
+  SILVER_PALACE_WEAPONS,
   STELLA_SORA_CHARACTERS,
   STELLA_SORA_CODES,
   STELLA_SORA_CONTENT_GUIDES,
   STELLA_SORA_DISCS,
+  STELLA_SORA_EMBLEMS,
   STELLA_SORA_FAQS,
   STELLA_SORA_GAME,
   STELLA_SORA_REROLL_ENTRIES,

@@ -139,7 +139,7 @@ export function StarSaviorGuideMacro({
       {/* Special Interactive or Ranking Modules */}
       {guide.specialKind === 'pvp-ranking' && (
         <section className="space-y-3">
-          <AppMediaH2 id="gauntlet-tier-table" badge="59 Saviors">
+          <AppMediaH2 id="gauntlet-tier-table" badge="61 Saviors">
             Gauntlet (PvP) Strongest Characters Tier Table
           </AppMediaH2>
           <div className="overflow-x-auto rounded border border-[#263450] bg-[#0f1626]">

@@ -61,7 +61,7 @@ export default function AzurPromiliaGuidesPage() {
             aspect="wide"
             bannerUrl={AZUR_PROMILIA_GAME.bannerUrl}
             bannerAlt="Azur Promilia Endgame and Content Guides"
-            eyebrow="AppMedia Sync · V1.0"
+            eyebrow="V1.0"
             eyebrowClass="text-emerald-300"
             title="Azur Promilia Endgame, Homestead &amp; Combat Guides"
             badge={`${AZUR_PROMILIA_CONTENT_GUIDES.length} Core Guides`}
@@ -69,6 +69,21 @@ export default function AzurPromiliaGuidesPage() {
             metaNote="Elemental Break chains, Homestead Kibo & daily stamina"
             objectPositionClass="object-[48%_18%]"
           />
+
+          <nav
+            aria-label="Quick guide jump links"
+            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#243049] bg-[#111726] p-2.5"
+          >
+            {AZUR_PROMILIA_CONTENT_GUIDES.map((g) => (
+              <a
+                key={g.id}
+                href={`#${g.id}`}
+                className="rounded-md border border-[#26334d] bg-[#161f33] px-2.5 py-1 text-[11px] font-bold text-[#e2e8f0] hover:border-emerald-400/70 hover:text-emerald-300 transition-colors"
+              >
+                {g.category}
+              </a>
+            ))}
+          </nav>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {AZUR_PROMILIA_CONTENT_GUIDES.map((guide) => (

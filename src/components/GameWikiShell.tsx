@@ -1,8 +1,14 @@
 import React from 'react';
 import Link from 'next/link';
 import { AscalonMark } from '@/components/micro/AscalonMark';
-import { GlobalOmniSearch } from '@/components/micro/GlobalOmniSearch';
+import { AdSlotBox } from '@/components/micro/AdSlotBox';
 import { AdsterraSlot } from '@/components/micro/AnalyticsAndAds';
+import { RightSidebarArticleTabs } from '@/components/micro/RightSidebarArticleTabs';
+import { HomeHeader } from '@/components/medium/home/HomeHeader';
+import {
+  ALL_LIVE_WIKI_ICONS,
+  WIKI_SIDEBAR_METADATA,
+} from '@/components/medium/wikiSidebarData';
 
 export interface WikiShellNavItem {
   readonly key: string;
@@ -27,21 +33,6 @@ export interface GameWikiShellProps {
   readonly children: React.ReactNode;
 }
 
-const LIVE_WIKI_DIRECTORY: ReadonlyArray<{
-  readonly slug: string;
-  readonly label: string;
-  readonly href: string;
-  readonly color: string;
-}> = [
-  { slug: 'starsavior', label: 'Star Savior Wiki', href: '/starsavior', color: '#93c5fd' },
-  { slug: 'arknights-endfield', label: 'Arknights: Endfield', href: '/arknights-endfield', color: '#fde047' },
-  { slug: 'azur-promilia', label: 'Azur Promilia', href: '/azur-promilia', color: '#6ee7b7' },
-  { slug: 'nte', label: 'NTE (Neverness to Everness)', href: '/nte', color: '#c084fc' },
-  { slug: 'stella-sora', label: 'Stella Sora', href: '/stella-sora', color: '#fda4af' },
-  { slug: 'silver-palace', label: 'Silver Palace', href: '/silver-palace', color: '#fcd34d' },
-  { slug: 'ananta', label: 'ANANTA', href: '/ananta', color: '#7dd3fc' },
-];
-
 export function GameWikiShell({
   gameSlug,
   gameTitle,
@@ -57,247 +48,311 @@ export function GameWikiShell({
   footerNote,
   children,
 }: GameWikiShellProps) {
-  const otherWikis = LIVE_WIKI_DIRECTORY.filter((w) => w.slug !== gameSlug);
+  const tabItems = navItems.filter((item) => item.key !== 'home');
+  const meta = WIKI_SIDEBAR_METADATA[gameSlug] ?? WIKI_SIDEBAR_METADATA['arknights-endfield'];
+  const isHub = activeNav === 'hub';
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-canvas)' }}>
-      <header className="sticky top-0 z-50 border-b border-[#1e2636] bg-[#0e1117]/96 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-2 sm:gap-3 px-2.5 py-1.5 sm:px-3.5 sm:py-2">
-          <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
-            <Link
-              prefetch={false}
-              href="/"
-              title="Ascalon.fun Home"
-              className="flex shrink-0 items-center gap-2 border-r border-[#1e2636] pr-2 sm:pr-3"
-            >
-              <AscalonMark className="h-8 w-8 sm:h-9 sm:w-9 shrink-0" />
-              <span className="hidden md:inline text-[14px] sm:text-[15px] font-black tracking-wide text-white whitespace-nowrap">
-                ASCALON<span className="text-[#38bdf8]">.FUN</span>
-              </span>
-            </Link>
+    <div className="min-h-screen flex flex-col bg-[#080b12] text-[#e2e8f0]">
+      {/* Shared AppMedia 2-Row Portal Header (No Duplicate Game Links) */}
+      <HomeHeader isPortalHome={false} activeRoute={hubHref} />
 
-            <Link prefetch={false} href={hubHref} className="flex min-w-0 shrink-0 items-center gap-2">
+      {/* AppMedia Content Frame Header: Clean Sharp Hero on Hub OR Compact Bar on Sub-Articles + Full-Width Equal Tab Bar */}
+      <div className="mx-auto w-full max-w-[1150px] px-2 sm:px-0">
+        {isHub ? (
+          <div className="relative w-full overflow-hidden rounded-none border-x border-[#232e47] bg-[#0b101b]">
+            <img
+              src={meta.bannerUrl}
+              alt={gameTitle}
+              className="block w-full h-auto"
+              loading="eager"
+              decoding="sync"
+            />
+          </div>
+        ) : (
+          <div className="flex min-h-[56px] items-center gap-3 rounded-none border-x border-b border-[#232e47] bg-[#101624] px-3.5 py-2">
+            <Link prefetch={false} href={hubHref} className="flex min-w-0 items-center gap-3 group">
               <img
                 src={iconUrl}
                 alt={gameTitle}
-                width={36}
-                height={36}
-                style={{ borderColor: `${accentHex}99` }}
-                className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-lg border object-cover"
+                className="h-10 w-10 shrink-0 rounded-lg border border-[#334155] object-cover"
               />
-              <span className="block max-w-[140px] sm:max-w-none truncate text-[14px] sm:text-[15px] font-extrabold tracking-tight text-[#f8fafc] whitespace-nowrap">
+              <span className="truncate text-[16px] font-black tracking-tight text-white group-hover:text-[#38bdf8] transition-colors">
                 {gameTitle}
               </span>
             </Link>
           </div>
+        )}
 
-          <nav className="no-scrollbar hidden lg:flex min-w-0 items-center gap-1 overflow-x-auto">
-            {navItems.map((item) => {
+        {/* Attached Edge-to-Edge Full-Width Horizontal Tab Navigation Bar */}
+        <nav
+          aria-label={`${gameTitle} Navigation Tabs`}
+          className="rounded-none border border-[#232e47] border-t-0 bg-[#101624]"
+        >
+          <div className="no-scrollbar flex min-h-[44px] items-stretch overflow-x-auto divide-x divide-[#232e47]">
+            {tabItems.map((item) => {
               const isActive = activeNav === item.key;
               return (
                 <Link
-                  prefetch={false}
                   key={item.key}
+                  prefetch={false}
                   href={item.href}
                   style={isActive ? { color: activeTextHex } : undefined}
-                  className={`shrink-0 whitespace-nowrap rounded-lg border px-2 xl:px-2.5 py-1.5 text-[12.5px] font-bold transition-colors ${
+                  className={`flex flex-1 min-w-[92px] items-center justify-center whitespace-nowrap rounded-none px-2.5 py-2 text-[12px] font-bold transition-colors ${
                     isActive
                       ? `${activePillClass} font-black`
-                      : 'border-transparent text-[#dbe7f7] hover:border-[#2c3a57] hover:bg-[#1a2234] hover:text-white'
+                      : 'text-[#e2e8f0] hover:bg-[#151e2e] hover:text-[#38bdf8]'
                   }`}
                 >
-                  {item.label}
+                  <span className="sm:hidden">{item.shortLabel}</span>
+                  <span className="hidden sm:inline">{item.label}</span>
                 </Link>
               );
             })}
-          </nav>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <GlobalOmniSearch />
           </div>
-        </div>
-
-        <nav
-          aria-label={`${gameTitle} Quick Navigation`}
-          className="no-scrollbar lg:hidden flex items-center justify-between gap-1 overflow-x-auto border-t border-[#1e2636] bg-[#0b0f19] px-2 sm:px-3 py-1.5"
-        >
-          {navItems.map((item) => {
-            const isActive = activeNav === item.key;
-            return (
-              <Link
-                key={item.key}
-                href={item.href}
-                prefetch={false}
-                style={isActive ? { color: activeTextHex } : undefined}
-                className={`shrink-0 whitespace-nowrap rounded-md border px-2 sm:px-3 py-1 text-[11.5px] sm:text-[13px] font-bold transition-all ${
-                  isActive
-                    ? `${activePillClass} font-black`
-                    : 'border-transparent bg-transparent text-[#c8d4e6] hover:text-white'
-                }`}
-              >
-                <span className="sm:hidden">{item.shortLabel}</span>
-                <span className="hidden sm:inline">{item.label}</span>
-              </Link>
-            );
-          })}
         </nav>
-      </header>
 
-      {breadcrumbLabel && (
-        <div className="border-b border-[#1e2636] bg-[#11151e]">
-          <div className="no-scrollbar mx-auto flex max-w-[1240px] items-center gap-1.5 overflow-x-auto whitespace-nowrap px-2.5 py-1 sm:px-3.5 text-[12.5px] text-[#b8c7dc]">
-            <Link prefetch={false} href="/" className="shrink-0 font-bold text-[#c8d4e6] hover:text-white">
-              Ascalon.fun
-            </Link>
-            <span className="shrink-0">›</span>
-            <Link prefetch={false} href={hubHref} style={{ color: accentHex }} className="shrink-0 font-semibold hover:underline">
-              {gameTitle}
-            </Link>
-            <span className="shrink-0">›</span>
-            <span className="truncate font-semibold text-[#f3f6fc]">{breadcrumbLabel}</span>
-          </div>
+        {/* AppMedia Top Leaderboard Reserved Ad Zone */}
+        <div className="pt-3 pb-1">
+          <AdSlotBox variant="leaderboard" />
         </div>
-      )}
 
-      <div
-        className="wiki-layout-grid px-2 py-2 sm:px-3 sm:py-2.5"
-        style={{
-          maxWidth: '1240px',
-          width: '100%',
-          margin: '0 auto',
-          flex: 1,
-        }}
-      >
-        <aside
-          className="wiki-sidebar"
-          style={{
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: '8px',
-            overflow: 'hidden',
-          }}
+        {/* AppMedia Breadcrumb Row */}
+        <nav
+          aria-label="Breadcrumb"
+          className="no-scrollbar flex items-center gap-1.5 overflow-x-auto whitespace-nowrap py-2 text-[12px] text-[#9fb3d1]"
         >
-          <div
-            style={{
-              background: '#1c2333',
-              padding: '9px 12px',
-              fontSize: '0.78rem',
-              fontWeight: 800,
-              letterSpacing: '0.06em',
-              color: accentHex,
-              borderBottom: '1px solid var(--border-subtle)',
-              borderLeft: `3px solid ${accentHex}`,
-            }}
+          <Link prefetch={false} href="/" className="shrink-0 font-bold text-[#60a5fa] hover:underline">
+            Ascalon.fun
+          </Link>
+          <span className="shrink-0 text-[#475569]">›</span>
+          {breadcrumbLabel ? (
+            <>
+              <Link prefetch={false} href={hubHref} className="shrink-0 font-bold text-[#60a5fa] hover:underline">
+                {gameTitle}
+              </Link>
+              <span className="shrink-0 text-[#475569]">›</span>
+              <span className="truncate font-semibold text-[#e2e8f0]">{breadcrumbLabel}</span>
+            </>
+          ) : (
+            <span className="truncate font-semibold text-[#e2e8f0]">{gameTitle}</span>
+          )}
+        </nav>
+      </div>
+
+      {/* AppMedia 3-Column Layout: 245px Left Menu + Center Article + 300px Right Sidebar */}
+      <div className="mx-auto w-full max-w-[1150px] flex-1 px-2 sm:px-0 pb-8 grid grid-cols-1 lg:grid-cols-[225px_minmax(0,1fr)] xl:grid-cols-[245px_minmax(0,1fr)_300px] gap-4 items-start">
+        {/* Column 1: Single Continuous Categorized AppMedia Left Menu */}
+        <aside className="order-2 lg:order-1 min-w-0">
+          <nav
+            aria-label={`${gameTitle} Side Menu`}
+            className="overflow-hidden rounded-none border border-[#232e47] bg-[#101624]"
           >
-            {sidebarTitle}
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            {navItems
-              .filter((i) => i.key !== 'home')
-              .map((item) => {
-                const active = activeNav === item.key;
+            <div
+              style={{ borderLeft: `5px solid ${accentHex}` }}
+              className="border-b border-[#232e47] bg-[#101624] px-3 py-2.5 text-[13px] font-black text-white"
+            >
+              {sidebarTitle}
+            </div>
+
+            <div>
+              {tabItems.map((item) => {
+                const isActive = activeNav === item.key;
                 return (
                   <Link
                     key={item.href}
-                    href={item.href}
                     prefetch={false}
-                    style={{
-                      padding: '10px 12px',
-                      fontSize: '0.88rem',
-                      fontWeight: active ? 700 : 500,
-                      color: active ? accentHex : 'var(--text-primary)',
-                      background: active ? `${accentHex}1a` : 'transparent',
-                      borderBottom: '1px solid var(--border-subtle)',
-                    }}
+                    href={item.href}
+                    style={
+                      isActive
+                        ? { color: accentHex, borderLeft: `3px solid ${accentHex}` }
+                        : undefined
+                    }
+                    className={`flex min-h-[34px] items-center border-b border-[#1c263b] px-3 py-1.5 text-[12.5px] font-bold transition-colors ${
+                      isActive
+                        ? 'bg-[#151e2e] font-extrabold'
+                        : 'text-[#60a5fa] hover:bg-[#151e2e]/70 hover:text-[#93c5fd]'
+                    }`}
                   >
                     {item.label}
                   </Link>
                 );
               })}
-          </div>
+            </div>
 
-          <div
-            style={{
-              background: '#1c2333',
-              padding: '9px 12px',
-              fontSize: '0.78rem',
-              fontWeight: 800,
-              letterSpacing: '0.06em',
-              color: '#93c5fd',
-              borderBottom: '1px solid var(--border-subtle)',
-              borderLeft: '3px solid #3b82f6',
-            }}
-          >
-            LIVE WIKIS
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            {otherWikis.map((wiki, idx) => (
-              <Link
-                key={wiki.slug}
-                href={wiki.href}
-                prefetch={false}
-                style={{
-                  padding: '9px 12px',
-                  fontSize: '0.86rem',
-                  borderBottom: idx < otherWikis.length - 1 ? '1px solid var(--border-subtle)' : 'none',
-                  color: wiki.color,
-                  fontWeight: 600,
-                }}
-              >
-                {wiki.label} →
-              </Link>
-            ))}
-          </div>
-
-          <div style={{ padding: '5px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <AdsterraSlot variant="sidebar" />
-          </div>
-        </aside>
-
-        <main className="wiki-main" style={{ display: 'flex', flexDirection: 'column', gap: '10px', minWidth: 0 }}>
-          <AdsterraSlot variant="leaderboard" />
-          {children}
-          <AdsterraSlot variant="midbanner" />
-        </main>
-      </div>
-
-      <footer
-        style={{
-          borderTop: '1px solid var(--border-subtle)',
-          background: '#0b0e14',
-          padding: '20px 16px',
-          marginTop: '32px',
-        }}
-      >
-        <div
-          style={{
-            maxWidth: '1240px',
-            margin: '0 auto',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '12px',
-            fontSize: '0.82rem',
-            color: 'var(--text-muted)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <AscalonMark size={26} className="h-[26px] w-[26px] shrink-0" />
-            <span>
-              <strong style={{ color: 'var(--text-secondary)' }}>Ascalon.fun</strong> — {footerNote}
-            </span>
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', columnGap: '14px', rowGap: '8px' }}>
-            <Link prefetch={false} href="/">Ascalon Home</Link>
-            {navItems
-              .filter((i) => i.key !== 'home')
-              .map((item) => (
-                <Link key={item.href} prefetch={false} href={item.href}>
-                  {item.label}
+            <div className="border-b border-[#232e47] bg-[#161f33] px-3 py-1.5 text-[11.5px] font-extrabold text-[#cbd5e1]">
+              Top Characters
+            </div>
+            <div>
+              {meta.featuredCharacters.map((char) => (
+                <Link
+                  key={char.href}
+                  prefetch={false}
+                  href={char.href}
+                  className="group flex items-center gap-2.5 border-b border-[#1c263b] px-3 py-1.5 hover:bg-[#151e2e] transition-colors"
+                >
+                  <img
+                    src={char.portraitUrl}
+                    alt={char.name}
+                    className="h-8 w-8 shrink-0 rounded-[3px] border border-[#334155] bg-[#080b12] object-cover object-top"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="truncate text-[12px] font-bold text-[#60a5fa] group-hover:text-[#93c5fd] group-hover:underline">
+                    {char.name}
+                  </span>
                 </Link>
               ))}
+            </div>
+
+            <div className="border-b border-[#232e47] bg-[#161f33] px-3 py-1.5 text-[11.5px] font-extrabold text-[#cbd5e1]">
+              Featured Equipment
+            </div>
+            <div>
+              {meta.featuredEquipment.map((eq) => (
+                <Link
+                  key={eq.href}
+                  prefetch={false}
+                  href={eq.href}
+                  className="flex min-h-[32px] items-center border-b border-[#1c263b] px-3 py-1.5 text-[12px] font-bold text-[#60a5fa] hover:bg-[#151e2e]/70 hover:text-[#93c5fd]"
+                >
+                  {eq.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="border-b border-[#232e47] bg-[#161f33] px-3 py-1.5 text-[11.5px] font-extrabold text-[#cbd5e1]">
+              Quick Guides
+            </div>
+            <div>
+              {meta.quickGuides.map((guide) => (
+                <Link
+                  key={guide.href}
+                  prefetch={false}
+                  href={guide.href}
+                  className="flex min-h-[32px] items-center border-b border-[#1c263b] last:border-b-0 px-3 py-1.5 text-[12px] font-bold text-[#60a5fa] hover:bg-[#151e2e]/70 hover:text-[#93c5fd]"
+                >
+                  {guide.label}
+                </Link>
+              ))}
+            </div>
+          </nav>
+        </aside>
+
+        {/* Column 2: Flat Sharp Center Editorial Column */}
+        <main className="order-1 lg:order-2 min-w-0 rounded-none border border-[#232e47] bg-[#101624] px-3.5 py-4 sm:px-4 sm:py-5 space-y-5 text-[14px] leading-[1.65]">
+          {children}
+          <AdSlotBox variant="midbanner" />
+        </main>
+
+        {/* Column 3: AppMedia Right Sidebar (#side 300px) */}
+        <aside className="order-3 lg:col-span-2 xl:col-span-1 space-y-4 min-w-0">
+          <AdSlotBox variant="sidebar" />
+
+          <RightSidebarArticleTabs
+            accentHex={accentHex}
+            popularArticles={meta.popularArticles}
+            latestUpdates={meta.latestUpdates}
+            footerHref={isHub ? `${hubHref}/guides` : hubHref}
+            footerLabel={isHub ? 'View All Strategy Guides' : `${gameTitle} Top`}
+          />
+
+          <AdSlotBox variant="sidebar" />
+
+          {/* Strategy Wikis AppMedia Underlined Heading + 3-Col Icon Grid */}
+          <section className="space-y-2.5">
+            <div className="relative border-b border-[#232e47] pb-1.5">
+              <h2 className="text-[14px] font-black text-white">Strategy Wikis</h2>
+              <span
+                aria-hidden="true"
+                style={{ backgroundColor: accentHex }}
+                className="absolute bottom-[-1px] left-0 h-[3px] w-14"
+              />
+            </div>
+
+            <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#101624]">
+              <div className="grid grid-cols-3 gap-x-2 gap-y-3 p-3">
+                {ALL_LIVE_WIKI_ICONS.map((wiki) => (
+                  <Link
+                    key={wiki.slug}
+                    prefetch={false}
+                    href={wiki.href}
+                    className="group flex flex-col items-center text-center gap-1"
+                  >
+                    <img
+                      src={wiki.iconUrl}
+                      alt={wiki.name}
+                      className={`h-[60px] w-[60px] rounded-xl border object-cover bg-[#080b12] transition-transform group-hover:-translate-y-0.5 ${
+                        wiki.slug === gameSlug
+                          ? 'border-[#38bdf8]'
+                          : 'border-[#334155] group-hover:border-[#60a5fa]'
+                      }`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="line-clamp-2 w-full text-[11px] font-bold leading-tight text-[#60a5fa] group-hover:text-[#93c5fd] group-hover:underline">
+                      {wiki.name}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+              <div className="border-t border-[#232e47] bg-[#141c2e] py-2 text-center">
+                <Link
+                  prefetch={false}
+                  href="/#strategy-wikis"
+                  className="text-[12px] font-bold text-[#60a5fa] hover:text-[#93c5fd] hover:underline"
+                >
+                  All Strategy Wikis →
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          <AdSlotBox variant="sidebar" />
+        </aside>
+      </div>
+
+      {/* Ultrawide Sticky Skyscrapers (>=1640px, zero content overlap) */}
+      <aside
+        aria-label="Sponsored side rails"
+        className="pointer-events-none fixed inset-x-0 top-24 z-30 hidden min-[1640px]:flex justify-between px-3"
+      >
+        <div className="pointer-events-auto w-[172px]">
+          <AdsterraSlot variant="skyscraper" minViewportWidth={1640} />
+        </div>
+        <div className="pointer-events-auto w-[172px]">
+          <AdsterraSlot variant="half-skyscraper" minViewportWidth={1640} />
+        </div>
+      </aside>
+
+      {/* Centered AppMedia Dark Wiki Footer */}
+      <footer className="border-t border-[#1e293b] bg-[#06090f] py-8 text-[12px] text-[#9fb3d1]">
+        <div className="mx-auto flex max-w-[1150px] flex-col items-center justify-center gap-3 px-4 text-center">
+          <Link prefetch={false} href="/" className="inline-flex items-center gap-2 group">
+            <AscalonMark size={26} className="h-[26px] w-[26px] shrink-0" />
+            <span className="text-[15px] font-black tracking-tight text-white group-hover:text-[#38bdf8] transition-colors">
+              ASCALON<span className="text-[#38bdf8]">.FUN</span>
+            </span>
+          </Link>
+
+          <div className="flex flex-wrap items-center justify-center divide-x divide-[#26324d] text-[11.5px] font-semibold">
+            <Link prefetch={false} href="/" className="px-3 py-0.5 hover:text-[#38bdf8]">
+              Portal Top
+            </Link>
+            <Link prefetch={false} href="/#strategy-wikis" className="px-3 py-0.5 hover:text-[#38bdf8]">
+              Strategy Wikis
+            </Link>
+            <Link prefetch={false} href="/#upcoming-calendar" className="px-3 py-0.5 hover:text-[#38bdf8]">
+              Release Calendar
+            </Link>
+            <Link prefetch={false} href="/#recommended-ranking" className="px-3 py-0.5 hover:text-[#38bdf8]">
+              Top Games
+            </Link>
           </div>
+
+          <p className="text-[11px] text-[#64748b]">
+            Copyright © Ascalon.fun — {footerNote}
+          </p>
         </div>
       </footer>
     </div>

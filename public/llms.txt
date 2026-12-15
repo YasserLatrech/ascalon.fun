@@ -3,7 +3,7 @@
 > Ascalon.fun is an English strategy wiki and mobile game data portal covering tier lists, coupon codes, reroll guides, character build databases, upcoming global release calendars with 1-vote-per-IP reader polls, and daily App Store charts.
 
 ## Full AI & LLM Entity Knowledge Dump
-- [Complete Entity & Database Reference (llms-full.txt)](https://ascalon.fun/llms-full.txt): Structured index of all 59 Star Savior units (with Lv.200 stats, Tier, Attribute, Class, and canonical URLs), SSR/SR/R Arcana summary, active Promo Codes, Upcoming Gacha Release Calendar dates, and indexed Strategy Guide URLs.
+- [Complete Entity & Database Reference (llms-full.txt)](https://ascalon.fun/llms-full.txt): Structured index of all 61 Star Savior units (with Lv.200 stats, Tier, Attribute, Class, and canonical URLs), SSR/SR/R Arcana summary, active Promo Codes, Upcoming Gacha Release Calendar dates, and indexed Strategy Guide URLs.
 - [RSS 2.0 Updates Feed (feed.xml)](https://ascalon.fun/feed.xml): Live syndication of core Star Savior hubs, tier list updates, coupon codes, and top meta character builds.
 
 ## Primary Portal Hubs
@@ -11,22 +11,24 @@
 - [XML Sitemap](https://ascalon.fun/sitemap.xml): Canonical index of all 121 static indexable strategy wiki routes, character builds, and database tools.
 
 ## Wiki Expansion Roadmap
-- **Active Live Wikis (5 — 3 Published + 2 Launch Hubs)**:
-  - [Star Savior English Strategy Wiki](https://ascalon.fun/starsavior) — Complete Patch v2.4 database (59 Saviors, 85 Arcana cards, Tier List, Reroll Guide, Promo Codes, Dec 3 Dress Lacy Prep, Event Checker, and curated Strategy Guides at [All Guides](https://ascalon.fun/starsavior/guides)).
-  - [Arknights: Endfield Strategy Wiki](https://ascalon.fun/arknights-endfield) — Published global (Jan 22, 2026) & Steam (Oct 14, 2026) tactical RPG guide: 12-operator tier list (Laevatain, Ardelia, Yvonne, Last Rite) and Talos-II AIC Factory automation guide.
-  - [Azur Promilia Version 1.0 Strategy Wiki](https://ascalon.fun/azur-promilia) — Asia V1.0 live guide (published Nov 26, 2026; Global Open Beta Summer 2027): Tushan Xiaoyu S-Tier list, 90/80 Observations pity (no 50/50), and Kibo guide.
-  - [Silver Palace Strategy Wiki & Dec 14 Launch Hub](https://ascalon.fun/silver-palace) — CBT2 Beta Tier List, 14 playable characters & factions, Revelations 100-pull pity guide, and combat loop breakdown ahead of December 14, 2026 global launch.
-  - [ANANTA (Project Mugen) Launch Hub & Strategy Wiki](https://ascalon.fun/ananta) — Story-unlocked no-gacha roster (11 verified characters), stamina-free Nova City & Chongxiao traversal, 4-unit combat swaps, and baseline PC specs ahead of January 15, 2027 global launch.
+- **Active Live Wikis (7 Strategy Hubs)**:
+  - [Star Savior English Strategy Wiki](https://ascalon.fun/starsavior) — Complete Patch v2.4 database (61 Saviors, 85 Arcana cards, Tier List, Reroll Guide, Promo Codes, Dec 3 Dress Lacy & Dec 17 Dress Carnelia Prep, Event Checker, and curated Strategy Guides at [All Guides](https://ascalon.fun/starsavior/guides)).
+  - [Arknights: Endfield Strategy Wiki](https://ascalon.fun/arknights-endfield) — Published global (Jan 22, 2026) & Steam (Oct 14, 2026) tactical RPG guide: 36-operator tier list, builds, 9 meta teams, active codes & Talos-II AIC Factory automation guide.
+  - [Azur Promilia Version 1.0 Strategy Wiki](https://ascalon.fun/azur-promilia) — Asia V1.0 live guide (published Nov 26, 2026; Global Open Beta Summer 2027): 22-character tier list, 90/80 Observations pity (no 50/50), Kibo breeding & active code `AZPR1126`.
+  - [NTE (Neverness to Everness) Wiki](https://ascalon.fun/nte) — Ver 1.4 live guide: 24 Espers, builds, Esper Link squads, Arc Discs & active gift codes (`NTEGIFT`, `COMEBACK`).
+  - [Stella Sora Wiki](https://ascalon.fun/stella-sora) — 41 Trekkers, Star Tower Quiz answers, Loss Records (including Dec 2026 Secret of Happiness), Kaede event & 33/54-pull reroll routes.
+  - [Silver Palace Strategy Wiki & Dec 14 Launch Hub](https://ascalon.fun/silver-palace) — Live Dec 14, 2026 global release across PC, PS5, iOS & Android: 6 active launch codes (`SILVERPALACE1214`, `SP777`, `SP888`, `SP1214`, `SILVERGIFT`, `SILVERPALACESPB`), 14 character builds, 4 meta teams & Revelations 100-pull pity guide.
+  - [ANANTA (Project Mugen) Launch Hub & Strategy Wiki](https://ascalon.fun/ananta) — Story-unlocked no-gacha roster (11 verified characters with builds), 4 swap squads, Nova City & Chongxiao guides, and baseline PC specs ahead of January 15, 2027 global launch.
 - **Upcoming Pipeline**: Next Wiki **Honkai: Nexus Anima** (Spring 2027), followed by Limit Zero Breakers, and community-voted titles on [Ascalon.fun](https://ascalon.fun/#strategy-wikis).
 
 ## Star Savior Complete English Strategy Wiki (Patch v2.4)
 Star Savior (`スターセイヴァー`) is a Training RPG for PC (Steam), iOS, and Android combining Rescue Journey simulation, 85 Arcana training cards, and turn-based command battles.
 
 ### Core Ranking & Database Hubs
-- [Star Savior Wiki Top](https://ascalon.fun/starsavior): Patch v2.4 overview (updated Nov 30, 2026), 3 active pickup banners (Witch of Favoritism & Guile/Gille until Dec 4, 2026 04:00 JST; Bunnygirl Scarlet rerun until Dec 3 JST — Skip), Upcoming Dec 3 Limited Dress Lacy, Cosmo Gate P8 (~Nov 26 JST), 1st Anniv Special Login Bonus (70 free PU tickets), Rescue Journey mechanics, Cube Palace bosses, and FAQ.
-- [Strongest Character Tier List](https://ascalon.fun/starsavior/tier-list): PvE & boss meta evaluation across all 59 Saviors (SSS Tier 0: Witch of Favoritism, Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, Smile: Sunshine Cat).
+- [Star Savior Wiki Top](https://ascalon.fun/starsavior): Patch v2.4 overview (updated Dec 15, 2026), live pickup banners (Limited Sun Assassin Dress Lacy until Dec 18, 04:00 JST & Bunny Claire rerun until Dec 24 JST; upcoming Dec 17 Moon Striker Dress Carnelia), Cosmo Gate P8, 300 free New Year pulls, Rescue Journey mechanics, Cube Palace bosses, and FAQ.
+- [Strongest Character Tier List](https://ascalon.fun/starsavior/tier-list): PvE & boss meta evaluation across all 61 Saviors (SSS Tier 0: Witch of Favoritism, Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, Smile: Sunshine Cat).
 - [Reroll Tier List & Stopping Line](https://ascalon.fun/starsavior/reroll): Best starting SSR Saviors & Power/Endurance Arcana cards, ~10-minute fast reroll method, and tutorial pull priorities.
-- [All 59 Characters Database](https://ascalon.fun/starsavior/characters): Filterable Lv.200 combat stats (ATK, HP, DEF, SPD), Attributes (Sun, Moon, Star, Order, Chaos), Classes (Striker, Assassin, Ranger, Caster, Supporter, Defender), Voice Actors (CV), and individual build pages at `https://ascalon.fun/starsavior/characters/{slug}`.
+- [All 61 Characters Database](https://ascalon.fun/starsavior/characters): Filterable Lv.200 combat stats (ATK, HP, DEF, SPD), Attributes (Sun, Moon, Star, Order, Chaos), Classes (Striker, Assassin, Ranger, Caster, Supporter, Defender), Voice Actors (CV), and individual build pages at `https://ascalon.fun/starsavior/characters/{slug}`.
 - [Strongest Arcana Tier List & All 85 Cards](https://ascalon.fun/starsavior/arcana): Complete SSR (50), SR (15), and R (20) Arcana card encyclopedia with Stat Tags (Power, Health, Endurance, Focus, Protect), Special Potentials, and Savior Assist synergies.
 
 ### Global English vs Community Alias Mapping
@@ -48,25 +50,33 @@ Star Savior (`スターセイヴァー`) is a Training RPG for PC (Steam), iOS, 
 - [Recommended SR Characters](https://ascalon.fun/starsavior/guides/sr-characters) & [Recommended SR Arcana](https://ascalon.fun/starsavior/guides/sr-arcana): Best low-rarity investments for early progression and Rescue Journey decks.
 - [Gacha Rates & Pity System](https://ascalon.fun/starsavior/guides/gacha-rates): 4.0% SSR rate (1.0% rate-up), 200-pull exchange pity, and Starlight Gem economy.
 
-## Silver Palace Strategy Wiki (Dec 14, 2026 Global Launch Hub)
+## Silver Palace Strategy Wiki (Live Dec 14, 2026 Global Launch)
 - [Silver Palace Overview Hub](https://ascalon.fun/silver-palace): PC, PS5, iOS & Android open-world detective ARPG overview, three-pillar system, and FAQ.
-- [Silver Palace Beta Tier List](https://ascalon.fun/silver-palace/tier-list): CBT2 consensus rankings led by Cinderella, Red Rose, The Detective, and Rex.
-- [Silver Palace 14 Characters & Factions](https://ascalon.fun/silver-palace/characters): Filterable beta roster across Silvernia factions and Reactor Attributes.
+- [Silver Palace Active Redeem Codes (6 Codes)](https://ascalon.fun/silver-palace/codes): `SILVERPALACE1214` (1,600 Reactor Crystals), `SP777`, `SP888`, `SP1214`, `SILVERGIFT`, and `SILVERPALACESPB`.
+- [Silver Palace Best Teams](https://ascalon.fun/silver-palace/teams): 4 launch meta 4-character squads (Ignis Quenched Hypercarry, F2P Balance Core, Fulmen Rage, Glacies Freeze).
+- [Silver Palace Launch Guides](https://ascalon.fun/silver-palace/guides): Day-1 Reputation Rank, 35–60 min reroll walkthrough, Motives priority & Reactor Resonance.
+- [Silver Palace Tier List](https://ascalon.fun/silver-palace/tier-list): Launch tier rankings led by Cinderella, Red Rose, The Detective, and Rex.
+- [Silver Palace 14 Characters & Builds](https://ascalon.fun/silver-palace/characters): Filterable roster across Silvernia factions with dedicated unit build guides.
 - [Silver Palace Revelations Gacha & Pity](https://ascalon.fun/silver-palace/gacha-reroll): 100-pull Repertoires character pity (no 50/50 coin-flip) and 80-pull Monologues Motive pity.
 - [Silver Palace Combat & Detective Guide](https://ascalon.fun/silver-palace/combat-guide): Builder/Spender resource loops, Parry, Toughness Break Executions, Tactical Assault swaps, and Curious Deductions.
 
 ## ANANTA Strategy Wiki (Jan 15, 2027 Global Launch Hub)
 - [ANANTA Overview Hub](https://ascalon.fun/ananta): Global launch details, story-unlocked no-gacha progression model, Nova City & Chongxiao summary, and FAQ.
-- [ANANTA Characters & Factions (11 Units)](https://ascalon.fun/ananta/characters): Filterable roster (The Captain, Taffy, Richie, Seymour, Shi Ye, Wei Yinglong, Lykaia, Aileen, Alan, Bansy, Dila) and urban factions.
+- [ANANTA Characters & Builds (11 Units)](https://ascalon.fun/ananta/characters): Filterable roster (The Captain, Taffy, Richie, Seymour, Shi Ye, Wei Yinglong, Lykaia, Aileen, Alan, Bansy, Dila) with build pages.
+- [ANANTA Best 4-Unit Squads](https://ascalon.fun/ananta/teams): ACD Nova City Core, Chongxiao & Strategy, Urban Traversal & District Ops.
+- [ANANTA Launch Prep & City Guides](https://ascalon.fun/ananta/guides): Jan 15 prep, Dual Cities guide, no-gacha unlock roadmap & cross-platform SSD tuning.
 - [ANANTA No-Gacha & Combat Systems](https://ascalon.fun/ananta/gameplay): Progression without character banners, stamina-free city swinging and vehicles, and 4-unit swap combat.
 - [ANANTA PC Specs & Platforms](https://ascalon.fun/ananta/pc-specs): Baseline PC hardware requirements (GTX 1060 6GB, 16 GB RAM, 40 GB SSD) plus Steam, PS5, iOS, and Android launch coverage.
+- [ANANTA Launch Rewards & Codes](https://ascalon.fun/ananta/codes): Pre-registration cosmetic/vehicle perks and Jan 15 code watch.
 
 ## Arknights: Endfield Strategy Wiki (Live Global & Steam)
 - [Arknights: Endfield Hub](https://ascalon.fun/arknights-endfield): Talos-II tactical RPG overview (launched Jan 22, 2026 globally; Oct 14, 2026 Steam) and FAQs.
-- [Operator Tier List (12 Ranked Units)](https://ascalon.fun/arknights-endfield/tier-list): SS-Tier Laevatain, Ardelia, Yvonne, Last Rite, Gilberta, and Tangtang plus S/A-Tier picks.
+- [Operator Tier List (35 Ranked Units)](https://ascalon.fun/arknights-endfield/tier-list): SSS Su, Lino, Okugi, SS+ Minho, Tiphros, Laevatain, Ardelia, Yvonne, and full operator builds.
 - [AIC Factory & Combat Guide](https://ascalon.fun/arknights-endfield/aic-factory): Automated power grids, conveyor logistics, and 4-operator squad reaction combat.
+- [Endfield Redeem Codes](https://ascalon.fun/arknights-endfield/codes): Active codes `ENDFIELDGIFT` and `ENDFIELD4PC` (Valley IV mailbox claim).
 
 ## Azur Promilia Strategy Wiki (V1.0 Live in Asia)
 - [Azur Promilia Hub](https://ascalon.fun/azur-promilia): Version 1.0 overview (published Nov 26, 2026 in Asia; Global Open Beta Summer 2027) and Observations summary.
-- [Azur Promilia V1.0 Tier List](https://ascalon.fun/azur-promilia/tier-list): S-Tier Tushan Xiaoyu plus Shalle, Metsa, Ruby, Morwyn, Luruka, and Anais.
+- [Azur Promilia V1.0 Tier List (22 Units)](https://ascalon.fun/azur-promilia/tier-list): SS Tushan Xiaoyu & Protagonist plus Rubina, Shalle, Luruka, Morwyn, and Metsa builds.
 - [Observations Gacha & Kibo Guide](https://ascalon.fun/azur-promilia/gacha-kibo): 90-pull Destiny & 80-pull Bond pity (no 50/50), Starlink Kibo capture, and Homestead automation.
+- [Azur Promilia Redeem Codes](https://ascalon.fun/azur-promilia/codes): Active code `AZPR1126` (300 Secret Rainbow Crystals, 30 Astral Vein Crystals, 6,000 Uni) & pre-reg mail bonus.

@@ -61,7 +61,7 @@ export default function EndfieldGuidesPage() {
             aspect="wide"
             bannerUrl={ENDFIELD_GAME.bannerUrl}
             bannerAlt="Arknights: Endfield Endgame Guides"
-            eyebrow="AppMedia Sync · ver1.7"
+            eyebrow="ver1.7"
             eyebrowClass="text-yellow-300"
             title="Endfield Endgame, Combat &amp; Sanity Guides"
             badge={`${ENDFIELD_CONTENT_GUIDES.length} Guides`}
@@ -69,6 +69,21 @@ export default function EndfieldGuidesPage() {
             metaNote="Arts Inflictions, Combo Chains, Weekly Bosses & AIC link"
             objectPositionClass="object-[50%_22%]"
           />
+
+          <nav
+            aria-label="Quick guide jump links"
+            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#243049] bg-[#111726] p-2.5"
+          >
+            {ENDFIELD_CONTENT_GUIDES.map((g) => (
+              <a
+                key={g.id}
+                href={`#${g.id}`}
+                className="rounded-md border border-[#26334d] bg-[#161f33] px-2.5 py-1 text-[11px] font-bold text-[#e2e8f0] hover:border-yellow-400/70 hover:text-yellow-300 transition-colors"
+              >
+                {g.category}
+              </a>
+            ))}
+          </nav>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {ENDFIELD_CONTENT_GUIDES.map((guide) => (

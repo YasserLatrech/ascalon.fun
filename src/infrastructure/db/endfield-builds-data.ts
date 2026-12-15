@@ -9,98 +9,172 @@ import { ENDFIELD_OPERATORS } from './endfield-data';
 
 export const ENDFIELD_WEAPONS: ReadonlyArray<EndfieldWeaponEntry> = [
   {
+    slug: 'thermite-cutter',
     name: 'Thermite Cutter',
     tier: 'SS',
     weaponType: 'Sword',
     signatureFor: 'Vanguards & Sword Carriers (Universal)',
+    imageUrl: '/banners/equipment/endfield/thermite-cutter.webp',
     summary:
-      'AppMedia #1 universal SS Sword: grants party-wide ATK buffs whenever the wielder triggers SP recovery or Link skills.',
+      'Top universal SS Sword: grants party-wide ATK buffs whenever the wielder triggers SP recovery or Link skills.',
   },
   {
+    slug: 'clavenger',
     name: 'Clavenger',
     tier: 'SS',
     weaponType: 'Greatsword',
     signatureFor: 'Last Rite / Cryo Greatsword',
+    imageUrl: '/banners/equipment/endfield/clavenger.webp',
     summary:
       'Signature Greatsword stacking massive Cryo & burst damage bonuses upon applying Cryo Infliction with tactical skills.',
   },
   {
+    slug: 'flameforge',
     name: 'Flameforge',
     tier: 'S',
     weaponType: 'Sword',
     signatureFor: 'Laevatain (Heat Carry)',
+    imageUrl: '/banners/equipment/endfield/flameforge.webp',
     summary:
       'Laevatain signature Sword amplifying Normal Attack & Burning Heart cleave damage dramatically during Ultimate uptime.',
   },
   {
+    slug: 'art-dictator',
     name: 'Art Dictator',
     tier: 'S',
     weaponType: 'Handcannon',
     signatureFor: 'Yvonne (Crit Handcannon Carry)',
+    imageUrl: '/banners/equipment/endfield/art-dictator.webp',
     summary:
       'Yvonne signature Handcannon pairing sky-high Crit Rate inside Ultimates with sustained basic-shot pressure.',
   },
   {
+    slug: 'cannibalism',
     name: 'Cannibalism',
     tier: 'S',
     weaponType: 'Handcannon',
     signatureFor: 'All Handcannon Attackers',
+    imageUrl: '/banners/equipment/endfield/cannibalism.webp',
     summary:
       'Universal top Handcannon amplifying Arts damage cleanly across Hypercarry and boss-kill rotations.',
   },
   {
+    slug: 'wedge',
     name: 'Wedge',
     tier: 'S',
     weaponType: 'Handcannon',
     signatureFor: 'All Handcannon Sub-DPS',
+    imageUrl: '/banners/equipment/endfield/wedge.webp',
     summary:
       'Hybrid Handcannon enhancing both Normal Attack and Arts output for Sub-DPS rotators.',
   },
   {
+    slug: 'mission-accomplished',
     name: 'Mission Accomplished',
     tier: 'S',
     weaponType: 'Arts Unit',
     signatureFor: 'Gilberta (Nature Support / Pull)',
+    imageUrl: '/banners/equipment/endfield/mission-accomplished.webp',
     summary:
       'Gilberta signature Arts Unit speeding up Ultimate cycle rates and strengthening AoE Levitate debuffs.',
   },
   {
+    slug: 'whisper-of-azure-star',
     name: 'Whisper of Azure Star',
     tier: 'S',
     weaponType: 'Arts Unit',
-    signatureFor: 'Ardelia (Universal Support / Healer)',
+    signatureFor: 'Ardelia / Lino (Universal Support)',
+    imageUrl: '/banners/equipment/endfield/whisper-of-azure-star.webp',
     summary:
       'Ardelia signature Arts Unit extending debuff windows while multiplying team heals and offensive buffs simultaneously.',
   },
   {
+    slug: 'fuyao',
     name: 'Fuyao',
     tier: 'A',
     weaponType: 'Sword',
     signatureFor: 'Physical Sword Attackers (Endministrator / Chen Qianyu)',
+    imageUrl: '/banners/equipment/endfield/fuyao.webp',
     summary:
       'Condition-free Physical Sword delivering reliable flat & skill damage for multi-core melee squads.',
   },
   {
+    slug: 'shiranui',
     name: 'Shiranui',
     tier: 'A',
     weaponType: 'Sword',
     signatureFor: 'Pogranichnik (Physical Breach)',
+    imageUrl: '/banners/equipment/endfield/shiranui.webp',
     summary:
       'Pogranichnik signature Sword boosting party Physical DMG and basic attack velocity.',
   },
   {
+    slug: 'great-thunderpatch',
     name: 'Great Thunderpatch',
     tier: 'A',
     weaponType: 'Greatsword',
     signatureFor: 'Ember / Heavy Defenders',
+    imageUrl: '/banners/equipment/endfield/great-thunderpatch.webp',
     summary:
       'Ember signature Greatsword strengthening squad shields and defensive counter scaling.',
   },
   {
+    slug: 'akae',
+    name: 'Crimson Plume',
+    tier: 'SS',
+    weaponType: 'Greatsword',
+    signatureFor: 'Rossi / Physical Break & Fragility Greatsword',
+    imageUrl: '/banners/equipment/endfield/akae.webp',
+    summary:
+      'SS-rated 6-star Physical Greatsword (ATK 510) granting Strength +20, ATK +5%, Arts Intensity on Physical Fragility, and massive Physical DMG stacking when consuming Crash.',
+  },
+  {
+    slug: 'tougetsu',
+    name: 'Questioning Moon',
+    tier: 'SS',
+    weaponType: 'Sword',
+    signatureFor: 'Minho (Electric Shock Carry & Team Buff)',
+    imageUrl: '/banners/equipment/endfield/tougetsu.webp',
+    summary:
+      'SS-rated 6-star Electric Sword (ATK 505) granting Will +20, ATK +5%, squad-wide ATK buffs whenever Skills apply Shock, and bonus Electric DMG upon consuming Arts Infliction.',
+  },
+  {
+    slug: 'fushuu',
+    name: 'Solitary Boat',
+    tier: 'SS',
+    weaponType: 'Arts Unit',
+    signatureFor: 'Perlica / Zhuang Fangyi / Electric Arts Casters',
+    imageUrl: '/banners/equipment/endfield/fushuu.webp',
+    summary:
+      'SS-rated 6-star Electric Arts Unit (ATK 510) granting Will +20, ATK +5%, and stacking Battle Skill Electric DMG multipliers upon consuming Arts Abnormalities or activating Ultimates.',
+  },
+  {
+    slug: 'ochikusa',
+    name: 'Fallen Weeds',
+    tier: 'SS',
+    weaponType: 'Handcannon',
+    signatureFor: 'Tangtang (Cryo Infliction & Arts Fragility)',
+    imageUrl: '/banners/equipment/endfield/ochikusa.webp',
+    summary:
+      'Tangtang signature 6-star Cryo Handcannon (ATK 505) pairing Agility +20 and Cryo DMG +16% with +20% bonus Cryo DMG and enemy Arts Vulnerability on Skill or Ultimate Infliction.',
+  },
+  {
+    slug: 'prism-night-debut',
+    name: 'Prism Knight Debut',
+    tier: 'SS',
+    weaponType: 'Polearm',
+    signatureFor: 'Lino (Team Sustain & Support Buff)',
+    imageUrl: '/banners/equipment/endfield/prism-night-debut.webp',
+    summary:
+      'Lino signature 6-star Support Polearm (ATK 500) combining Will +20 and Healing Efficiency UP with team-wide sustain and offensive utility.',
+  },
+  {
+    slug: 'jet-polearm',
     name: 'J.E.T.',
     tier: 'A',
     weaponType: 'Polearm',
-    signatureFor: 'Lifeng / Tangtang / Combo Polearm Units',
+    signatureFor: 'Su / Lifeng / Tangtang / Polearm Units',
+    imageUrl: '/banners/equipment/endfield/jet-polearm.webp',
     summary:
       'Top universal Polearm specializing in continuous Tactical & Link skill spam.',
   },
@@ -112,15 +186,17 @@ export const ENDFIELD_GEAR_SETS: ReadonlyArray<EndfieldGearSetEntry> = [
     name: 'Volcanic Gear Set',
     pieces: 'Salvation Armor + Volcanic Gauntlets + Dual Thermometers',
     focus: 'Heat Cleave & Ultimate Carry',
+    imageUrl: '/banners/equipment/endfield/volcanic-set.webp',
     bestUsers: 'Laevatain, Camille, Antal',
     priorityStats: 'Heat DMG% > ATK% > Crit Rate > SP Recovery',
   },
   {
     id: 'flow-turn-set',
     name: 'Flow-Turn Gear Set',
-    pieces: 'Flow-Turn Cloak/Armor + Gauntlets I + Dual Accumulators / Arms',
-    focus: 'Ultimate Haste, Arts Debuffs & Sustain',
-    bestUsers: 'Ardelia, Lifeng, Lino, Okugi, Xaihi',
+    pieces: 'Flow-Turn Armor + Gauntlets I + Dual Accumulators / Arms',
+    focus: '15s Team-Wide DMG Buff on Amplify, Vulnerability & Weaken',
+    imageUrl: '/banners/equipment/endfield/flow-turn-set.webp',
+    bestUsers: 'Ardelia, Gilberta, Lino, Okugi, Xaihi, Mimino, Antal',
     priorityStats: 'Energy Efficiency > Healing/ATK% > Status Boost',
   },
   {
@@ -128,31 +204,53 @@ export const ENDFIELD_GEAR_SETS: ReadonlyArray<EndfieldGearSetEntry> = [
     name: 'Bio-Assist Gear Set',
     pieces: 'Bio-Assist Heavy Armor + Gloves + Dual Contactors II',
     focus: 'Shielding, Counter-Heal & Survivability',
+    imageUrl: '/banners/equipment/endfield/bio-assist-set.webp',
     bestUsers: 'Ember, Snowshine, Catcher',
     priorityStats: 'HP% > DEF% > Shield Strength > SP Regen',
   },
   {
     id: 'high-tide-set',
-    name: 'High-Tide / Surge Cryo Set',
+    name: 'High-Tide / Surge Arts Set',
     pieces: 'High-Tide Heavy Armor + Gauntlets + Gas Supply + Bio Plate',
-    focus: 'Cryo Burst & Finisher Consumption',
-    bestUsers: 'Last Rite, Yvonne, Su, Alesch',
-    priorityStats: 'Cryo DMG% > Crit DMG > Crit Rate > ATK%',
+    focus: 'All Skill DMG + Scaled Arts Amp per Elemental Infliction',
+    imageUrl: '/banners/equipment/endfield/high-tide-set.webp',
+    bestUsers: 'Su, Last Rite, Alesh, Yvonne',
+    priorityStats: 'Elemental Arts DMG% > Crit DMG > Crit Rate > ATK%',
+  },
+  {
+    id: 'type-50-yinglong-set',
+    name: 'Type-50 Yinglong Gear Set',
+    pieces: 'Yinglong Plate + Tactical Bracers + Twin Link Cores',
+    focus: 'Stacks ATK on Tactical Skill to unleash massive Link Skill Finisher DMG',
+    imageUrl: '/banners/equipment/endfield/type-50-yinglong-set.webp',
+    bestUsers: 'Pogranichnik, Da Pan, Endministrator',
+    priorityStats: 'Link Skill DMG% > ATK% > Physical Breach',
+  },
+  {
+    id: 'mi-security-set',
+    name: 'M.I. Security Crit Set',
+    pieces: 'M.I. Combat Vest + Crit Visor + Dual Stabilizers',
+    focus: 'Stacks Crit Rate & stacking ATK% bonuses on critical strikes',
+    imageUrl: '/banners/equipment/endfield/mi-security-set.webp',
+    bestUsers: 'Yvonne, Zhuang Fangyi, Minho',
+    priorityStats: 'Crit Rate > Crit DMG > ATK%',
   },
   {
     id: 'pioneer-heavy-set',
     name: 'Pioneer Heavy Steel Set',
     pieces: 'Pioneer Heavy Armor + Gauntlets + Multi-Layer Steel Plates',
     focus: 'Physical Crash, Breach & Stagger',
-    bestUsers: 'Kay-chan, Mi Fu, Endministrator, Pogranichnik',
+    imageUrl: '/banners/equipment/endfield/pioneer-heavy-set.webp',
+    bestUsers: 'Mi Fu, Lifeng, Endministrator',
     priorityStats: 'Physical DMG% > ATK% > Break Efficiency',
   },
   {
     id: 'pioneer-light-set',
-    name: 'Pioneer Light Combat Set',
+    name: 'Pioneer Light Vanguard Set',
     pieces: 'Pioneer Light Armor + Protector + Stacked Plates',
-    focus: 'Fast SP Battery & Link Triggering',
-    bestUsers: 'Akekuri, Arclight, Chen Qianyu, Zhuang Fangyi',
+    focus: 'Fast SP Battery, Ultimate Charge & Link Triggering',
+    imageUrl: '/banners/equipment/endfield/pioneer-light-set.webp',
+    bestUsers: 'Kay-chan, Akekuri, Arclight, Chen Qianyu',
     priorityStats: 'SP Recovery > ATK% > Crit Rate',
   },
 ];
@@ -202,6 +300,30 @@ export const ENDFIELD_CONTENT_GUIDES: ReadonlyArray<EndfieldContentGuide> = [
       'Always redeem active promotional codes ENDFIELDGIFT & ENDFIELD4PC before converting Red Originium.',
     ],
   },
+  {
+    id: 'reroll-40pull-verdict',
+    title: 'Beginner Reroll Verdict & 40-Pull Guarantee',
+    category: 'Reroll Guide',
+    summary:
+      'Why Arknights: Endfield players should secure one 6-Star Operator via the Novice 40-pull guarantee instead of heavy account resets.',
+    bullets: [
+      'Because account bindings carry heavy tutorial overhead, rerolling is optional—claim Valley IV Mail rewards and push toward your 40-pull Novice guarantee.',
+      'Top opening 6-Star targets: Su (SSS Cryo/Heat Amp), Minho, or Laevatain paired with free login reward Ardelia.',
+      'Hold Limited Chartered Tickets exclusively for Ver 1.7 pickup banners rather than Standard Scouts.',
+    ],
+  },
+  {
+    id: 'arts-infliction-combo-chart',
+    title: 'Arts Infliction & Elemental Combo Chain Mastery',
+    category: 'Combat Guide',
+    summary:
+      'How stacking Cryo, Heat, Electric, and Nature Arts Inflictions triggers Shatter, Combustion, Electrification, and Corrosion.',
+    bullets: [
+      'Match your Supporter or Vanguard Infliction element to your Main DPS (e.g., Su adapting to Cryo/Heat lead slots) to trigger double-layered Arts Reactions.',
+      'Avoid overwriting active Physical Crush setups with mismatched Arts elements before Break finishes.',
+      'Cycle Combo Skills immediately on cooldown to feed SP back into high-cost 6-Star Ultimates.',
+    ],
+  },
 ];
 
 export function getEndfieldOperatorBuild(slug: string): EndfieldOperatorBuild | null {
@@ -211,44 +333,80 @@ export function getEndfieldOperatorBuild(slug: string): EndfieldOperatorBuild | 
   const matchingWeapons = ENDFIELD_WEAPONS.filter(
     (w) => w.weaponType === op.weapon || w.signatureFor.toLowerCase().includes(op.name.toLowerCase())
   );
-  const weaponPool = matchingWeapons.length >= 2 ? matchingWeapons : ENDFIELD_WEAPONS.slice(0, 3);
+  const weaponPool = matchingWeapons.length >= 2 ? matchingWeapons : [
+    ...(matchingWeapons.length > 0 ? matchingWeapons : []),
+    ...ENDFIELD_WEAPONS.filter((w) => !matchingWeapons.includes(w)),
+  ];
   const bestWeapons = weaponPool.slice(0, 3).map((w, idx) => ({
     name: w.name,
     rank: idx === 0 ? 'BiS Pick' : `${w.tier} Alt`,
     stats: `${w.weaponType} · ${w.signatureFor}`,
+    imageUrl: w.imageUrl,
+    rarity: w.tier,
+    href: `/arknights-endfield/weapons-gear#${w.slug}`,
     reason: w.summary,
   }));
 
   const gearMatch =
-    op.element === 'Heat'
+    op.slug === 'yvonne'
+      ? ENDFIELD_GEAR_SETS[5]
+      : op.slug === 'pogranichnik' || op.slug === 'da-pan'
+      ? ENDFIELD_GEAR_SETS[4]
+      : op.element === 'Heat' && op.className !== 'Supporter'
       ? ENDFIELD_GEAR_SETS[0]
       : op.className === 'Defender' || op.slug === 'ember'
       ? ENDFIELD_GEAR_SETS[2]
-      : op.className === 'Supporter' || op.slug === 'ardelia' || op.slug === 'lino' || op.slug === 'okugi'
+      : op.className === 'Supporter' || op.slug === 'ardelia' || op.slug === 'gilberta' || op.slug === 'lino' || op.slug === 'okugi'
       ? ENDFIELD_GEAR_SETS[1]
-      : op.element === 'Cryo'
+      : op.element === 'Cryo' || op.slug === 'su'
       ? ENDFIELD_GEAR_SETS[3]
       : op.className === 'Vanguard' || op.element === 'Electric'
-      ? ENDFIELD_GEAR_SETS[5]
-      : ENDFIELD_GEAR_SETS[4];
+      ? ENDFIELD_GEAR_SETS[7]
+      : ENDFIELD_GEAR_SETS[6];
+
+  const isSupport = op.className === 'Supporter' || op.className === 'Defender' || op.className === 'Vanguard';
 
   return {
-    overview: `${op.summary} Deploys as a ${op.rarity} ${op.element} ${op.className} wielding ${op.weapon} in ${op.tier}-tier Talos-II squads.`,
+    overview: `${op.summary} Deploys as a ${op.rarity} ${op.element} ${op.className} wielding ${op.weapon} in ${op.tier}-tier Ver 1.7 Talos-II squads.`,
+    ratings: [
+      { label: 'Overall Tier', value: op.tier, isTier: true },
+      { label: 'Boss Hunt', value: op.tier === 'SSS' || op.tier === 'SS+' ? 'SSS' : op.tier, isTier: true },
+      { label: 'Outpost Defense', value: op.className === 'Supporter' || op.className === 'Caster' ? 'SS' : 'S', isTier: true },
+      { label: 'P0 Viability', value: 'High', isTier: false },
+    ],
+    strengths: [
+      `Excels inside ${op.element} Arts Infliction chains—coordinate ${op.weapon} Essence stats around ${gearMatch.priorityStats}.`,
+      `Recommended Factory Set (${gearMatch.name}) focuses on: ${gearMatch.focus}.`,
+      'Even well-refined 5-star weapons perform strongly alongside forged Gold AIC armor sets.',
+    ],
     bestWeapons,
     gearSets: [
       {
         name: gearMatch.name,
         pieces: gearMatch.pieces,
         priorityStats: gearMatch.priorityStats,
-        note: `AppMedia recommended setup (${gearMatch.focus}) for ${op.name}.`,
+        imageUrl: gearMatch.imageUrl,
+        rarity: 'SS',
+        href: `/arknights-endfield/weapons-gear#${gearMatch.id}`,
+        note: `Recommended setup (${gearMatch.focus}) for ${op.name}.`,
       },
       {
-        name: 'Secondary Flex / Pioneer Mix',
-        pieces: '2-Piece Stat + 2-Piece SP/Essence',
+        name: ENDFIELD_GEAR_SETS[7].name,
+        pieces: ENDFIELD_GEAR_SETS[7].pieces,
         priorityStats: 'SP Recovery > ATK% > Main Element%',
+        imageUrl: ENDFIELD_GEAR_SETS[7].imageUrl,
+        rarity: 'S',
+        href: `/arknights-endfield/weapons-gear#${ENDFIELD_GEAR_SETS[7].id}`,
         note: 'Bridge configuration while crafting full high-rarity factory armor pieces.',
       },
     ],
+    mainStatsBySlot: [
+      { slot: 'Body / Armor Piece', stat: op.className === 'Defender' ? 'HP% / DEF%' : `${op.element} DMG% / ATK%`, iconUrl: gearMatch.imageUrl },
+      { slot: 'Gauntlets / Hands', stat: isSupport ? 'SP Recovery & Status Boost' : 'Crit Rate / Crit DMG' },
+      { slot: 'Accessory Kit 1 & 2', stat: `${gearMatch.focus.split('&')[0]?.trim() || 'Core Set Bonus'}` },
+      { slot: 'Weapon Essence', stat: `Matching ${op.weapon} (${op.element} / SP Essence)`, iconUrl: bestWeapons[0]?.imageUrl },
+    ],
+    substatPriority: gearMatch.priorityStats,
     skillPriority: [
       {
         name: op.className === 'Vanguard' || op.className === 'Supporter' ? 'Tactical & Link Skill' : 'Ultimate & Main Burst Skill',

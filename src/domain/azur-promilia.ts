@@ -1,4 +1,4 @@
-export type AzurPromiliaTier = 'SS' | 'S' | 'A' | 'B';
+export type AzurPromiliaTier = 'SS' | 'S' | 'A' | 'B' | 'C';
 export type AzurPromiliaElement =
   | 'Wind'
   | 'Water'
@@ -72,19 +72,33 @@ export interface AzurPromiliaSearchDataset {
 }
 
 export interface AzurPromiliaAnimaEntry {
+  readonly slug: string;
   readonly name: string;
   readonly targetRole: AzurPromiliaRole;
   readonly tier: 'SS' | 'S' | 'A';
   readonly mainStats: string;
+  readonly imageUrl: string;
   readonly bestUsers: string;
   readonly summary: string;
 }
 
+export interface AzurPromiliaSigilSetEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly pieces: string;
+  readonly focus: string;
+  readonly imageUrl: string;
+  readonly bestUsers: string;
+  readonly priorityStats: string;
+}
+
 export interface AzurPromiliaKiboGuideEntry {
+  readonly slug: string;
   readonly category: string;
   readonly title: string;
   readonly element: string;
   readonly highlight: string;
+  readonly imageUrl: string;
   readonly note: string;
 }
 
@@ -96,20 +110,46 @@ export interface AzurPromiliaContentGuide {
   readonly bullets: ReadonlyArray<string>;
 }
 
+export interface AzurPromiliaRedeemCode {
+  readonly code: string;
+  readonly status: 'Active' | 'Expired';
+  readonly rewards: string;
+  readonly deadline: string;
+  readonly platformNote?: string;
+}
+
 export interface AzurPromiliaCharacterBuild {
   readonly overview: string;
+  readonly ratings?: ReadonlyArray<{
+    readonly label: string;
+    readonly value: string;
+    readonly isTier?: boolean;
+  }>;
+  readonly strengths?: ReadonlyArray<string>;
   readonly bestAnimas: ReadonlyArray<{
     readonly name: string;
     readonly rank: string;
     readonly stats: string;
     readonly reason: string;
+    readonly imageUrl?: string;
+    readonly rarity?: string;
+    readonly href?: string;
   }>;
   readonly sigilAndKibo: ReadonlyArray<{
     readonly name: string;
     readonly pieces: string;
     readonly priorityStats: string;
     readonly note: string;
+    readonly imageUrl?: string;
+    readonly rarity?: string;
+    readonly href?: string;
   }>;
+  readonly mainStatsBySlot?: ReadonlyArray<{
+    readonly slot: string;
+    readonly stat: string;
+    readonly iconUrl?: string;
+  }>;
+  readonly substatPriority?: string;
   readonly skillPriority: ReadonlyArray<{
     readonly name: string;
     readonly priority: string;

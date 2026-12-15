@@ -16,7 +16,7 @@ export async function GET(): Promise<Response> {
 
   const coreItems: RssFeedItem[] = [
     {
-      title: 'Star Savior Tier List (Nov 2026 · v2.4) — All 59 Saviors Ranked',
+      title: 'Star Savior Tier List (Dec 2026 · v2.4) — All 59 Saviors Ranked',
       link: `${SITE_URL}/starsavior/tier-list`,
       description:
         'Patch v2.4 PvE and Boss Tier List ranking all 59 SSR & SR Saviors across SSS–C tiers (SSS Tier 0: Witch of Favoritism, Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, Smile: Sunshine Cat).',
@@ -61,14 +61,14 @@ export async function GET(): Promise<Response> {
       title: 'Silver Palace Strategy Wiki & Dec 14 Global Launch Hub',
       link: `${SITE_URL}/silver-palace`,
       description:
-        'Silver Palace launch guide for Dec 14, 2026: CBT2 Beta Tier List, 14 playable characters, Revelations 100-pull pity, and combat guide.',
+        'Silver Palace launch guide for Dec 14, 2026: SS–A Launch Tier List, all 20 characters, Revelations 100-pull pity, and combat guide.',
       category: 'Silver Palace',
     },
     {
-      title: 'Silver Palace Tier List (CBT2 Consensus) & Best Characters',
+      title: 'Silver Palace Tier List (Launch Consensus) & Best Characters',
       link: `${SITE_URL}/silver-palace/tier-list`,
       description:
-        'CBT2 beta tier rankings led by Cinderella, Red Rose, The Detective, and Rex ahead of global launch.',
+        'Launch tier rankings led by SS Cinderella, Gratia, and Tinsley alongside S-tier The Detective, Cynthia II, Rex, Morgane, Firtho, Captain Kaboom, and Cordelia.',
       category: 'Silver Palace',
     },
     {
@@ -103,7 +103,7 @@ export async function GET(): Promise<Response> {
       title: 'Arknights: Endfield Wiki (Live) — Operator Tier List & AIC Factory',
       link: `${SITE_URL}/arknights-endfield`,
       description:
-        'Global & Steam live guide featuring 12 ranked operators (SS-Tier Laevatain, Ardelia, Yvonne, Last Rite) and Talos-II AIC Factory automation.',
+        'Global & Steam live guide featuring all 36 ranked operators (SSS Su, Lino, Okugi) and Talos-II AIC Factory automation.',
       category: 'Arknights: Endfield',
     },
   ];

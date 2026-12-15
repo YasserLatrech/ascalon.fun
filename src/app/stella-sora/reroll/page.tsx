@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import {
   SITE_LASTMOD_ISO,
   SITE_URL,
@@ -8,22 +7,26 @@ import {
   buildPageMetadata,
   buildPublisherReference,
 } from '@/application/seo.service';
-import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
+import {
+  GachaGuideView,
+  type GachaRerollDetailRow,
+} from '@/components/macro/GachaGuideView';
+import { type VisualBoardGroup, type VisualBoardItem } from '@/components/macro/VisualTierBoard';
 import { JsonLd } from '@/components/micro/JsonLd';
 import { StellaSoraShell } from '@/components/StellaSoraShell';
 import {
   STELLA_SORA_CHARACTERS,
+  STELLA_SORA_DISCS,
   STELLA_SORA_GAME,
   STELLA_SORA_REROLL_ENTRIES,
 } from '@/di/container';
-import type { StellaSoraRerollTier } from '@/domain/stella-sora';
 
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Stella Sora Reroll & Start Dash Tier List — Best Picks',
   description:
-    'AppMedia-synced Stella Sora Start Dash Infinite Redraw & Reroll Tier List: SS Chixia, Gerie & Nazuna, S Freesia, Nanoha & Minova.',
+    'Stella Sora Start Dash Infinite Redraw & Reroll Tier List: SS Chixia, Gerie & Nazuna, S Freesia, Nanoha & Minova.',
   path: '/stella-sora/reroll',
   ogImage: STELLA_SORA_GAME.bannerUrl,
   ogImageAlt: 'Stella Sora Start Dash Reroll Guide',
@@ -31,14 +34,44 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: ['Stella Sora reroll', 'Stella Sora Start Dash', 'Chixia Gerie Nazuna'],
 });
 
-const TIER_META: Record<StellaSoraRerollTier, { label: string; headerClass: string }> = {
-  SS: { label: 'SS · Top Start Dash Priority', headerClass: 'bg-rose-500 text-white' },
-  S: { label: 'S · Strong Element Enablers', headerClass: 'bg-amber-400 text-slate-950' },
-  A: { label: 'A · Solid Squad Fillers', headerClass: 'bg-emerald-400 text-slate-950' },
-};
+const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = [
+  { id: 'SS', label: 'SS', badgeClass: 'bg-rose-500 text-white' },
+  { id: 'S', label: 'S', badgeClass: 'bg-amber-400 text-slate-950' },
+  { id: 'A', label: 'A', badgeClass: 'bg-emerald-400 text-slate-950' },
+];
 
 export default function StellaSoraRerollPage() {
   const charMap = new Map(STELLA_SORA_CHARACTERS.map((ch) => [ch.slug, ch]));
+  const noya = charMap.get('origin-seina');
+  const chixia = charMap.get('chixia');
+  const topDisc = STELLA_SORA_DISCS[0];
+
+  const rerollItems: VisualBoardItem[] = [];
+  const detailRows: GachaRerollDetailRow[] = [];
+
+  for (const entry of STELLA_SORA_REROLL_ENTRIES) {
+    const ch = charMap.get(entry.slug);
+    if (!ch) continue;
+    rerollItems.push({
+      slug: ch.slug,
+      name: ch.name,
+      group: entry.tier,
+      tag: ch.element,
+      shortRole: `${ch.element} · ${ch.role}`,
+      portraitUrl: ch.portraitUrl,
+      summary: `${entry.note} ${ch.summary}`,
+      detailHref: `/stella-sora/characters/${ch.slug}`,
+    });
+    detailRows.push({
+      slug: ch.slug,
+      name: ch.name,
+      tier: entry.tier,
+      role: `${ch.element} · ${ch.role}`,
+      portraitUrl: ch.portraitUrl,
+      href: `/stella-sora/characters/${ch.slug}`,
+      note: entry.note,
+    });
+  }
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -63,66 +96,80 @@ export default function StellaSoraRerollPage() {
     <>
       <JsonLd data={jsonLd} />
       <StellaSoraShell activeNav="reroll" breadcrumbLabel="Reroll Guide">
-        <div className="space-y-3">
-          <GameHeaderBanner
-            variant="subpage"
-            aspect="video"
-            bannerUrl={STELLA_SORA_GAME.bannerUrl}
-            bannerAlt="Stella Sora Reroll Guide"
-            title="Stella Sora Start Dash & Reroll Tier List"
-            metaNote="Lock Chixia, Gerie, or Nazuna cleanly after rolling your limited pickup banner."
-            objectPositionClass="object-center"
-          />
-
-          <div className="space-y-2.5">
-            {(['SS', 'S', 'A'] as const).map((tierKey) => {
-              const entries = STELLA_SORA_REROLL_ENTRIES.filter((r) => r.tier === tierKey);
-              const meta = TIER_META[tierKey];
-              return (
-                <section
-                  key={tierKey}
-                  className="overflow-hidden rounded-xl border border-[#243049] bg-[#111726]"
-                >
-                  <div className={`px-3.5 py-2 text-xs font-black ${meta.headerClass}`}>
-                    {meta.label}
-                  </div>
-                  <div className="divide-y divide-[#1e293b]">
-                    {entries.map((entry) => {
-                      const ch = charMap.get(entry.slug);
-                      if (!ch) return null;
-                      return (
-                        <div key={entry.slug} className="flex items-start gap-3 p-3">
-                          <Link prefetch={false} href={`/stella-sora/characters/${ch.slug}`} className="shrink-0">
-                            <img
-                              src={ch.portraitUrl}
-                              alt={ch.name}
-                              className="h-14 w-14 rounded-lg border border-[#334155] object-cover object-top"
-                            />
-                          </Link>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <Link
-                                prefetch={false}
-                                href={`/stella-sora/characters/${ch.slug}`}
-                                className="text-sm font-black text-white hover:text-rose-300"
-                              >
-                                {ch.name}
-                              </Link>
-                              <span className="text-[11px] font-bold text-rose-300">
-                                {ch.element} · {ch.role}
-                              </span>
-                            </div>
-                            <p className="mt-1 text-xs leading-relaxed text-[#cbd5e1]">{entry.note}</p>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </section>
-              );
-            })}
-          </div>
-        </div>
+        <GachaGuideView
+          eyebrow="[Stella Sora] Start Dash & Pickup Banners"
+          title="Stella Sora Start Dash Infinite Redraw & Reroll Tier List"
+          updatedAt={STELLA_SORA_GAME.patchLabel}
+          eyecatchUrl={STELLA_SORA_GAME.bannerUrl}
+          eyecatchAlt="Stella Sora Start Dash Reroll Guide"
+          intro="Complete guide to Stella Sora's Limited Pickup banners and the Start Dash Infinite Redraw gacha. Roll your limited pickup Trekker first so your guaranteed Start Dash 5★ locks in the exact elemental partner your team needs."
+          gachaBanners={[
+            {
+              id: 'ss-noya-pickup',
+              title: 'Limited Pickup Banner: Firstlight Noya',
+              href: '/stella-sora/characters/origin-seina',
+              bannerUrl: '/banners/gacha/stella-sora/firstlight-noya.webp',
+              rating: '★★★★★ Priority Pull',
+              badge: 'Limited Trekker',
+              period: 'Dec 2026 Active Rotation',
+              featuredName: 'Firstlight Noya (SS Light Attacker)',
+              featuredHref: '/stella-sora/characters/origin-seina',
+              featuredIconUrl: noya?.portraitUrl,
+              note: 'Top overall Light frontline Attacker. Secure before finalizing your Start Dash redraw.',
+            },
+            {
+              id: 'ss-start-dash',
+              title: 'Start Dash Infinite Redraw Gacha',
+              href: '/stella-sora/characters/chixia',
+              bannerUrl: '/banners/gacha/stella-sora/start-dash.webp',
+              rating: '★★★★★ Infinite Redraw',
+              badge: 'SS: Chixia / Gerie / Nazuna',
+              period: 'Permanent Starter Selection',
+              featuredName: 'Chixia / Gerie / Nazuna',
+              featuredHref: '/stella-sora/characters/chixia',
+              featuredIconUrl: chixia?.portraitUrl,
+              note: 'Can be rerolled repeatedly inside the client until locking one SS Ignis/Terra anchor.',
+            },
+            {
+              id: 'ss-loss-record',
+              title: 'Featured Loss Record (Disc) Scout',
+              href: '/stella-sora/discs',
+              bannerUrl: '/banners/gacha/stella-sora/loss-record-scout.webp',
+              rating: '★★★★☆ After Team Core',
+              badge: 'Equipment Discs',
+              period: 'Dec 2026 Rotation',
+              featuredName: topDisc?.name || 'Blank Sea Chart',
+              featuredHref: '/stella-sora/discs',
+              featuredIconUrl: topDisc?.imageUrl,
+              note: 'Boosts Main Trekker stats inside Star Tower & Monolith floors once your 3-Trekker squad is set.',
+            },
+          ]}
+          recommendTitle="Optimal Start Dash Order"
+          recommendPoints={[
+            {
+              highlight: '1. Roll Limited Pickup First:',
+              text: 'Spend early tickets on Firstlight Noya or Fuyuka before locking your Start Dash redraw choice.',
+            },
+            {
+              highlight: '2. Lock SS Start Dash Targets:',
+              text: 'Chixia (Fire), Gerie (Earth), and Nazuna (Earth Heal) headline Start Dash value across Star Tower climbs.',
+            },
+            {
+              highlight: '3. Match Your Element:',
+              text: 'If you rolled Chitose, pick Freesia; if you rolled Firstlight Noya + Shia, pick Minerva for the Lux Mono Core.',
+            },
+          ]}
+          pityHeaders={['Banner', 'Key Mechanic', 'Top SS Targets', 'Priority Order']}
+          pityRows={[
+            ['Limited Trekker Pickup', 'Featured Rate-Up', 'Firstlight Noya · Fuyuka', 'Roll First'],
+            ['Start Dash Banner', 'Infinite In-Game Redraw', 'Chixia · Gerie · Nazuna', 'Lock After Limited Pull'],
+            ['Loss Record (Disc) Scout', 'Team Stat & Emblem Cards', topDisc?.name || 'Blank Sea Chart', 'Roll After 3-Unit Core'],
+          ]}
+          rerollTitle="Start Dash & Starter Reroll Tier List"
+          rerollGroups={REROLL_GROUPS}
+          rerollItems={rerollItems}
+          rerollDetailRows={detailRows}
+        />
       </StellaSoraShell>
     </>
   );

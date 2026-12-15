@@ -14,7 +14,7 @@ export const NTE_GAME = {
   bannerUrl: '/banners/games/nte-official-en.webp',
   developer: 'Hotta Studio / Perfect World',
   platforms: 'PC · PS5 · iOS · Android',
-  patchLabel: 'Ver 1.4 Live',
+  patchLabel: 'Ver 1.4',
 } as const;
 
 export const NTE_CHARACTERS: ReadonlyArray<NteCharacter> = [
@@ -98,7 +98,6 @@ export const NTE_CHARACTERS: ReadonlyArray<NteCharacter> = [
     shortRole: 'Light · Main DPS',
     tier: 'SS',
     portraitUrl: '/banners/portraits/nte-v2/shinku.webp',
-    fullArtUrl: '/banners/portraits/nte-v2/shinku-full.webp',
     summary:
       'Explosive Light Main DPS whose enhanced skills fill rapidly under Surge Charge reactions to chain high-damage finishers.',
   },
@@ -536,7 +535,7 @@ export const NTE_CODES: ReadonlyArray<NteRedeemCode> = [
 export const NTE_FAQS: ReadonlyArray<NteFaqItem> = [
   {
     q: 'Who are the strongest Ver 1.4 Espers in NTE right now?',
-    a: 'AppMedia ranks Akane Rin, Blackbird, Linko, Zankou, Iroi, Shinku, Lacrimosa, and Esper Zero in SS Tier. Akane Rin leads Phase Propagation AoE clear, while Iroi anchors sustain and revive utility.',
+    a: 'Akane Rin, Blackbird, Linko, Zankou, Iroi, Shinku, Lacrimosa, and Esper Zero lead SS Tier. Akane Rin dominates Phase Propagation AoE clear, while Iroi anchors sustain and revive utility.',
   },
   {
     q: 'Who should I target first when rerolling in NTE?',

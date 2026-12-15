@@ -23,7 +23,7 @@ const TOP_INDEX_CELLS = [
   { label: 'Strategy Guides', href: '#recommended-guides' },
   { label: 'Mechanics Test', href: '#mechanics-verification' },
   { label: 'Beginner Guide', href: '#beginner-guides' },
-  { label: 'Characters (59)', href: '#characters-section' },
+  { label: 'Characters (61)', href: '#characters-section' },
   { label: 'Arcana (85)', href: '#arcana-section' },
   { label: 'Database', href: '#database-section' },
   { label: 'Coupon Codes', href: '/starsavior/guides/promo-codes' },
@@ -43,6 +43,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
   const witchOfFavoritism = characters.find((c) => c.slug === 'witch-of-favoritism');
   const guile = characters.find((c) => c.slug === 'guile');
   const bunnyScarlet = characters.find((c) => c.slug === 'bunny-scarlet');
+  const bunnyClaire = characters.find((c) => c.slug === 'bunny-claire');
   const maidCeres = characters.find((c) => c.slug === 'maid-ceres');
   const bunnyFrey = characters.find((c) => c.slug === 'bunny-frey');
   const endlessDance =
@@ -53,6 +54,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
     arcana.find(
       (a) => a.slug === 'arcana-79534220' || a.name === 'The Great and Amazing Bunny Girl'
     ) || ssrArcana[0];
+  const perfectBunnyGirl =
+    arcana.find((a) => a.name === 'The Perfect Bunny Girl') || ssrArcana[0];
   const gruelingOrdeal =
     arcana.find(
       (a) =>
@@ -67,27 +70,27 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
       {/* =====================================================================
        * SECTION 0: INTRO HEADER + 6 QUICK SHORTCUTS + 18-CELL TOC
        * ===================================================================== */}
-      <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 sm:p-5 space-y-3.5">
-        <div className="flex items-center justify-between flex-wrap gap-2 text-[12px] text-[#b4c3d8] border-b border-[#1e293b] pb-2">
+      <header className="space-y-3">
+        <div className="flex items-center justify-between flex-wrap gap-2 text-[12px] text-[#b4c3d8] border-b border-[#232e47] pb-2">
           <span className="font-semibold text-[#93c5fd]">
             Star Savior Wiki · {game.patchVersion}
           </span>
-          <span>Updated Nov 30, 2026 JST</span>
+          <span>Updated Dec 15, 2026 JST</span>
         </div>
 
         <div className="flex items-center gap-3.5">
           <img
             src={game.iconUrl}
             alt="Star Savior"
-            className="h-14 w-14 rounded-xl border border-[#3b82f6]/50 object-cover shrink-0"
+            className="h-14 w-14 rounded-lg border border-[#334155] object-cover shrink-0"
             loading="eager"
           />
           <div>
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+            <h1 className="text-[20px] sm:text-[21px] font-black leading-snug tracking-tight text-white">
               Star Savior Strategy Wiki | Complete English Guide & Database
             </h1>
             <p className="mt-1 text-[13.5px] text-[#e8eff8] leading-relaxed">
-              Complete Star Savior strategy wiki featuring Strongest Character & Arcana Tier Lists, Reroll Rankings, Journey Event Choice Checker, all 59 playable Saviors, and all 85 Arcana cards.
+              Complete Star Savior strategy wiki featuring Strongest Character & Arcana Tier Lists, Reroll Rankings, Journey Event Choice Checker, all 61 playable Saviors, and all 85 Arcana cards.
             </p>
           </div>
         </div>
@@ -105,7 +108,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
             <Link prefetch={false}
               key={item.href}
               href={item.href}
-              className="flex items-center justify-center rounded border border-[#2d3e5e] bg-[#152036] hover:bg-[#1e2f4d] hover:border-[#60a5fa] px-2.5 py-2 text-center text-[13.5px] font-extrabold text-[#93c5fd] hover:text-white transition-colors"
+              className="flex items-center justify-center rounded-none border border-[#232e47] bg-[#0e1422] hover:bg-[#151e2e] hover:border-[#38bdf8] px-2.5 py-2 text-center text-[13px] font-extrabold text-[#60a5fa] hover:text-[#93c5fd] transition-colors"
             >
               {item.label}
             </Link>
@@ -113,17 +116,17 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
         </div>
 
         {/* 18-Cell Top Page Index Table (Collapsed by default) */}
-        <details className="overflow-hidden rounded border border-[#28354e] bg-[#0f1626]">
-          <summary className="cursor-pointer select-none border-b border-[#28354e] bg-[#162136] px-3.5 py-2 text-center text-[13px] font-extrabold text-[#dbeafe] hover:text-white">
+        <details className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422]">
+          <summary className="cursor-pointer select-none border-b border-[#232e47] bg-[#161f33] px-3.5 py-2 text-center text-[12.5px] font-extrabold text-[#e2e8f0] hover:text-white">
             Jump to Section (18)
           </summary>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y divide-[#243049]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-[#1e293b]">
             {TOP_INDEX_CELLS.map((cell) =>
               cell.href.startsWith('/') ? (
                 <Link prefetch={false}
                   key={cell.label}
                   href={cell.href}
-                  className="flex items-center justify-center px-2 py-2 text-center text-[12.5px] font-bold text-[#60a5fa] hover:bg-[#17223b] hover:text-white transition-colors"
+                  className="flex items-center justify-center px-2 py-2 text-center text-[12px] font-bold text-[#60a5fa] hover:bg-[#17223b] hover:text-[#93c5fd] transition-colors"
                 >
                   {cell.label}
                 </Link>
@@ -131,7 +134,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                 <a
                   key={cell.label}
                   href={cell.href}
-                  className="flex items-center justify-center px-2 py-2 text-center text-[12.5px] font-bold text-[#60a5fa] hover:bg-[#17223b] hover:text-white transition-colors"
+                  className="flex items-center justify-center px-2 py-2 text-center text-[12px] font-bold text-[#60a5fa] hover:bg-[#17223b] hover:text-[#93c5fd] transition-colors"
                 >
                   {cell.label}
                 </a>
@@ -139,7 +142,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
             )}
           </div>
         </details>
-      </section>
+      </header>
 
       {/* =====================================================================
        * SECTION 1: LATEST UPDATES (h2_001_latest-news.webp + icon_002.webp)
@@ -284,21 +287,21 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           <div className="border-b border-[#28354e] bg-[#162136] px-3 py-2 text-center text-[13.5px] font-extrabold text-[#dbeafe]">
             Currently Held Observation Gachas
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 divide-y divide-[#28354e]">
-            {/* 1st Anniv: Witch of Favoritism Gacha */}
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 divide-[#28354e]">
+            {/* Dec Limited: Dress Lacy Pickup Gacha */}
             <div className="p-3.5 space-y-3 md:border-r md:border-[#28354e]">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
                 <Link prefetch={false}
-                  href="/starsavior/guides/1st-anniversary-gacha"
+                  href="/starsavior/guides/dress-lacy-release-build"
                   className="text-[14.5px] font-extrabold text-[#60a5fa] hover:underline"
                 >
-                  Witch of Favoritism Pickup Gacha
+                  Dress Lacy Limited Pickup Gacha
                 </Link>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[11.5px] font-semibold text-[#b8c7dc]">
-                    Ends Dec 4 JST
+                    Ends Dec 18 JST
                   </span>
-                  <LiveJstCountdown targetIso="2026-12-04T04:00:00+09:00" prefix="Ends in" compact />
+                  <LiveJstCountdown targetIso="2026-12-18T04:00:00+09:00" prefix="Ends in" compact />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2 text-center text-[13.5px]">
@@ -314,134 +317,72 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               <div>
                 <div className="text-[12.5px] font-bold text-[#93c5fd] mb-2">Pickup Targets:</div>
                 <div className="flex items-center gap-4">
-                  {witchOfFavoritism && (
-                    <AppMediaIconCell
-                      href={`/starsavior/characters/${witchOfFavoritism.slug}`}
-                      name={witchOfFavoritism.name}
-                      imageUrl={witchOfFavoritism.imageUrl}
-                      rarity="SSR"
-                      topLeftIconUrl={witchOfFavoritism.staticData?.attributeIconUrl}
-                      topRightIconUrl={witchOfFavoritism.staticData?.classIconUrl}
-                    />
-                  )}
-                  {fadedDream && (
-                    <AppMediaIconCell
-                      href={`/starsavior/arcana#${fadedDream.slug}`}
-                      name={fadedDream.name}
-                      imageUrl={fadedDream.imageUrl}
-                      rarity="SSR"
-                      topLeftIconUrl={fadedDream.staticData?.statTagIconUrl}
-                      badgeText="SSR"
-                    />
-                  )}
+                  <AppMediaIconCell
+                    href="/starsavior/guides/dress-lacy-release-build"
+                    name="Dress Lacy"
+                    imageUrl="/banners/starsavior/icons/dress_lacy.webp"
+                    rarity="SSR"
+                  />
+                  <AppMediaIconCell
+                    href="/starsavior/guides/dress-lacy-release-build"
+                    name="Dedication to Thee"
+                    imageUrl="/banners/starsavior/icons/dedication_to_thee.webp"
+                    rarity="SSR"
+                    badgeText="SSR"
+                  />
                 </div>
               </div>
             </div>
 
-            {/* 1st Anniv: Guile Gacha */}
+            {/* Dec Rerun: Bunny Claire Pickup Gacha */}
             <div className="p-3.5 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
-                <Link prefetch={false}
-                  href="/starsavior/guides/1st-anniversary-gacha"
-                  className="text-[14.5px] font-extrabold text-[#60a5fa] hover:underline"
-                >
-                  Guile Pickup Gacha
-                </Link>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11.5px] font-semibold text-[#b8c7dc]">
-                    Ends Dec 4 JST
-                  </span>
-                  <LiveJstCountdown targetIso="2026-12-04T04:00:00+09:00" prefix="Ends in" compact />
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-2 text-center text-[13.5px]">
-                <div className="rounded border border-[#243049] bg-[#131c2e] p-2">
-                  <div className="text-[11.5px] font-bold text-[#c8d4e6]">Character</div>
-                  <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★★★★</div>
-                </div>
-                <div className="rounded border border-[#243049] bg-[#131c2e] p-2">
-                  <div className="text-[11.5px] font-bold text-[#c8d4e6]">Arcana</div>
-                  <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★★★★</div>
-                </div>
-              </div>
-              <div>
-                <div className="text-[12.5px] font-bold text-[#93c5fd] mb-2">Pickup Targets:</div>
-                <div className="flex items-center gap-4">
-                  {guile && (
-                    <AppMediaIconCell
-                      href={`/starsavior/characters/${guile.slug}`}
-                      name={guile.name}
-                      imageUrl={guile.imageUrl}
-                      rarity="SSR"
-                      topLeftIconUrl={guile.staticData?.attributeIconUrl}
-                      topRightIconUrl={guile.staticData?.classIconUrl}
-                    />
-                  )}
-                  {endlessDance && (
-                    <AppMediaIconCell
-                      href={`/starsavior/arcana#${endlessDance.slug}`}
-                      name={endlessDance.name}
-                      imageUrl={endlessDance.imageUrl}
-                      rarity="SSR"
-                      topLeftIconUrl={endlessDance.staticData?.statTagIconUrl}
-                      badgeText="SSR"
-                    />
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Nov 19 Rerun: Bunnygirl Scarlet Pickup Gacha */}
-            <div className="p-3.5 space-y-3 md:col-span-2 border-t border-[#28354e] bg-[#0e1524]">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
                 <Link prefetch={false}
                   href="/starsavior/guides/which-gacha-to-pull"
                   className="text-[14.5px] font-extrabold text-[#60a5fa] hover:underline"
                 >
-                  Bunnygirl Scarlet Pickup Gacha (Rerun — Skip for Dec 3 Dress Lacy)
+                  Bunny Claire Pickup Gacha (Rerun)
                 </Link>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[11.5px] font-semibold text-[#b8c7dc]">
-                    Ends Dec 3 JST
+                    Ends Dec 24 JST
                   </span>
-                  <LiveJstCountdown targetIso="2026-12-03T04:00:00+09:00" prefix="Ends in" compact />
+                  <LiveJstCountdown targetIso="2026-12-24T04:00:00+09:00" prefix="Ends in" compact />
                 </div>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-                <div className="grid grid-cols-2 gap-2 text-center text-[13.5px]">
-                  <div className="rounded border border-[#243049] bg-[#131c2e] p-2">
-                    <div className="text-[11.5px] font-bold text-[#c8d4e6]">Character</div>
-                    <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★☆☆☆</div>
-                  </div>
-                  <div className="rounded border border-[#243049] bg-[#131c2e] p-2">
-                    <div className="text-[11.5px] font-bold text-[#c8d4e6]">Arcana</div>
-                    <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★☆☆☆</div>
-                  </div>
+              <div className="grid grid-cols-2 gap-2 text-center text-[13.5px]">
+                <div className="rounded border border-[#243049] bg-[#131c2e] p-2">
+                  <div className="text-[11.5px] font-bold text-[#c8d4e6]">Character</div>
+                  <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★★☆☆</div>
                 </div>
-                <div>
-                  <div className="text-[12.5px] font-bold text-[#93c5fd] mb-2">Pickup Targets:</div>
-                  <div className="flex items-center gap-4">
-                    {bunnyScarlet && (
-                      <AppMediaIconCell
-                        href={`/starsavior/characters/${bunnyScarlet.slug}`}
-                        name={bunnyScarlet.name}
-                        imageUrl={bunnyScarlet.imageUrl}
-                        rarity="SSR"
-                        topLeftIconUrl={bunnyScarlet.staticData?.attributeIconUrl}
-                        topRightIconUrl={bunnyScarlet.staticData?.classIconUrl}
-                      />
-                    )}
-                    {boldBunnyGirl && (
-                      <AppMediaIconCell
-                        href={`/starsavior/arcana#${boldBunnyGirl.slug}`}
-                        name={boldBunnyGirl.name}
-                        imageUrl={boldBunnyGirl.imageUrl}
-                        rarity="SSR"
-                        topLeftIconUrl={boldBunnyGirl.staticData?.statTagIconUrl}
-                        badgeText="SSR"
-                      />
-                    )}
-                  </div>
+                <div className="rounded border border-[#243049] bg-[#131c2e] p-2">
+                  <div className="text-[11.5px] font-bold text-[#c8d4e6]">Arcana</div>
+                  <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★★☆☆</div>
+                </div>
+              </div>
+              <div>
+                <div className="text-[12.5px] font-bold text-[#93c5fd] mb-2">Pickup Targets:</div>
+                <div className="flex items-center gap-4">
+                  {bunnyClaire && (
+                    <AppMediaIconCell
+                      href={`/starsavior/characters/${bunnyClaire.slug}`}
+                      name={bunnyClaire.name}
+                      imageUrl={bunnyClaire.imageUrl}
+                      rarity="SSR"
+                      topLeftIconUrl={bunnyClaire.staticData?.attributeIconUrl}
+                      topRightIconUrl={bunnyClaire.staticData?.classIconUrl}
+                    />
+                  )}
+                  {perfectBunnyGirl && (
+                    <AppMediaIconCell
+                      href={`/starsavior/arcana#${perfectBunnyGirl.slug}`}
+                      name={perfectBunnyGirl.name}
+                      imageUrl={perfectBunnyGirl.imageUrl}
+                      rarity="SSR"
+                      topLeftIconUrl={perfectBunnyGirl.staticData?.statTagIconUrl}
+                      badgeText="SSR"
+                    />
+                  )}
                 </div>
               </div>
             </div>
@@ -459,7 +400,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               className="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-extrabold text-amber-300 hover:text-amber-200 hover:underline"
             >
               <span className="text-[11.5px] text-amber-400">▶</span>
-              <span>Upcoming Dec 3 Limited: Dress Lacy &amp; Dress Carnelia Prep</span>
+              <span>Dec 17 Arrival: Dress Carnelia Prep &amp; 300 Free New Year Pulls</span>
             </Link>
           </div>
         </div>
@@ -467,12 +408,138 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
         {/* Concluded Pickup Gachas Archive (Collapsed by Default so Active Section Stays Fresh) */}
         <details className="overflow-hidden rounded border border-[#243049] bg-[#0c1220]">
           <summary className="cursor-pointer select-none px-3.5 py-2.5 text-[12.5px] font-extrabold text-[#9fb3d1] hover:text-white flex items-center justify-between gap-2">
-            <span>Recently Concluded Gacha Banners (Archive — Frey &amp; Maid Ceres)</span>
+            <span>Recently Concluded Gacha Banners (Archive — 1st Anniv &amp; Nov Reruns)</span>
             <span className="rounded bg-slate-800/80 border border-slate-600/50 px-2 py-0.5 text-[10.5px] font-extrabold uppercase text-slate-300">
-              2 ENDED
+              5 ENDED
             </span>
           </summary>
-          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 border-t border-[#243049] divide-[#28354e]">
+          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-[#243049] divide-y md:divide-y-0 divide-[#28354e]">
+            {/* 1st Anniv: Witch of Favoritism Gacha (Concluded Dec 4 JST) */}
+            <div className="p-3.5 space-y-3 md:border-r md:border-b md:border-[#28354e]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
+                <Link prefetch={false}
+                  href="/starsavior/guides/1st-anniversary-gacha"
+                  className="text-[14px] font-extrabold text-[#60a5fa] hover:underline"
+                >
+                  Witch of Favoritism Pickup Gacha
+                </Link>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="rounded bg-slate-700/60 border border-slate-500/40 px-2 py-0.5 text-[11px] font-bold text-slate-200">
+                    Concluded 2026/12/04 04:00 JST
+                  </span>
+                  <span className="rounded bg-slate-800/80 border border-slate-600/50 px-2 py-0.5 text-[10.5px] font-extrabold uppercase text-slate-300">
+                    ENDED
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                {witchOfFavoritism && (
+                  <AppMediaIconCell
+                    href={`/starsavior/characters/${witchOfFavoritism.slug}`}
+                    name={witchOfFavoritism.name}
+                    imageUrl={witchOfFavoritism.imageUrl}
+                    rarity="SSR"
+                    topLeftIconUrl={witchOfFavoritism.staticData?.attributeIconUrl}
+                    topRightIconUrl={witchOfFavoritism.staticData?.classIconUrl}
+                  />
+                )}
+                {fadedDream && (
+                  <AppMediaIconCell
+                    href={`/starsavior/arcana#${fadedDream.slug}`}
+                    name={fadedDream.name}
+                    imageUrl={fadedDream.imageUrl}
+                    rarity="SSR"
+                    topLeftIconUrl={fadedDream.staticData?.statTagIconUrl}
+                    badgeText="SSR"
+                  />
+                )}
+              </div>
+            </div>
+
+            {/* 1st Anniv: Guile Gacha (Concluded Dec 4 JST) */}
+            <div className="p-3.5 space-y-3 md:border-b md:border-[#28354e]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
+                <Link prefetch={false}
+                  href="/starsavior/guides/1st-anniversary-gacha"
+                  className="text-[14px] font-extrabold text-[#60a5fa] hover:underline"
+                >
+                  Guile Pickup Gacha
+                </Link>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="rounded bg-slate-700/60 border border-slate-500/40 px-2 py-0.5 text-[11px] font-bold text-slate-200">
+                    Concluded 2026/12/04 04:00 JST
+                  </span>
+                  <span className="rounded bg-slate-800/80 border border-slate-600/50 px-2 py-0.5 text-[10.5px] font-extrabold uppercase text-slate-300">
+                    ENDED
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                {guile && (
+                  <AppMediaIconCell
+                    href={`/starsavior/characters/${guile.slug}`}
+                    name={guile.name}
+                    imageUrl={guile.imageUrl}
+                    rarity="SSR"
+                    topLeftIconUrl={guile.staticData?.attributeIconUrl}
+                    topRightIconUrl={guile.staticData?.classIconUrl}
+                  />
+                )}
+                {endlessDance && (
+                  <AppMediaIconCell
+                    href={`/starsavior/arcana#${endlessDance.slug}`}
+                    name={endlessDance.name}
+                    imageUrl={endlessDance.imageUrl}
+                    rarity="SSR"
+                    topLeftIconUrl={endlessDance.staticData?.statTagIconUrl}
+                    badgeText="SSR"
+                  />
+                )}
+              </div>
+            </div>
+
+            {/* Nov 19 Rerun: Bunnygirl Scarlet Pickup Gacha (Concluded Dec 3 JST) */}
+            <div className="p-3.5 space-y-3 md:col-span-2 md:border-b md:border-[#28354e]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
+                <Link prefetch={false}
+                  href="/starsavior/guides/which-gacha-to-pull"
+                  className="text-[14px] font-extrabold text-[#60a5fa] hover:underline"
+                >
+                  Bunnygirl Scarlet Pickup Gacha (Rerun)
+                </Link>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="rounded bg-slate-700/60 border border-slate-500/40 px-2 py-0.5 text-[11px] font-bold text-slate-200">
+                    Concluded 2026/12/03 04:00 JST
+                  </span>
+                  <span className="rounded bg-slate-800/80 border border-slate-600/50 px-2 py-0.5 text-[10.5px] font-extrabold uppercase text-slate-300">
+                    ENDED
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                {bunnyScarlet && (
+                  <AppMediaIconCell
+                    href={`/starsavior/characters/${bunnyScarlet.slug}`}
+                    name={bunnyScarlet.name}
+                    imageUrl={bunnyScarlet.imageUrl}
+                    rarity="SSR"
+                    topLeftIconUrl={bunnyScarlet.staticData?.attributeIconUrl}
+                    topRightIconUrl={bunnyScarlet.staticData?.classIconUrl}
+                  />
+                )}
+                {boldBunnyGirl && (
+                  <AppMediaIconCell
+                    href={`/starsavior/arcana#${boldBunnyGirl.slug}`}
+                    name={boldBunnyGirl.name}
+                    imageUrl={boldBunnyGirl.imageUrl}
+                    rarity="SSR"
+                    topLeftIconUrl={boldBunnyGirl.staticData?.statTagIconUrl}
+                    badgeText="SSR"
+                  />
+                )}
+              </div>
+            </div>
+
             {/* Frey: Noble Princess Gacha (Concluded Nov 19 JST) */}
             <div className="p-3.5 space-y-3 md:border-r md:border-[#28354e]">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
@@ -613,23 +680,23 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
             <tbody className="divide-y divide-[#28354e]">
               <tr>
                 <td className="border-r border-[#28354e] p-2.5 text-center">
-                  <Link prefetch={false} href="/starsavior/guides/1st-anniversary-gacha" className="group inline-block">
+                  <Link prefetch={false} href="/starsavior/guides/dress-lacy-release-build" className="group inline-block">
                     <img
                       src="/banners/starsavior/eyecatch/golden_fantasia.webp"
-                      alt="1st Anniversary Event, EP8 & Intense Battle Requests"
+                      alt="Limited Dress Lacy Event & 300 Free New Year Pulls"
                       className="mx-auto w-full max-w-[260px] h-auto rounded border border-[#2b3a57] group-hover:border-[#60a5fa]"
                       loading="lazy"
                       decoding="async"
                     />
                     <span className="mt-1 block text-[13.5px] font-bold text-[#60a5fa] group-hover:underline">
-                      1st Anniv Event, EP8 &amp; Intense Requests
+                      Limited Dress Lacy Event &amp; 300 Free New Year Pulls
                     </span>
                   </Link>
                 </td>
                 <td className="p-2.5 text-center align-middle text-[#e2e8f0] font-semibold">
                   <div className="flex flex-col items-center gap-1.5">
-                    <span>Active Until 2026/12/03 (Thu) 04:00 JST</span>
-                    <LiveJstCountdown targetIso="2026-12-03T04:00:00+09:00" prefix="Ends in" />
+                    <span>Active Until 2026/12/18 (Fri) 04:00 JST</span>
+                    <LiveJstCountdown targetIso="2026-12-18T04:00:00+09:00" prefix="Ends in" />
                   </div>
                 </td>
               </tr>
@@ -1195,7 +1262,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           id="characters-section"
           bannerSrc="/banners/starsavior/h2/h2_093_characters.webp"
           bannerAlt="Star Savior Characters"
-          badge="59 SAVIORS"
+          badge="61 SAVIORS"
         >
           Star Savior Characters
         </AppMediaBannerH2>

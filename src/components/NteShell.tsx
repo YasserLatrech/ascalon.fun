@@ -1,7 +1,7 @@
 import React from 'react';
 import { GameWikiShell, type WikiShellNavItem } from '@/components/GameWikiShell';
 
-export type NteNavKey = 'hub' | 'tier-list' | 'reroll' | 'teams' | 'weapons-gear' | 'guides' | 'codes';
+export type NteNavKey = 'hub' | 'tier-list' | 'characters' | 'reroll' | 'teams' | 'weapons-gear' | 'guides' | 'codes';
 
 interface NteShellProps {
   activeNav: NteNavKey;
@@ -13,6 +13,7 @@ const NAV_ITEMS: ReadonlyArray<WikiShellNavItem> = [
   { key: 'home', label: 'Home', shortLabel: 'Home', href: '/' },
   { key: 'hub', label: 'Overview', shortLabel: 'Hub', href: '/nte' },
   { key: 'tier-list', label: 'Tier List', shortLabel: 'Tier List', href: '/nte/tier-list' },
+  { key: 'characters', label: 'Characters', shortLabel: 'Chars', href: '/nte/characters' },
   { key: 'reroll', label: 'Reroll', shortLabel: 'Reroll', href: '/nte/reroll' },
   { key: 'teams', label: 'Teams', shortLabel: 'Teams', href: '/nte/teams' },
   { key: 'weapons-gear', label: 'Weapons & Gear', shortLabel: 'Gear', href: '/nte/weapons-gear' },

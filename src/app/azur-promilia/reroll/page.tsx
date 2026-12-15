@@ -6,16 +6,16 @@ import {
   buildBreadcrumbNode,
   buildPageMetadata,
 } from '@/application/seo.service';
-import { JsonLd } from '@/components/micro/JsonLd';
-import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
 import { AzurPromiliaShell } from '@/components/AzurPromiliaShell';
 import {
-  VisualTierBoard,
-  type VisualBoardGroup,
-  type VisualBoardItem,
-} from '@/components/macro/VisualTierBoard';
+  GachaGuideView,
+  type GachaRerollDetailRow,
+} from '@/components/macro/GachaGuideView';
+import { type VisualBoardGroup, type VisualBoardItem } from '@/components/macro/VisualTierBoard';
+import { JsonLd } from '@/components/micro/JsonLd';
 import {
   AZUR_PROMILIA_CHARACTERS,
+  AZUR_PROMILIA_GACHA_SPECS,
   AZUR_PROMILIA_GAME,
   AZUR_PROMILIA_REROLL_ENTRIES,
 } from '@/di/container';
@@ -25,7 +25,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPageMetadata({
   title: 'Azur Promilia Reroll Tier List & Best Starting Banner',
   description:
-    'Azur Promilia V1.0 reroll guide synced with AppMedia: SS Tushan Xiaoyu + Maple stopping line, Peach Blossom Pact limited banner priority & no-50/50 starter picks.',
+    'Azur Promilia V1.0 reroll guide: SS Tushan Xiaoyu + Maple stopping line, Peach Blossom Pact limited banner priority & no-50/50 starter picks.',
   path: '/azur-promilia/reroll',
   ogImage: AZUR_PROMILIA_GAME.bannerUrl,
   ogImageAlt: 'Azur Promilia Reroll Tier List',
@@ -44,23 +44,14 @@ const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = [
   { id: 'B', label: 'B', badgeClass: 'bg-emerald-400 text-slate-950' },
 ];
 
-const ELEMENT_TAG_STYLE: Record<string, string> = {
-  Wind: 'bg-emerald-400/90 text-slate-950 border border-emerald-100/40',
-  Fire: 'bg-orange-500/85 text-white border border-orange-200/40',
-  Water: 'bg-sky-400/90 text-slate-950 border border-sky-100/40',
-  Thunder: 'bg-violet-500/85 text-white border border-violet-200/40',
-  Wood: 'bg-lime-400/90 text-slate-950 border border-lime-100/40',
-  Ice: 'bg-cyan-300/90 text-slate-950 border border-cyan-100/40',
-  Light: 'bg-yellow-300/90 text-slate-950 border border-yellow-100/40',
-  Dark: 'bg-purple-600/90 text-white border border-purple-300/40',
-  Earth: 'bg-amber-500/90 text-slate-950 border border-amber-200/40',
-  None: 'bg-slate-200/90 text-slate-950 border border-white/40',
-};
-
 export default function AzurPromiliaRerollPage() {
   const charMap = new Map(AZUR_PROMILIA_CHARACTERS.map((c) => [c.slug, c]));
+  const tushan = charMap.get('tushan-xiaoyu');
+  const maple = charMap.get('maple');
 
   const items: VisualBoardItem[] = [];
+  const detailRows: GachaRerollDetailRow[] = [];
+
   for (const entry of AZUR_PROMILIA_REROLL_ENTRIES) {
     const ch = charMap.get(entry.slug);
     if (!ch) continue;
@@ -69,17 +60,19 @@ export default function AzurPromiliaRerollPage() {
       name: ch.name,
       group: entry.tier,
       tag: ch.element,
-      tagClass: ELEMENT_TAG_STYLE[ch.element],
       shortRole: `${ch.tier} Meta · ${ch.role}`,
       portraitUrl: ch.portraitUrl,
       summary: `${entry.note} ${ch.summary}`,
       detailHref: `/azur-promilia/characters/${ch.slug}`,
-      meta: [
-        { label: 'Reroll Tier', value: entry.tier },
-        { label: 'Meta Tier', value: ch.tier },
-        { label: 'Element', value: ch.secondaryElement ? `${ch.element} / ${ch.secondaryElement}` : ch.element },
-        { label: 'Role', value: ch.role },
-      ],
+    });
+    detailRows.push({
+      slug: ch.slug,
+      name: ch.name,
+      tier: entry.tier,
+      role: `${ch.tier} Meta · ${ch.element} ${ch.role}`,
+      portraitUrl: ch.portraitUrl,
+      href: `/azur-promilia/characters/${ch.slug}`,
+      note: entry.note,
     });
   }
 
@@ -104,43 +97,67 @@ export default function AzurPromiliaRerollPage() {
     <>
       <JsonLd data={jsonLd} />
       <AzurPromiliaShell activeNav="reroll" breadcrumbLabel="Reroll Guide">
-        <div className="space-y-3">
-          <GameHeaderBanner
-            variant="subpage"
-            aspect="wide"
-            bannerUrl={AZUR_PROMILIA_GAME.bannerUrl}
-            bannerAlt="Azur Promilia Reroll Guide"
-            eyebrow="AppMedia Sync · V1.0 Launch"
-            eyebrowClass="text-emerald-300"
-            title="Reroll Tier List & Best Banner"
-            badge="Stop on Tushan Xiaoyu"
-            badgeClass="bg-emerald-400 text-slate-950"
-            metaNote="Zero 50/50 on Limited Banners"
-            objectPositionClass="object-[48%_18%]"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            <section className="rounded-xl border border-emerald-500/35 bg-[#111726] p-3.5 space-y-1.5">
-              <h2 className="text-sm font-black text-white">Ideal Stopping Line</h2>
-              <p className="text-xs text-[#cbd5e1] leading-relaxed">
-                Any single desired 5★ is a valid start, with <strong className="text-emerald-300">Tushan Xiaoyu</strong> (SS) as the #1 target. Players rerolling aggressively for Tushan Xiaoyu should also look to pair <strong className="text-white">Maple</strong> on her rate-up banner for seamless Wind/SP synergy.
-              </p>
-            </section>
-            <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-1.5">
-              <h2 className="text-sm font-black text-white">Which Banner to Pull?</h2>
-              <p className="text-xs text-[#cbd5e1] leading-relaxed">
-                Spend Limited Destiny Observations on <strong className="text-emerald-300">Peach Blossom Pact (Tushan Xiaoyu)</strong> — 90-pull guarantee with NO 50/50 — or save Starlight Traces if targeting upcoming <strong className="text-white">Minamoto Chiyo</strong>.
-              </p>
-            </section>
-          </div>
-
-          <VisualTierBoard
-            groups={REROLL_GROUPS}
-            items={items}
-            filterLabel="All Elements"
-            searchPlaceholder="Search starter..."
-          />
-        </div>
+        <GachaGuideView
+          eyebrow="Azur Promilia · V1.0"
+          title="Azur Promilia Reroll Tier List & Best Starting Banner"
+          updatedAt={AZUR_PROMILIA_GAME.updatedAt}
+          eyecatchUrl={AZUR_PROMILIA_GAME.bannerUrl}
+          eyecatchAlt="Azur Promilia Reroll Tier List"
+          eyecatchObjectPosition="object-[35%_center]"
+          intro="Complete V1.0 reroll priority and starting banner guide for Azur Promilia: target Tushan Xiaoyu on Peach Blossom Pact (90-pull No-50/50 guarantee), pair Maple for Wind/SP resonance, and pick optimal Standard 5★ selector units."
+          gachaBanners={[
+            {
+              id: 'peach-blossom-pact',
+              title: 'Peach Blossom Pact (Limited Banner)',
+              href: '/azur-promilia/characters/tushan-xiaoyu',
+              bannerUrl: '/banners/gacha/azur-promilia/peach-blossom-pact.webp',
+              rating: '★★★★★ #1 Reroll Banner',
+              badge: '90 Pity · Zero 50/50',
+              period: 'V1.0 Launch Featured Window',
+              featuredName: 'Tushan Xiaoyu (SS Wind/Light Assault)',
+              featuredHref: '/azur-promilia/characters/tushan-xiaoyu',
+              featuredIconUrl: tushan?.portraitUrl,
+              note: 'Spend Limited Destiny Observations here first for guaranteed featured 5★ Tushan Xiaoyu.',
+            },
+            {
+              id: 'maple-wind-partner',
+              title: 'Wind Resonance Rate-Up Partner',
+              href: '/azur-promilia/characters/maple',
+              bannerUrl: '/banners/gacha/azur-promilia/maple-wind-partner.webp',
+              rating: '★★★★☆ Duo Synergy',
+              badge: 'SP & Wind Support',
+              period: 'V1.0 Companion Setup',
+              featuredName: 'Maple (Wind / Fire Support)',
+              featuredHref: '/azur-promilia/characters/maple',
+              featuredIconUrl: maple?.portraitUrl,
+              note: 'Top partner alongside Tushan Xiaoyu for rapid Wind/Light Sigil cycling.',
+            },
+          ]}
+          recommendTitle="Ideal Reroll Stopping Line"
+          recommendPoints={[
+            {
+              highlight: 'Target #1 Tushan Xiaoyu:',
+              text: 'Securing SS-tier Tushan Xiaoyu is the fastest path to clearing V1.0 endgame & Homeland loops.',
+            },
+            {
+              highlight: 'Zero 50/50 Safety Net:',
+              text: AZUR_PROMILIA_GACHA_SPECS.characterBanner,
+            },
+            {
+              highlight: 'Standard Selector Fallback:',
+              text: 'Pull any single S-tier starter (Rubina, Shalle, Luruka, or Morwyn) early and claim missing coverage via the 50/200 selectors.',
+            },
+          ]}
+          pityHeaders={['Banner', 'Hard Pity', 'Rule', 'Selector Milestone']}
+          pityRows={[
+            ['Peach Blossom Pact (Destiny)', '90 Pulls', 'No 50/50 · Guaranteed Tushan Xiaoyu', 'First 5★ guaranteed featured'],
+            ['Order Observation (Standard)', 'Standard Pool', 'Beginner 30 pulls for 24 tickets', 'Free 5★ Selector at 50 & 200 pulls'],
+          ]}
+          rerollTitle="V1.0 Reroll Tier List & Target Verdicts"
+          rerollGroups={REROLL_GROUPS}
+          rerollItems={items}
+          rerollDetailRows={detailRows}
+        />
       </AzurPromiliaShell>
     </>
   );

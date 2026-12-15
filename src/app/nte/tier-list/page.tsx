@@ -23,7 +23,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPageMetadata({
   title: 'NTE Tier List (Ver 1.4) — All 24 Espers Ranked SS to B',
   description:
-    'AppMedia-synced NTE (Neverness to Everness) tier list covering all 24 playable Espers across SS (Akane Rin, Blackbird, Linko, Zankou, Iroi, Shinku, Lacrimosa, Esper Zero), S, A, and B.',
+    'NTE (Neverness to Everness) tier list covering all 24 playable Espers across SS (Akane Rin, Blackbird, Linko, Zankou, Iroi, Shinku, Lacrimosa, Esper Zero), S, A, and B.',
   path: '/nte/tier-list',
   ogImage: NTE_GAME.bannerUrl,
   ogImageAlt: 'NTE Ver 1.4 Esper Tier List',
