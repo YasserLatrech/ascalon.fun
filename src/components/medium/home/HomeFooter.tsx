@@ -1,54 +1,38 @@
 import React from 'react';
 import Link from 'next/link';
 import { AscalonMark } from '@/components/micro/AscalonMark';
-import { HOME_FOOTER_COLUMNS } from './homeData';
+import { HOME_FOOTER_LINKS } from './homeData';
 
 export function HomeFooter() {
   return (
-    <footer className="border-t border-[#1e293b] bg-[#06090f] py-8 text-[12px] text-[#a8b8d0]">
-      <div className="mx-auto max-w-[1150px] px-2 sm:px-0 space-y-6">
-        {/* AppMedia-style centered footer brand */}
-        <div className="flex flex-col items-center justify-center gap-2">
-          <Link prefetch={false} href="/" className="inline-flex items-center gap-2 group">
-            <AscalonMark className="h-7 w-7 shrink-0" />
-            <span className="text-[16px] font-black tracking-tight text-white group-hover:text-[#38bdf8] transition-colors">
-              ASCALON<span className="text-[#38bdf8]">.FUN</span>
-            </span>
-          </Link>
-        </div>
+    <footer className="border-t border-[#1e293b] bg-[#06090f] py-7 text-[12px] text-[#9fb3d1]">
+      <div className="mx-auto flex max-w-[1150px] flex-col items-center justify-center gap-3 px-4 text-center">
+        <Link prefetch={false} href="/" className="inline-flex items-center gap-2 group">
+          <AscalonMark size={26} className="h-[26px] w-[26px] shrink-0" />
+          <span className="text-[15px] font-black tracking-tight text-white group-hover:text-[#38bdf8] transition-colors">
+            ASCALON<span className="text-[#38bdf8]">.FUN</span>
+          </span>
+        </Link>
 
-        {/* Clean 3-column crawlable wiki & build directory */}
         <nav
-          aria-label="Ascalon.fun Game Wikis & Strategy Directory"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 border-y border-[#1e293b] py-6 text-left"
+          aria-label="Ascalon.fun Portal Navigation"
+          className="flex flex-wrap items-center justify-center divide-x divide-[#26324d] text-[11.5px] font-semibold"
         >
-          {HOME_FOOTER_COLUMNS.map((col) => (
-            <div key={col.heading} className="space-y-2">
-              <div className="text-[11px] font-black uppercase tracking-wider text-white">
-                {col.heading}
-              </div>
-              <div className="flex flex-wrap gap-x-3.5 gap-y-1.5">
-                {col.links.map((item) => (
-                  <Link
-                    key={item.href}
-                    prefetch={false}
-                    href={item.href}
-                    className={item.className ?? 'text-[#60a5fa] hover:text-[#93c5fd] hover:underline'}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
+          {HOME_FOOTER_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              prefetch={false}
+              href={item.href}
+              className="px-3 py-0.5 hover:text-[#38bdf8] transition-colors"
+            >
+              {item.label}
+            </Link>
           ))}
         </nav>
 
-        {/* Copyright */}
-        <div className="space-y-3 text-center">
-          <p className="text-[11.5px] text-[#9fb3d1]">
-            © <strong className="text-white">Ascalon.fun</strong> — English Game Strategy Wiki, Tier Lists &amp; Release Portal
-          </p>
-        </div>
+        <p className="text-[11px] text-[#64748b]">
+          Copyright © <strong className="font-semibold text-[#9fb3d1]">Ascalon.fun</strong> — Gacha &amp; Strategy Wiki Portal, All Rights Reserved.
+        </p>
       </div>
     </footer>
   );

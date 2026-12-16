@@ -23,12 +23,6 @@ export interface SidebarPickupGroup {
 export interface FooterLinkItem {
   readonly label: string;
   readonly href: string;
-  readonly className?: string;
-}
-
-export interface FooterColumn {
-  readonly heading: string;
-  readonly links: ReadonlyArray<FooterLinkItem>;
 }
 
 export const HOME_NAV_LINKS: ReadonlyArray<HomeNavLink> = [
@@ -188,6 +182,45 @@ export const LIVE_WIKI_GAMES: ReadonlyArray<LiveGameCardProps> = [
       { label: 'Codes', href: '/g-generation-eternal/codes' },
     ],
   },
+  {
+    title: 'Fate/Grand Order',
+    href: '/fate-grand-order',
+    bannerUrl: '/banners/menu/fate-grand-order/tier-list.webp',
+    objectPosition: 'object-center',
+    iconUrl: '/banners/games/fate-grand-order-icon.webp',
+    links: [
+      { label: 'Tier List', href: '/fate-grand-order/tier-list' },
+      { label: 'Reroll', href: '/fate-grand-order/reroll' },
+      { label: 'Servants', href: '/fate-grand-order/characters' },
+      { label: 'Teams', href: '/fate-grand-order/teams' },
+    ],
+  },
+  {
+    title: 'Arknights',
+    href: '/arknights',
+    bannerUrl: '/banners/menu/arknights/tier-list.webp',
+    objectPosition: 'object-center',
+    iconUrl: '/banners/games/arknights-icon.webp',
+    links: [
+      { label: 'Tier List', href: '/arknights/tier-list' },
+      { label: 'Reroll', href: '/arknights/reroll' },
+      { label: 'Operators', href: '/arknights/characters' },
+      { label: 'Squads', href: '/arknights/teams' },
+    ],
+  },
+  {
+    title: 'Slime: Isekai Memories',
+    href: '/slime-isekai-memories',
+    bannerUrl: '/banners/menu/slime-isekai-memories/tier-list.webp',
+    objectPosition: 'object-center',
+    iconUrl: '/banners/games/slime-isekai-memories-icon.webp',
+    links: [
+      { label: 'Tier List', href: '/slime-isekai-memories/tier-list' },
+      { label: 'Reroll', href: '/slime-isekai-memories/reroll' },
+      { label: 'Squads', href: '/slime-isekai-memories/teams' },
+      { label: 'Codes', href: '/slime-isekai-memories/codes' },
+    ],
+  },
 ];
 
 export const FEATURED_TOP_5_CAROUSEL_GAMES: ReadonlyArray<LiveGameCardProps> =
@@ -204,22 +237,22 @@ export const SIDEBAR_PICKUP_GUIDES: ReadonlyArray<SidebarPickupGroup> = [
       {
         title: 'Endfield Operator Tier List (36 Units)',
         href: '/arknights-endfield/tier-list',
-        thumbUrl: '/banners/portraits/endfield/akekuri.webp',
+        thumbUrl: '/banners/menu/endfield/tier-list.webp',
       },
       {
         title: 'Starter Reroll Guide & Target Pulls',
         href: '/arknights-endfield/reroll',
-        thumbUrl: '/banners/portraits/endfield/arclight.webp',
+        thumbUrl: '/banners/menu/endfield/reroll.webp',
       },
       {
         title: 'Weapons & Gear Equipment Catalog',
         href: '/arknights-endfield/weapons-gear',
-        thumbUrl: '/banners/equipment/endfield/art-dictator.webp',
+        thumbUrl: '/banners/menu/endfield/weapons-gear.webp',
       },
       {
         title: 'Best Endgame Squad Formations',
         href: '/arknights-endfield/teams',
-        thumbUrl: '/banners/portraits/endfield/alesh.webp',
+        thumbUrl: '/banners/menu/endfield/teams.webp',
       },
     ],
   },
@@ -231,22 +264,22 @@ export const SIDEBAR_PICKUP_GUIDES: ReadonlyArray<SidebarPickupGroup> = [
       {
         title: 'Silver Palace Character Tier List',
         href: '/silver-palace/tier-list',
-        thumbUrl: '/banners/portraits/silver-palace/alf.webp',
+        thumbUrl: '/banners/menu/silver-palace/tier-list.webp',
       },
       {
         title: '100-Pity Gacha & Reroll Strategy',
         href: '/silver-palace/gacha-reroll',
-        thumbUrl: '/banners/portraits/silver-palace/argos.webp',
+        thumbUrl: '/banners/menu/silver-palace/gacha-reroll.webp',
       },
       {
         title: 'Motives & Equipment Database',
         href: '/silver-palace/weapons-gear',
-        thumbUrl: '/banners/equipment/silver-palace/mystery-of-daydream.webp',
+        thumbUrl: '/banners/menu/silver-palace/weapons-gear.webp',
       },
       {
         title: 'Combat Mechanics & Team Builds',
         href: '/silver-palace/combat-guide',
-        thumbUrl: '/banners/portraits/silver-palace/bentham.webp',
+        thumbUrl: '/banners/menu/silver-palace/combat-guide.webp',
       },
     ],
   },
@@ -258,22 +291,22 @@ export const SIDEBAR_PICKUP_GUIDES: ReadonlyArray<SidebarPickupGroup> = [
       {
         title: 'NTE Esper Tier List (Ver 1.4 Meta)',
         href: '/nte/tier-list',
-        thumbUrl: '/banners/portraits/nte-v2/akane-rin.webp',
+        thumbUrl: '/banners/menu/nte/tier-list.webp',
       },
       {
         title: 'Arc Discs & Weapons Database',
         href: '/nte/weapons-gear',
-        thumbUrl: '/banners/equipment/nte/astro-caller.webp',
+        thumbUrl: '/banners/menu/nte/weapons-gear.webp',
       },
       {
         title: 'Best Elemental Team Comps',
         href: '/nte/teams',
-        thumbUrl: '/banners/portraits/nte-v2/adler.webp',
+        thumbUrl: '/banners/menu/nte/teams.webp',
       },
       {
         title: 'NTE Starter Reroll & Pull Guide',
         href: '/nte/reroll',
-        thumbUrl: '/banners/equipment/nte/crimson-mirage.webp',
+        thumbUrl: '/banners/menu/nte/reroll.webp',
       },
     ],
   },
@@ -285,22 +318,22 @@ export const SIDEBAR_PICKUP_GUIDES: ReadonlyArray<SidebarPickupGroup> = [
       {
         title: 'Azur Promilia Character Tier List',
         href: '/azur-promilia/tier-list',
-        thumbUrl: '/banners/portraits/azur-promilia/abby.webp',
+        thumbUrl: '/banners/menu/azur-promilia/tier-list.webp',
       },
       {
         title: 'Anima & Kibo Companion Catalog',
         href: '/azur-promilia/anima-kibo',
-        thumbUrl: '/banners/equipment/azur-promilia/ceresia.webp',
+        thumbUrl: '/banners/menu/azur-promilia/anima-kibo.webp',
       },
       {
         title: 'Best Selector Picks & Reroll Guide',
         href: '/azur-promilia/selectors',
-        thumbUrl: '/banners/portraits/azur-promilia/anais.webp',
+        thumbUrl: '/banners/menu/azur-promilia/selectors.webp',
       },
       {
         title: 'Recommended Party Formations',
         href: '/azur-promilia/teams',
-        thumbUrl: '/banners/portraits/azur-promilia/casbel.webp',
+        thumbUrl: '/banners/menu/azur-promilia/teams.webp',
       },
     ],
   },
@@ -312,22 +345,22 @@ export const SIDEBAR_PICKUP_GUIDES: ReadonlyArray<SidebarPickupGroup> = [
       {
         title: 'Stella Sora Trekker Tier List',
         href: '/stella-sora/tier-list',
-        thumbUrl: '/banners/portraits/stella-sora/chitose.webp',
+        thumbUrl: '/banners/menu/stella-sora/tier-list.webp',
       },
       {
         title: 'Best Discs & Equipment Builds',
         href: '/stella-sora/discs',
-        thumbUrl: '/banners/equipment/stella-sora/afternoon-rain.webp',
+        thumbUrl: '/banners/menu/stella-sora/discs.webp',
       },
       {
         title: 'Elemental Team Formations',
         href: '/stella-sora/teams',
-        thumbUrl: '/banners/portraits/stella-sora/chixia.webp',
+        thumbUrl: '/banners/menu/stella-sora/teams.webp',
       },
       {
         title: 'Beginner Reroll & Strategy Guides',
         href: '/stella-sora/reroll',
-        thumbUrl: '/banners/portraits/stella-sora/eleanor.webp',
+        thumbUrl: '/banners/menu/stella-sora/reroll.webp',
       },
     ],
   },
@@ -354,7 +387,7 @@ export const SIDEBAR_PICKUP_GUIDES: ReadonlyArray<SidebarPickupGroup> = [
       {
         title: 'Cube Palace & Cosmo Gate P8 Guide',
         href: '/starsavior/guides/cube-palace',
-        thumbUrl: '/banners/home/icons/portal_icon_026.webp',
+        thumbUrl: '/banners/starsavior/eyecatch/gameinfo_01.webp',
       },
     ],
   },
@@ -369,12 +402,12 @@ export const SIDEBAR_HIGHLIGHT_GUIDES: ReadonlyArray<SidebarGuideArticle> = [
   {
     title: 'ANANTA Weapons, Gear & PC Specs',
     href: '/ananta/weapons-gear',
-    thumbUrl: '/banners/portraits/ananta/aileen.webp',
+    thumbUrl: '/banners/games/ananta-4.webp',
   },
   {
     title: 'Endfield AIC Factory & Automation Guide',
     href: '/arknights-endfield/aic-factory',
-    thumbUrl: '/banners/games/endfield-hero.webp',
+    thumbUrl: '/banners/menu/endfield/aic-factory.webp',
   },
   {
     title: 'Star Savior Dress Lacy Build & Banner Guide',
@@ -400,74 +433,12 @@ export const UPCOMING_WINDOWS = [
   'TBA',
 ] as const;
 
-export const HOME_FOOTER_COLUMNS: ReadonlyArray<FooterColumn> = [
-  {
-    heading: 'Live Game Wikis',
-    links: [
-      { label: 'Endfield Hub', href: '/arknights-endfield', className: 'text-yellow-300 font-bold hover:underline' },
-      { label: 'Endfield Tier List', href: '/arknights-endfield/tier-list', className: 'text-yellow-300 hover:underline' },
-      { label: 'Silver Palace Hub', href: '/silver-palace', className: 'text-amber-300 font-bold hover:underline' },
-      { label: 'Silver Palace Tier List', href: '/silver-palace/tier-list', className: 'text-amber-300 hover:underline' },
-      { label: 'Silver Palace Gacha', href: '/silver-palace/gacha-reroll', className: 'text-amber-300 hover:underline' },
-      { label: 'Silver Palace Combat', href: '/silver-palace/combat-guide', className: 'text-amber-300 hover:underline' },
-      { label: 'NTE Hub', href: '/nte', className: 'text-purple-300 font-bold hover:underline' },
-      { label: 'NTE Tier List', href: '/nte/tier-list', className: 'text-purple-300 hover:underline' },
-      { label: 'NTE Codes', href: '/nte/codes', className: 'text-purple-300 hover:underline' },
-      { label: 'Azur Promilia Hub', href: '/azur-promilia', className: 'text-teal-300 font-bold hover:underline' },
-      { label: 'Azur Promilia Tier List', href: '/azur-promilia/tier-list', className: 'text-teal-300 hover:underline' },
-      { label: 'Stella Sora Hub', href: '/stella-sora', className: 'text-rose-300 font-bold hover:underline' },
-      { label: 'Stella Sora Tier List', href: '/stella-sora/tier-list', className: 'text-rose-300 hover:underline' },
-      { label: 'Stella Sora Teams', href: '/stella-sora/teams', className: 'text-rose-300 hover:underline' },
-      { label: 'ANANTA Hub', href: '/ananta', className: 'text-sky-300 font-bold hover:underline' },
-      { label: 'ANANTA Characters', href: '/ananta/characters', className: 'text-sky-300 hover:underline' },
-      { label: 'ANANTA No-Gacha', href: '/ananta/gameplay', className: 'text-sky-300 hover:underline' },
-      { label: 'ANANTA PC Specs', href: '/ananta/pc-specs', className: 'text-sky-300 hover:underline' },
-      { label: 'Star Savior Hub', href: '/starsavior', className: 'text-emerald-300 font-bold hover:underline' },
-      { label: 'Blue Archive Hub', href: '/blue-archive', className: 'text-sky-300 font-bold hover:underline' },
-      { label: 'Blue Archive Tier List', href: '/blue-archive/tier-list', className: 'text-sky-300 hover:underline' },
-      { label: 'Wizardry Daphne Hub', href: '/wizardry-daphne', className: 'text-amber-300 font-bold hover:underline' },
-      { label: 'Wizardry Tier List', href: '/wizardry-daphne/tier-list', className: 'text-amber-300 hover:underline' },
-      { label: 'G Gen Eternal Hub', href: '/g-generation-eternal', className: 'text-blue-300 font-bold hover:underline' },
-      { label: 'G Gen Eternal Tier List', href: '/g-generation-eternal/tier-list', className: 'text-blue-300 hover:underline' },
-    ],
-  },
-  {
-    heading: 'Star Savior Guides & Tools',
-    links: [
-      { label: 'PvE Tier List', href: '/starsavior/tier-list' },
-      { label: 'Reroll Guide', href: '/starsavior/reroll' },
-      { label: 'PvP Tier List', href: '/starsavior/guides/pvp-tier-list' },
-      { label: '61 Characters', href: '/starsavior/characters' },
-      { label: '85 Arcana', href: '/starsavior/arcana' },
-      { label: 'Best SR Units', href: '/starsavior/guides/sr-characters' },
-      { label: 'Best SR Arcana', href: '/starsavior/guides/sr-arcana' },
-      { label: 'Coupon Codes', href: '/starsavior/guides/promo-codes' },
-      { label: 'Dress Lacy (Dec 3)', href: '/starsavior/guides/dress-lacy-release-build' },
-      { label: 'Cosmo Gate P8', href: '/starsavior/guides/cosmo-gate' },
-      { label: 'Cube Palace', href: '/starsavior/guides/cube-palace' },
-      { label: 'Rescue Journey Hard', href: '/starsavior/guides/rescue-journey-hard' },
-      { label: 'Banner Pull Guide', href: '/starsavior/guides/which-gacha-to-pull' },
-      { label: 'Event Checker', href: '/starsavior/guides/event-choice-checker' },
-      { label: 'Gacha Rates', href: '/starsavior/guides/gacha-rates' },
-      { label: 'Blessing Farming', href: '/starsavior/guides/blessing-farming' },
-      { label: 'Lv.200 Stats', href: '/starsavior/guides/character-stats-list' },
-      { label: 'Voice Actors (CV)', href: '/starsavior/guides/voice-actors' },
-    ],
-  },
-  {
-    heading: 'Star Savior Top Builds',
-    links: [
-      { label: 'All Star Savior Guides', href: '/starsavior/guides' },
-      { label: 'Amora', href: '/starsavior/characters/amora' },
-      { label: 'Witch of Favoritism', href: '/starsavior/characters/witch-of-favoritism' },
-      { label: 'Guile', href: '/starsavior/characters/guile' },
-      { label: 'Bride Carmen', href: '/starsavior/characters/bride-carmen' },
-      { label: 'Maid Ceres', href: '/starsavior/characters/maid-ceres' },
-      { label: 'Bunnygirl Charlotte', href: '/starsavior/characters/bunny-charles' },
-      { label: 'Professor M', href: '/starsavior/characters/professor-m' },
-      { label: 'Smile: Sunshine Cat', href: '/starsavior/characters/swimsuit-smile' },
-      { label: 'Dress Asherah', href: '/starsavior/characters/dress-asherah' },
-      { label: 'Dana', href: '/starsavior/characters/dana' },
-    ],
-  },
+export const HOME_FOOTER_LINKS: ReadonlyArray<FooterLinkItem> = [
+  { label: 'Portal Top', href: '/' },
+  { label: 'Strategy Wikis', href: '/#strategy-wikis' },
+  { label: 'Release Calendar', href: '/#upcoming-calendar' },
+  { label: 'App Rankings', href: '/#appstore-rankings' },
+  { label: 'Top Games', href: '/#recommended-ranking' },
+  { label: 'Sitemap', href: '/sitemap.xml' },
+  { label: 'RSS Feed', href: '/feed.xml' },
 ];

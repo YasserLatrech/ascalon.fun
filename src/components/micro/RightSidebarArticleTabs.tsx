@@ -66,7 +66,7 @@ export function RightSidebarArticleTabs({
             <img
               src={art.thumbUrl}
               alt=""
-              className="h-[58px] w-[108px] shrink-0 rounded-[2px] border border-[#2b3a57] bg-[#080b12] object-cover object-top"
+              className="h-[58px] w-[108px] shrink-0 rounded-[2px] border border-[#2b3a57] bg-[#080b12] object-cover object-center"
               loading="eager"
               decoding="async"
             />

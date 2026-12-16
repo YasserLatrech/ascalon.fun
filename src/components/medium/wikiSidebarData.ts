@@ -91,6 +91,24 @@ export const ALL_LIVE_WIKI_ICONS: ReadonlyArray<{
     href: '/g-generation-eternal',
     iconUrl: '/banners/games/g-generation-eternal-icon.webp',
   },
+  {
+    slug: 'fate-grand-order',
+    name: 'FGO',
+    href: '/fate-grand-order',
+    iconUrl: '/banners/games/fate-grand-order-icon.webp',
+  },
+  {
+    slug: 'arknights',
+    name: 'Arknights',
+    href: '/arknights',
+    iconUrl: '/banners/games/arknights-icon.webp',
+  },
+  {
+    slug: 'slime-isekai-memories',
+    name: 'Slime IM',
+    href: '/slime-isekai-memories',
+    iconUrl: '/banners/games/slime-isekai-memories-icon.webp',
+  },
 ];
 
 export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
@@ -147,22 +165,22 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
       {
         title: 'Su Build Guide: Best Weapons, Gear & Teams',
         href: '/arknights-endfield/operators/su',
-        thumbUrl: '/banners/portraits/endfield/su.webp',
+        thumbUrl: '/banners/games/endfield-card-16x9.webp',
       },
       {
         title: 'Gilberta Special Scout & Support Build',
         href: '/arknights-endfield/operators/gilberta',
-        thumbUrl: '/banners/portraits/endfield/gilberta.webp',
+        thumbUrl: '/banners/menu/endfield/reroll.webp',
       },
       {
         title: 'Recommended Valley Blueprints & Final Layouts',
         href: '/arknights-endfield/guides#recommended-blueprints',
-        thumbUrl: '/banners/portraits/endfield/okugi.webp',
+        thumbUrl: '/banners/menu/endfield/aic-factory.webp',
       },
       {
         title: 'Ver 1.7 Active Redeem Codes & Oroberyl Drops',
         href: '/arknights-endfield/codes',
-        thumbUrl: '/banners/portraits/endfield/minho.webp',
+        thumbUrl: '/banners/menu/endfield/codes.webp',
       },
     ],
   },
@@ -212,29 +230,29 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
       {
         title: 'Dec 14 Active Launch Codes & Crystal Rewards',
         href: '/silver-palace/codes',
-        thumbUrl: '/banners/equipment/silver-palace/mystery-of-hidden-gears.webp',
+        thumbUrl: '/banners/games/silver-palace-2.webp',
       },
     ],
     latestUpdates: [
       {
         title: 'Cinderella T0 Ignis Build, Motives & Teams',
         href: '/silver-palace/characters/cinderella',
-        thumbUrl: '/banners/portraits/silver-palace/cinderella.webp',
+        thumbUrl: '/banners/menu/silver-palace/characters.webp',
       },
       {
         title: 'Ignis Quenched Hypercarry Launch Team Comp',
         href: '/silver-palace/teams#ignis-quenched-hypercarry',
-        thumbUrl: '/banners/portraits/silver-palace/cordelia.webp',
+        thumbUrl: '/banners/menu/silver-palace/teams.webp',
       },
       {
         title: 'Gratia Shield & Energy Support Build',
         href: '/silver-palace/characters/gratia',
-        thumbUrl: '/banners/portraits/silver-palace/gratia.webp',
+        thumbUrl: '/banners/games/silver-palace-hero-detective.jpg',
       },
       {
         title: 'Fixed Gold Reactor Gear Slots Explained',
         href: '/silver-palace/guides#motive-weapons-substats',
-        thumbUrl: '/banners/equipment/silver-palace/mystery-of-daydream.webp',
+        thumbUrl: '/banners/menu/silver-palace/weapons-gear.webp',
       },
     ],
   },
@@ -291,22 +309,22 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
       {
         title: 'Tushan Xiaoyu Build: Anima, Sigils & Kibo',
         href: '/azur-promilia/characters/tushan-xiaoyu',
-        thumbUrl: '/banners/portraits/azur-promilia/tushan-xiaoyu.webp',
+        thumbUrl: '/banners/games/azur-promilia-official.webp',
       },
       {
         title: 'Maple Starter DPS Build & Fire Synergies',
         href: '/azur-promilia/characters/maple',
-        thumbUrl: '/banners/portraits/azur-promilia/maple.webp',
+        thumbUrl: '/banners/menu/azur-promilia/tier-list.webp',
       },
       {
         title: 'Elemental Resonance Party Lineups',
         href: '/azur-promilia/teams',
-        thumbUrl: '/banners/portraits/azur-promilia/shalle.webp',
+        thumbUrl: '/banners/menu/azur-promilia/teams.webp',
       },
       {
         title: 'Daily Satiety & Commission Checklist',
         href: '/azur-promilia/guides#daily-checklist',
-        thumbUrl: '/banners/portraits/azur-promilia/protagonist.webp',
+        thumbUrl: '/banners/menu/azur-promilia/anima-kibo.webp',
       },
     ],
   },
@@ -363,22 +381,22 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
       {
         title: 'Akane Rin Build: Best Arc Discs & Gears',
         href: '/nte/characters/akane-rin',
-        thumbUrl: '/banners/portraits/nte-v2/akane-rin.webp',
+        thumbUrl: '/banners/games/nte-official-en.webp',
       },
       {
         title: 'Blackbird Burst DPS Build & Rotation',
         href: '/nte/characters/kurobane',
-        thumbUrl: '/banners/portraits/nte-v2/kurobane.webp',
+        thumbUrl: '/banners/menu/nte/tier-list.webp',
       },
       {
         title: 'Pixel Overflow Clear Guide',
         href: '/nte/guides#pixel-overflow-clear',
-        thumbUrl: '/banners/portraits/nte-v2/rinko.webp',
+        thumbUrl: '/banners/menu/nte/guides.webp',
       },
       {
         title: 'Daffodil Anomaly Synergy Guide',
         href: '/nte/characters/daffodil',
-        thumbUrl: '/banners/portraits/nte-v2/daffodil.webp',
+        thumbUrl: '/banners/menu/nte/teams.webp',
       },
     ],
   },
@@ -435,22 +453,22 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
       {
         title: 'Firstlight Noya Build & Loss Records',
         href: '/stella-sora/characters/origin-seina',
-        thumbUrl: '/banners/portraits/stella-sora/origin-seina.webp',
+        thumbUrl: '/banners/games/stella-sora-official.webp',
       },
       {
         title: 'Fuyuka Ignis Burst Build & Emblems',
         href: '/stella-sora/characters/fuyuka',
-        thumbUrl: '/banners/portraits/stella-sora/fuyuka.webp',
+        thumbUrl: '/banners/menu/stella-sora/tier-list.webp',
       },
       {
         title: 'Shia Build & 3-Trekker Team Roles',
         href: '/stella-sora/characters/shia',
-        thumbUrl: '/banners/portraits/stella-sora/shia.webp',
+        thumbUrl: '/banners/menu/stella-sora/teams.webp',
       },
       {
         title: 'Active Stella Sora Codes & Rewards',
         href: '/stella-sora/codes',
-        thumbUrl: '/banners/portraits/stella-sora/nazuna.webp',
+        thumbUrl: '/banners/menu/stella-sora/codes.webp',
       },
     ],
   },
@@ -490,7 +508,7 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
       {
         title: 'Weapons, Vehicles & Loadout Gear Guide',
         href: '/ananta/weapons-gear',
-        thumbUrl: '/banners/portraits/ananta/the-captain.webp',
+        thumbUrl: '/banners/games/ananta-4.webp',
       },
       {
         title: 'Nova City PC System Requirements (Min/Rec)',
@@ -500,29 +518,29 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
       {
         title: 'Best Squad Combinations & Open-World Combos',
         href: '/ananta/teams',
-        thumbUrl: '/banners/portraits/ananta/taffy.webp',
+        thumbUrl: '/banners/games/ananta-hero.webp',
       },
     ],
     latestUpdates: [
       {
         title: 'The Captain Loadout & Grapple Rig Build',
         href: '/ananta/characters/the-captain',
-        thumbUrl: '/banners/portraits/ananta/the-captain.webp',
+        thumbUrl: '/banners/games/ananta-official-en.webp',
       },
       {
         title: 'Taffy Delivery Hammer Build & Synergies',
         href: '/ananta/characters/taffy',
-        thumbUrl: '/banners/portraits/ananta/taffy.webp',
+        thumbUrl: '/banners/games/ananta-2.webp',
       },
       {
         title: 'Richie Squad Role & Weapons Guide',
         href: '/ananta/characters/richie',
-        thumbUrl: '/banners/portraits/ananta/richie.webp',
+        thumbUrl: '/banners/games/ananta-4.webp',
       },
       {
         title: 'Shi Ye Open-World Traversal & Build',
         href: '/ananta/characters/shi-ye',
-        thumbUrl: '/banners/portraits/ananta/shi-ye.webp',
+        thumbUrl: '/banners/games/ananta-3.webp',
       },
     ],
   },
@@ -730,6 +748,156 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
         title: 'Active 500-Diamond Invite Codes',
         href: '/g-generation-eternal/codes',
         thumbUrl: '/banners/menu/g-generation-eternal/codes.webp',
+      },
+    ],
+  },
+  'fate-grand-order': {
+    bannerUrl: '/banners/games/fate-grand-order-hero.webp',
+    bannerObjectPosition: 'object-center',
+    featuredCharacters: [
+      { name: 'U-Olga Marie', href: '/fate-grand-order/characters/u-olga-marie', portraitUrl: '/banners/portraits/fate-grand-order/u-olga-marie.webp' },
+      { name: 'Lord Logres', href: '/fate-grand-order/characters/lord-logres', portraitUrl: '/banners/portraits/fate-grand-order/lord-logres.webp' },
+      { name: 'Koyanskaya of Light', href: '/fate-grand-order/characters/koyanskaya-light', portraitUrl: '/banners/portraits/fate-grand-order/koyanskaya-light.webp' },
+      { name: 'Oberon', href: '/fate-grand-order/characters/oberon', portraitUrl: '/banners/portraits/fate-grand-order/oberon.webp' },
+      { name: 'Castoria', href: '/fate-grand-order/characters/castoria', portraitUrl: '/banners/portraits/fate-grand-order/castoria.webp' },
+    ],
+    featuredEquipment: [
+      { label: 'Anti-Purge Immortal Comp', href: '/fate-grand-order/teams#fgo-immortal-stall' },
+      { label: 'Castoria Arts Loop System', href: '/fate-grand-order/teams#fgo-castoria-arts-loop' },
+      { label: 'Koyanskaya Buster Loop', href: '/fate-grand-order/teams#fgo-koyanskaya-buster-loop' },
+    ],
+    quickGuides: [
+      { label: '90++ Servant Tier List', href: '/fate-grand-order/tier-list' },
+      { label: '330-Pull Pity & Reroll', href: '/fate-grand-order/reroll' },
+      { label: 'Free ★5 Selector Guide', href: '/fate-grand-order/codes' },
+    ],
+    popularArticles: [
+      {
+        title: 'Best Servant Tier List (Christmas 2026)',
+        href: '/fate-grand-order/tier-list',
+        thumbUrl: '/banners/menu/fate-grand-order/tier-list.webp',
+      },
+      {
+        title: '330-Pull Pity (900 SQ) & Reroll Guide',
+        href: '/fate-grand-order/reroll',
+        thumbUrl: '/banners/menu/fate-grand-order/reroll.webp',
+      },
+      {
+        title: '90++ Loop Systems & Immortal Teams',
+        href: '/fate-grand-order/teams',
+        thumbUrl: '/banners/menu/fate-grand-order/teams.webp',
+      },
+    ],
+    latestUpdates: [
+      {
+        title: 'All Ranked FGO Servants Database',
+        href: '/fate-grand-order/characters',
+        thumbUrl: '/banners/menu/fate-grand-order/characters.webp',
+      },
+      {
+        title: 'Christmas 2026 Banners & Free ★5 Ticket',
+        href: '/fate-grand-order/codes',
+        thumbUrl: '/banners/menu/fate-grand-order/codes.webp',
+      },
+    ],
+  },
+  arknights: {
+    bannerUrl: '/banners/games/arknights-hero.webp',
+    bannerObjectPosition: 'object-center',
+    featuredCharacters: [
+      { name: 'Kal’tsit Esperanta', href: '/arknights/characters/kaltsit-esperanta', portraitUrl: '/banners/portraits/arknights/kaltsit-esperanta.webp' },
+      { name: 'Wang', href: '/arknights/characters/wang', portraitUrl: '/banners/portraits/arknights/wang.webp' },
+      { name: 'SilverAsh Alter', href: '/arknights/characters/silverash-alter', portraitUrl: '/banners/portraits/arknights/silverash-alter.webp' },
+      { name: 'Tragodia', href: '/arknights/characters/tragodia', portraitUrl: '/banners/portraits/arknights/tragodia.webp' },
+      { name: 'Wiš’adel', href: '/arknights/characters/wisadel', portraitUrl: '/banners/portraits/arknights/wisadel.webp' },
+    ],
+    featuredEquipment: [
+      { label: 'Generalist 12-Op Meta Squad', href: '/arknights/teams#ak-generalist-meta' },
+      { label: 'Sui Siblings Buff Comp', href: '/arknights/teams#ak-sui-siblings' },
+      { label: 'Laterano Ammo & Elemental', href: '/arknights/teams#ak-arts-elemental-burst' },
+    ],
+    quickGuides: [
+      { label: '★6 Operator Tier List', href: '/arknights/tier-list' },
+      { label: '150 / 300-Pull Pity Math', href: '/arknights/reroll' },
+      { label: 'Gold Cert Shop & Rewards', href: '/arknights/codes' },
+    ],
+    popularArticles: [
+      {
+        title: 'Arknights ★6 Operator Tier List (Dec 17)',
+        href: '/arknights/tier-list',
+        thumbUrl: '/banners/menu/arknights/tier-list.webp',
+      },
+      {
+        title: 'Reroll Priority & 50/150/300 Pity Rules',
+        href: '/arknights/reroll',
+        thumbUrl: '/banners/menu/arknights/reroll.webp',
+      },
+      {
+        title: 'Generalist Meta & Sui Siblings Squads',
+        href: '/arknights/teams',
+        thumbUrl: '/banners/menu/arknights/teams.webp',
+      },
+    ],
+    latestUpdates: [
+      {
+        title: 'Top 24 Meta Operators Directory',
+        href: '/arknights/characters',
+        thumbUrl: '/banners/menu/arknights/characters.webp',
+      },
+      {
+        title: 'CC#5 Headhunting Priority & Gold Certs',
+        href: '/arknights/codes',
+        thumbUrl: '/banners/menu/arknights/codes.webp',
+      },
+    ],
+  },
+  'slime-isekai-memories': {
+    bannerUrl: '/banners/games/slime-isekai-memories-hero.webp',
+    bannerObjectPosition: 'object-center',
+    featuredCharacters: [
+      { name: 'Blood Luminous', href: '/slime-isekai-memories/characters/blood-luminous', portraitUrl: '/banners/portraits/slime-isekai-memories/blood-luminous.webp' },
+      { name: 'Labyrinth Veldora', href: '/slime-isekai-memories/characters/labyrinth-veldora', portraitUrl: '/banners/portraits/slime-isekai-memories/labyrinth-veldora.webp' },
+      { name: '4.5th Guy', href: '/slime-isekai-memories/characters/anniv45-guy', portraitUrl: '/banners/portraits/slime-isekai-memories/anniv45-guy.webp' },
+      { name: 'Pirate Carrera', href: '/slime-isekai-memories/characters/pirate-carrera', portraitUrl: '/banners/portraits/slime-isekai-memories/pirate-carrera.webp' },
+      { name: 'Azure Rain', href: '/slime-isekai-memories/characters/azure-rain', portraitUrl: '/banners/portraits/slime-isekai-memories/azure-rain.webp' },
+    ],
+    featuredEquipment: [
+      { label: 'Demon Pirates Speed Squad', href: '/slime-isekai-memories/teams#slime-demon-pirates-speed' },
+      { label: 'Labyrinth Dark Blue-Loop', href: '/slime-isekai-memories/teams#slime-labyrinth-dark-aoe' },
+      { label: 'Octagram Earth/Fire Boss', href: '/slime-isekai-memories/teams#slime-octagram-earth-fire' },
+    ],
+    quickGuides: [
+      { label: 'Battle & Protector Tier List', href: '/slime-isekai-memories/tier-list' },
+      { label: '5-Min Fast Reroll Guide', href: '/slime-isekai-memories/reroll' },
+      { label: 'Active Webstore & Keyword Codes', href: '/slime-isekai-memories/codes' },
+    ],
+    popularArticles: [
+      {
+        title: 'Best Battle & Protector Tier List (Dec 15)',
+        href: '/slime-isekai-memories/tier-list',
+        thumbUrl: '/banners/menu/slime-isekai-memories/tier-list.webp',
+      },
+      {
+        title: 'Demon Pirates Reroll Guide & Rates',
+        href: '/slime-isekai-memories/reroll',
+        thumbUrl: '/banners/menu/slime-isekai-memories/reroll.webp',
+      },
+      {
+        title: 'Mirror Trials 1+5 Soul Orb Teams',
+        href: '/slime-isekai-memories/teams',
+        thumbUrl: '/banners/menu/slime-isekai-memories/teams.webp',
+      },
+    ],
+    latestUpdates: [
+      {
+        title: 'All Ranked EX Battle & Protectors',
+        href: '/slime-isekai-memories/characters',
+        thumbUrl: '/banners/menu/slime-isekai-memories/characters.webp',
+      },
+      {
+        title: 'Active Web Store & Keyword Codes',
+        href: '/slime-isekai-memories/codes',
+        thumbUrl: '/banners/menu/slime-isekai-memories/codes.webp',
       },
     ],
   },

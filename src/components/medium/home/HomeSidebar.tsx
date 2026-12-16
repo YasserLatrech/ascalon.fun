@@ -17,7 +17,7 @@ function SidebarGuideRow({ article }: { readonly article: SidebarGuideArticle })
       <img
         src={article.thumbUrl}
         alt=""
-        className="h-[56px] w-[104px] rounded-[2px] border border-[#2b3a57] bg-[#080b12] object-cover object-top shrink-0"
+        className="h-[56px] w-[104px] rounded-[2px] border border-[#2b3a57] bg-[#080b12] object-cover object-center shrink-0"
         loading="lazy"
       />
       <span className="min-w-0 flex-1 text-[12px] font-bold leading-snug text-[#60a5fa] group-hover:text-[#93c5fd] group-hover:underline line-clamp-2">

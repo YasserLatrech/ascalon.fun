@@ -46,13 +46,22 @@ import { APPMEDIA_HOME_PORTAL_DATA } from '../../infrastructure/db/appmedia-home
 import { BLUE_ARCHIVE_DATASET } from '../../infrastructure/db/blue-archive-data';
 import { WIZARDRY_DAPHNE_DATASET } from '../../infrastructure/db/wizardry-daphne-data';
 import { G_GENERATION_ETERNAL_DATASET } from '../../infrastructure/db/g-generation-eternal-data';
+import { FATE_GRAND_ORDER_DATASET } from '../../infrastructure/db/fate-grand-order-data';
+import { ARKNIGHTS_DATASET } from '../../infrastructure/db/arknights-data';
+import { SLIME_ISEKAI_MEMORIES_DATASET } from '../../infrastructure/db/slime-isekai-memories-data';
 import {
   buildStandardWikiCodesJsonLd,
   buildStandardWikiHubJsonLd,
   buildStandardWikiTierListJsonLd,
   buildStandardWikiUnitJsonLd,
 } from '../../application/gacha-wiki-seo.service';
-import { FEATURED_TOP_5_CAROUSEL_GAMES, HOME_NAV_LINKS } from '../../components/medium/home/homeData';
+import {
+  FEATURED_TOP_5_CAROUSEL_GAMES,
+  HOME_NAV_LINKS,
+  SIDEBAR_HIGHLIGHT_GUIDES,
+  SIDEBAR_PICKUP_GUIDES,
+} from '../../components/medium/home/homeData';
+import { WIKI_SIDEBAR_METADATA } from '../../components/medium/wikiSidebarData';
 import { SILVER_PALACE_CHARACTERS } from '../../infrastructure/db/silver-palace-data';
 import {
   SILVER_PALACE_CODES,
@@ -974,7 +983,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     const nextItems = roadmap.filter((w) => w.wikiStatus === 'next');
     const plannedItems = roadmap.filter((w) => w.wikiStatus === 'planned');
 
-    expect(liveItems).toHaveLength(10);
+    expect(liveItems).toHaveLength(13);
     expect(liveItems[0]?.title).toBe('Star Savior');
     expect(liveItems[0]?.isInternal).toBe(true);
     expect(liveItems[0]?.href).toBe('/starsavior');
@@ -1005,6 +1014,15 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(liveItems[9]?.title).toBe('SD Gundam G Generation Eternal');
     expect(liveItems[9]?.isInternal).toBe(true);
     expect(liveItems[9]?.href).toBe('/g-generation-eternal');
+    expect(liveItems[10]?.title).toBe('Fate/Grand Order');
+    expect(liveItems[10]?.isInternal).toBe(true);
+    expect(liveItems[10]?.href).toBe('/fate-grand-order');
+    expect(liveItems[11]?.title).toBe('Arknights');
+    expect(liveItems[11]?.isInternal).toBe(true);
+    expect(liveItems[11]?.href).toBe('/arknights');
+    expect(liveItems[12]?.title).toBe('Slime: Isekai Memories');
+    expect(liveItems[12]?.isInternal).toBe(true);
+    expect(liveItems[12]?.href).toBe('/slime-isekai-memories');
     expect(SILVER_PALACE_CHARACTERS).toHaveLength(19);
     expect(ANANTA_CHARACTERS).toHaveLength(11);
     expect(AZUR_PROMILIA_CHARACTERS).toHaveLength(22);
@@ -1483,7 +1501,11 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     const homeSrc = readAllHomePortalSources(rootDir);
     expect(homeSrc).toContain('/starsavior/guides/promo-codes');
     expect(homeSrc).toContain('/starsavior/guides/cube-palace');
-    expect(homeSrc).toContain('/starsavior/characters/amora');
+    expect(homeSrc).toContain('/sitemap.xml');
+    expect(homeSrc).toContain('/fate-grand-order');
+    expect(homeSrc).toContain('/arknights');
+    expect(homeSrc).toContain('/slime-isekai-memories');
+    expect(homeSrc).not.toContain('HOME_FOOTER_COLUMNS');
 
     const fullDataset = {
       game: STAR_SAVIOR_GAME_SEED,
@@ -1576,7 +1598,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     const rootDir = process.cwd();
     const homeSrc = readAllHomePortalSources(rootDir);
     const homeGuideMatches = [...homeSrc.matchAll(/\/starsavior\/guides\/([a-z0-9-]+)/g)];
-    expect(homeGuideMatches.length).toBeGreaterThanOrEqual(8);
+    expect(homeGuideMatches.length).toBeGreaterThanOrEqual(4);
     for (const [, slug] of homeGuideMatches) {
       expect(indexableSlugs.has(slug)).toBe(true);
     }
@@ -1698,7 +1720,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       STAR_SAVIOR_CHARACTERS_SEED.map((c) => c.slug),
       indexable.map((g) => g.slug)
     );
-    expect(sitemapEntries.length).toBe(178);
+    expect(sitemapEntries.length).toBe(196);
 
     const fullSitemapEntries = buildStarSaviorSitemapEntries(
       STAR_SAVIOR_CHARACTERS_SEED.map((c) => c.slug),
@@ -1715,17 +1737,26 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
           BLUE_ARCHIVE_DATASET,
           WIZARDRY_DAPHNE_DATASET,
           G_GENERATION_ETERNAL_DATASET,
+          FATE_GRAND_ORDER_DATASET,
+          ARKNIGHTS_DATASET,
+          SLIME_ISEKAI_MEMORIES_DATASET,
         ].flatMap((w) => w.units.map((u) => `/${w.game.slug}/characters/${u.slug}`)),
       }
     );
-    expect(fullSitemapEntries.length).toBe(391);
+    expect(fullSitemapEntries.length).toBe(481);
     const fullSitemapXml = renderSitemapXml(fullSitemapEntries);
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/blue-archive/tier-list</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/wizardry-daphne/tier-list</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/g-generation-eternal/tier-list</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/fate-grand-order/tier-list</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/arknights/tier-list</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/slime-isekai-memories/tier-list</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/blue-archive/characters/dress-hina</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/wizardry-daphne/characters/alice</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/g-generation-eternal/characters/god-gundam</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/fate-grand-order/characters/u-olga-marie</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/arknights/characters/kaltsit-esperanta</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/slime-isekai-memories/characters/blood-luminous</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/nte/characters</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/arknights-endfield/operators</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/azur-promilia/characters</loc>');
@@ -1790,7 +1821,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/teams</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/codes</loc>');
     expect(xml).toContain('<lastmod>2026-12-16</lastmod>');
-    expect([...xml.matchAll(/<loc>/g)].length).toBe(178);
+    expect([...xml.matchAll(/<loc>/g)].length).toBe(196);
 
     const escapedXml = renderSitemapXml([
       { loc: 'https://ascalon.fun/a&b?x=1', lastmod: '2026-11-19' },
@@ -2213,21 +2244,28 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     ]);
     expect(HOME_NAV_LINKS.filter((l) => l.isRoute)).toHaveLength(5);
 
-    const newWikis = [
+    const allStandardWikis = [
       BLUE_ARCHIVE_DATASET,
       WIZARDRY_DAPHNE_DATASET,
       G_GENERATION_ETERNAL_DATASET,
+      FATE_GRAND_ORDER_DATASET,
+      ARKNIGHTS_DATASET,
+      SLIME_ISEKAI_MEMORIES_DATASET,
     ];
     const rivalRe = /\b(appmedia|game8|famitsu|dengeki)\b/i;
 
-    for (const ds of newWikis) {
+    for (const ds of allStandardWikis.slice(0, 3)) {
       expect(ds.units.length).toBe(20);
+    }
+
+    for (const ds of allStandardWikis) {
+      expect(ds.units.length).toBeGreaterThanOrEqual(20);
       const serialized = JSON.stringify(ds);
       expect(CJK_REGEX.test(serialized)).toBe(false);
       expect(rivalRe.test(serialized)).toBe(false);
 
       const unitSlugs = new Set(ds.units.map((u) => u.slug));
-      expect(unitSlugs.size).toBe(20);
+      expect(unitSlugs.size).toBe(ds.units.length);
 
       // Verify all local banners, icons, menu cards & portraits exist on disk (> 500 bytes)
       const assetUrls = [
@@ -2270,6 +2308,21 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
 
       const codesLd = JSON.stringify(buildStandardWikiCodesJsonLd(ds));
       expect(codesLd).toContain('"@type":"HowTo"');
+    }
+
+    // Verify all sidebar guide thumbnails use uncropped wide banners that exist on disk
+    const sidebarThumbs = [
+      ...SIDEBAR_PICKUP_GUIDES.flatMap((g) => g.articles.map((a) => a.thumbUrl)),
+      ...SIDEBAR_HIGHLIGHT_GUIDES.map((a) => a.thumbUrl),
+      ...Object.values(WIKI_SIDEBAR_METADATA).flatMap((m) => [
+        ...m.popularArticles.map((a) => a.thumbUrl),
+        ...m.latestUpdates.map((a) => a.thumbUrl),
+      ]),
+    ];
+    for (const thumb of sidebarThumbs) {
+      expect(thumb).not.toMatch(/\/(portraits|equipment|home\/icons)\//);
+      const diskPath = path.join(publicDir, thumb.replace(/^\//, ''));
+      expect(fs.existsSync(diskPath), `Missing sidebar thumb on disk: ${thumb}`).toBe(true);
     }
   });
 });

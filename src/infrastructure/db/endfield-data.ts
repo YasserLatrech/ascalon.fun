@@ -35,8 +35,8 @@ export const ENDFIELD_GAME = {
   platforms: ['PC (Steam, Official Client & Epic Games Store)', 'PlayStation 5', 'iOS', 'Android'],
   iconUrl: '/banners/home/icons/portal_icon_012.jpeg',
   bannerUrl: '/banners/games/endfield-hero.webp',
-  updatedAt: 'Dec 15, 2026',
-  statusLabel: 'Global & Steam',
+  updatedAt: 'Dec 16, 2026',
+  statusLabel: 'Global & Steam · Ver 1.7',
 } as const;
 
 export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
@@ -776,25 +776,25 @@ export const ENDFIELD_BANNERS: ReadonlyArray<EndfieldGachaBanner> = [
   },
   {
     id: 'rossi-scout',
-    title: 'Rossi Special Scout (Upcoming Phase 2)',
+    title: 'Rossi Special Scout (Ver 1.7 Phase 2)',
     kind: 'Operator',
     bannerUrl: '/banners/gacha/endfield/rossi-scout.webp',
     rating: '★★★★☆',
-    period: 'Dec 16, 2026 12:00 JST – End of Ver 1.7',
+    period: 'Dec 16, 2026 13:00 JST – End of Ver 1.7',
     featuredSlug: 'rossi',
     featuredLabel: '6★ Rossi Special Pickup',
-    note: 'Upcoming Ver 1.7 Phase 2 Special Scout launching immediately after Gilberta closes Dec 16.',
+    note: 'Active Ver 1.7 Phase 2 Special Scout featuring double-Crush Physical/Arts sub-DPS Rossi alongside Kay-chan.',
   },
   {
     id: 'crimson-fang-weapon',
-    title: 'Crimson Fang Weapon Request (Upcoming)',
+    title: 'Crimson Fang Weapon Request (Ver 1.7 Phase 2)',
     kind: 'Weapon',
     bannerUrl: '/banners/gacha/endfield/crimson-fang-weapon.webp',
     rating: '★★★★☆',
-    period: 'Dec 16, 2026 12:00 JST – End of Ver 1.7',
+    period: 'Dec 16, 2026 13:00 JST – End of Ver 1.7',
     featuredSlug: 'rossi',
     featuredLabel: '6★ Wolfscar Weapon Pickup',
-    note: 'Phase 2 Ver 1.7 Weapon Request arriving alongside Rossi Special Scout on Dec 16 12:00 JST.',
+    note: 'Active Phase 2 Ver 1.7 Weapon Request accompanying Rossi Special Scout from Dec 16 through end of Ver 1.7.',
   },
 ];
 

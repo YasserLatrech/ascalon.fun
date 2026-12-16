@@ -130,12 +130,18 @@ export {
 import { BLUE_ARCHIVE_DATASET } from '../infrastructure/db/blue-archive-data';
 import { WIZARDRY_DAPHNE_DATASET } from '../infrastructure/db/wizardry-daphne-data';
 import { G_GENERATION_ETERNAL_DATASET } from '../infrastructure/db/g-generation-eternal-data';
+import { FATE_GRAND_ORDER_DATASET } from '../infrastructure/db/fate-grand-order-data';
+import { ARKNIGHTS_DATASET } from '../infrastructure/db/arknights-data';
+import { SLIME_ISEKAI_MEMORIES_DATASET } from '../infrastructure/db/slime-isekai-memories-data';
 import type { GachaWikiDataset } from '../domain/gacha-wiki';
 
 export const STANDARD_GACHA_WIKIS: ReadonlyArray<GachaWikiDataset> = [
   BLUE_ARCHIVE_DATASET,
   WIZARDRY_DAPHNE_DATASET,
   G_GENERATION_ETERNAL_DATASET,
+  FATE_GRAND_ORDER_DATASET,
+  ARKNIGHTS_DATASET,
+  SLIME_ISEKAI_MEMORIES_DATASET,
 ];
 
 const wikiRepository = new NeonWikiRepository();
@@ -190,8 +196,11 @@ export function buildSearchItemsFromDataset(dataset: GameWikiDataset): GlobalSea
 }
 
 export {
+  ARKNIGHTS_DATASET,
   BLUE_ARCHIVE_DATASET,
+  FATE_GRAND_ORDER_DATASET,
   G_GENERATION_ETERNAL_DATASET,
+  SLIME_ISEKAI_MEMORIES_DATASET,
   WIZARDRY_DAPHNE_DATASET,
   ANANTA_CHARACTERS,
   ANANTA_CODES,
