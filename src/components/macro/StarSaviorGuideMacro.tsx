@@ -36,8 +36,8 @@ const GUIDE_LIVE_DEADLINES: Record<string, GuideDeadlineEntry> = {
     targetIso: '2026-12-03T12:00:00+09:00',
   },
   'promo-codes': {
-    label: 'Next Expiring Code: ENDOFTHEJOURNEY (2,000 Starlight Gems — Ends 2026/12/04 23:59 JST)',
-    targetIso: '2026-12-04T23:59:00+09:00',
+    label: 'Active Code: 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniv Coins — Ends 2027/01/13 04:00 JST)',
+    targetIso: '2027-01-13T04:00:00+09:00',
   },
   '1st-anniversary-gacha': {
     label: '1st Anniversary Banners: Witch of Favoritism & Guile (Gille) (~2026/12/04 04:00 JST)',

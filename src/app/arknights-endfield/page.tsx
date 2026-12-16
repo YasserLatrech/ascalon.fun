@@ -1,11 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameHubJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
 } from '@/application/seo.service';
 import { EndfieldShell } from '@/components/EndfieldShell';
 import { GameHubView } from '@/components/macro/GameHubView';
@@ -41,31 +38,20 @@ export const metadata: Metadata = buildPageMetadata({
 export default function EndfieldHubPage() {
   const opMap = new Map(ENDFIELD_OPERATORS.map((o) => [o.slug, o]));
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'WebPage',
-        url: `${SITE_URL}/arknights-endfield`,
-        name: 'Arknights: Endfield Strategy Wiki & Operator Hub',
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: ENDFIELD_FAQS.map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Arknights: Endfield Wiki', path: '/arknights-endfield' },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameHubJsonLd({
+    gameSlug: 'arknights-endfield',
+    gameName: 'Arknights: Endfield',
+    alternateName: ['Endfield', 'Arknights Endfield'],
+    publisherName: 'GRYPHLINE / Hypergryph',
+    genre: ['Real-Time Tactical RPG', 'Factory Simulation', 'Gacha RPG'],
+    platforms: ['PC', 'Steam', 'PlayStation 5', 'iOS', 'Android'],
+    path: '/arknights-endfield',
+    headline: 'Arknights: Endfield Strategy Wiki & Operator Hub',
+    description:
+      'Complete English wiki for Arknights: Endfield (ver1.7): all 36 ranked Operators, Special Scout evaluations, Talos-II AIC Factory automation layouts, teams, and redeem codes.',
+    imageUrl: ENDFIELD_GAME.bannerUrl,
+    faqs: ENDFIELD_FAQS,
+  });
 
   return (
     <>

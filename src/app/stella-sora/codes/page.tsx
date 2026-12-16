@@ -1,11 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameSubpageJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
 } from '@/application/seo.service';
 import { RedeemCodesView } from '@/components/macro/RedeemCodesView';
 import { JsonLd } from '@/components/micro/JsonLd';
@@ -26,24 +23,23 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function StellaSoraCodesPage() {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'Article',
-        headline: 'Stella Sora Serial Codes & UID Portal Redemption Guide',
-        url: `${SITE_URL}/stella-sora/codes`,
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Stella Sora Wiki', path: '/stella-sora' },
-        { name: 'Serial Codes', path: '/stella-sora/codes' },
-      ]),
+  const jsonLd = buildGameSubpageJsonLd({
+    gameName: 'Stella Sora',
+    wikiTitle: 'Stella Sora Wiki',
+    hubPath: '/stella-sora',
+    path: '/stella-sora/codes',
+    breadcrumbLabel: 'Serial Codes',
+    headline: 'Stella Sora Serial Codes & UID Portal Redemption Guide',
+    description:
+      'How to redeem serial codes in Stella Sora via the official web UID portal plus live code status and campaign archive.',
+    imageUrl: STELLA_SORA_GAME.bannerUrl,
+    howToName: 'How to Redeem Stella Sora Serial Codes',
+    howToSteps: [
+      { name: 'Open Official UID Portal', text: 'Visit the official Stella Sora portal website and open More -> Serial Code Exchange.' },
+      { name: 'Enter Player UID & Code', text: 'Copy your in-game Player UID from your profile card and enter the active campaign code.' },
+      { name: 'Collect Mailbox Rewards', text: 'Confirm submission and collect Star Shards and gift boxes from your in-game mailbox.' },
     ],
-  };
+  });
 
   return (
     <>

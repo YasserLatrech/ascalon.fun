@@ -1,11 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameHubJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
 } from '@/application/seo.service';
 import { GameHubView } from '@/components/macro/GameHubView';
 import { JsonLd } from '@/components/micro/JsonLd';
@@ -42,31 +39,20 @@ export const metadata: Metadata = buildPageMetadata({
 export default function NteHubPage() {
   const charMap = new Map(NTE_CHARACTERS.map((ch) => [ch.slug, ch]));
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'WebPage',
-        url: `${SITE_URL}/nte`,
-        name: 'NTE (Neverness to Everness) Strategy Wiki & Hub',
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: NTE_FAQS.map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'NTE Wiki', path: '/nte' },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameHubJsonLd({
+    gameSlug: 'nte',
+    gameName: 'NTE (Neverness to Everness)',
+    alternateName: ['Neverness to Everness', 'NTE'],
+    publisherName: 'Hotta Studio / Perfect World',
+    genre: ['Urban Supernatural Action RPG', 'Open-World Gacha RPG'],
+    platforms: ['PC', 'PlayStation 5', 'iOS', 'Android'],
+    path: '/nte',
+    headline: 'NTE (Neverness to Everness) Strategy Wiki & Hub',
+    description:
+      'Complete English wiki for NTE (Neverness to Everness Ver 1.4): all 24 Esper rankings, Akane Rin Limited Scout & Arc Disc evaluations, Reroll stopping lines, teams, and codes.',
+    imageUrl: NTE_GAME.bannerUrl,
+    faqs: NTE_FAQS,
+  });
 
   return (
     <>

@@ -10,6 +10,7 @@ import type { AzurPromiliaSearchDataset } from './azur-promilia';
 import type { EndfieldSearchDataset } from './endfield';
 import type { NteSearchDataset } from './nte';
 import type { StellaSoraSearchDataset } from './stella-sora';
+import type { GachaWikiDataset } from './gacha-wiki';
 
 export function buildGlobalSearchIndex(
   dataset: GameWikiDataset,
@@ -20,7 +21,8 @@ export function buildGlobalSearchIndex(
   azurPromilia?: AzurPromiliaSearchDataset,
   endfield?: EndfieldSearchDataset,
   nte?: NteSearchDataset,
-  stellaSora?: StellaSoraSearchDataset
+  stellaSora?: StellaSoraSearchDataset,
+  extraWikis?: ReadonlyArray<GachaWikiDataset>
 ): GlobalSearchItem[] {
   const spIconUrl = silverPalace?.iconUrl ?? '/banners/home/icons/portal_icon_087.webp';
   const anantaIconUrl = ananta?.iconUrl ?? '/banners/home/icons/portal_icon_116.webp';
@@ -750,6 +752,76 @@ export function buildGlobalSearchIndex(
       iconUrl: u.iconUrl,
       keywords: `${u.title} ${u.publisher} ${u.releaseDate} ${u.description} upcoming release`.toLowerCase(),
     });
+  }
+
+  for (const wiki of extraWikis ?? []) {
+    const g = wiki.game;
+    const base = `/${g.slug}`;
+    items.push(
+      {
+        id: `hub:${g.slug}`,
+        category: 'Hub',
+        title: `${g.name} Strategy Wiki`,
+        subtitle: `${g.patchLabel} · ${wiki.units.length} Ranked ${g.unitPluralLabel}, Reroll & Teams`,
+        badge: 'WIKI',
+        href: base,
+        iconUrl: g.iconUrl,
+        keywords: `${g.name} ${g.shortName} ${(g.alternateNames ?? []).join(' ')} wiki tier list reroll codes teams`.toLowerCase(),
+      },
+      {
+        id: `hub:${g.slug}-tier`,
+        category: 'Guide',
+        title: `${g.name} Tier List (${wiki.units.length} ${g.unitPluralLabel})`,
+        subtitle: `Top SSS & SS ${g.unitPluralLabel} Meta Rankings (${g.updatedAt})`,
+        badge: g.shortName.toUpperCase(),
+        href: `${base}/tier-list`,
+        iconUrl: g.iconUrl,
+        keywords: `${g.name} ${g.shortName} tier list best meta ranking sss ss`.toLowerCase(),
+      },
+      {
+        id: `hub:${g.slug}-reroll`,
+        category: 'Guide',
+        title: `${g.name} Reroll Tier List & Gacha Guide`,
+        subtitle: `Best starter targets, pity ceiling & pull priority`,
+        badge: g.shortName.toUpperCase(),
+        href: `${base}/reroll`,
+        iconUrl: g.iconUrl,
+        keywords: `${g.name} ${g.shortName} reroll gacha pity starter banner`.toLowerCase(),
+      },
+      {
+        id: `hub:${g.slug}-teams`,
+        category: 'Guide',
+        title: `${g.name} Best Meta Teams`,
+        subtitle: `${wiki.teams.length} Top Squad Formations & Synergies`,
+        badge: g.shortName.toUpperCase(),
+        href: `${base}/teams`,
+        iconUrl: g.iconUrl,
+        keywords: `${g.name} ${g.shortName} best teams party squads formation`.toLowerCase(),
+      },
+      {
+        id: `hub:${g.slug}-codes`,
+        category: 'Guide',
+        title: `${g.name} Redeem & Invite Codes`,
+        subtitle: `Active codes, rewards & step-by-step redemption`,
+        badge: g.shortName.toUpperCase(),
+        href: `${base}/codes`,
+        iconUrl: g.iconUrl,
+        keywords: `${g.name} ${g.shortName} codes redeem invite coupon promo`.toLowerCase(),
+      }
+    );
+
+    for (const u of wiki.units) {
+      items.push({
+        id: `${g.slug}:unit:${u.slug}`,
+        category: 'Savior',
+        title: `${u.name} (${g.shortName})`,
+        subtitle: `${u.tier} Tier · ${u.element} · ${u.role} — ${u.shortRole}`,
+        badge: `${u.tier} TIER`,
+        href: `${base}/characters/${u.slug}`,
+        iconUrl: u.portraitUrl,
+        keywords: `${u.name} ${g.name} ${g.shortName} ${u.element} ${u.role} ${u.shortRole} ${u.tier} build`.toLowerCase(),
+      });
+    }
   }
 
   return items;

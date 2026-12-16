@@ -1,9 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameTierListJsonLd,
   buildPageMetadata,
 } from '@/application/seo.service';
 import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
@@ -84,22 +82,22 @@ export default function SilverPalaceTierListPage() {
     ],
   }));
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Article',
-        headline: 'Silver Palace Launch Tier List & Character Power Rankings',
-        url: `${SITE_URL}/silver-palace/tier-list`,
-        dateModified: SITE_LASTMOD_ISO,
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Silver Palace Wiki', path: '/silver-palace' },
-        { name: 'Tier List', path: '/silver-palace/tier-list' },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameTierListJsonLd({
+    gameName: 'Silver Palace',
+    wikiTitle: 'Silver Palace Wiki',
+    hubPath: '/silver-palace',
+    path: '/silver-palace/tier-list',
+    breadcrumbLabel: 'Tier List',
+    headline: 'Silver Palace Launch Tier List & Character Power Rankings',
+    description:
+      'Silver Palace launch tier list across all 20 characters: SS Cinderella, Gratia & Tinsley; S The Detective, Cynthia II, Rex, Morgane, Firtho, Captain Kaboom & Cordelia.',
+    imageUrl: SILVER_PALACE_GAME.bannerUrl,
+    rankedItems: SILVER_PALACE_CHARACTERS.map((char) => ({
+      name: char.name,
+      tier: char.betaTier === 'T0' ? 'SS' : char.betaTier === 'T0.5' ? 'S' : char.betaTier === 'TBA' ? 'Upcoming' : 'A',
+      detailHref: `/silver-palace/characters/${char.slug}`,
+    })),
+  });
 
   return (
     <>

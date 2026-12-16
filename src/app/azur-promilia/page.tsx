@@ -1,11 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameHubJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
 } from '@/application/seo.service';
 import { AzurPromiliaShell } from '@/components/AzurPromiliaShell';
 import { GameHubView } from '@/components/macro/GameHubView';
@@ -43,31 +40,19 @@ export default function AzurPromiliaHubPage() {
   const charMap = new Map(AZUR_PROMILIA_CHARACTERS.map((c) => [c.slug, c]));
   const tushan = charMap.get('tushan-xiaoyu');
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'WebPage',
-        url: `${SITE_URL}/azur-promilia`,
-        name: 'Azur Promilia Strategy Wiki & Version 1.0 Guide',
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: AZUR_PROMILIA_FAQS.map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Azur Promilia Wiki', path: '/azur-promilia' },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameHubJsonLd({
+    gameSlug: 'azur-promilia',
+    gameName: 'Azur Promilia',
+    publisherName: 'Manjuu / Yostar',
+    genre: ['Open-World Action RPG', 'Creature Companion RPG', 'Gacha RPG'],
+    platforms: ['PC', 'PlayStation 5', 'iOS', 'Android'],
+    path: '/azur-promilia',
+    headline: 'Azur Promilia Strategy Wiki & Version 1.0 Guide',
+    description:
+      'Complete English wiki for Azur Promilia (V1.0): all 22 ranked units (SS Tushan Xiaoyu & Protagonist), zero-50/50 Observations gacha pity, Anima weapons, and Kibo companions.',
+    imageUrl: AZUR_PROMILIA_GAME.bannerUrl,
+    faqs: AZUR_PROMILIA_FAQS,
+  });
 
   return (
     <>

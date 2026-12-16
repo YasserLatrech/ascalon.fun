@@ -1,11 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameHubJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
 } from '@/application/seo.service';
 import { AnantaShell } from '@/components/AnantaShell';
 import { GameHubView } from '@/components/macro/GameHubView';
@@ -41,31 +38,20 @@ export const metadata: Metadata = buildPageMetadata({
 export default function AnantaHubPage() {
   const charMap = new Map(ANANTA_CHARACTERS.map((c) => [c.slug, c]));
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'WebPage',
-        url: `${SITE_URL}/ananta`,
-        name: 'ANANTA Strategy Wiki & Global Launch Hub',
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: ANANTA_FAQS.map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'ANANTA Wiki', path: '/ananta' },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameHubJsonLd({
+    gameSlug: 'ananta',
+    gameName: 'ANANTA',
+    alternateName: ['Project Mugen', 'ANANTA (Project Mugen)'],
+    publisherName: 'Naked Rain / NetEase Games',
+    genre: ['Urban Open-World Action RPG'],
+    platforms: ['PC', 'Steam', 'PlayStation 5', 'iOS', 'Android'],
+    path: '/ananta',
+    headline: 'ANANTA Strategy Wiki & Global Launch Hub',
+    description:
+      'Complete English wiki for ANANTA (Global Launch Jan 15, 2027): 100% story-unlocked no-gacha roster of 11 agents, Nova City traversal, weapons, squads, and PC specs.',
+    imageUrl: ANANTA_GAME.bannerUrl,
+    faqs: ANANTA_FAQS,
+  });
 
   return (
     <>

@@ -1,9 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameSubpageJsonLd,
   buildPageMetadata,
 } from '@/application/seo.service';
 import { EndfieldShell } from '@/components/EndfieldShell';
@@ -29,22 +27,23 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function EndfieldCodesPage() {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Article',
-        headline: 'Arknights: Endfield Active Redeem Codes & How to Redeem',
-        url: `${SITE_URL}/arknights-endfield/codes`,
-        dateModified: SITE_LASTMOD_ISO,
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Arknights: Endfield Wiki', path: '/arknights-endfield' },
-        { name: 'Redeem Codes', path: '/arknights-endfield/codes' },
-      ]),
+  const jsonLd = buildGameSubpageJsonLd({
+    gameName: 'Arknights: Endfield',
+    wikiTitle: 'Arknights: Endfield Wiki',
+    hubPath: '/arknights-endfield',
+    path: '/arknights-endfield/codes',
+    breadcrumbLabel: 'Redeem Codes',
+    headline: 'Arknights: Endfield Active Redeem Codes & How to Redeem',
+    description:
+      'All active Arknights: Endfield serial codes (ENDFIELD4PC, ENDFIELDGIFT, RETURNOFALL, ALLFIELD), rewards, and Valley IV redemption instructions.',
+    imageUrl: ENDFIELD_GAME.bannerUrl,
+    howToName: 'How to Redeem Arknights: Endfield Serial Codes',
+    howToSteps: [
+      { name: 'Unlock Valley IV Mailbox', text: 'Progress the story into the Valley IV region to unlock Mailbox & Exchange features.' },
+      { name: 'Open Settings -> Exchange Code', text: 'Open Settings -> Platform & Account -> Exchange Code from the main Talos-II hub.' },
+      { name: 'Enter Code & Claim', text: 'Submit the uppercase serial code and claim rewards from your in-game Mailbox within 30 days.' },
     ],
-  };
+  });
 
   return (
     <>

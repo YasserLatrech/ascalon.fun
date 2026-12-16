@@ -1,4 +1,13 @@
-import { getAllStarSaviorGuides, getStarSaviorWikiData } from '@/di/container';
+import {
+  AZUR_PROMILIA_GUIDE_ARTICLES,
+  ENDFIELD_GUIDE_ARTICLES,
+  NTE_GUIDE_ARTICLES,
+  SILVER_PALACE_GUIDE_ARTICLES,
+  STANDARD_GACHA_WIKIS,
+  STELLA_SORA_GUIDE_ARTICLES,
+  getAllStarSaviorGuides,
+  getStarSaviorWikiData,
+} from '@/di/container';
 import {
   SITE_LASTMOD_ISO,
   SITE_URL,
@@ -16,17 +25,17 @@ export async function GET(): Promise<Response> {
 
   const coreItems: RssFeedItem[] = [
     {
-      title: 'Star Savior Tier List (Dec 2026 · v2.4) — All 59 Saviors Ranked',
+      title: 'Star Savior Tier List (Dec 2026 · v2.4) — All 61 Saviors Ranked',
       link: `${SITE_URL}/starsavior/tier-list`,
       description:
-        'Patch v2.4 PvE and Boss Tier List ranking all 59 SSR & SR Saviors across SSS–C tiers (SSS Tier 0: Witch of Favoritism, Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, Smile: Sunshine Cat).',
+        'Patch v2.4 PvE and Boss Tier List ranking all 61 SSR & SR Saviors across SSS–C tiers (SSS Tier 0: Witch of Favoritism, Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, Smile: Sunshine Cat).',
       category: 'Tier List',
     },
     {
       title: 'Star Savior Strategy Wiki — Complete English Hub & 1st Anniversary Guide',
       link: `${SITE_URL}/starsavior`,
       description:
-        'Complete English Star Savior database with active 1st Anniversary banners, Rescue Journey mechanics, Cube Palace bosses, and all 59 Saviors & 85 Arcana cards.',
+        'Complete English Star Savior database with active banners, Rescue Journey mechanics, Cube Palace bosses, active code 26THXCAPTAIN1ST, and all 61 Saviors & 85 Arcana cards.',
       category: 'Wiki Hub',
     },
     {
@@ -37,10 +46,10 @@ export async function GET(): Promise<Response> {
       category: 'Reroll Guide',
     },
     {
-      title: 'Star Savior All 59 Characters Database & Lv.200 Combat Stats',
+      title: 'Star Savior All 61 Characters Database & Lv.200 Combat Stats',
       link: `${SITE_URL}/starsavior/characters`,
       description:
-        'Filterable Lv.200 stats (ATK, HP, DEF, SPD), Attributes, Classes, Resonance materials, and Voice Actors for all 59 playable Saviors.',
+        'Filterable Lv.200 stats (ATK, HP, DEF, SPD), Attributes, Classes, Resonance materials, and Voice Actors for all 61 playable Saviors.',
       category: 'Database',
     },
     {
@@ -106,6 +115,73 @@ export async function GET(): Promise<Response> {
         'Global & Steam live guide featuring all 36 ranked operators (SSS Su, Lino, Okugi) and Talos-II AIC Factory automation.',
       category: 'Arknights: Endfield',
     },
+    {
+      title: 'NTE (Neverness to Everness) Wiki (Ver 1.4) — 24 Espers Tier List & Codes',
+      link: `${SITE_URL}/nte`,
+      description:
+        'Complete Ver 1.4 guide for NTE: 24 ranked Espers (SS Akane Rin, Iroi, Lacrimosa), Arc Disc builds, Esper Link squads, and active codes.',
+      category: 'NTE',
+    },
+    {
+      title: 'Stella Sora Wiki (Yostar) — 41 Trekkers Tier List, Discs & Teams',
+      link: `${SITE_URL}/stella-sora`,
+      description:
+        'Complete Yostar Stella Sora wiki: 41 ranked Trekkers (SS Firstlight Noya & Fuyuka), Start Dash reroll picks, Loss Records, and 6 elemental squads.',
+      category: 'Stella Sora',
+    },
+    ...STANDARD_GACHA_WIKIS.flatMap((wiki): RssFeedItem[] => [
+      {
+        title: `${wiki.game.name} Strategy Wiki — Tier List, Reroll & Teams (${wiki.game.updatedAt})`,
+        link: `${SITE_URL}/${wiki.game.slug}`,
+        description: wiki.game.hubIntro,
+        category: wiki.game.shortName,
+      },
+      {
+        title: `${wiki.game.name} Tier List (${wiki.units.length} Top ${wiki.game.unitPluralLabel})`,
+        link: `${SITE_URL}/${wiki.game.slug}/tier-list`,
+        description: `Updated ${wiki.game.updatedAt} meta rankings led by ${wiki.units.slice(0, 6).map((u) => u.name).join(', ')}.`,
+        category: wiki.game.shortName,
+      },
+      {
+        title: `${wiki.game.name} Reroll Tier List & Gacha Priority`,
+        link: `${SITE_URL}/${wiki.game.slug}/reroll`,
+        description: wiki.rerollSummary,
+        category: wiki.game.shortName,
+      },
+    ]),
+  ];
+
+  const multiGameGuideItems: RssFeedItem[] = [
+    ...SILVER_PALACE_GUIDE_ARTICLES.slice(0, 8).map((g) => ({
+      title: `${g.title} — Silver Palace Wiki`,
+      link: `${SITE_URL}/silver-palace/guides/${g.slug}`,
+      description: g.lead,
+      category: 'Silver Palace',
+    })),
+    ...ENDFIELD_GUIDE_ARTICLES.slice(0, 8).map((g) => ({
+      title: `${g.title} — Arknights: Endfield Wiki`,
+      link: `${SITE_URL}/arknights-endfield/guides/${g.slug}`,
+      description: g.lead,
+      category: 'Arknights: Endfield',
+    })),
+    ...NTE_GUIDE_ARTICLES.slice(0, 6).map((g) => ({
+      title: `${g.title} — NTE Wiki`,
+      link: `${SITE_URL}/nte/guides/${g.slug}`,
+      description: g.lead,
+      category: 'NTE',
+    })),
+    ...STELLA_SORA_GUIDE_ARTICLES.slice(0, 6).map((g) => ({
+      title: `${g.title} — Stella Sora Wiki`,
+      link: `${SITE_URL}/stella-sora/guides/${g.slug}`,
+      description: g.lead,
+      category: 'Stella Sora',
+    })),
+    ...AZUR_PROMILIA_GUIDE_ARTICLES.map((g) => ({
+      title: `${g.title} — Azur Promilia Wiki`,
+      link: `${SITE_URL}/azur-promilia/guides/${g.slug}`,
+      description: g.lead,
+      category: 'Azur Promilia',
+    })),
   ];
 
   const guideItems: RssFeedItem[] = indexableGuides.map((g) => ({
@@ -128,7 +204,10 @@ export async function GET(): Promise<Response> {
       category: 'Character Build',
     }));
 
-  const xml = renderRssFeedXml([...coreItems, ...guideItems, ...topCharacterItems], SITE_LASTMOD_ISO);
+  const xml = renderRssFeedXml(
+    [...coreItems, ...multiGameGuideItems, ...guideItems, ...topCharacterItems],
+    SITE_LASTMOD_ISO
+  );
   const byteLength = Buffer.byteLength(xml, 'utf8');
 
   return new Response(xml, {

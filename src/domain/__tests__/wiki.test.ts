@@ -43,6 +43,16 @@ import {
   CastVoteBodySchema,
 } from '../../application/vote.service';
 import { APPMEDIA_HOME_PORTAL_DATA } from '../../infrastructure/db/appmedia-home-data';
+import { BLUE_ARCHIVE_DATASET } from '../../infrastructure/db/blue-archive-data';
+import { WIZARDRY_DAPHNE_DATASET } from '../../infrastructure/db/wizardry-daphne-data';
+import { G_GENERATION_ETERNAL_DATASET } from '../../infrastructure/db/g-generation-eternal-data';
+import {
+  buildStandardWikiCodesJsonLd,
+  buildStandardWikiHubJsonLd,
+  buildStandardWikiTierListJsonLd,
+  buildStandardWikiUnitJsonLd,
+} from '../../application/gacha-wiki-seo.service';
+import { FEATURED_TOP_5_CAROUSEL_GAMES, HOME_NAV_LINKS } from '../../components/medium/home/homeData';
 import { SILVER_PALACE_CHARACTERS } from '../../infrastructure/db/silver-palace-data';
 import {
   SILVER_PALACE_CODES,
@@ -298,12 +308,14 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       }
     }
 
-    // Specific AppMedia Ground-Truth Invariants
+    // Specific Star Savior Coupon Ground-Truth Invariants (Dec 16, 2026 — only active code retained)
     const promo = JSON.stringify(getStarSaviorGuideBySlug('promo-codes'));
     expect(promo).toContain('26THXCAPTAIN1ST');
-    expect(promo).toContain('GIFTREADYANNIV1ST');
-    expect(promo).toContain('ENDOFTHEJOURNEY');
-    expect(promo).toContain('TOGETHER1STANNIV');
+    expect(promo).not.toContain('GIFTREADYANNIV1ST');
+    expect(promo).not.toContain('ENDOFTHEJOURNEY');
+    expect(promo).not.toContain('TOGETHER1STANNIV');
+    expect(promo).not.toContain('26SHOWCASEHALFANNY');
+    expect(promo).not.toContain('STARHALFANNIVSAVIOR');
     expect(promo).not.toContain('STARSAVIORSTEAM');
 
     const livestream = JSON.stringify(getStarSaviorGuideBySlug('livestream-summary'));
@@ -962,7 +974,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     const nextItems = roadmap.filter((w) => w.wikiStatus === 'next');
     const plannedItems = roadmap.filter((w) => w.wikiStatus === 'planned');
 
-    expect(liveItems).toHaveLength(7);
+    expect(liveItems).toHaveLength(10);
     expect(liveItems[0]?.title).toBe('Star Savior');
     expect(liveItems[0]?.isInternal).toBe(true);
     expect(liveItems[0]?.href).toBe('/starsavior');
@@ -984,6 +996,15 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(liveItems[6]?.title).toBe('ANANTA (Project Mugen)');
     expect(liveItems[6]?.isInternal).toBe(true);
     expect(liveItems[6]?.href).toBe('/ananta');
+    expect(liveItems[7]?.title).toBe('Blue Archive');
+    expect(liveItems[7]?.isInternal).toBe(true);
+    expect(liveItems[7]?.href).toBe('/blue-archive');
+    expect(liveItems[8]?.title).toBe('Wizardry Variants Daphne');
+    expect(liveItems[8]?.isInternal).toBe(true);
+    expect(liveItems[8]?.href).toBe('/wizardry-daphne');
+    expect(liveItems[9]?.title).toBe('SD Gundam G Generation Eternal');
+    expect(liveItems[9]?.isInternal).toBe(true);
+    expect(liveItems[9]?.href).toBe('/g-generation-eternal');
     expect(SILVER_PALACE_CHARACTERS).toHaveLength(19);
     expect(ANANTA_CHARACTERS).toHaveLength(11);
     expect(AZUR_PROMILIA_CHARACTERS).toHaveLength(22);
@@ -1649,15 +1670,22 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       typeof promoMeta.title === 'object' && promoMeta.title && 'absolute' in promoMeta.title
         ? String(promoMeta.title.absolute)
         : String(promoMeta.title);
-    expect(promoTitle).toContain('3,120 Gems');
+    expect(promoTitle).toContain('26THXCAPTAIN1ST');
+    expect(promoTitle).toContain('1,120 Gems');
     expect(promoTitle.length).toBeLessThanOrEqual(66);
 
     const llmsTxt = fs.readFileSync(path.join(rootDir, 'public/llms.txt'), 'utf8');
     expect(llmsTxt).toContain('26THXCAPTAIN1ST');
+    expect(llmsTxt).not.toContain('ENDOFTHEJOURNEY');
+    expect(llmsTxt).not.toContain('TOGETHER1STANNIV');
+    expect(llmsTxt).not.toContain('GIFTREADYANNIV1ST');
     expect(llmsTxt).toContain('Gille');
     expect(llmsTxt).toContain('Dress Lacy');
     expect(llmsTxt).toContain('Cosmo Gate');
     expect(llmsFull).toContain('26THXCAPTAIN1ST');
+    expect(llmsFull).not.toContain('ENDOFTHEJOURNEY');
+    expect(llmsFull).not.toContain('TOGETHER1STANNIV');
+    expect(llmsFull).not.toContain('GIFTREADYANNIV1ST');
     expect(llmsFull).toContain('Immortal King Mogulus');
     expect(llmsFull).toContain('dress-lacy-release-build');
 
@@ -1670,7 +1698,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       STAR_SAVIOR_CHARACTERS_SEED.map((c) => c.slug),
       indexable.map((g) => g.slug)
     );
-    expect(sitemapEntries.length).toBe(160);
+    expect(sitemapEntries.length).toBe(178);
 
     const fullSitemapEntries = buildStarSaviorSitemapEntries(
       STAR_SAVIOR_CHARACTERS_SEED.map((c) => c.slug),
@@ -1683,10 +1711,21 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
         azurPromiliaSlugs: AZUR_PROMILIA_CHARACTERS.map((c) => c.slug),
         silverPalaceSlugs: SILVER_PALACE_CHARACTERS.map((c) => c.slug),
         anantaSlugs: ANANTA_CHARACTERS.map((c) => c.slug),
+        extraWikiUnitPaths: [
+          BLUE_ARCHIVE_DATASET,
+          WIZARDRY_DAPHNE_DATASET,
+          G_GENERATION_ETERNAL_DATASET,
+        ].flatMap((w) => w.units.map((u) => `/${w.game.slug}/characters/${u.slug}`)),
       }
     );
-    expect(fullSitemapEntries.length).toBe(313);
+    expect(fullSitemapEntries.length).toBe(391);
     const fullSitemapXml = renderSitemapXml(fullSitemapEntries);
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/blue-archive/tier-list</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/wizardry-daphne/tier-list</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/g-generation-eternal/tier-list</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/blue-archive/characters/dress-hina</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/wizardry-daphne/characters/alice</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/g-generation-eternal/characters/god-gundam</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/nte/characters</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/arknights-endfield/operators</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/azur-promilia/characters</loc>');
@@ -1750,8 +1789,8 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/reroll</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/teams</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/codes</loc>');
-    expect(xml).toContain('<lastmod>2026-12-15</lastmod>');
-    expect([...xml.matchAll(/<loc>/g)].length).toBe(160);
+    expect(xml).toContain('<lastmod>2026-12-16</lastmod>');
+    expect([...xml.matchAll(/<loc>/g)].length).toBe(178);
 
     const escapedXml = renderSitemapXml([
       { loc: 'https://ascalon.fun/a&b?x=1', lastmod: '2026-11-19' },
@@ -2155,5 +2194,82 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
 
     expect(referencedGuideImages.size).toBeGreaterThanOrEqual(400);
     expect(problems).toEqual([]);
+  });
+
+  it('validates Blue Archive, Wizardry Variants Daphne, and SD Gundam G Generation Eternal wikis + site-wide rich SEO schemas', () => {
+    const rootDir = path.resolve(__dirname, '../../..');
+    const publicDir = path.join(rootDir, 'public');
+    const layoutSrc = fs.readFileSync(path.join(rootDir, 'src/app/layout.tsx'), 'utf8');
+    expect(layoutSrc).not.toContain('appmedia.jp');
+
+    // Locked Top 5 Header Carousel & Top Nav Gacha Games invariant
+    expect(FEATURED_TOP_5_CAROUSEL_GAMES).toHaveLength(5);
+    expect(FEATURED_TOP_5_CAROUSEL_GAMES.map((g) => g.href)).toEqual([
+      '/arknights-endfield',
+      '/silver-palace',
+      '/nte',
+      '/azur-promilia',
+      '/starsavior',
+    ]);
+    expect(HOME_NAV_LINKS.filter((l) => l.isRoute)).toHaveLength(5);
+
+    const newWikis = [
+      BLUE_ARCHIVE_DATASET,
+      WIZARDRY_DAPHNE_DATASET,
+      G_GENERATION_ETERNAL_DATASET,
+    ];
+    const rivalRe = /\b(appmedia|game8|famitsu|dengeki)\b/i;
+
+    for (const ds of newWikis) {
+      expect(ds.units.length).toBe(20);
+      const serialized = JSON.stringify(ds);
+      expect(CJK_REGEX.test(serialized)).toBe(false);
+      expect(rivalRe.test(serialized)).toBe(false);
+
+      const unitSlugs = new Set(ds.units.map((u) => u.slug));
+      expect(unitSlugs.size).toBe(20);
+
+      // Verify all local banners, icons, menu cards & portraits exist on disk (> 500 bytes)
+      const assetUrls = [
+        ds.game.iconUrl,
+        ds.game.bannerUrl,
+        ds.game.cardBannerUrl,
+        ...ds.menuBanners.map((m) => m.imageUrl),
+        ...ds.units.map((u) => u.portraitUrl),
+      ];
+      for (const rel of assetUrls) {
+        const diskPath = path.join(publicDir, rel.replace(/^\//, ''));
+        expect(fs.existsSync(diskPath), `Missing asset on disk: ${rel}`).toBe(true);
+        expect(fs.statSync(diskPath).size, `Tiny asset on disk: ${rel}`).toBeGreaterThan(500);
+      }
+
+      // Verify all team member slugs reference valid units
+      for (const team of ds.teams) {
+        for (const ms of team.memberSlugs) {
+          expect(unitSlugs.has(ms), `Invalid team member ${ms} in ${ds.game.slug}`).toBe(true);
+        }
+        if (team.substituteSlug) {
+          expect(unitSlugs.has(team.substituteSlug)).toBe(true);
+        }
+      }
+
+      // Verify rich Schema.org JSON-LD graphs
+      const hubLd = JSON.stringify(buildStandardWikiHubJsonLd(ds));
+      expect(hubLd).toContain('"@type":"VideoGame"');
+      expect(hubLd).toContain('"@type":"FAQPage"');
+      expect(hubLd).toContain('"@type":"BreadcrumbList"');
+
+      const tierLd = JSON.stringify(buildStandardWikiTierListJsonLd(ds));
+      expect(tierLd).toContain('"@type":"Article"');
+      expect(tierLd).toContain('"@type":"ItemList"');
+      expect(tierLd).toContain('"SpeakableSpecification"');
+
+      const unitLd = JSON.stringify(buildStandardWikiUnitJsonLd(ds, ds.units[0]));
+      expect(unitLd).toContain('"@type":"Person"');
+      expect(unitLd).toContain('"@type":"FAQPage"');
+
+      const codesLd = JSON.stringify(buildStandardWikiCodesJsonLd(ds));
+      expect(codesLd).toContain('"@type":"HowTo"');
+    }
   });
 });

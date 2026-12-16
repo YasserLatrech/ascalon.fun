@@ -1,11 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameSubpageJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
 } from '@/application/seo.service';
 import { RedeemCodesView } from '@/components/macro/RedeemCodesView';
 import { JsonLd } from '@/components/micro/JsonLd';
@@ -29,24 +26,23 @@ export default function NteCodesPage() {
   const active = NTE_CODES.filter((c) => c.status === 'Active');
   const expired = NTE_CODES.filter((c) => c.status === 'Expired');
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'Article',
-        headline: 'NTE (Neverness to Everness) Active Redeem Codes',
-        url: `${SITE_URL}/nte/codes`,
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'NTE Wiki', path: '/nte' },
-        { name: 'Redeem Codes', path: '/nte/codes' },
-      ]),
+  const jsonLd = buildGameSubpageJsonLd({
+    gameName: 'NTE (Neverness to Everness)',
+    wikiTitle: 'NTE Wiki',
+    hubPath: '/nte',
+    path: '/nte/codes',
+    breadcrumbLabel: 'Redeem Codes',
+    headline: 'NTE (Neverness to Everness) Active Redeem Codes',
+    description:
+      'All active NTE (Neverness to Everness) serial codes, exact Square Stone rewards, and step-by-step in-game redemption instructions.',
+    imageUrl: NTE_GAME.bannerUrl,
+    howToName: 'How to Redeem Codes in NTE (Neverness to Everness)',
+    howToSteps: [
+      { name: 'Complete Hethereau Tutorial', text: 'Finish the opening Hethereau City tutorial to unlock the main Menu screen.' },
+      { name: 'Open Redeem Code', text: 'Tap More (...) in the top-right corner of the Menu and select Redeem Code.' },
+      { name: 'Submit & Claim Mail', text: 'Paste an active code without spaces, submit, and claim items from Mail.' },
     ],
-  };
+  });
 
   return (
     <>

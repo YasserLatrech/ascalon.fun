@@ -127,6 +127,17 @@ export {
   STELLA_SORA_GUIDE_ARTICLES,
   getStellaSoraGuideArticle,
 } from '../infrastructure/db/stella-sora-guides-data';
+import { BLUE_ARCHIVE_DATASET } from '../infrastructure/db/blue-archive-data';
+import { WIZARDRY_DAPHNE_DATASET } from '../infrastructure/db/wizardry-daphne-data';
+import { G_GENERATION_ETERNAL_DATASET } from '../infrastructure/db/g-generation-eternal-data';
+import type { GachaWikiDataset } from '../domain/gacha-wiki';
+
+export const STANDARD_GACHA_WIKIS: ReadonlyArray<GachaWikiDataset> = [
+  BLUE_ARCHIVE_DATASET,
+  WIZARDRY_DAPHNE_DATASET,
+  G_GENERATION_ETERNAL_DATASET,
+];
+
 const wikiRepository = new NeonWikiRepository();
 const voteRepository = new NeonVoteRepository();
 const analyticsRepository = new NeonAnalyticsRepository();
@@ -173,11 +184,15 @@ export function buildSearchItemsFromDataset(dataset: GameWikiDataset): GlobalSea
     {
       iconUrl: STELLA_SORA_GAME.iconUrl,
       characters: STELLA_SORA_CHARACTERS,
-    }
+    },
+    STANDARD_GACHA_WIKIS
   );
 }
 
 export {
+  BLUE_ARCHIVE_DATASET,
+  G_GENERATION_ETERNAL_DATASET,
+  WIZARDRY_DAPHNE_DATASET,
   ANANTA_CHARACTERS,
   ANANTA_CODES,
   ANANTA_CONTENT_GUIDES,

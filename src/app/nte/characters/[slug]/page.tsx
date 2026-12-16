@@ -2,11 +2,9 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameCharacterBuildJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
+  truncateMetaTitle,
 } from '@/application/seo.service';
 import { CharacterBuildView } from '@/components/macro/CharacterBuildView';
 import { JsonLd } from '@/components/micro/JsonLd';
@@ -34,7 +32,7 @@ export async function generateMetadata({
     });
   }
   return buildPageMetadata({
-    title: `${ch.name} Best Build, Arc Discs, Gear Sets & Teams — NTE Wiki`,
+    title: truncateMetaTitle(`${ch.name} Best Build, Arc Discs & Teams — NTE`, 60),
     description: `Complete ${ch.name} (${ch.tier}-tier ${ch.element} ${ch.role}) build guide for NTE Ver 1.4: best Arc Discs, 4pc Gear Sets, skill priority, Awareness dupes & teams.`,
     path: `/nte/characters/${ch.slug}`,
     ogImage: ch.fullArtUrl ?? ch.portraitUrl,
@@ -66,25 +64,26 @@ export default async function NteCharacterDetailPage({
   const prevEntry = idx > 0 ? NTE_CHARACTERS[idx - 1] : undefined;
   const nextEntry = idx < NTE_CHARACTERS.length - 1 ? NTE_CHARACTERS[idx + 1] : undefined;
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'Article',
-        headline: `${ch.name} Best Build, Arc Discs & Teams — NTE Ver 1.4`,
-        url: `${SITE_URL}/nte/characters/${ch.slug}`,
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'NTE Wiki', path: '/nte' },
-        { name: 'Tier List', path: '/nte/tier-list' },
-        { name: ch.name, path: `/nte/characters/${ch.slug}` },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameCharacterBuildJsonLd({
+    gameName: 'NTE (Neverness to Everness)',
+    wikiTitle: 'NTE Wiki',
+    hubPath: '/nte',
+    listPath: '/nte/characters',
+    listLabel: 'Espers',
+    path: `/nte/characters/${ch.slug}`,
+    name: ch.name,
+    headline: `${ch.name} Best Build, Arc Discs & Teams — NTE Ver 1.4`,
+    description: `Complete ${ch.name} (${ch.tier}-tier ${ch.element} ${ch.role}) build guide for NTE Ver 1.4: best Arc Discs, 4pc Gear Sets, skill priority, Awareness dupes & teams.`,
+    imageUrl: ch.fullArtUrl ?? ch.portraitUrl,
+    tier: ch.tier,
+    rarity: 'S-Rank',
+    element: ch.element,
+    role: ch.role,
+    weapon: ch.arcDisc,
+    bestGearNote: build.bestWeapons[0]
+      ? `Top recommended Arc Disc is ${build.bestWeapons[0].name} paired with ${build.gearSets[0]?.name ?? 'role-matched 4pc Gear Sets'}.`
+      : undefined,
+  });
 
   return (
     <>

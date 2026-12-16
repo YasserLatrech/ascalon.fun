@@ -1,9 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameSubpageJsonLd,
   buildPageMetadata,
 } from '@/application/seo.service';
 import { AzurPromiliaShell } from '@/components/AzurPromiliaShell';
@@ -27,22 +25,23 @@ export const metadata: Metadata = buildPageMetadata({
 export default function AzurPromiliaCodesPage() {
   const active = AZUR_PROMILIA_CODES.filter((c) => c.status === 'Active');
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Article',
-        headline: 'Azur Promilia Active Redeem Codes & Rewards',
-        url: `${SITE_URL}/azur-promilia/codes`,
-        dateModified: SITE_LASTMOD_ISO,
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Azur Promilia Wiki', path: '/azur-promilia' },
-        { name: 'Redeem Codes', path: '/azur-promilia/codes' },
-      ]),
+  const jsonLd = buildGameSubpageJsonLd({
+    gameName: 'Azur Promilia',
+    wikiTitle: 'Azur Promilia Wiki',
+    hubPath: '/azur-promilia',
+    path: '/azur-promilia/codes',
+    breadcrumbLabel: 'Redeem Codes',
+    headline: 'Azur Promilia Active Redeem Codes & Rewards',
+    description:
+      'Active Azur Promilia V1.0 serial codes (AZPR1126), exact rewards & deadlines, and Menu -> Account -> Redeem Code walkthrough.',
+    imageUrl: AZUR_PROMILIA_GAME.bannerUrl,
+    howToName: 'How to Redeem Codes in Azur Promilia',
+    howToSteps: [
+      { name: 'Open Main Menu', text: 'Open the main Menu (press ESC on PC) and tap Settings (Gear Icon).' },
+      { name: 'Select Account -> Redeem Code', text: 'Open the Account section and choose Redeem Code.' },
+      { name: 'Enter Code & Claim Mail', text: 'Enter AZPR1126, confirm redemption, and collect rewards from your in-game Mail.' },
     ],
-  };
+  });
 
   return (
     <>

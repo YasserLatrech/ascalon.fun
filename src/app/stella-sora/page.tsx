@@ -1,11 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameHubJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
 } from '@/application/seo.service';
 import { GameHubView } from '@/components/macro/GameHubView';
 import { JsonLd } from '@/components/micro/JsonLd';
@@ -43,31 +40,19 @@ export default function StellaSoraHubPage() {
   const noya = charMap.get('origin-seina');
   const chixia = charMap.get('chixia');
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'WebPage',
-        url: `${SITE_URL}/stella-sora`,
-        name: 'Stella Sora Strategy Wiki & Trekker Hub',
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: STELLA_SORA_FAQS.map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Stella Sora Wiki', path: '/stella-sora' },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameHubJsonLd({
+    gameSlug: 'stella-sora',
+    gameName: 'Stella Sora',
+    publisherName: 'Yostar',
+    genre: ['Action RPG', 'Roguelike Gacha RPG'],
+    platforms: ['PC', 'iOS', 'Android'],
+    path: '/stella-sora',
+    headline: 'Stella Sora Strategy Wiki & Trekker Hub',
+    description:
+      'Complete English strategy wiki for Yostar Stella Sora: all 41 ranked Trekkers (SS Firstlight Noya & Fuyuka), Start Dash reroll priority, Loss Records, and elemental teams.',
+    imageUrl: STELLA_SORA_GAME.bannerUrl,
+    faqs: STELLA_SORA_FAQS,
+  });
 
   return (
     <>

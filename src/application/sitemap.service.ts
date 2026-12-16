@@ -73,6 +73,24 @@ const CORE_SITEMAP_PATHS: readonly string[] = [
   '/stella-sora/discs',
   '/stella-sora/guides',
   '/stella-sora/codes',
+  '/blue-archive',
+  '/blue-archive/tier-list',
+  '/blue-archive/characters',
+  '/blue-archive/reroll',
+  '/blue-archive/teams',
+  '/blue-archive/codes',
+  '/wizardry-daphne',
+  '/wizardry-daphne/tier-list',
+  '/wizardry-daphne/characters',
+  '/wizardry-daphne/reroll',
+  '/wizardry-daphne/teams',
+  '/wizardry-daphne/codes',
+  '/g-generation-eternal',
+  '/g-generation-eternal/tier-list',
+  '/g-generation-eternal/characters',
+  '/g-generation-eternal/reroll',
+  '/g-generation-eternal/teams',
+  '/g-generation-eternal/codes',
 ];
 
 /** Escapes XML-reserved characters inside sitemap text nodes. */
@@ -98,6 +116,7 @@ export function buildStarSaviorSitemapEntries(
     readonly silverPalaceSlugs?: readonly string[];
     readonly anantaSlugs?: readonly string[];
     readonly guideArticlePaths?: readonly string[];
+    readonly extraWikiUnitPaths?: readonly string[];
   }
 ): SitemapUrlEntry[] {
   const seen = new Set<string>();
@@ -140,6 +159,9 @@ export function buildStarSaviorSitemapEntries(
   for (const articlePath of extraGameSlugs?.guideArticlePaths ?? []) {
     pushPath(articlePath);
   }
+  for (const unitPath of extraGameSlugs?.extraWikiUnitPaths ?? []) {
+    pushPath(unitPath);
+  }
 
   return entries;
 }
@@ -178,10 +200,10 @@ export function renderRssFeedXml(
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     '  <channel>',
-    '    <title>Ascalon.fun — Star Savior Strategy Wiki &amp; Gacha Meta Updates</title>',
+    '    <title>Ascalon.fun — Gacha Strategy Wikis, Tier Lists &amp; Meta Updates</title>',
     `    <link>${SITE_URL}/</link>`,
     `    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />`,
-    '    <description>Verified Star Savior tier lists, active promo codes, reroll rankings, Lv.200 character builds, and 85 Arcana card databases.</description>',
+    '    <description>English gacha strategy wikis covering tier lists, active promo codes, reroll guides, character builds, and meta teams across 10 live games.</description>',
     '    <language>en-us</language>',
     `    <lastBuildDate>${buildDateRfc822}</lastBuildDate>`,
     ...rows,

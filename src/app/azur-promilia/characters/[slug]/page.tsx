@@ -2,11 +2,9 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameCharacterBuildJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
+  truncateMetaTitle,
 } from '@/application/seo.service';
 import { AzurPromiliaShell } from '@/components/AzurPromiliaShell';
 import { CharacterBuildView } from '@/components/macro/CharacterBuildView';
@@ -39,7 +37,7 @@ export async function generateMetadata({
   }
   const elementsLabel = ch.secondaryElement ? `${ch.element} / ${ch.secondaryElement}` : ch.element;
   return buildPageMetadata({
-    title: `${ch.name} Best Build, Animas, Kibos & Teams — Azur Promilia`,
+    title: truncateMetaTitle(`${ch.name} Best Build, Animas & Teams — Azur Promilia`, 60),
     description: `Complete ${ch.name} (${ch.tier}-tier ${elementsLabel} ${ch.role}) build guide: best Anima weapons, Sigil sets & Kibo pairings, skill order & teams.`,
     path: `/azur-promilia/characters/${ch.slug}`,
     ogImage: ch.portraitUrl,
@@ -81,25 +79,25 @@ export default async function AzurPromiliaCharacterDetailPage({
   const nextEntry = idx < AZUR_PROMILIA_CHARACTERS.length - 1 ? AZUR_PROMILIA_CHARACTERS[idx + 1] : undefined;
   const elementsLabel = ch.secondaryElement ? `${ch.element} / ${ch.secondaryElement}` : ch.element;
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'Article',
-        headline: `${ch.name} Best Build, Animas, Kibos & Teams — Azur Promilia V1.0`,
-        url: `${SITE_URL}/azur-promilia/characters/${ch.slug}`,
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Azur Promilia Wiki', path: '/azur-promilia' },
-        { name: 'Tier List', path: '/azur-promilia/tier-list' },
-        { name: ch.name, path: `/azur-promilia/characters/${ch.slug}` },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameCharacterBuildJsonLd({
+    gameName: 'Azur Promilia',
+    wikiTitle: 'Azur Promilia Wiki',
+    hubPath: '/azur-promilia',
+    listPath: '/azur-promilia/characters',
+    listLabel: 'Characters',
+    path: `/azur-promilia/characters/${ch.slug}`,
+    name: ch.name,
+    headline: `${ch.name} Best Build, Animas, Kibos & Teams — Azur Promilia V1.0`,
+    description: `Complete ${ch.name} (${ch.tier}-tier ${elementsLabel} ${ch.role}) build guide: best Anima weapons, Sigil sets & Kibo pairings, skill order & teams.`,
+    imageUrl: ch.portraitUrl,
+    tier: ch.tier,
+    rarity: '5★',
+    element: elementsLabel,
+    role: ch.role,
+    bestGearNote: build.bestAnimas[0]
+      ? `Top recommended Anima is ${build.bestAnimas[0].name} paired with ${build.sigilAndKibo[0]?.name ?? 'role-matched Sigil sets'}.`
+      : undefined,
+  });
 
   return (
     <>

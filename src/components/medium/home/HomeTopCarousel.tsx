@@ -2,13 +2,12 @@
 
 import React, { useState } from 'react';
 import { LiveGameCard } from '@/components/micro/LiveGameCard';
-import { LIVE_WIKI_GAMES } from './homeData';
-
-const INDICATOR_COUNT = 5;
+import { FEATURED_TOP_5_CAROUSEL_GAMES } from './homeData';
 
 export function HomeTopCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const total = LIVE_WIKI_GAMES.length;
+  const slides = FEATURED_TOP_5_CAROUSEL_GAMES;
+  const total = slides.length;
 
   const prevIndex = (activeIndex - 1 + total) % total;
   const nextIndex = (activeIndex + 1) % total;
@@ -17,9 +16,9 @@ export function HomeTopCarousel() {
   const handleNext = () => setActiveIndex((i) => (i + 1) % total);
 
   const visibleSlides = [
-    { game: LIVE_WIKI_GAMES[prevIndex], role: 'side' as const, desktopOnly: true },
-    { game: LIVE_WIKI_GAMES[activeIndex], role: 'center' as const, desktopOnly: false },
-    { game: LIVE_WIKI_GAMES[nextIndex], role: 'side' as const, desktopOnly: true },
+    { game: slides[prevIndex], role: 'side' as const, desktopOnly: true },
+    { game: slides[activeIndex], role: 'center' as const, desktopOnly: false },
+    { game: slides[nextIndex], role: 'side' as const, desktopOnly: true },
   ];
 
   return (
@@ -65,16 +64,16 @@ export function HomeTopCarousel() {
         </button>
       </div>
 
-      {/* AppMedia-style horizontal dash pagination bars */}
+      {/* AppMedia-style horizontal dash pagination bars (locked 1-to-1 to Top 5 slides) */}
       <div className="flex items-center justify-center gap-2 pt-0.5">
-        {Array.from({ length: INDICATOR_COUNT }).map((_, barIdx) => {
-          const isCurrent = activeIndex % INDICATOR_COUNT === barIdx;
+        {slides.map((game, barIdx) => {
+          const isCurrent = activeIndex === barIdx;
           return (
             <button
-              key={barIdx}
+              key={game.href}
               type="button"
-              aria-label={`Show slide ${barIdx + 1}`}
-              onClick={() => setActiveIndex(barIdx % total)}
+              aria-label={`Show ${game.title}`}
+              onClick={() => setActiveIndex(barIdx)}
               className={`h-1.5 w-8 sm:w-10 rounded-none transition-colors ${
                 isCurrent ? 'bg-[#38bdf8]' : 'bg-[#232e47] hover:bg-[#3b4d6b]'
               }`}

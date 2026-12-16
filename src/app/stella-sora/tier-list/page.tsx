@@ -1,11 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameTierListJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
 } from '@/application/seo.service';
 import {
   VisualTierBoard,
@@ -69,24 +66,22 @@ export default function StellaSoraTierListPage() {
     ],
   }));
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'Article',
-        headline: 'Stella Sora Live Trekker Tier List — 41 Units',
-        url: `${SITE_URL}/stella-sora/tier-list`,
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Stella Sora Wiki', path: '/stella-sora' },
-        { name: 'Tier List', path: '/stella-sora/tier-list' },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameTierListJsonLd({
+    gameName: 'Stella Sora',
+    wikiTitle: 'Stella Sora Wiki',
+    hubPath: '/stella-sora',
+    path: '/stella-sora/tier-list',
+    breadcrumbLabel: 'Tier List',
+    headline: 'Stella Sora Live Trekker Tier List — 41 Units',
+    description:
+      'Stella Sora Main Trekker Tier List across all 41 Trekkers: SS (Firstlight Noya, Fuyuka), S (Chitose, Shia, Nazuna, Nazuka, Sparkla, Chaton, Karin, Allie), A, B, C, and D.',
+    imageUrl: STELLA_SORA_GAME.bannerUrl,
+    rankedItems: STELLA_SORA_CHARACTERS.map((ch) => ({
+      name: ch.name,
+      tier: ch.tier,
+      detailHref: `/stella-sora/characters/${ch.slug}`,
+    })),
+  });
 
   return (
     <>

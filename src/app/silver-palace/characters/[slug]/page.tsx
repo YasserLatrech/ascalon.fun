@@ -2,11 +2,9 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameCharacterBuildJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
+  truncateMetaTitle,
 } from '@/application/seo.service';
 import { CharacterBuildView } from '@/components/macro/CharacterBuildView';
 import { JsonLd } from '@/components/micro/JsonLd';
@@ -47,7 +45,7 @@ export async function generateMetadata({
       : 'A';
 
   return buildPageMetadata({
-    title: `${ch.name} Best Build, Motives & Teams — Silver Palace`,
+    title: truncateMetaTitle(`${ch.name} Best Build, Motives & Teams — Silver Palace`, 60),
     description: `Complete ${ch.name} (${displayTier} ${ch.attribute} ${ch.role}) Silver Palace build guide: best Motives, Reactor gear sets, skill priority & teams.`,
     path: `/silver-palace/characters/${ch.slug}`,
     ogImage: ch.fullArtUrl ?? ch.portraitUrl,
@@ -84,26 +82,6 @@ export default async function SilverPalaceCharacterDetailPage({
   const nextEntry =
     idx < SILVER_PALACE_CHARACTERS.length - 1 ? SILVER_PALACE_CHARACTERS[idx + 1] : undefined;
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'Article',
-        headline: `${ch.name} Best Build, Motives & Teams — Silver Palace`,
-        url: `${SITE_URL}/silver-palace/characters/${ch.slug}`,
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Silver Palace Wiki', path: '/silver-palace' },
-        { name: 'Characters', path: '/silver-palace/characters' },
-        { name: ch.name, path: `/silver-palace/characters/${ch.slug}` },
-      ]),
-    ],
-  };
-
   const displayTier =
     ch.betaTier === 'T0'
       ? 'SS'
@@ -112,6 +90,26 @@ export default async function SilverPalaceCharacterDetailPage({
       : ch.betaTier === 'TBA'
       ? 'Upcoming'
       : 'A';
+
+  const jsonLd = buildGameCharacterBuildJsonLd({
+    gameName: 'Silver Palace',
+    wikiTitle: 'Silver Palace Wiki',
+    hubPath: '/silver-palace',
+    listPath: '/silver-palace/characters',
+    listLabel: 'Characters',
+    path: `/silver-palace/characters/${ch.slug}`,
+    name: ch.name,
+    headline: `${ch.name} Best Build, Motives & Teams — Silver Palace`,
+    description: `Complete ${ch.name} (${displayTier} ${ch.attribute} ${ch.role}) Silver Palace build guide: best Motives, Reactor gear sets, skill priority & teams.`,
+    imageUrl: ch.fullArtUrl ?? ch.portraitUrl ?? '/banners/games/silver-palace-wiki-hero.webp',
+    tier: displayTier,
+    rarity: ch.faction,
+    element: ch.attribute,
+    role: ch.role,
+    bestGearNote: build.bestWeapons[0]
+      ? `Top recommended Motive is ${build.bestWeapons[0].name} paired with ${build.gearSets[0]?.name ?? 'role-matched Reactor sets'}.`
+      : undefined,
+  });
 
   return (
     <>

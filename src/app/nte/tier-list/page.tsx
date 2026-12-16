@@ -1,11 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameTierListJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
 } from '@/application/seo.service';
 import {
   VisualTierBoard,
@@ -66,24 +63,22 @@ export default function NteTierListPage() {
     ],
   }));
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'Article',
-        headline: 'NTE (Neverness to Everness) Live Esper Tier List — 24 Units',
-        url: `${SITE_URL}/nte/tier-list`,
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'NTE Wiki', path: '/nte' },
-        { name: 'Tier List', path: '/nte/tier-list' },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameTierListJsonLd({
+    gameName: 'NTE (Neverness to Everness)',
+    wikiTitle: 'NTE Wiki',
+    hubPath: '/nte',
+    path: '/nte/tier-list',
+    breadcrumbLabel: 'Tier List',
+    headline: 'NTE (Neverness to Everness) Live Esper Tier List — 24 Units',
+    description:
+      'NTE (Neverness to Everness) tier list covering all 24 playable Espers across SS (Akane Rin, Blackbird, Linko, Zankou, Iroi, Shinku, Lacrimosa, Esper Zero), S, A, and B.',
+    imageUrl: NTE_GAME.bannerUrl,
+    rankedItems: NTE_CHARACTERS.map((ch) => ({
+      name: ch.name,
+      tier: ch.tier,
+      detailHref: `/nte/characters/${ch.slug}`,
+    })),
+  });
 
   return (
     <>

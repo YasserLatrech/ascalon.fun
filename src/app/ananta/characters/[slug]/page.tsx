@@ -2,11 +2,9 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameCharacterBuildJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
+  truncateMetaTitle,
 } from '@/application/seo.service';
 import { AnantaShell } from '@/components/AnantaShell';
 import { CharacterBuildView } from '@/components/macro/CharacterBuildView';
@@ -38,7 +36,7 @@ export async function generateMetadata({
     });
   }
   return buildPageMetadata({
-    title: `${ch.name} Profile, Gear, Combat Role & Squads — ANANTA`,
+    title: truncateMetaTitle(`${ch.name} Build, Gear & Squads — ANANTA`, 60),
     description: `Complete ${ch.name} (${ch.faction} · ${ch.city}) guide for ANANTA: story unlock status, combat kit, traversal gear, skill priority & 4-unit swap squads.`,
     path: `/ananta/characters/${ch.slug}`,
     ogImage: ch.fullArtUrl ?? ch.portraitUrl,
@@ -70,25 +68,25 @@ export default async function AnantaCharacterDetailPage({
   const prevEntry = idx > 0 ? ANANTA_CHARACTERS[idx - 1] : undefined;
   const nextEntry = idx < ANANTA_CHARACTERS.length - 1 ? ANANTA_CHARACTERS[idx + 1] : undefined;
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'Article',
-        headline: `${ch.name} Combat Kit, Gear & Squads — ANANTA`,
-        url: `${SITE_URL}/ananta/characters/${ch.slug}`,
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'ANANTA Wiki', path: '/ananta' },
-        { name: 'Characters', path: '/ananta/characters' },
-        { name: ch.name, path: `/ananta/characters/${ch.slug}` },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameCharacterBuildJsonLd({
+    gameName: 'ANANTA',
+    wikiTitle: 'ANANTA Wiki',
+    hubPath: '/ananta',
+    listPath: '/ananta/characters',
+    listLabel: 'Characters',
+    path: `/ananta/characters/${ch.slug}`,
+    name: ch.name,
+    headline: `${ch.name} Combat Kit, Gear & Squads — ANANTA`,
+    description: `Complete ${ch.name} (${ch.faction} · ${ch.city}) guide for ANANTA: story unlock status, combat kit, traversal gear, skill priority & 4-unit swap squads.`,
+    imageUrl: ch.fullArtUrl ?? ch.portraitUrl ?? '/banners/games/ananta-official-en.webp',
+    tier: 'Story Unlock',
+    rarity: ch.faction,
+    element: ch.city,
+    role: ch.role,
+    bestGearNote: build.bestWeapons[0]
+      ? `Recommended loadout uses ${build.bestWeapons[0].name} paired with ${build.gearSets[0]?.name ?? 'urban combat gear'}.`
+      : undefined,
+  });
 
   return (
     <>

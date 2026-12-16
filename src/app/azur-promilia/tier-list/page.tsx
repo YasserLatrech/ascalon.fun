@@ -1,9 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameTierListJsonLd,
   buildPageMetadata,
 } from '@/application/seo.service';
 import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
@@ -76,22 +74,22 @@ export default function AzurPromiliaTierListPage() {
     ],
   }));
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Article',
-        headline: 'Azur Promilia Version 1.0 Character Tier List (22 Units)',
-        url: `${SITE_URL}/azur-promilia/tier-list`,
-        dateModified: SITE_LASTMOD_ISO,
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Azur Promilia Wiki', path: '/azur-promilia' },
-        { name: 'Tier List (22)', path: '/azur-promilia/tier-list' },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameTierListJsonLd({
+    gameName: 'Azur Promilia',
+    wikiTitle: 'Azur Promilia Wiki',
+    hubPath: '/azur-promilia',
+    path: '/azur-promilia/tier-list',
+    breadcrumbLabel: 'Tier List (22)',
+    headline: 'Azur Promilia Version 1.0 Character Tier List (22 Units)',
+    description:
+      'Azur Promilia Version 1.0 character tier list: SS Tier-0 (Tushan Xiaoyu, Rubina, Protagonist), S Tier-1 (Casbel, Luruka, Morwyn, Metsa), plus A, B & C units.',
+    imageUrl: AZUR_PROMILIA_GAME.bannerUrl,
+    rankedItems: AZUR_PROMILIA_CHARACTERS.map((char) => ({
+      name: char.name,
+      tier: char.tier,
+      detailHref: `/azur-promilia/characters/${char.slug}`,
+    })),
+  });
 
   return (
     <>

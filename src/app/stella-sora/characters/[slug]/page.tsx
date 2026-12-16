@@ -2,11 +2,9 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameCharacterBuildJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
+  truncateMetaTitle,
 } from '@/application/seo.service';
 import { CharacterBuildView } from '@/components/macro/CharacterBuildView';
 import { JsonLd } from '@/components/micro/JsonLd';
@@ -34,7 +32,7 @@ export async function generateMetadata({
     });
   }
   return buildPageMetadata({
-    title: `${ch.name} Best Build, Loss Records, Emblems & Teams — Stella Sora`,
+    title: truncateMetaTitle(`${ch.name} Best Build, Discs & Teams — Stella Sora`, 60),
     description: `Complete ${ch.name} (${ch.tier}-tier ${ch.element} ${ch.role}) build guide for Stella Sora: best Loss Record discs, Emblem sets, potential priority & 3-Trekker teams.`,
     path: `/stella-sora/characters/${ch.slug}`,
     ogImage: ch.portraitUrl,
@@ -69,25 +67,25 @@ export default async function StellaSoraCharacterDetailPage({
   const prevEntry = idx > 0 ? STELLA_SORA_CHARACTERS[idx - 1] : undefined;
   const nextEntry = idx < STELLA_SORA_CHARACTERS.length - 1 ? STELLA_SORA_CHARACTERS[idx + 1] : undefined;
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'Article',
-        headline: `${ch.name} Best Build, Loss Records & Teams — Stella Sora`,
-        url: `${SITE_URL}/stella-sora/characters/${ch.slug}`,
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Stella Sora Wiki', path: '/stella-sora' },
-        { name: 'Tier List', path: '/stella-sora/tier-list' },
-        { name: ch.name, path: `/stella-sora/characters/${ch.slug}` },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameCharacterBuildJsonLd({
+    gameName: 'Stella Sora',
+    wikiTitle: 'Stella Sora Wiki',
+    hubPath: '/stella-sora',
+    listPath: '/stella-sora/characters',
+    listLabel: 'Trekkers',
+    path: `/stella-sora/characters/${ch.slug}`,
+    name: ch.name,
+    headline: `${ch.name} Best Build, Loss Records & Teams — Stella Sora`,
+    description: `Complete ${ch.name} (${ch.tier}-tier ${ch.element} ${ch.role}) build guide for Stella Sora: best Loss Record discs, Emblem sets, potential priority & 3-Trekker teams.`,
+    imageUrl: ch.portraitUrl,
+    tier: ch.tier,
+    rarity: ch.rarity ?? '5★',
+    element: ch.element,
+    role: ch.role,
+    bestGearNote: build.bestDiscs[0]
+      ? `Top recommended Loss Record is ${build.bestDiscs[0].name} paired with ${build.emblemSets[0]?.name ?? 'role-matched Emblems'}.`
+      : undefined,
+  });
 
   return (
     <>

@@ -1,11 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameSubpageJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
 } from '@/application/seo.service';
 import { RedeemCodesView } from '@/components/macro/RedeemCodesView';
 import { JsonLd } from '@/components/micro/JsonLd';
@@ -33,24 +30,23 @@ export const metadata: Metadata = buildPageMetadata({
 export default function SilverPalaceCodesPage() {
   const active = SILVER_PALACE_CODES.filter((c) => c.status === 'Active');
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'Article',
-        headline: 'Silver Palace Redeem Codes & Global Launch Gift Guide',
-        url: `${SITE_URL}/silver-palace/codes`,
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Silver Palace Wiki', path: '/silver-palace' },
-        { name: 'Redeem Codes', path: '/silver-palace/codes' },
-      ]),
+  const jsonLd = buildGameSubpageJsonLd({
+    gameName: 'Silver Palace',
+    wikiTitle: 'Silver Palace Wiki',
+    hubPath: '/silver-palace',
+    path: '/silver-palace/codes',
+    breadcrumbLabel: 'Redeem Codes',
+    headline: 'Silver Palace Redeem Codes & Global Launch Gift Guide',
+    description:
+      'All active Silver Palace global launch redeem codes, Reactor Crystal rewards, and PC, PS5, Android, and iOS redemption instructions.',
+    imageUrl: SILVER_PALACE_GAME.bannerUrl,
+    howToName: 'How to Redeem Silver Palace Codes',
+    howToSteps: [
+      { name: 'Unlock Mailbox & Menu', text: 'Progress through Act 1 Scene 2 to unlock Mailbox and Menu features.' },
+      { name: 'Open Settings -> Account', text: 'Open the main Menu, tap Settings (Gear Icon), and select Account -> Redeem Code.' },
+      { name: 'Enter Code & Claim', text: 'Paste an active code cleanly, confirm, and collect rewards from your in-game Mailbox.' },
     ],
-  };
+  });
 
   return (
     <>

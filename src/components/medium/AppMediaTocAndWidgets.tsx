@@ -65,13 +65,13 @@ export function AppMediaTocBox({ items, title = 'Table of Contents' }: { items: 
 const LATEST_UPDATE_TABS = [
   {
     key: 'coupons',
-    tabLabel: 'Active Codes (Dec 15)',
-    title: 'Active Codes Verified Dec 15: 26THXCAPTAIN1ST Still Live (~Jan 13)!',
-    badge: 'UPDATED · DEC 15',
+    tabLabel: 'Active Code (Dec 16)',
+    title: 'Active Code Verified Dec 16: 26THXCAPTAIN1ST Live Until Jan 13!',
+    badge: 'UPDATED · DEC 16',
     description:
-      'Active: 26THXCAPTAIN1ST (1,120 Gems + 300 1st Anniv Coins, ~Jan 13 JST). ENDOFTHEJOURNEY (Dec 4), TOGETHER1STANNIV (Dec 10), and GIFTREADYANNIV1ST have expired — enter via Account Settings → Coupon Entry.',
+      'Active: 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniversary Special Coins, valid until Jan 13, 2027 04:00 JST) — redeem via Account Settings → Coupon Entry.',
     links: [
-      { label: 'All Active Coupon Codes & Redeem Guide', href: '/starsavior/guides/promo-codes' },
+      { label: 'Active Coupon Code & Redeem Guide', href: '/starsavior/guides/promo-codes' },
       { label: 'How to Reroll Fast Guide', href: '/starsavior/guides/how-to-reroll' },
     ],
   },

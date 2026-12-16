@@ -40,7 +40,21 @@ export const HOME_NAV_LINKS: ReadonlyArray<HomeNavLink> = [
   { label: 'Endfield', href: '/arknights-endfield', isRoute: true },
   { label: 'Silver Palace', href: '/silver-palace', isRoute: true },
   { label: 'NTE', href: '/nte', isRoute: true },
+  { label: 'Azur Promilia', href: '/azur-promilia', isRoute: true },
   { label: 'Star Savior', href: '/starsavior', isRoute: true },
+];
+
+/**
+ * LOCKED TOP 5 HEADER CAROUSEL SLUGS — DO NOT MODIFY UNLESS EXPLICITLY REQUESTED BY USER.
+ * Keeps the top hero carousel stable at exactly 5 featured gacha games regardless of how many
+ * additional strategy wikis are added to the portal below.
+ */
+export const LOCKED_TOP_5_CAROUSEL_HREFS: ReadonlyArray<string> = [
+  '/arknights-endfield',
+  '/silver-palace',
+  '/nte',
+  '/azur-promilia',
+  '/starsavior',
 ];
 
 export const LIVE_WIKI_GAMES: ReadonlyArray<LiveGameCardProps> = [
@@ -135,7 +149,51 @@ export const LIVE_WIKI_GAMES: ReadonlyArray<LiveGameCardProps> = [
       { label: 'PC Specs', href: '/ananta/pc-specs' },
     ],
   },
+  {
+    title: 'Blue Archive',
+    href: '/blue-archive',
+    bannerUrl: '/banners/games/blue-archive-card.webp',
+    objectPosition: 'object-center',
+    iconUrl: '/banners/games/blue-archive-icon.webp',
+    links: [
+      { label: 'Tier List', href: '/blue-archive/tier-list' },
+      { label: 'Reroll', href: '/blue-archive/reroll' },
+      { label: 'Students', href: '/blue-archive/characters' },
+      { label: 'Teams', href: '/blue-archive/teams' },
+    ],
+  },
+  {
+    title: 'Wizardry Variants Daphne',
+    href: '/wizardry-daphne',
+    bannerUrl: '/banners/menu/wizardry-daphne/tier-list.webp',
+    objectPosition: 'object-center',
+    iconUrl: '/banners/games/wizardry-daphne-icon.webp',
+    links: [
+      { label: 'Tier List', href: '/wizardry-daphne/tier-list' },
+      { label: 'Reroll', href: '/wizardry-daphne/reroll' },
+      { label: 'Parties', href: '/wizardry-daphne/teams' },
+      { label: 'Codes', href: '/wizardry-daphne/codes' },
+    ],
+  },
+  {
+    title: 'SD Gundam G Gen Eternal',
+    href: '/g-generation-eternal',
+    bannerUrl: '/banners/menu/g-generation-eternal/tier-list.webp',
+    objectPosition: 'object-center',
+    iconUrl: '/banners/games/g-generation-eternal-icon.webp',
+    links: [
+      { label: 'Tier List', href: '/g-generation-eternal/tier-list' },
+      { label: 'Reroll', href: '/g-generation-eternal/reroll' },
+      { label: 'Squads', href: '/g-generation-eternal/teams' },
+      { label: 'Codes', href: '/g-generation-eternal/codes' },
+    ],
+  },
 ];
+
+export const FEATURED_TOP_5_CAROUSEL_GAMES: ReadonlyArray<LiveGameCardProps> =
+  LOCKED_TOP_5_CAROUSEL_HREFS.map((href) =>
+    LIVE_WIKI_GAMES.find((g) => g.href === href)
+  ).filter((g): g is LiveGameCardProps => Boolean(g));
 
 export const SIDEBAR_PICKUP_GUIDES: ReadonlyArray<SidebarPickupGroup> = [
   {
@@ -365,6 +423,12 @@ export const HOME_FOOTER_COLUMNS: ReadonlyArray<FooterColumn> = [
       { label: 'ANANTA No-Gacha', href: '/ananta/gameplay', className: 'text-sky-300 hover:underline' },
       { label: 'ANANTA PC Specs', href: '/ananta/pc-specs', className: 'text-sky-300 hover:underline' },
       { label: 'Star Savior Hub', href: '/starsavior', className: 'text-emerald-300 font-bold hover:underline' },
+      { label: 'Blue Archive Hub', href: '/blue-archive', className: 'text-sky-300 font-bold hover:underline' },
+      { label: 'Blue Archive Tier List', href: '/blue-archive/tier-list', className: 'text-sky-300 hover:underline' },
+      { label: 'Wizardry Daphne Hub', href: '/wizardry-daphne', className: 'text-amber-300 font-bold hover:underline' },
+      { label: 'Wizardry Tier List', href: '/wizardry-daphne/tier-list', className: 'text-amber-300 hover:underline' },
+      { label: 'G Gen Eternal Hub', href: '/g-generation-eternal', className: 'text-blue-300 font-bold hover:underline' },
+      { label: 'G Gen Eternal Tier List', href: '/g-generation-eternal/tier-list', className: 'text-blue-300 hover:underline' },
     ],
   },
   {
@@ -373,7 +437,7 @@ export const HOME_FOOTER_COLUMNS: ReadonlyArray<FooterColumn> = [
       { label: 'PvE Tier List', href: '/starsavior/tier-list' },
       { label: 'Reroll Guide', href: '/starsavior/reroll' },
       { label: 'PvP Tier List', href: '/starsavior/guides/pvp-tier-list' },
-      { label: '59 Characters', href: '/starsavior/characters' },
+      { label: '61 Characters', href: '/starsavior/characters' },
       { label: '85 Arcana', href: '/starsavior/arcana' },
       { label: 'Best SR Units', href: '/starsavior/guides/sr-characters' },
       { label: 'Best SR Arcana', href: '/starsavior/guides/sr-arcana' },

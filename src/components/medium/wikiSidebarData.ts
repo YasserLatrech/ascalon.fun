@@ -73,6 +73,24 @@ export const ALL_LIVE_WIKI_ICONS: ReadonlyArray<{
     href: '/starsavior',
     iconUrl: '/banners/home/icons/portal_icon_026.webp',
   },
+  {
+    slug: 'blue-archive',
+    name: 'Blue Archive',
+    href: '/blue-archive',
+    iconUrl: '/banners/games/blue-archive-icon.webp',
+  },
+  {
+    slug: 'wizardry-daphne',
+    name: 'Wizardry',
+    href: '/wizardry-daphne',
+    iconUrl: '/banners/games/wizardry-daphne-icon.webp',
+  },
+  {
+    slug: 'g-generation-eternal',
+    name: 'G Gen Eternal',
+    href: '/g-generation-eternal',
+    iconUrl: '/banners/games/g-generation-eternal-icon.webp',
+  },
 ];
 
 export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
@@ -561,6 +579,157 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
         title: 'Journey Event Choice Checker Interactive Tool',
         href: '/starsavior/guides/event-choice-checker',
         thumbUrl: '/banners/starsavior/eyecatch/rank_sr_arcana.webp',
+      },
+    ],
+  },
+  'blue-archive': {
+    bannerUrl: '/banners/games/blue-archive-hero.webp',
+    bannerObjectPosition: 'object-center',
+    featuredCharacters: [
+      { name: 'Dress Hina', href: '/blue-archive/characters/dress-hina', portraitUrl: '/banners/portraits/blue-archive/dress-hina.webp' },
+      { name: 'Swimsuit Hoshino', href: '/blue-archive/characters/swimsuit-hoshino', portraitUrl: '/banners/portraits/blue-archive/swimsuit-hoshino.webp' },
+      { name: 'Kisaki', href: '/blue-archive/characters/kisaki', portraitUrl: '/banners/portraits/blue-archive/kisaki.webp' },
+      { name: 'Rio', href: '/blue-archive/characters/rio', portraitUrl: '/banners/portraits/blue-archive/rio.webp' },
+      { name: 'Armed Aris', href: '/blue-archive/characters/armed-aris', portraitUrl: '/banners/portraits/blue-archive/armed-aris.webp' },
+    ],
+    featuredEquipment: [
+      { label: 'Explosive Raid Squad', href: '/blue-archive/teams#ba-explosive-raid' },
+      { label: 'Piercing Boss Squad', href: '/blue-archive/teams#ba-piercing-raid' },
+      { label: 'Mystic Railgun Squad', href: '/blue-archive/teams#ba-mystic-raid' },
+    ],
+    quickGuides: [
+      { label: 'SSS Student Tier List', href: '/blue-archive/tier-list' },
+      { label: 'Reroll Stopping Line', href: '/blue-archive/reroll' },
+      { label: '200-Pull Spark Pity', href: '/blue-archive/reroll' },
+      { label: 'Coupon Redemption', href: '/blue-archive/codes' },
+    ],
+    popularArticles: [
+      {
+        title: 'Blue Archive Student Tier List (Top 20 SSS/SS)',
+        href: '/blue-archive/tier-list',
+        thumbUrl: '/banners/menu/blue-archive/tier-list.webp',
+      },
+      {
+        title: 'Reroll Tier List & Limited Dash Guide',
+        href: '/blue-archive/reroll',
+        thumbUrl: '/banners/menu/blue-archive/reroll.webp',
+      },
+      {
+        title: 'Best Total Assault & Grand Assault Teams',
+        href: '/blue-archive/teams',
+        thumbUrl: '/banners/menu/blue-archive/teams.webp',
+      },
+    ],
+    latestUpdates: [
+      {
+        title: 'Magical Heavy Caliber Rerun & Banners (Dec 16)',
+        href: '/blue-archive/reroll',
+        thumbUrl: '/banners/menu/blue-archive/codes.webp',
+      },
+      {
+        title: 'All Top Student Build Guides & Equipment',
+        href: '/blue-archive/characters',
+        thumbUrl: '/banners/menu/blue-archive/characters.webp',
+      },
+    ],
+  },
+  'wizardry-daphne': {
+    bannerUrl: '/banners/games/wizardry-daphne-hero.webp',
+    bannerObjectPosition: 'object-center',
+    featuredCharacters: [
+      { name: 'Alice', href: '/wizardry-daphne/characters/alice', portraitUrl: '/banners/portraits/wizardry-daphne/alice.webp' },
+      { name: 'Lanavaille', href: '/wizardry-daphne/characters/lanavaille', portraitUrl: '/banners/portraits/wizardry-daphne/lanavaille.webp' },
+      { name: 'Yuzunamiki', href: '/wizardry-daphne/characters/yuzunamiki', portraitUrl: '/banners/portraits/wizardry-daphne/yuzunamiki.webp' },
+      { name: 'Protagonist', href: '/wizardry-daphne/characters/protagonist', portraitUrl: '/banners/portraits/wizardry-daphne/protagonist.webp' },
+      { name: '1.5th Anniv Abenius', href: '/wizardry-daphne/characters/anniv-abenius', portraitUrl: '/banners/portraits/wizardry-daphne/anniv-abenius.webp' },
+    ],
+    featuredEquipment: [
+      { label: 'General Exploration Party', href: '/wizardry-daphne/teams#wd-general-party' },
+      { label: 'Endgame Boss Party', href: '/wizardry-daphne/teams#wd-endgame-boss' },
+      { label: 'Auto-Farm Speed Party', href: '/wizardry-daphne/teams#wd-auto-farm' },
+    ],
+    quickGuides: [
+      { label: 'SSS Adventurer Tier List', href: '/wizardry-daphne/tier-list' },
+      { label: 'Alice & Lanavaille Reroll', href: '/wizardry-daphne/reroll' },
+      { label: 'Tavern Invite Passcodes', href: '/wizardry-daphne/codes' },
+    ],
+    popularArticles: [
+      {
+        title: 'Wizardry Variants Daphne Character Tier List',
+        href: '/wizardry-daphne/tier-list',
+        thumbUrl: '/banners/menu/wizardry-daphne/tier-list.webp',
+      },
+      {
+        title: 'Best 6-Member Front & Back Party Comps',
+        href: '/wizardry-daphne/teams',
+        thumbUrl: '/banners/menu/wizardry-daphne/teams.webp',
+      },
+      {
+        title: 'Active Tavern Invite Codes & Rewards',
+        href: '/wizardry-daphne/codes',
+        thumbUrl: '/banners/menu/wizardry-daphne/codes.webp',
+      },
+    ],
+    latestUpdates: [
+      {
+        title: '1.5th Anniv Abenius Pickup & Monk Patch (Dec 16)',
+        href: '/wizardry-daphne/reroll',
+        thumbUrl: '/banners/menu/wizardry-daphne/reroll.webp',
+      },
+      {
+        title: 'All 20 Top Legendary Adventurer Builds',
+        href: '/wizardry-daphne/characters',
+        thumbUrl: '/banners/menu/wizardry-daphne/characters.webp',
+      },
+    ],
+  },
+  'g-generation-eternal': {
+    bannerUrl: '/banners/games/g-generation-eternal-hero.webp',
+    bannerObjectPosition: 'object-center',
+    featuredCharacters: [
+      { name: 'God Gundam', href: '/g-generation-eternal/characters/god-gundam', portraitUrl: '/banners/portraits/g-generation-eternal/god-gundam.webp' },
+      { name: 'Barbatos Lupus Rex', href: '/g-generation-eternal/characters/barbatos-lupus-rex', portraitUrl: '/banners/portraits/g-generation-eternal/barbatos-lupus-rex.webp' },
+      { name: 'Wing Zero (EW)', href: '/g-generation-eternal/characters/wing-zero-ew', portraitUrl: '/banners/portraits/g-generation-eternal/wing-zero-ew.webp' },
+      { name: '00 Raiser', href: '/g-generation-eternal/characters/00-raiser', portraitUrl: '/banners/portraits/g-generation-eternal/00-raiser.webp' },
+      { name: 'Todesritter', href: '/g-generation-eternal/characters/todesritter', portraitUrl: '/banners/portraits/g-generation-eternal/todesritter.webp' },
+    ],
+    featuredEquipment: [
+      { label: 'Psycommu Tag S19 Squad', href: '/g-generation-eternal/teams#ggen-psycommu-s19' },
+      { label: 'One-Shot Kill Burst Squad', href: '/g-generation-eternal/teams#ggen-oneshot-s19' },
+      { label: 'Indomitable Endurance Squad', href: '/g-generation-eternal/teams#ggen-indomitable-s19' },
+    ],
+    quickGuides: [
+      { label: 'UR Mobile Suit Tier List', href: '/g-generation-eternal/tier-list' },
+      { label: 'Infinite Redraw Reroll', href: '/g-generation-eternal/reroll' },
+      { label: '500-Diamond Invite Codes', href: '/g-generation-eternal/codes' },
+    ],
+    popularArticles: [
+      {
+        title: 'Best UR Mobile Suit Tier List (Dec 16)',
+        href: '/g-generation-eternal/tier-list',
+        thumbUrl: '/banners/menu/g-generation-eternal/tier-list.webp',
+      },
+      {
+        title: 'Reroll Tier List & Infinite Redraw Guide',
+        href: '/g-generation-eternal/reroll',
+        thumbUrl: '/banners/menu/g-generation-eternal/reroll.webp',
+      },
+      {
+        title: 'Master League Season 19 Best Squads',
+        href: '/g-generation-eternal/teams',
+        thumbUrl: '/banners/menu/g-generation-eternal/teams.webp',
+      },
+    ],
+    latestUpdates: [
+      {
+        title: 'Missing Link Todesritter & Legend Banners',
+        href: '/g-generation-eternal/reroll',
+        thumbUrl: '/banners/menu/g-generation-eternal/characters.webp',
+      },
+      {
+        title: 'Active 500-Diamond Invite Codes',
+        href: '/g-generation-eternal/codes',
+        thumbUrl: '/banners/menu/g-generation-eternal/codes.webp',
       },
     ],
   },

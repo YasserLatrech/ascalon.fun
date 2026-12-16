@@ -1,11 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameHubJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
 } from '@/application/seo.service';
 import { GameHubView } from '@/components/macro/GameHubView';
 import { JsonLd } from '@/components/micro/JsonLd';
@@ -42,31 +39,19 @@ export const metadata: Metadata = buildPageMetadata({
 export default function SilverPalaceHubPage() {
   const charMap = new Map(SILVER_PALACE_CHARACTERS.map((c) => [c.slug, c]));
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'WebPage',
-        url: `${SITE_URL}/silver-palace`,
-        name: 'Silver Palace Strategy Wiki & Global Launch Hub',
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: SILVER_PALACE_FAQS.map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Silver Palace Wiki', path: '/silver-palace' },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameHubJsonLd({
+    gameSlug: 'silver-palace',
+    gameName: 'Silver Palace',
+    publisherName: 'Elementa / Silver Studio',
+    genre: ['Open-World Detective Action RPG', 'Gacha RPG'],
+    platforms: ['PC', 'PlayStation 5', 'iOS', 'Android'],
+    path: '/silver-palace',
+    headline: 'Silver Palace Strategy Wiki & Global Launch Hub',
+    description:
+      'Complete English strategy wiki for Silver Palace (live globally Dec 14, 2026): SS-A character rankings, 100-pull No-50/50 Revelations gacha pity, signature Motives, teams, and redeem codes.',
+    imageUrl: SILVER_PALACE_GAME.bannerUrl,
+    faqs: SILVER_PALACE_FAQS,
+  });
 
   return (
     <>

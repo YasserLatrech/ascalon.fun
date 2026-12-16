@@ -10,6 +10,7 @@ import {
   NTE_GUIDE_ARTICLES,
   SILVER_PALACE_CHARACTERS,
   SILVER_PALACE_GUIDE_ARTICLES,
+  STANDARD_GACHA_WIKIS,
   STELLA_SORA_CHARACTERS,
   STELLA_SORA_GUIDE_ARTICLES,
 } from '@/di/container';
@@ -41,6 +42,9 @@ export async function GET(): Promise<Response> {
         ...ENDFIELD_GUIDE_ARTICLES.map((a) => `/arknights-endfield/guides/${a.slug}`),
         ...AZUR_PROMILIA_GUIDE_ARTICLES.map((a) => `/azur-promilia/guides/${a.slug}`),
       ],
+      extraWikiUnitPaths: STANDARD_GACHA_WIKIS.flatMap((wiki) =>
+        wiki.units.map((u) => `/${wiki.game.slug}/characters/${u.slug}`)
+      ),
     }
   );
   const xml = renderSitemapXml(entries);

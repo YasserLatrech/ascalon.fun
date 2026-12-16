@@ -1,9 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameTierListJsonLd,
   buildPageMetadata,
 } from '@/application/seo.service';
 import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
@@ -71,22 +69,22 @@ export default function EndfieldTierListPage() {
     ],
   }));
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Article',
-        headline: 'Arknights: Endfield Live Operator Tier List (36 Operators)',
-        url: `${SITE_URL}/arknights-endfield/tier-list`,
-        dateModified: SITE_LASTMOD_ISO,
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Arknights: Endfield Wiki', path: '/arknights-endfield' },
-        { name: 'Tier List (36)', path: '/arknights-endfield/tier-list' },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameTierListJsonLd({
+    gameName: 'Arknights: Endfield',
+    wikiTitle: 'Arknights: Endfield Wiki',
+    hubPath: '/arknights-endfield',
+    path: '/arknights-endfield/tier-list',
+    breadcrumbLabel: 'Tier List (36)',
+    headline: 'Arknights: Endfield Live Operator Tier List (36 Operators)',
+    description:
+      'Live Arknights: Endfield operator tier list: SSS Tier-0 (Su, Lino, Okugi), SS+ Tier-1 (Minho, Tiphros, Zhuang Fangyi, Tangtang, Last Rite, Xaihi), plus all SS, S, A & B operators.',
+    imageUrl: ENDFIELD_GAME.bannerUrl,
+    rankedItems: ENDFIELD_OPERATORS.map((op) => ({
+      name: op.name,
+      tier: op.tier,
+      detailHref: `/arknights-endfield/operators/${op.slug}`,
+    })),
+  });
 
   return (
     <>

@@ -2,11 +2,9 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
-  SITE_LASTMOD_ISO,
-  SITE_URL,
-  buildBreadcrumbNode,
+  buildGameCharacterBuildJsonLd,
   buildPageMetadata,
-  buildPublisherReference,
+  truncateMetaTitle,
 } from '@/application/seo.service';
 import { EndfieldShell } from '@/components/EndfieldShell';
 import { CharacterBuildView } from '@/components/macro/CharacterBuildView';
@@ -34,7 +32,7 @@ export async function generateMetadata({
     });
   }
   return buildPageMetadata({
-    title: `${op.name} Best Build, Weapons, Gear Sets & Teams — Arknights: Endfield`,
+    title: truncateMetaTitle(`${op.name} Best Build, Weapons & Teams — Endfield`, 60),
     description: `Complete ${op.name} (${op.tier}-tier ${op.rarity} ${op.element} ${op.className}) build guide: best ${op.weapon}s, Talos-II gear sets, skill priority, Potential dupes & teams.`,
     path: `/arknights-endfield/operators/${op.slug}`,
     ogImage: op.portraitUrl,
@@ -71,25 +69,26 @@ export default async function EndfieldOperatorDetailPage({
   const prevEntry = idx > 0 ? ENDFIELD_OPERATORS[idx - 1] : undefined;
   const nextEntry = idx < ENDFIELD_OPERATORS.length - 1 ? ENDFIELD_OPERATORS[idx + 1] : undefined;
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildPublisherReference(),
-      {
-        '@type': 'Article',
-        headline: `${op.name} Best Build, Weapons & Teams — Arknights: Endfield ver1.7`,
-        url: `${SITE_URL}/arknights-endfield/operators/${op.slug}`,
-        dateModified: SITE_LASTMOD_ISO,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
-      buildBreadcrumbNode([
-        { name: 'Ascalon.fun', path: '/' },
-        { name: 'Arknights: Endfield Wiki', path: '/arknights-endfield' },
-        { name: 'Tier List', path: '/arknights-endfield/tier-list' },
-        { name: op.name, path: `/arknights-endfield/operators/${op.slug}` },
-      ]),
-    ],
-  };
+  const jsonLd = buildGameCharacterBuildJsonLd({
+    gameName: 'Arknights: Endfield',
+    wikiTitle: 'Arknights: Endfield Wiki',
+    hubPath: '/arknights-endfield',
+    listPath: '/arknights-endfield/operators',
+    listLabel: 'Operators',
+    path: `/arknights-endfield/operators/${op.slug}`,
+    name: op.name,
+    headline: `${op.name} Best Build, Weapons & Teams — Arknights: Endfield ver1.7`,
+    description: `Complete ${op.name} (${op.tier}-tier ${op.rarity} ${op.element} ${op.className}) build guide: best ${op.weapon}s, Talos-II gear sets, skill priority, Potential dupes & teams.`,
+    imageUrl: op.portraitUrl,
+    tier: op.tier,
+    rarity: op.rarity,
+    element: op.element,
+    role: op.className,
+    weapon: op.weapon,
+    bestGearNote: build.bestWeapons[0]
+      ? `Top recommended weapon is ${build.bestWeapons[0].name} paired with ${build.gearSets[0]?.name ?? 'role-matched Talos-II gear sets'}.`
+      : undefined,
+  });
 
   return (
     <>

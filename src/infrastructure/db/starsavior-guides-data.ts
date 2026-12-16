@@ -322,7 +322,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
         ],
         bullets: [
           'Massive Pull Giveaways: Up to 200 free pulls (including 40× Witch of Favoritism + 30× Guile PU Tickets via the 7-day Special Login Bonus through Dec 3) + Free Guile & Endless Dance during the 1st Anniversary, plus 300 pulls during the December New Year event!',
-          'Active Coupon Codes: Redeem 26THXCAPTAIN1ST (Starlight Gems ×1,120 + 1st Anniv Special Coin ×300, until Jan 13, 2027), GIFTREADYANNIV1ST (10 Savior + 10 Arcana Focused Tickets, until Nov 27), ENDOFTHEJOURNEY (Starlight Gems ×2,000, until Dec 4), and TOGETHER1STANNIV (Singularity Degeneration Reactor ×3 + Skill Reset Code ×1, until Dec 10).',
+          'Active Coupon Code: Redeem 26THXCAPTAIN1ST (Starlight Gems ×1,120 + 1st Anniv Special Coin ×300, valid until Jan 13, 2027 04:00 JST).',
           '1st Anniversary Events & QoL: Main Story EP8 (unconditionally readable in Database during campaign), Guile Path of Return Event (Precision Set special gear), Intense Battle Requests (Destruction Set), Overload Cube expansion, Auto Rescue Journey (Deepening Mode), Event Story Recollection, Lobby & Arcana Preset expansions, and Shop Renewal.',
         ],
       },
@@ -332,15 +332,15 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'promo-codes',
     title: 'Active Promo & Coupon Codes List and How to Redeem',
     category: 'Strategy',
-    updatedAt: 'Dec 15, 2026',
+    updatedAt: 'Dec 16, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_060.webp',
-    lead: 'Active Star Savior coupon code verified Dec 15, 2026: 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniversary Coins, valid until Jan 13, 2027), plus expired December archive codes.',
+    lead: 'Active Star Savior coupon code verified Dec 16, 2026: 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniversary Special Coins, valid until Jan 13, 2027 04:00 JST).',
     sections: [
       {
         id: 'active-codes',
-        heading: 'Star Savior Coupon Codes Tracker (Verified Dec 15, 2026)',
+        heading: 'Active Star Savior Coupon Code (Verified Dec 16, 2026)',
         paragraphs: [
-          'Copy and redeem the active uppercase coupon code below within its JST validity window (note: earlier 1st Anniversary codes ENDOFTHEJOURNEY, TOGETHER1STANNIV, and GIFTREADYANNIV1ST have recently expired and moved to the archive):',
+          'Copy and redeem the active uppercase coupon code below before its JST expiration deadline:',
         ],
         table: {
           headers: ['Coupon Code', 'Exact Rewards', 'Validity Period (JST)'],
@@ -349,31 +349,6 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
               '26THXCAPTAIN1ST',
               'Starlight Gems ×1,120 + 1st Anniversary Special Coin ×300',
               'Active · Until Jan 13, 2027 04:00',
-            ],
-            [
-              'ENDOFTHEJOURNEY',
-              'Starlight Gems ×2,000',
-              'Expired Dec 4, 2026 23:59 (Archive)',
-            ],
-            [
-              'TOGETHER1STANNIV',
-              'Singularity Degeneration Reactor ×3 (Star Link Slot Expansion) + Skill Reset Code ×1',
-              'Expired Dec 10, 2026 04:00 (Archive)',
-            ],
-            [
-              '26SHOWCASEHALFANNY',
-              'Featured Arcana Observation Ticket ×10',
-              'Expired (Removed from Active List)',
-            ],
-            [
-              'STARHALFANNIVSAVIOR',
-              'Pulsar Core',
-              'Expired (Removed from Active List)',
-            ],
-            [
-              'GIFTREADYANNIV1ST',
-              'Focused Observation Ticket ×10 + Arcana Focused Observation Ticket ×10',
-              'Expired Nov 27, 2026 04:00',
             ],
           ],
         },
@@ -1490,7 +1465,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
           'Nov 19, 2026 Maintenance (10:00–12:00 JST): Compensation: Starlight Gems ×100 + Standard Savior Observation Tickets ×2. Deployed Bunnygirl Scarlet & "The Great and Amazing Bunny Girl" Pickup Rerun (~Dec 3, 04:00 JST), Cosmo Gate Season P8 (Immortal King Mogulus / Beast of the Baskervilles / Manifestation of Divergence, Nov 19–26), Overload Cube new content expansion, Ruins Exploration Boost Mission (~Nov 26), and coupon code 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniv Special Coins, until Jan 13, 2027).',
           'Nov 19 Bug Fixes & Improvements: Refunded materials affected by the T2 Wendigo Equipment Mold bug; switched Ranked Match & Friendly Match PvP arena map to Dirac\'s Well; upgraded combat/break animations and models for Witch of Favoritism, Despair of Night, and Guile; fixed Arcana rental list/count mismatch ("Rental Complete" bug), missing bottom-left Difficulty/Resonance/Record display on Rescue Journey Savior Selection, Void Pilgrim passive localization, and Raby Star Premium Pass red-dot / text-clipping issues.',
           'Nov 12, 2026 (LIVE — 1st Anniversary & Main Story EP8): Deployed Witch of Favoritism (SSS Order Striker) & FREE Guile + Endless Dance SSR Arcana (~Dec 4), 7-day 1st Anniv Special Login Bonus (40× Witch of Favoritism + 30× Guile PU Tickets, ~Dec 3), Gwen added to Standard & Custom Observation pools, Main Story EP8 (Season 1 Finale), Guile Path of Return Event, Intense Battle Requests (~Dec 3), Auto Rescue Journey (Deepening Mode), Event Recollection, Apocalypse Shop overhaul, and maintenance apology (Starlight Gems ×100 + Standard Savior Tickets ×6).',
-          'Nov 12 QoL & Feature Changes: Added Singularity Degeneration Reactor (Star Link slot expander, redeemable via coupon TOGETHER1STANNIV), expanded Arcana & Lobby presets, Battle Skip in Interstellar/Infinite Corridor, visible Barrier numeric totals in combat, Savior preferred-gift tags, new Equipment Set Workshop blueprints, and 04:00 JST daily session boundary enforcement.',
+          'Nov 12 QoL & Feature Changes: Added Singularity Degeneration Reactor (Star Link slot expander), expanded Arcana & Lobby presets, Battle Skip in Interstellar/Infinite Corridor, visible Barrier numeric totals in combat, Savior preferred-gift tags, new Equipment Set Workshop blueprints, and 04:00 JST daily session boundary enforcement.',
           'Nov 5, 2026 Update (Concluded): Frey: Noble Princess & Tier-0 Power SSR Arcana "The Indomitable Masterpiece" revival pickup (concluded Nov 19, 04:00 JST), Cosmo Gate Season P7 (concluded Nov 12), Gauntlet Pre-Season, and 100 Starlight Gems + 2 Standard Tickets maintenance compensation.',
           'Oct 29 & Oct 22, 2026 Updates (Concluded): Sun Supporter Maid Ceres & SSR Arcana "Grueling Ordeal" pickup (concluded Nov 13), Revival Valentine Event (concluded Nov 13), Guild Defense updates, and Server Merge completion.',
         ],
@@ -1875,7 +1850,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
         author: 'NoaTactician',
         tag: 'JP Server (English)',
         timestamp: '1 hour ago',
-        body: 'Reminder to redeem new Nov 19 code 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniv Coins!) alongside GIFTREADYANNIV1ST (20 Focused Tickets before Nov 27 04:00), ENDOFTHEJOURNEY (2,000 Gems), and TOGETHER1STANNIV!',
+        body: 'Reminder to redeem active code 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniv Special Coins) before Jan 13, 2027 04:00 JST!',
       },
       {
         author: 'PolarisRunner',

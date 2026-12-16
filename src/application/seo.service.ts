@@ -12,7 +12,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ascalon.fu
 );
 
 export const SITE_NAME = 'Ascalon.fun';
-export const SITE_LASTMOD_ISO = '2026-12-15T02:00:00.000Z';
+export const SITE_LASTMOD_ISO = '2026-12-16T17:00:00.000Z';
 
 export const MIN_INDEXABLE_GUIDE_UNIQUE_WORDS = 130;
 
@@ -101,6 +101,15 @@ export function resolveAbsoluteUrl(urlOrPath: string): string {
   return `${SITE_URL}${normalizedPath}`;
 }
 
+export function truncateMetaTitle(raw: string, maxLen = 62): string {
+  const cleaned = raw.replace(/\s+/g, ' ').trim();
+  if (cleaned.length <= maxLen) return cleaned;
+  const sliced = cleaned.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const cutoff = lastSpace > 32 ? sliced.slice(0, lastSpace) : sliced;
+  return `${cutoff.replace(/[\s.,;:!?|—–-]+$/, '')}…`;
+}
+
 export function truncateMetaDescription(raw: string, maxLen = 158): string {
   const cleaned = raw.replace(/\s+/g, ' ').trim();
   if (cleaned.length <= maxLen) return cleaned;
@@ -151,6 +160,13 @@ export function buildPageMetadata(input: PageMetadataInput): Metadata {
       siteName: SITE_NAME,
       locale: 'en_US',
       type: input.type || 'website',
+      ...(input.type === 'article'
+        ? {
+            publishedTime: '2026-11-12T00:00:00.000Z',
+            modifiedTime: SITE_LASTMOD_ISO,
+            authors: [SITE_NAME],
+          }
+        : {}),
       images: [
         {
           url: imageUrl,
@@ -188,7 +204,7 @@ export const HOME_PORTAL_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: 'Which strategy wikis are live on Ascalon.fun right now?',
-    a: 'Ascalon.fun hosts seven live strategy wiki hubs: Star Savior (Patch v2.4, 61 Saviors, 85 Arcana), Arknights: Endfield (36 operators, AIC Factory guide), Azur Promilia (V1.0 tier list, 90/80 no-50/50 pity, Kibo & AZPR1126 code), NTE (Ver 1.4, 24 Espers & codes), Stella Sora (41 Trekkers, Star Tower Quiz & discs), Silver Palace (Live Dec 14 launch, 6 active codes, 20 builds & 4 meta teams), and ANANTA (Jan 15 launch hub, 11 story-unlocked characters, squads & PC specs).',
+    a: 'Ascalon.fun hosts ten live English strategy wiki hubs: Star Savior (Patch v2.4, 61 Saviors, 85 Arcana), Arknights: Endfield (36 operators, AIC Factory guide), Azur Promilia (V1.0 tier list, 90/80 no-50/50 pity, Kibo & AZPR1126 code), NTE (Ver 1.4, 24 Espers & codes), Stella Sora (41 Trekkers, Star Tower Quiz & discs), Silver Palace (Dec 14 launch, 6 active codes, 20 builds & 4 meta teams), ANANTA (Jan 15 launch hub, 11 story-unlocked characters & PC specs), Blue Archive (20 SSS/SS Students, reroll & raid squads), Wizardry Variants Daphne (20 Legendary Adventurers, 6-member parties & invite codes), and SD Gundam G Generation Eternal (20 UR Mobile Suits, Master League S19 squads & 500-Diamond codes).',
   },
   {
     q: 'Which strategy wiki is launching next on Ascalon.fun?',
@@ -216,8 +232,12 @@ export function buildPublisherReference(): Record<string, unknown> {
       'Azur Promilia Tier List',
       'Silver Palace Strategy Wiki',
       'Silver Palace Tier List',
+      'NTE (Neverness to Everness) Wiki',
+      'Stella Sora Wiki',
       'ANANTA Strategy Wiki',
-      'ANANTA Characters & PC Specs',
+      'Blue Archive Tier List & Wiki',
+      'Wizardry Variants Daphne Tier List & Wiki',
+      'SD Gundam G Generation Eternal Tier List & Wiki',
       'Gacha Game Tier Lists',
       'Upcoming Gacha Release Calendar',
     ],
@@ -267,7 +287,7 @@ export function buildHomePortalJsonLd(): Record<string, unknown> {
         '@type': 'ItemList',
         name: 'Featured Strategy Wiki Hubs on Ascalon.fun',
         itemListOrder: 'https://schema.org/ItemListOrderAscending',
-        numberOfItems: 11,
+        numberOfItems: 16,
         itemListElement: [
           {
             '@type': 'ListItem',
@@ -284,56 +304,86 @@ export function buildHomePortalJsonLd(): Record<string, unknown> {
           {
             '@type': 'ListItem',
             position: 3,
-            name: 'Azur Promilia Wiki & V1.0 Tier List',
-            url: `${SITE_URL}/azur-promilia`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 4,
             name: 'Silver Palace Strategy Wiki & Dec 14 Launch Hub',
             url: `${SITE_URL}/silver-palace`,
           },
           {
             '@type': 'ListItem',
+            position: 4,
+            name: 'NTE (Neverness to Everness) Wiki & Ver 1.4 Tier List',
+            url: `${SITE_URL}/nte`,
+          },
+          {
+            '@type': 'ListItem',
             position: 5,
+            name: 'Azur Promilia Wiki & V1.0 Tier List',
+            url: `${SITE_URL}/azur-promilia`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 6,
+            name: 'Stella Sora Wiki & Trekker Tier List',
+            url: `${SITE_URL}/stella-sora`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 7,
             name: 'ANANTA (Project Mugen) Launch Wiki & No-Gacha Guide',
             url: `${SITE_URL}/ananta`,
           },
           {
             '@type': 'ListItem',
-            position: 6,
+            position: 8,
+            name: 'Blue Archive Strategy Wiki & Student Tier List',
+            url: `${SITE_URL}/blue-archive`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 9,
+            name: 'Wizardry Variants Daphne Wiki & Adventurer Tier List',
+            url: `${SITE_URL}/wizardry-daphne`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 10,
+            name: 'SD Gundam G Generation Eternal Wiki & UR Tier List',
+            url: `${SITE_URL}/g-generation-eternal`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 11,
             name: 'Star Savior Strongest Character Tier List',
             url: `${SITE_URL}/starsavior/tier-list`,
           },
           {
             '@type': 'ListItem',
-            position: 7,
-            name: 'Star Savior Reroll Tier List & Fast Reroll Guide',
-            url: `${SITE_URL}/starsavior/reroll`,
+            position: 12,
+            name: 'Blue Archive Student Tier List (Top 20 SSS/SS)',
+            url: `${SITE_URL}/blue-archive/tier-list`,
           },
           {
             '@type': 'ListItem',
-            position: 8,
-            name: 'Star Savior All 61 Characters Lv.200 Database',
-            url: `${SITE_URL}/starsavior/characters`,
+            position: 13,
+            name: 'Wizardry Variants Daphne Character Tier List',
+            url: `${SITE_URL}/wizardry-daphne/tier-list`,
           },
           {
             '@type': 'ListItem',
-            position: 9,
-            name: 'Star Savior Strongest Arcana Tier List (85 Cards)',
-            url: `${SITE_URL}/starsavior/arcana`,
+            position: 14,
+            name: 'SD Gundam G Generation Eternal Best UR Units Tier List',
+            url: `${SITE_URL}/g-generation-eternal/tier-list`,
           },
           {
             '@type': 'ListItem',
-            position: 10,
+            position: 15,
             name: 'Silver Palace Launch Tier List',
             url: `${SITE_URL}/silver-palace/tier-list`,
           },
           {
             '@type': 'ListItem',
-            position: 11,
-            name: 'ANANTA Characters & Factions List (11 Units)',
-            url: `${SITE_URL}/ananta/characters`,
+            position: 16,
+            name: 'Arknights: Endfield Operator Tier List (36 Units)',
+            url: `${SITE_URL}/arknights-endfield/tier-list`,
           },
         ],
       },
@@ -472,8 +522,8 @@ export const STAR_SAVIOR_REROLL_HOWTO_STEPS: ReadonlyArray<{ name: string; text:
     text: 'Launch Star Savior as a Guest account and use Skip on early dialogue scenes to reach the first Observation summon unlock in under 8 minutes.',
   },
   {
-    name: 'Claim Mailbox Rewards and Active Coupon Codes',
-    text: 'Collect pre-registration/anniversary mailbox pulls and redeem all 4 active coupon codes (26THXCAPTAIN1ST, GIFTREADYANNIV1ST, ENDOFTHEJOURNEY, TOGETHER1STANNIV) for 20 Focused Tickets, 3,120 Starlight Gems, and 300 1st Anniversary Special Coins.',
+    name: 'Claim Mailbox Rewards and Active Coupon Code',
+    text: 'Collect pre-registration/anniversary mailbox pulls and redeem the active coupon code 26THXCAPTAIN1ST for 1,120 Starlight Gems and 300 1st Anniversary Special Coins (valid until Jan 13, 2027 04:00 JST).',
   },
   {
     name: 'Pull on Featured 1st Anniversary Banner & Check Stopping Line',
@@ -524,8 +574,8 @@ const CHARACTER_PRIMARY_ALIAS: Record<string, string> = {
 const GUIDE_SPECIFIC_FAQS: Record<string, ReadonlyArray<{ q: string; a: string }>> = {
   'promo-codes': [
     {
-      q: 'What are the active Star Savior coupon codes in December 2026?',
-      a: 'As of Dec 14, 2026, 26THXCAPTAIN1ST is active through Jan 13, 2027 04:00 JST for 1,120 Starlight Gems + 300 1st Anniversary Special Coins. Earlier anniversary codes ENDOFTHEJOURNEY (Dec 4), TOGETHER1STANNIV (Dec 10), and GIFTREADYANNIV1ST (Nov 27) have recently expired.',
+      q: 'What is the active Star Savior coupon code in December 2026?',
+      a: 'As of Dec 16, 2026, 26THXCAPTAIN1ST is the active coupon code, valid through Jan 13, 2027 04:00 JST for 1,120 Starlight Gems and 300 1st Anniversary Special Coins.',
     },
     {
       q: 'How do I redeem Star Savior promo codes on Steam PC, Android, and iOS?',
@@ -585,7 +635,7 @@ const PROMO_CODES_HOWTO_STEPS: ReadonlyArray<{ name: string; text: string }> = [
   },
   {
     name: 'Paste Uppercase Code & Claim Mailbox',
-    text: 'Enter active uppercase codes such as 26THXCAPTAIN1ST, GIFTREADYANNIV1ST, ENDOFTHEJOURNEY, or TOGETHER1STANNIV, confirm redemption, and collect rewards from your in-game Mailbox.',
+    text: 'Enter the active uppercase code 26THXCAPTAIN1ST, confirm redemption, and collect rewards from your in-game Mailbox.',
   },
 ];
 
@@ -867,7 +917,7 @@ export function buildCharacterJsonLd(character: CharacterEntity): Record<string,
 
 export function buildGuideMetadata(guide: StarSaviorGuideArticle): Metadata {
   const CUSTOM_GUIDE_TITLES: Record<string, string> = {
-    'promo-codes': 'Star Savior Codes (Dec 2026): 26THXCAPTAIN1ST · 3,120 Gems Archive',
+    'promo-codes': 'Star Savior Codes (Dec 2026): 26THXCAPTAIN1ST · 1,120 Gems',
     'dress-lacy-release-build': 'Dress Lacy Release Date, Kit & Pull Guide (Dec 3) — Star Savior',
     'which-gacha-to-pull': 'Star Savior Banner Priority (Dec 2026) — Who to Pull? | Ascalon',
     'cosmo-gate': 'Cosmo Gate P8 Boss Guide (Mogulus / Baskervilles) — Star Savior',
@@ -902,8 +952,6 @@ export function buildGuideMetadata(guide: StarSaviorGuideArticle): Metadata {
             'Star Savior codes 2026',
             'Star Savior coupon codes',
             '26THXCAPTAIN1ST',
-            'GIFTREADYANNIV1ST',
-            'ENDOFTHEJOURNEY',
           ]
         : guide.slug === 'cosmo-gate'
         ? ['Star Savior Cosmo Gate P8', 'Immortal King Mogulus', 'Beast of the Baskervilles']
@@ -977,4 +1025,306 @@ export function buildGuideJsonLd(guide: StarSaviorGuideArticle): Record<string, 
     '@context': 'https://schema.org',
     '@graph': graph,
   };
+}
+
+export interface GameHubJsonLdInput {
+  readonly gameSlug: string;
+  readonly gameName: string;
+  readonly alternateName?: readonly string[];
+  readonly publisherName: string;
+  readonly genre: readonly string[];
+  readonly platforms: readonly string[];
+  readonly path: string;
+  readonly headline: string;
+  readonly description: string;
+  readonly imageUrl: string;
+  readonly faqs: ReadonlyArray<{ q: string; a: string }>;
+}
+
+export function buildGameHubJsonLd(input: GameHubJsonLdInput): Record<string, unknown> {
+  const url = resolveAbsoluteUrl(input.path);
+  const image = resolveAbsoluteUrl(input.imageUrl);
+  const gameId = `${url}#videogame`;
+  const graph: Array<Record<string, unknown>> = [
+    buildPublisherReference(),
+    {
+      '@type': 'VideoGame',
+      '@id': gameId,
+      name: input.gameName,
+      ...(input.alternateName && input.alternateName.length > 0
+        ? { alternateName: [...input.alternateName] }
+        : {}),
+      genre: [...input.genre],
+      gamePlatform: [...input.platforms],
+      publisher: { '@type': 'Organization', name: input.publisherName },
+      image,
+      url,
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: input.headline,
+      description: truncateMetaDescription(input.description, 220),
+      inLanguage: 'en',
+      datePublished: '2026-11-26T00:00:00.000Z',
+      dateModified: SITE_LASTMOD_ISO,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': gameId },
+      primaryImageOfPage: { '@type': 'ImageObject', url: image },
+    },
+    buildBreadcrumbNode([
+      { name: 'Ascalon.fun', path: '/' },
+      { name: `${input.gameName} Wiki`, path: input.path },
+    ]),
+  ];
+
+  if (input.faqs.length > 0) {
+    graph.push(buildFaqNode(`${url}#faq`, input.faqs));
+  }
+
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+export interface GameTierListJsonLdInput {
+  readonly gameName: string;
+  readonly wikiTitle: string;
+  readonly hubPath: string;
+  readonly path: string;
+  readonly breadcrumbLabel: string;
+  readonly headline: string;
+  readonly description: string;
+  readonly imageUrl: string;
+  readonly rankedItems: ReadonlyArray<{
+    readonly name: string;
+    readonly tier: string;
+    readonly detailHref: string;
+  }>;
+  readonly faqs?: ReadonlyArray<{ q: string; a: string }>;
+}
+
+export function buildGameTierListJsonLd(input: GameTierListJsonLdInput): Record<string, unknown> {
+  const url = resolveAbsoluteUrl(input.path);
+  const hubUrl = resolveAbsoluteUrl(input.hubPath);
+  const image = resolveAbsoluteUrl(input.imageUrl);
+  const topUnits = input.rankedItems.slice(0, 15);
+  const topTierNames = topUnits
+    .filter((u) => u.tier === topUnits[0]?.tier)
+    .slice(0, 6)
+    .map((u) => u.name)
+    .join(', ');
+
+  const defaultFaqs: ReadonlyArray<{ q: string; a: string }> =
+    input.faqs && input.faqs.length > 0
+      ? input.faqs
+      : topUnits.length > 0
+        ? [
+            {
+              q: `Who are the best top-tier characters in ${input.gameName}?`,
+              a: `The highest-ranked ${topUnits[0].tier}-tier characters in ${input.gameName} are ${topTierNames}.`,
+            },
+          ]
+        : [];
+
+  const graph: Array<Record<string, unknown>> = [
+    buildPublisherReference(),
+    {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      headline: input.headline,
+      description: truncateMetaDescription(input.description, 220),
+      url,
+      image: [image],
+      inLanguage: 'en',
+      datePublished: '2026-11-26T00:00:00.000Z',
+      dateModified: SITE_LASTMOD_ISO,
+      author: { '@id': `${SITE_URL}/#organization` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      about: { '@id': `${hubUrl}#videogame` },
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.geo-summary'],
+      },
+    },
+    ...(topUnits.length > 0
+      ? [
+          {
+            '@type': 'ItemList',
+            '@id': `${url}#tierlist`,
+            name: input.headline,
+            itemListOrder: 'https://schema.org/ItemListOrderAscending',
+            numberOfItems: topUnits.length,
+            itemListElement: topUnits.map((unit, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: `${unit.name} (${unit.tier} Tier)`,
+              url: resolveAbsoluteUrl(unit.detailHref),
+            })),
+          },
+        ]
+      : []),
+    ...(defaultFaqs.length > 0 ? [buildFaqNode(`${url}#faq`, defaultFaqs)] : []),
+    buildBreadcrumbNode([
+      { name: 'Ascalon.fun', path: '/' },
+      { name: input.wikiTitle, path: input.hubPath },
+      { name: input.breadcrumbLabel, path: input.path },
+    ]),
+  ];
+
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+export interface GameCharacterBuildJsonLdInput {
+  readonly gameName: string;
+  readonly wikiTitle: string;
+  readonly hubPath: string;
+  readonly listPath: string;
+  readonly listLabel: string;
+  readonly path: string;
+  readonly name: string;
+  readonly headline: string;
+  readonly description: string;
+  readonly imageUrl: string;
+  readonly tier: string;
+  readonly rarity: string;
+  readonly element: string;
+  readonly role: string;
+  readonly weapon?: string;
+  readonly bestGearNote?: string;
+}
+
+export function buildGameCharacterBuildJsonLd(
+  input: GameCharacterBuildJsonLdInput
+): Record<string, unknown> {
+  const url = resolveAbsoluteUrl(input.path);
+  const hubUrl = resolveAbsoluteUrl(input.hubPath);
+  const image = resolveAbsoluteUrl(input.imageUrl);
+  const props: Array<Record<string, unknown>> = [
+    { '@type': 'PropertyValue', name: 'Tier', value: input.tier },
+    { '@type': 'PropertyValue', name: 'Rarity', value: input.rarity },
+    { '@type': 'PropertyValue', name: 'Element / Type', value: input.element },
+    { '@type': 'PropertyValue', name: 'Role', value: input.role },
+  ];
+  if (input.weapon) {
+    props.push({ '@type': 'PropertyValue', name: 'Weapon / Style', value: input.weapon });
+  }
+
+  const faqs: ReadonlyArray<{ q: string; a: string }> = [
+    {
+      q: `What tier is ${input.name} in ${input.gameName}?`,
+      a: `${input.name} (${input.rarity} ${input.element} ${input.role}) is ranked ${input.tier} Tier in ${input.gameName}.`,
+    },
+    ...(input.bestGearNote
+      ? [
+          {
+            q: `What is the best build for ${input.name} in ${input.gameName}?`,
+            a: input.bestGearNote,
+          },
+        ]
+      : []),
+  ];
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildPublisherReference(),
+      {
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        headline: input.headline,
+        description: truncateMetaDescription(input.description, 220),
+        url,
+        image: [image],
+        inLanguage: 'en',
+        datePublished: '2026-11-26T00:00:00.000Z',
+        dateModified: SITE_LASTMOD_ISO,
+        author: { '@id': `${SITE_URL}/#organization` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: {
+          '@type': 'Person',
+          '@id': `${url}#character`,
+          name: input.name,
+          description: input.description,
+          image,
+          additionalProperty: props,
+        },
+        mentions: { '@id': `${hubUrl}#videogame` },
+      },
+      buildFaqNode(`${url}#faq`, faqs),
+      buildBreadcrumbNode([
+        { name: 'Ascalon.fun', path: '/' },
+        { name: input.wikiTitle, path: input.hubPath },
+        { name: input.listLabel, path: input.listPath },
+        { name: input.name, path: input.path },
+      ]),
+    ],
+  };
+}
+
+export interface GameSubpageJsonLdInput {
+  readonly gameName: string;
+  readonly wikiTitle: string;
+  readonly hubPath: string;
+  readonly path: string;
+  readonly breadcrumbLabel: string;
+  readonly headline: string;
+  readonly description: string;
+  readonly imageUrl: string;
+  readonly howToName?: string;
+  readonly howToSteps?: ReadonlyArray<{ readonly name: string; readonly text: string }>;
+}
+
+export function buildGameSubpageJsonLd(input: GameSubpageJsonLdInput): Record<string, unknown> {
+  const url = resolveAbsoluteUrl(input.path);
+  const hubUrl = resolveAbsoluteUrl(input.hubPath);
+  const image = resolveAbsoluteUrl(input.imageUrl);
+  const graph: Array<Record<string, unknown>> = [
+    buildPublisherReference(),
+    {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      headline: input.headline,
+      description: truncateMetaDescription(input.description, 220),
+      url,
+      image: [image],
+      inLanguage: 'en',
+      datePublished: '2026-11-26T00:00:00.000Z',
+      dateModified: SITE_LASTMOD_ISO,
+      author: { '@id': `${SITE_URL}/#organization` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      about: { '@id': `${hubUrl}#videogame` },
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.geo-summary'],
+      },
+    },
+    buildBreadcrumbNode([
+      { name: 'Ascalon.fun', path: '/' },
+      { name: input.wikiTitle, path: input.hubPath },
+      { name: input.breadcrumbLabel, path: input.path },
+    ]),
+  ];
+
+  if (input.howToName && input.howToSteps && input.howToSteps.length > 0) {
+    graph.push({
+      '@type': 'HowTo',
+      '@id': `${url}#howto`,
+      name: input.howToName,
+      step: input.howToSteps.map((s, idx) => ({
+        '@type': 'HowToStep',
+        position: idx + 1,
+        name: s.name,
+        text: s.text,
+      })),
+    });
+  }
+
+  return { '@context': 'https://schema.org', '@graph': graph };
 }

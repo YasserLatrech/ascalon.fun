@@ -8,10 +8,10 @@
 
 ## Primary Portal Hubs
 - [Ascalon.fun Home Portal](https://ascalon.fun/): Upcoming gacha game release calendar (81 tracked titles), reader expectation rankings, daily App Store Top Free & Top Grossing charts, Strategy Wiki Expansion Roadmap, and featured news briefs.
-- [XML Sitemap](https://ascalon.fun/sitemap.xml): Canonical index of all 121 static indexable strategy wiki routes, character builds, and database tools.
+- [XML Sitemap](https://ascalon.fun/sitemap.xml): Canonical index of all 530+ static indexable strategy wiki routes, character builds, strategy guides, and database tools across 10 live games.
 
 ## Wiki Expansion Roadmap
-- **Active Live Wikis (7 Strategy Hubs)**:
+- **Active Live Wikis (10 Strategy Hubs)**:
   - [Star Savior English Strategy Wiki](https://ascalon.fun/starsavior) — Complete Patch v2.4 database (61 Saviors, 85 Arcana cards, Tier List, Reroll Guide, Promo Codes, Dec 3 Dress Lacy & Dec 17 Dress Carnelia Prep, Event Checker, and curated Strategy Guides at [All Guides](https://ascalon.fun/starsavior/guides)).
   - [Arknights: Endfield Strategy Wiki](https://ascalon.fun/arknights-endfield) — Published global (Jan 22, 2026) & Steam (Oct 14, 2026) tactical RPG guide: 36-operator tier list, builds, 9 meta teams, active codes & Talos-II AIC Factory automation guide.
   - [Azur Promilia Version 1.0 Strategy Wiki](https://ascalon.fun/azur-promilia) — Asia V1.0 live guide (published Nov 26, 2026; Global Open Beta Summer 2027): 22-character tier list, 90/80 Observations pity (no 50/50), Kibo breeding & active code `AZPR1126`.
@@ -19,6 +19,9 @@
   - [Stella Sora Wiki](https://ascalon.fun/stella-sora) — 41 Trekkers, Star Tower Quiz answers, Loss Records (including Dec 2026 Secret of Happiness), Kaede event & 33/54-pull reroll routes.
   - [Silver Palace Strategy Wiki & Dec 14 Launch Hub](https://ascalon.fun/silver-palace) — Live Dec 14, 2026 global release across PC, PS5, iOS & Android: 6 active launch codes (`SILVERPALACE1214`, `SP777`, `SP888`, `SP1214`, `SILVERGIFT`, `SILVERPALACESPB`), 14 character builds, 4 meta teams & Revelations 100-pull pity guide.
   - [ANANTA (Project Mugen) Launch Hub & Strategy Wiki](https://ascalon.fun/ananta) — Story-unlocked no-gacha roster (11 verified characters with builds), 4 swap squads, Nova City & Chongxiao guides, and baseline PC specs ahead of January 15, 2027 global launch.
+  - [Blue Archive Strategy Wiki](https://ascalon.fun/blue-archive) — Dec 16, 2026 meta guide: Top 20 SSS/SS ★3 Students (Dress Hina, Swimsuit Hoshino, Kisaki, Rio, Armed Aris, Swimsuit Hanako, Swimsuit Mika), Limited Dash reroll priorities, 200-pull spark rules & Total Assault teams.
+  - [Wizardry Variants Daphne Strategy Wiki](https://ascalon.fun/wizardry-daphne) — Dec 16, 2026 3D dungeon crawler wiki: Top 20 Legendary Adventurers (Alice, Lanavaille, Yuzunamiki, Protagonist, 1.5th Anniv Abenius), 6-member Front/Back parties, Monk class patch & Tavern invite codes.
+  - [SD Gundam G Generation Eternal Strategy Wiki](https://ascalon.fun/g-generation-eternal) — Dec 16, 2026 mecha gacha wiki: Top 20 SSS/SS UR Mobile Suits (God Gundam, Barbatos Lupus Rex, Wing Zero EW, 00 Raiser, V2AB, Todesritter), Infinite Redraw reroll guide, Master League S19 squads & 500-Diamond invite codes.
 - **Upcoming Pipeline**: Next Wiki **Honkai: Nexus Anima** (Spring 2027), followed by Limit Zero Breakers, and community-voted titles on [Ascalon.fun](https://ascalon.fun/#strategy-wikis).
 
 ## Star Savior Complete English Strategy Wiki (Patch v2.4)
@@ -41,7 +44,7 @@ Star Savior (`スターセイヴァー`) is a Training RPG for PC (Steam), iOS, 
 
 ### Interactive Tools & Key Strategy Guides
 - [All Star Savior Guides Directory](https://ascalon.fun/starsavior/guides): Complete categorized index of verified Star Savior guides.
-- [Active Coupon & Promo Codes](https://ascalon.fun/starsavior/guides/promo-codes): Verified codes (`26THXCAPTAIN1ST`, `ENDOFTHEJOURNEY`, `TOGETHER1STANNIV`, `26SHOWCASEHALFANNY`, `STARHALFANNIVSAVIOR` — `GIFTREADYANNIV1ST` expired Nov 27 JST).
+- [Active Coupon & Promo Codes](https://ascalon.fun/starsavior/guides/promo-codes): Active verified code `26THXCAPTAIN1ST` (1,120 Starlight Gems + 300 1st Anniversary Special Coins, valid until Jan 13, 2027 04:00 JST).
 - [Dress Lacy & Dress Carnelia Release Prep (Dec 3 / Dec 17)](https://ascalon.fun/starsavior/guides/dress-lacy-release-build): Complete preview of Limited Sun Assassin Dress Lacy (Dec 3, 2.0% rate), non-Limited Moon Striker Dress Carnelia (Dec 17), and 300 free New Year pulls.
 - [Patch Notes (Nov 26 & Nov 19 Updates)](https://ascalon.fun/starsavior/guides/patch-notes): Hunt Quest Lv.22 expansion, Apocalypse Box Vol. 6 (`Lacy: WHAT` emote), Lydia pool addition, and Willpower Supply +10 Reobserve cap.
 - [Cosmo Gate Season P8 Boss Guide](https://ascalon.fun/starsavior/guides/cosmo-gate): Nov 19–26 Star Challenge EX gimmicks and teams for Immortal King Mogulus, Beast of the Baskervilles, and Manifestation of Divergence.
