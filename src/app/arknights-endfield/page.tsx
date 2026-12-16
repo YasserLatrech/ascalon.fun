@@ -14,6 +14,7 @@ import {
   ENDFIELD_BANNERS,
   ENDFIELD_FAQS,
   ENDFIELD_GAME,
+  ENDFIELD_GUIDE_ARTICLES,
   ENDFIELD_OPERATORS,
   ENDFIELD_TEAMS,
   ENDFIELD_WEAPONS,
@@ -157,6 +158,11 @@ export default function EndfieldHubPage() {
               .filter((o): o is NonNullable<typeof o> => Boolean(o))
               .map((o) => ({ slug: o.slug, name: o.name, portraitUrl: o.portraitUrl })),
           }))}
+          guidesTitle="AIC Factory, Gacha & Combat Guides"
+          guidesBasePath="/arknights-endfield/guides"
+          guidesMoreHref="/arknights-endfield/guides"
+          guidesMoreLabel={`Browse All ${ENDFIELD_GUIDE_ARTICLES.length} Endfield Strategy Guides →`}
+          guideArticles={ENDFIELD_GUIDE_ARTICLES.slice(0, 8)}
           faqs={ENDFIELD_FAQS}
         />
       </EndfieldShell>

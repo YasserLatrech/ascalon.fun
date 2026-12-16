@@ -10,8 +10,9 @@ import {
 } from '@/application/seo.service';
 import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
 import { JsonLd } from '@/components/micro/JsonLd';
+import { WikiGuideListGrid } from '@/components/medium/WikiGuideListGrid';
 import { SilverPalaceShell } from '@/components/SilverPalaceShell';
-import { SILVER_PALACE_CONTENT_GUIDES, SILVER_PALACE_GAME } from '@/di/container';
+import { SILVER_PALACE_CONTENT_GUIDES, SILVER_PALACE_GAME, SILVER_PALACE_GUIDE_ARTICLES } from '@/di/container';
 
 export const revalidate = 300;
 
@@ -84,6 +85,15 @@ export default function SilverPalaceGuidesPage() {
               </a>
             ))}
           </nav>
+
+          <section aria-labelledby="all-guides">
+            <WikiGuideListGrid
+              basePath="/silver-palace/guides"
+              articles={SILVER_PALACE_GUIDE_ARTICLES}
+              heading={`All Silver Palace Guides (${SILVER_PALACE_GUIDE_ARTICLES.length})`}
+              headingId="all-guides"
+            />
+          </section>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {SILVER_PALACE_CONTENT_GUIDES.map((guide) => (

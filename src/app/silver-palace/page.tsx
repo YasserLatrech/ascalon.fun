@@ -15,6 +15,7 @@ import {
   SILVER_PALACE_FAQS,
   SILVER_PALACE_GALLERY,
   SILVER_PALACE_GAME,
+  SILVER_PALACE_GUIDE_ARTICLES,
   SILVER_PALACE_TEAMS,
   SILVER_PALACE_WEAPONS,
 } from '@/di/container';
@@ -190,6 +191,11 @@ export default function SilverPalaceHubPage() {
               .filter((c): c is NonNullable<typeof c> => Boolean(c))
               .map((c) => ({ slug: c.slug, name: c.name, portraitUrl: c.portraitUrl })),
           }))}
+          guidesTitle="Beginner & System Strategy Guides"
+          guidesBasePath="/silver-palace/guides"
+          guidesMoreHref="/silver-palace/guides"
+          guidesMoreLabel={`Browse All ${SILVER_PALACE_GUIDE_ARTICLES.length} Silver Palace Guides →`}
+          guideArticles={SILVER_PALACE_GUIDE_ARTICLES.slice(0, 8)}
           galleryTitle="Gameplay Gallery"
           galleryItems={SILVER_PALACE_GALLERY}
           faqs={SILVER_PALACE_FAQS}

@@ -10,8 +10,9 @@ import {
 } from '@/application/seo.service';
 import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
 import { JsonLd } from '@/components/micro/JsonLd';
+import { WikiGuideListGrid } from '@/components/medium/WikiGuideListGrid';
 import { NteShell } from '@/components/NteShell';
-import { NTE_CONTENT_GUIDES, NTE_GACHA_BANNERS, NTE_GAME } from '@/di/container';
+import { NTE_CONTENT_GUIDES, NTE_GACHA_BANNERS, NTE_GAME, NTE_GUIDE_ARTICLES } from '@/di/container';
 
 export const revalidate = 300;
 
@@ -75,6 +76,15 @@ export default function NteGuidesPage() {
               </a>
             ))}
           </nav>
+
+          <section aria-labelledby="all-nte-guides">
+            <WikiGuideListGrid
+              basePath="/nte/guides"
+              articles={NTE_GUIDE_ARTICLES}
+              heading={`All NTE Strategy Guides (${NTE_GUIDE_ARTICLES.length})`}
+              headingId="all-nte-guides"
+            />
+          </section>
 
           <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">

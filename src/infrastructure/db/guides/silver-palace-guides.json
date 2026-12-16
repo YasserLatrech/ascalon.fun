@@ -1,0 +1,4961 @@
+[
+ {
+  "slug": "early-game-progression-guide",
+  "title": "Early Game Guide: How to Progress Efficiently",
+  "category": "Beginner",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "An efficient early-game roadmap for Silver Palace, covering what to do first, tips for progressing faster, and the choices you cannot undo.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/early-game-progression-guide/6fc1a91e5f-en.webp",
+   "alt": "Silver Palace early game progression guide cover image",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "early-game-steps",
+    "heading": "How to Progress in the Early Game",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Complete the tutorial",
+       "Pull on the gacha with pre-registration and story rewards",
+       "Advance the main story",
+       "Raise your Reputation Rank",
+       "Follow the Phase Plan",
+       "Spend your Stamina",
+       "Buy shops through Real Estate"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "complete-tutorial",
+    "heading": "Complete the Tutorial",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/early-game-progression-guide/012e1efb74-en.webp",
+      "alt": "Tutorial screen at the start of the game",
+      "width": 1000,
+      "height": 510
+     },
+     {
+      "type": "p",
+      "text": "Once you start Silver Palace, follow the tutorial to learn the basic controls. After the tutorial, keep advancing the main story until the gacha unlocks."
+     }
+    ]
+   },
+   {
+    "id": "pull-with-rewards",
+    "heading": "Pull on the Gacha with Pre-Registration and Story Rewards",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/early-game-progression-guide/40f54733af-en.webp",
+      "alt": "Revelations (gacha) screen using pre-registration and story rewards",
+      "width": 1000,
+      "height": 521
+     },
+     {
+      "type": "p",
+      "text": "When the gacha unlocks, use the Deduction Bullets and other items earned from pre-registration and story rewards to collect characters. Building a team with the characters you obtain makes the story battles much easier."
+     }
+    ]
+   },
+   {
+    "id": "advance-main-story",
+    "heading": "Advance the Main Story",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/early-game-progression-guide/367ebb9b09-en.webp",
+      "alt": "Main story quest in progress",
+      "width": 1000,
+      "height": 513
+     },
+     {
+      "type": "p",
+      "text": "Prioritize the main story in the early game. As the story progresses, content such as Street Echoes (daily quests) and the Phase Plan unlocks."
+     }
+    ]
+   },
+   {
+    "id": "raise-reputation-rank",
+    "heading": "Raise Your Reputation Rank",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/early-game-progression-guide/f3f8e59f15-en.webp",
+      "alt": "Reputation Rank screen",
+      "width": 1000,
+      "height": 565
+     },
+     {
+      "type": "p",
+      "text": "Your Reputation Rank (player level) is required to unlock main story chapters and other content. Reputation points for raising your rank can be earned from Street Echoes, the Phase Plan, Challenges, and more."
+     }
+    ]
+   },
+   {
+    "id": "follow-phase-plan",
+    "heading": "Follow the Phase Plan",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/early-game-progression-guide/d65a65e09b-en.webp",
+      "alt": "Phase Plan mission list",
+      "width": 1000,
+      "height": 546
+     },
+     {
+      "type": "p",
+      "text": "The Phase Plan is a set of beginner missions that gathers everything worth doing in the early game. If you're unsure what to do next, open the Phase Plan and work on the tasks you can complete."
+     },
+     {
+      "type": "p",
+      "text": "Clearing tasks grants Reputation points, which also makes it easier to reach the Reputation Rank needed to continue the main story."
+     }
+    ]
+   },
+   {
+    "id": "spend-stamina",
+    "heading": "Spend Your Stamina",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/early-game-progression-guide/249083a23f-en.webp",
+      "alt": "Stamina and Challenge rewards screen",
+      "width": 1000,
+      "height": 554
+     },
+     {
+      "type": "p",
+      "text": "Once Stamina unlocks, spend it before it reaches the cap. Stamina regenerates over time, and using it to claim Challenge rewards also earns Reputation points."
+     },
+     {
+      "type": "p",
+      "text": "If you're unsure how to use it, prioritize Challenges that give character level-up materials and Ounces."
+     }
+    ]
+   },
+   {
+    "id": "buy-shops-real-estate",
+    "heading": "Buy Shops Through Real Estate",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/early-game-progression-guide/e5877406a2-en.webp",
+      "alt": "Real Estate shop purchase screen",
+      "width": 1000,
+      "height": 550
+     },
+     {
+      "type": "p",
+      "text": "Real Estate unlocks as you progress through the story. Shops you purchase generate Antique Coins over time."
+     },
+     {
+      "type": "p",
+      "text": "Buying shops is a lower priority, but right after it unlocks you can purchase every shop in the first area and most shops in the next area. If you have spare resources, buy shops early and slowly build up your Antique Coins."
+     }
+    ]
+   },
+   {
+    "id": "tips-for-efficiency",
+    "heading": "Tips for Progressing Efficiently",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "earn-reputation-points",
+    "heading": "Steadily Collect Reputation Points",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Reputation Source",
+         "header": true
+        },
+        {
+         "text": "Priority / Early-Game Use",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Main Quests",
+         "header": true
+        },
+        {
+         "text": "Priority: ★★★★★ Claim the clear rewards"
+        }
+       ],
+       [
+        {
+         "text": "Street Echoes (daily quests)",
+         "header": true
+        },
+        {
+         "text": "Priority: ★★★★★ Claim rewards for completed quests"
+        }
+       ],
+       [
+        {
+         "text": "Phase Plan (missions)",
+         "header": true
+        },
+        {
+         "text": "Priority: ★★★★☆ Clear the assigned tasks. Even a single task gives a large amount of Reputation points"
+        }
+       ],
+       [
+        {
+         "text": "Spending Stamina",
+         "header": true
+        },
+        {
+         "text": "Priority: ★★★☆☆ Clear Challenges and use Stamina to claim rewards"
+        }
+       ],
+       [
+        {
+         "text": "Map Exploration",
+         "header": true
+        },
+        {
+         "text": "Priority: ★★☆☆☆ Collect exploration rewards that give Reputation points, such as minigames along the way"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "If you haven't reached the Reputation Rank needed for the next story chapter, collect Reputation points from Street Echoes and the Phase Plan."
+     },
+     {
+      "type": "p",
+      "text": "Street Echoes give 1,500 EXP every day, so claim the rewards once you complete the quests. In the early Phase Plan, each task you clear gives 800 EXP, and clearing every task in one phase gives a total of 7,200 EXP."
+     }
+    ]
+   },
+   {
+    "id": "unlock-silver-horse",
+    "heading": "Unlock the Silver Horse",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/early-game-progression-guide/da14c7da3d-en.webp",
+      "alt": "Riding the horse mount",
+      "width": 1000,
+      "height": 561
+     },
+     {
+      "type": "p",
+      "text": "Riding the Silver Horse lets you travel faster than a character's sprint. Use it when heading to main story objectives or exploring large areas."
+     },
+     {
+      "type": "p",
+      "text": "The Silver Horse unlocks as you progress through the main story quest \"Cinderella Returns to Ashes.\" Also, raising a map's exploration rate to 20% or higher gives you items used to upgrade your horsemanship skills."
+     }
+    ]
+   },
+   {
+    "id": "raise-exploration-rate",
+    "heading": "Raise Exploration with \"?\" Markers and Minigames",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Zooming in on the map reveals \"?\" markers. Investigating these spots and clearing their exploration events, or clearing minigames around the world, raises your exploration rate. Opening treasure chests also raises it, so grab any you find while traveling."
+     }
+    ]
+   },
+   {
+    "id": "unlock-warp-points",
+    "heading": "Unlock Warp Points",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/early-game-progression-guide/258d5c1c5e-en.webp",
+      "alt": "Unlocking a warp point",
+      "width": 1000,
+      "height": 569
+     },
+     {
+      "type": "p",
+      "text": "Warp points unlock when you step on them. In areas not yet shown on the map, unlocking that area's warp point reveals the map. Whenever you spot one while exploring, walk over and unlock it."
+     },
+     {
+      "type": "p",
+      "text": "Warp to distant areas, then ride the Silver Horse to your destination after arriving to cut down on travel time."
+     }
+    ]
+   },
+   {
+    "id": "irreversible-choices",
+    "heading": "Things You Can't Undo",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "The protagonist's gender cannot be changed",
+       "Dupe awakenings cannot be reversed",
+       "Upgrade materials are not refunded"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "protagonist-gender",
+    "heading": "The Protagonist's Gender Cannot Be Changed",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/early-game-progression-guide/eca66e3475-en.webp",
+      "alt": "Protagonist selection screen with male and female detectives",
+      "width": 1000,
+      "height": 545
+     },
+     {
+      "type": "p",
+      "text": "At the start of the game, you choose your protagonist from a male or female detective. You can change the name later, but not the character itself, so choose carefully."
+     }
+    ]
+   },
+   {
+    "id": "dupe-awakening",
+    "heading": "Dupe Awakenings Cannot Be Reversed",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/early-game-progression-guide/8061bb0798-en.webp",
+      "alt": "Character Mindscape Depth (dupe) screen",
+      "width": 1000,
+      "height": 548
+     },
+     {
+      "type": "p",
+      "text": "Mindscape Depth, Silver Palace's character dupe system, unlocks additional effects at each stage."
+     },
+     {
+      "type": "p",
+      "text": "Once unlocked, a stage cannot be reverted. It rarely becomes a drawback, but check the effects just in case."
+     }
+    ]
+   },
+   {
+    "id": "materials-not-refunded",
+    "heading": "Upgrade Materials Are Not Refunded",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/early-game-progression-guide/0d1d46ad4d-en.webp",
+      "alt": "Character upgrade screen consuming materials",
+      "width": 1000,
+      "height": 543
+     },
+     {
+      "type": "p",
+      "text": "Materials used to upgrade characters and Motives are not returned, even if you change your team or equipment. Raising several characters at once early on tends to leave you short on materials and Ounces when you want to power up your main units."
+     },
+     {
+      "type": "p",
+      "text": "Start by upgrading the attacker you use most in exploration and combat, along with the Motive you equip on them. For supports, spend materials on whoever sees the most use once your team is settled to avoid waste."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "protagonist-choice-male-or-female",
+  "title": "Can You Change the Protagonist? Which One Should You Choose?",
+  "category": "Beginner",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "Whether you can change your protagonist in Silver Palace, how the male and female detectives differ, and which one to pick.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/protagonist-choice-male-or-female/e7af049147-en.webp",
+   "alt": "Silver Palace protagonist comparison cover image",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "can-you-change-protagonist",
+    "heading": "Can You Change the Protagonist?",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "gender-likely-permanent",
+    "heading": "Gender Most Likely Cannot Be Changed",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/protagonist-choice-male-or-female/3f4f0200f1-en.webp",
+      "alt": "Protagonist selection screen",
+      "width": 1000,
+      "height": 562
+     },
+     {
+      "type": "p",
+      "text": "In Silver Palace, it's very likely that the protagonist cannot be changed, meaning you'll play with the gender you pick at the start from then on."
+     },
+     {
+      "type": "p",
+      "text": "Because of this, think carefully about which protagonist to choose."
+     }
+    ]
+   },
+   {
+    "id": "unchosen-protagonist-dies",
+    "heading": "The Unchosen Protagonist Is Treated as Dead",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The protagonist you don't choose is treated as dead early in the story. It's unknown how the story will develop later, but for the time being you'll progress with the protagonist you picked, so it's worth choosing carefully from a story perspective as well."
+     }
+    ]
+   },
+   {
+    "id": "name-can-be-changed",
+    "heading": "Your Name Can Be Changed Later",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/protagonist-choice-male-or-female/be1e0cbc43-en.webp",
+      "alt": "Protagonist name entry screen",
+      "width": 1000,
+      "height": 562
+     },
+     {
+      "type": "p",
+      "text": "The default names are Munin for the female protagonist and Hugin for the male protagonist. You can change the name when selecting your protagonist, and you can also change it later."
+     },
+     {
+      "type": "p",
+      "text": "However, the name of the protagonist you didn't choose most likely cannot be changed, so it's best to decide both names during protagonist selection."
+     }
+    ]
+   },
+   {
+    "id": "which-protagonist",
+    "heading": "Which Protagonist Should You Choose?",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "pick-by-looks-and-voice",
+    "heading": "Pick the One Whose Look and Voice You Prefer",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Female Protagonist (Munin)",
+         "header": true
+        },
+        {
+         "text": "Male Protagonist (Hugin)",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "",
+         "img": "/banners/guides/silver-palace/protagonist-choice-male-or-female/6674b19497-en.webp"
+        },
+        {
+         "text": ""
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "There is no difference in performance between the two protagonists, so feel free to decide based on appearance and personal preference. Since you most likely won't be able to change later, make a choice you won't regret."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "gacha-pity-rates",
+  "title": "Gacha Mechanics, Pity, and Drop Rates",
+  "category": "Gacha",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "An overview of how gacha works in Silver Palace, covering pity for each banner type, 5-star drop rates, pity carryover, the 50/50, and duplicate rewards.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/gacha-pity-rates/7c41bc1bca-en.webp",
+   "alt": "Silver Palace gacha mechanics guide",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "gacha-mechanics",
+    "heading": "Gacha Mechanics",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "character-and-weapon-banners",
+    "heading": "Gacha Is Split into Characters and Weapons",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/gacha-pity-rates/b12c07f794-en.webp",
+      "alt": "Limited character and Motive banners",
+      "width": 1000,
+      "height": 563
+     },
+     {
+      "type": "p",
+      "text": "Gacha in Silver Palace is broadly divided into two types: characters and Motives (weapons). Each is further split into Limited and Standard banners, and the pity count varies slightly by banner type."
+     },
+     {
+      "type": "p",
+      "text": "Character banners (Repertoire) drop 5-star and 4-star characters plus 3-star weapons, while weapon banners (Monologue) never drop characters and always give weapons."
+     }
+    ]
+   },
+   {
+    "id": "fifty-fifty",
+    "heading": "There Is a 50/50",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/gacha-pity-rates/4ff54ec2f7-en.webp",
+      "alt": "Losing the 50/50 to an off-banner 5-star",
+      "width": 1000,
+      "height": 491
+     },
+     {
+      "type": "p",
+      "text": "Silver Palace gacha has a 50/50: when you pull a 5-star (the highest rarity) on a Limited banner, there is a 50% chance it will be the featured Limited 5-star character."
+     }
+    ]
+   },
+   {
+    "id": "gacha-pity",
+    "heading": "Gacha Pity",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "pity-quick-reference",
+    "heading": "Pity Quick Reference",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Banner Type",
+         "header": true
+        },
+        {
+         "text": "Pity",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Limited Repertoire (Limited characters)",
+         "img": "/banners/guides/silver-palace/gacha-pity-rates/3834eec939-en.webp"
+        },
+        {
+         "text": "Limited 5-star character guaranteed at 100 pulls"
+        }
+       ],
+       [
+        {
+         "text": "Limited Monologue (Limited Motives)",
+         "img": "/banners/guides/silver-palace/gacha-pity-rates/2bfe868260-en.webp"
+        },
+        {
+         "text": "Limited 5-star Motive guaranteed at 80 pulls"
+        }
+       ],
+       [
+        {
+         "text": "Standard Repertoire (Standard characters)",
+         "img": "/banners/guides/silver-palace/gacha-pity-rates/e0963ced74-en.webp"
+        },
+        {
+         "text": "5-star character guaranteed at 80 pulls; choose one 5-star character at 200 pulls"
+        }
+       ],
+       [
+        {
+         "text": "Standard Monologue (Standard Motives)",
+         "img": "/banners/guides/silver-palace/gacha-pity-rates/d18dc6799d-en.webp"
+        },
+        {
+         "text": "5-star Motive guaranteed at 80 pulls"
+        }
+       ],
+       [
+        {
+         "text": "Debut Repertoire (Beginner banner)",
+         "img": "/banners/guides/silver-palace/gacha-pity-rates/0578b719e5-en.webp"
+        },
+        {
+         "text": "One 5-star character guaranteed within 50 pulls"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Pity in Silver Palace is set at 80 to 100 pulls depending on the banner type. Only Limited characters have a steeper 100-pull pity, so if you want one, save up enough premium currency to guarantee it."
+     }
+    ]
+   },
+   {
+    "id": "pity-carryover",
+    "heading": "Pity Carries Over to the Next Banner",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/gacha-pity-rates/4ceee7fb57-en.webp",
+      "alt": "Pity count carrying over between banners",
+      "width": 1000,
+      "height": 490
+     },
+     {
+      "type": "p",
+      "text": "Pulls made on a Limited banner carry over directly to the next Limited banner. Even if you don't reach pity, your pulls aren't wasted, which is a welcome feature."
+     },
+     {
+      "type": "p",
+      "text": "The pity count resets when you pull the featured character or Motive."
+     }
+    ]
+   },
+   {
+    "id": "beginner-banner",
+    "heading": "Beginner Banner Guarantees a 5-Star Within 50 Pulls",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/gacha-pity-rates/0578b719e5-en.webp",
+      "alt": "Beginner banner A New Opening",
+      "width": 1000,
+      "height": 563
+     },
+     {
+      "type": "p",
+      "text": "\"A New Opening\" is a beginner banner that can be pulled up to 50 times and guarantees one 5-star character within those 50 pulls. It costs only 80% of the usual Deduction Bullets, so it's a good idea to pull on it before the Standard banner."
+     },
+     {
+      "type": "p",
+      "text": "Note that the 5-star isn't guaranteed on the 50th pull specifically; it's a minimum guarantee that at least one will drop within 50 pulls."
+     }
+    ]
+   },
+   {
+    "id": "drop-rates",
+    "heading": "Gacha Drop Rates",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "base-5-star-rate",
+    "heading": "Base 5-Star Rate Is 0.8%",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Banner Type",
+         "header": true
+        },
+        {
+         "text": "5-Star Rate (Base / Including Pity)",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Limited Characters"
+        },
+        {
+         "text": "0.8% / 1.63%"
+        }
+       ],
+       [
+        {
+         "text": "Limited Monologue"
+        },
+        {
+         "text": "0.8% / 1.75%"
+        }
+       ],
+       [
+        {
+         "text": "Standard Characters"
+        },
+        {
+         "text": "0.8% / 1.8%"
+        }
+       ],
+       [
+        {
+         "text": "Standard Monologue"
+        },
+        {
+         "text": "0.8% / 1.8%"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "The base rate for a 5-star in Silver Palace gacha is 0.8%. The consolidated rate including pity differs by banner, so check each one."
+     }
+    ]
+   },
+   {
+    "id": "featured-5-star-rate",
+    "heading": "Featured 5-Star Rate Is 0.4%",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Banner Type",
+         "header": true
+        },
+        {
+         "text": "Limited 5-Star Rate (Base / Including Pity)",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Limited Characters"
+        },
+        {
+         "text": "0.4% / 1.4%"
+        }
+       ],
+       [
+        {
+         "text": "Limited Monologue"
+        },
+        {
+         "text": "0.4% / 1.5%"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "The rate for the featured character on a Limited banner is 0.4%. A 5-star isn't necessarily the featured Limited 5-star, so budget your premium currency based on the number of pulls to pity."
+     }
+    ]
+   },
+   {
+    "id": "duplicate-rewards",
+    "heading": "Duplicate Rewards",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "character-traits",
+    "heading": "Characters Grant Traits (Dupe Materials)",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Times Obtained",
+         "header": true
+        },
+        {
+         "text": "5-Star Character",
+         "header": true
+        },
+        {
+         "text": "4-Star Character",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "First",
+         "header": true
+        },
+        {
+         "text": "Mind Shard x15"
+        },
+        {
+         "text": "Mind Shard x3"
+        }
+       ],
+       [
+        {
+         "text": "2nd-7th",
+         "header": true
+        },
+        {
+         "text": "Trait x1 / Mind Shard x15"
+        },
+        {
+         "text": "Trait x1 / Mind Shard x3"
+        }
+       ],
+       [
+        {
+         "text": "8th onward",
+         "header": true
+        },
+        {
+         "text": "Mind Shard x40"
+        },
+        {
+         "text": "Mind Shard x8"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "When you obtain a duplicate character, copies 2 through 7 become that character's \"Trait\" (their Dupe material), along with Mind Shards. From the 8th copy onward you only get Mind Shards: 40 per duplicate for 5-stars and 8 for 4-stars."
+     }
+    ]
+   },
+   {
+    "id": "motive-mind-shards",
+    "heading": "Motives Grant Mind Shards When Obtained",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Rarity",
+         "header": true
+        },
+        {
+         "text": "Bonus Reward",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "5-Star Motive"
+        },
+        {
+         "text": "Mind Shard x15"
+        }
+       ],
+       [
+        {
+         "text": "4-Star Motive"
+        },
+        {
+         "text": "Mind Shard x3"
+        }
+       ],
+       [
+        {
+         "text": "3-Star Motive"
+        },
+        {
+         "text": "Mind Sand x15"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Like characters, Motives of 4 stars and above grant Mind Shards. 3-star Motives instead grant a different item called Mind Sand when obtained."
+     }
+    ]
+   },
+   {
+    "id": "shards-and-sand-shop",
+    "heading": "Shards and Sand Can Be Spent in the Shop",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Mind Shards and Mind Sand can be spent in the shop's \"Exchange Store\", where you can trade them for premium currency, Dupe materials for Standard characters, and Motives."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "best-purchases-and-packs",
+  "title": "Best Purchases and Pack List",
+  "category": "Shop & Packs",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "Which paid packs in Silver Palace are worth buying, plus a full list of purchasable items, Philosopher's Stone prices, and first-purchase bonuses.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/best-purchases-and-packs/7cc9126dfd-en.webp",
+   "alt": "Silver Palace best purchases and pack list cover image",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "recommended-packs",
+    "heading": "Recommended Packs",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Pack",
+         "header": true
+        },
+        {
+         "text": "Price / Items",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Opening Bonus",
+         "img": "/banners/guides/silver-palace/best-purchases-and-packs/510a305bac-en.webp"
+        },
+        {
+         "text": "Rating: ★★★★★ / Price: ¥120 / Items: One-time only, +5200% value"
+        }
+       ],
+       [
+        {
+         "text": "New Moon Privilege",
+         "img": "/banners/guides/silver-palace/best-purchases-and-packs/62863cfcfe-en.webp"
+        },
+        {
+         "text": "Rating: ★★★★☆ / Price: ¥610 / Items: Receive Reactor Crystals every day for 30 days"
+        }
+       ],
+       [
+        {
+         "text": "Detective Pass \"Signpost of Truth\""
+        },
+        {
+         "text": "Rating: ★★★★☆ / Price: ¥1,220 / Items: Choose one 4★ Motive at Action Level 30"
+        }
+       ],
+       [
+        {
+         "text": "First Philosopher's Stone Purchase"
+        },
+        {
+         "text": "Rating: ★★★☆☆ / Price: Not listed / Items: Double stones once per price tier"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "opening-bonus",
+    "heading": "Top Priority: The ¥120 Opening Bonus",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/best-purchases-and-packs/510a305bac-en.webp",
+      "alt": "Opening Bonus pack screen",
+      "width": 1000,
+      "height": 541
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Price",
+         "header": true
+        },
+        {
+         "text": "¥120 (one-time only, no time limit)"
+        }
+       ],
+       [
+        {
+         "text": "Day 1",
+         "header": true
+        },
+        {
+         "text": "Mystery of Two in the Mirror ×1, plus 3 other upgrade items"
+        }
+       ],
+       [
+        {
+         "text": "Day 2",
+         "header": true
+        },
+        {
+         "text": "Deduction Bullet ×1, plus 3 other upgrade items"
+        }
+       ],
+       [
+        {
+         "text": "Day 3",
+         "header": true
+        },
+        {
+         "text": "Reactor Crystal ×160, Ounces ×6000"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "The most recommended pack in Silver Palace is the Opening Bonus for ¥120. Just log in for a total of 3 days after buying it to receive Deduction Bullets and Reactor Crystals, so if you plan to spend at all, buy this first."
+     }
+    ]
+   },
+   {
+    "id": "new-moon-privilege",
+    "heading": "For Long-Term Play: New Moon Privilege (Monthly Pass)",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/best-purchases-and-packs/62863cfcfe-en.webp",
+      "alt": "New Moon Privilege monthly pass screen",
+      "width": 1000,
+      "height": 538
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Price",
+         "header": true
+        },
+        {
+         "text": "¥610"
+        }
+       ],
+       [
+        {
+         "text": "On Purchase",
+         "header": true
+        },
+        {
+         "text": "Philosopher's Stone ×300"
+        }
+       ],
+       [
+        {
+         "text": "Daily for 30 Days",
+         "header": true
+        },
+        {
+         "text": "Reactor Crystal ×90 (2,700 total over 30 days)"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "The New Moon Privilege gives you Philosopher's Stone ×300 immediately on purchase, plus Reactor Crystal ×90 every day for 30 days. That works out to about ¥20 per day for Reactor Crystals, making it great value if you play daily."
+     }
+    ]
+   },
+   {
+    "id": "detective-pass",
+    "heading": "Detective Pass: The ¥1,220 Signpost of Truth Is Recommended",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Pass",
+         "header": true
+        },
+        {
+         "text": "Price / Contents",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Signpost of Truth"
+        },
+        {
+         "text": "¥1,220 / Reactor Crystal ×680 / Scrutiny Bullet ×5, Deduction Bullet ×2 / Upgrade materials and more / Choose one 4★ Motive at Action Level 30"
+        }
+       ],
+       [
+        {
+         "text": "Blueprint of Truth"
+        },
+        {
+         "text": "¥2,480 / All Signpost of Truth rewards / Action Level +10 / Extra rewards such as Reactor Crystal ×600"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "After buying the Detective Pass, raising your Action Level earns Reactor Crystals and Scrutiny Bullets. Even the Signpost of Truth includes a 4★ Motive selection, so start by buying the ¥1,220 Signpost of Truth."
+     }
+    ]
+   },
+   {
+    "id": "pass-combo-bonus",
+    "heading": "Buy Both with the New Moon Privilege for Bonus Bullets",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Condition",
+         "header": true
+        },
+        {
+         "text": "Unlock both the New Moon Privilege and the Signpost of Truth"
+        }
+       ],
+       [
+        {
+         "text": "Reward",
+         "header": true
+        },
+        {
+         "text": "Scrutiny Bullet, Elucidation Bullet, and Deduction Bullet ×1 each"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "In \"Guiding Moonlight,\" unlocking both the New Moon Privilege and the Signpost of Truth gives you extra rewards. They can only be claimed once per period, so don't forget to collect them if you buy both."
+     }
+    ]
+   },
+   {
+    "id": "philosophers-stone-first-purchase",
+    "heading": "Philosopher's Stones Are Doubled on First Purchase",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Every Philosopher's Stone price tier gives double the amount on your first purchase only. When buying stones, pick tiers that still have the first-time double bonus to avoid losing value."
+     }
+    ]
+   },
+   {
+    "id": "purchasable-items",
+    "heading": "List of Purchasable Items",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "five-store-menus",
+    "heading": "There Are 5 Types of Purchases",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Store",
+         "header": true
+        },
+        {
+         "text": "What You Can Buy",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Recommended"
+        },
+        {
+         "text": "New Moon Privilege (monthly pass) / Detective Pass / Merchant Port Selection (limited-time boxes)"
+        }
+       ],
+       [
+        {
+         "text": "Opening Bonus"
+        },
+        {
+         "text": "¥120 beginner pack"
+        }
+       ],
+       [
+        {
+         "text": "Pack Store"
+        },
+        {
+         "text": "Value packs (real money) / Standard packs (Philosopher's Stones)"
+        }
+       ],
+       [
+        {
+         "text": "Exchange Store"
+        },
+        {
+         "text": "Trade Mind Shards and more for Revelations items and Traits"
+        }
+       ],
+       [
+        {
+         "text": "Philosopher's Stones"
+        },
+        {
+         "text": "Buy Philosopher's Stones directly"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Silver Palace's purchases are grouped into five store menus. The Exchange Store can be used without spending money, so check it once you've accumulated Mind Shards."
+     }
+    ]
+   },
+   {
+    "id": "philosophers-stone-prices",
+    "heading": "6 Philosopher's Stone Tiers from ¥120 to ¥12,000",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Price",
+         "header": true
+        },
+        {
+         "text": "Philosopher's Stones (First-Time Bonus)",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "¥120"
+        },
+        {
+         "text": "60 (+60)"
+        }
+       ],
+       [
+        {
+         "text": "¥610"
+        },
+        {
+         "text": "300 (+300)"
+        }
+       ],
+       [
+        {
+         "text": "¥1,840"
+        },
+        {
+         "text": "980 (+980)"
+        }
+       ],
+       [
+        {
+         "text": "¥3,680"
+        },
+        {
+         "text": "1,980 (+1,980)"
+        }
+       ],
+       [
+        {
+         "text": "¥6,100"
+        },
+        {
+         "text": "3,280 (+3,280)"
+        }
+       ],
+       [
+        {
+         "text": "¥12,000"
+        },
+        {
+         "text": "6,480 (+6,480)"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Tiers of ¥1,840 and above give slightly more Philosopher's Stones per yen. The first-time bonus can be used once per tier, so if you have a set budget, combine tiers when buying."
+     }
+    ]
+   },
+   {
+    "id": "standard-packs",
+    "heading": "Standard Packs Are Bought with Philosopher's Stones",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Pack",
+         "header": true
+        },
+        {
+         "text": "Philosopher's Stones / Limit",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Box of Immutable Principles"
+        },
+        {
+         "text": "980 (normally 1,600)"
+        }
+       ],
+       [
+        {
+         "text": "Gem of Revealed Intent"
+        },
+        {
+         "text": "750 (normally 940)"
+        }
+       ],
+       [
+        {
+         "text": "Gem Leading to the Supreme Realm"
+        },
+        {
+         "text": "600 (normally 760) / Limit 1 purchase"
+        }
+       ],
+       [
+        {
+         "text": "Treasure for Honing Skills"
+        },
+        {
+         "text": "150 (normally 175) / Once per week"
+        }
+       ],
+       [
+        {
+         "text": "Treasure of Study and Close Reading"
+        },
+        {
+         "text": "120 (normally 140) / Once per week"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Standard packs in the Pack Store are purchased with Philosopher's Stones, not real money. The weekly treasures are cheap at 120-150 stones, so check their contents and buy them every week if you need them."
+     }
+    ]
+   },
+   {
+    "id": "value-packs",
+    "heading": "Value Packs: ¥1,840 Limited Boxes",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Pack",
+         "header": true
+        },
+        {
+         "text": "Price / Limit",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Box of Uncovering the Truth"
+        },
+        {
+         "text": "¥1,840 (+60%) / Limited time, one-time only"
+        }
+       ],
+       [
+        {
+         "text": "Box of Revealing the Truth"
+        },
+        {
+         "text": "¥1,840 (+60%) / Limited time, one-time only"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Value packs are the same limited-time boxes as the Merchant Port Selection in the Recommended tab, and each can be bought once with real money. They're only sold for a set period, so buy them during that window if you want them."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "reputation-rank-leveling",
+  "title": "How to Raise Reputation Rank Efficiently and Its Benefits",
+  "category": "Beginner",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "The most efficient ways to raise your Reputation Rank in Silver Palace, and the benefits of ranking up, including story progress and higher Crisis Levels.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/reputation-rank-leveling/a9a409f84e-en.webp",
+   "alt": "How to raise Reputation Rank in Silver Palace",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "overview",
+    "heading": "Overview",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "This guide explains how to raise your Reputation Rank efficiently in Silver Palace, the benefits of doing so, and tips for leveling it quickly."
+     }
+    ]
+   },
+   {
+    "id": "how-to-raise",
+    "heading": "How to Raise Reputation Rank",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "title": "Ways to Raise Reputation Rank",
+      "items": [
+       "Complete Daily Missions every day",
+       "Clear the Phase Plan",
+       "Spend Stamina to clear Challenges",
+       "Complete Major Cases and Commissions",
+       "Solve puzzles to open treasure chests"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Your Reputation Rank rises most efficiently by completing Daily Missions and the Phase Plan. You can also earn the EXP needed for Reputation Rank from nearly every activity, including spending Stamina, completing Commissions and exploring the map, so keep these in mind."
+     }
+    ]
+   },
+   {
+    "id": "daily-missions",
+    "heading": "Complete Daily Missions Every Day",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/reputation-rank-leveling/5ba2078085-en.webp",
+      "alt": "Daily Mission rewards screen",
+      "width": 1000,
+      "height": 563
+     },
+     {
+      "type": "p",
+      "text": "Completing Daily Missions is the main way to raise your Reputation Rank. Reaching 100 pts earns you 1500 EXP, so make a habit of clearing them every day."
+     }
+    ]
+   },
+   {
+    "id": "phase-plan",
+    "heading": "Clear the Phase Plan",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/reputation-rank-leveling/eab55e11d0-en.webp",
+      "alt": "Phase Plan mission screen",
+      "width": 1000,
+      "height": 563
+     },
+     {
+      "type": "p",
+      "text": "Clearing the Phase Plan is another efficient way to raise your Reputation Rank. Each mission grants 800 EXP, for a total of 5600 EXP per phase."
+     },
+     {
+      "type": "p",
+      "text": "Clearing phases is essential for leveling your Reputation Rank efficiently, so it's a good idea to progress through the early game while working on the Phase Plan."
+     }
+    ]
+   },
+   {
+    "id": "stamina-challenges",
+    "heading": "Spend Stamina to Clear Challenges",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/reputation-rank-leveling/92b50d7400-en.webp",
+      "alt": "Challenge screen showing Stamina cost",
+      "width": 1000,
+      "height": 563
+     },
+     {
+      "type": "p",
+      "text": "Challenges are upgrade-material quests that cost 30 Stamina each, and clearing them grants upgrade materials and Reputation EXP. Spending 30 Stamina earns 150 EXP, and using the double-spend option lets you spend 60 Stamina at once for 300 EXP."
+     },
+     {
+      "type": "p",
+      "text": "Stamina regenerates over time, so spend it regularly to avoid hitting the cap."
+     }
+    ]
+   },
+   {
+    "id": "instant-stamina-recovery",
+    "heading": "Recover Instantly with Sedatives or Reactor Crystals",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Besides regenerating over time, Stamina can be restored instantly with Sedatives or Reactor Crystals. Use them when you want to raise your Reputation Rank even faster."
+     }
+    ]
+   },
+   {
+    "id": "cases-and-commissions",
+    "heading": "Complete Major Cases and Commissions",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/reputation-rank-leveling/1fd2473b96-en.webp",
+      "alt": "Commissions list screen",
+      "width": 1000,
+      "height": 563
+     },
+     {
+      "type": "p",
+      "text": "You also earn Reputation EXP for completing Major Cases and other Commissions. Some Commissions are given by specific citizens, so check for citizen requests as you walk around town."
+     },
+     {
+      "type": "p",
+      "text": "Solving puzzle gimmicks to open treasure chests also grants EXP, so don't overlook those either."
+     }
+    ]
+   },
+   {
+    "id": "benefits",
+    "heading": "Benefits of Raising Reputation Rank",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "main-story",
+    "heading": "Progress the Main Story",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/reputation-rank-leveling/b06b59403d-en.webp",
+      "alt": "Main Story chapter screen with Reputation Rank requirement",
+      "width": 1000,
+      "height": 563
+     },
+     {
+      "type": "p",
+      "text": "Main Story chapters unlock based on your Reputation Rank, and you cannot advance the Main Story until you reach the required rank."
+     },
+     {
+      "type": "p",
+      "text": "To keep the story moving, make raising your Reputation Rank your top priority."
+     }
+    ]
+   },
+   {
+    "id": "crisis-level",
+    "heading": "Higher Crisis Level and Better Rewards",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/reputation-rank-leveling/1a70cc85c8-en.webp",
+      "alt": "Crisis Level screen",
+      "width": 1000,
+      "height": 563
+     },
+     {
+      "type": "p",
+      "text": "Raising your Reputation Rank and clearing the Promotion Review lets you raise your Crisis Level. A higher Crisis Level adds more difficulty options to Challenges and lets you earn more rewards, but enemy levels also rise, making combat harder."
+     },
+     {
+      "type": "note",
+      "text": "If you raise your Crisis Level before your characters are properly built, battles become hard to win, so make sure your attackers in particular are well upgraded."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "daily-reset-time-and-unlock",
+  "title": "Daily Reset Time and Unlock Conditions",
+  "category": "Systems",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "When dailies reset in Silver Palace, how to unlock them, and the daily missions and rewards available each day.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/daily-reset-time-and-unlock/28e408da5f-en.webp",
+   "alt": "Silver Palace daily reset and unlock conditions cover image",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "daily-reset-time",
+    "heading": "Daily Reset Time",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "reset-at-4am",
+    "heading": "Dailies Reset at 4:00 AM",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/daily-reset-time-and-unlock/e6029884a1-en.webp",
+      "alt": "Daily missions screen",
+      "width": 1000,
+      "height": 563
+     },
+     {
+      "type": "p",
+      "text": "Silver Palace's dailies reset every morning at 4:00 AM. That's about an hour earlier than most similar mobile games, so be careful not to miss claiming your daily rewards."
+     }
+    ]
+   },
+   {
+    "id": "no-weeklies-yet",
+    "heading": "No Weeklies Confirmed Yet",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "No weekly missions were found at the point where daily missions unlock. It's unclear whether they will be added in the future."
+     }
+    ]
+   },
+   {
+    "id": "daily-unlock-conditions",
+    "heading": "Daily Unlock Conditions",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "unlock-chapter-1",
+    "heading": "Unlocked by Clearing Main Story Chapter 1 \"Assistant\"",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/daily-reset-time-and-unlock/2aab2ab717-en.webp",
+      "alt": "Daily missions unlock notification",
+      "width": 1000,
+      "height": 562
+     },
+     {
+      "type": "p",
+      "text": "Silver Palace's dailies unlock when you clear main story Chapter 1, \"Assistant.\""
+     },
+     {
+      "type": "p",
+      "text": "After the gacha unlocks, place your order at the counter and finish the investigation board tutorial, and the dailies will appear. You can reach this point in about 40 minutes from the start of the game."
+     }
+    ]
+   },
+   {
+    "id": "open-daily-screen",
+    "heading": "Open the Daily Screen from the Agenda Menu or with F2",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Agenda",
+         "header": true
+        },
+        {
+         "text": "Alt → F2",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "",
+         "img": "/banners/guides/silver-palace/daily-reset-time-and-unlock/457f680ca9-en.webp"
+        },
+        {
+         "text": "",
+         "img": "/banners/guides/silver-palace/daily-reset-time-and-unlock/82dd7c7db9-en.webp"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "You can open the daily missions screen either from Agenda in the menu or with the Alt → F2 shortcut. Check your daily progress and claim rewards there."
+     }
+    ]
+   },
+   {
+    "id": "daily-missions-rewards",
+    "heading": "Daily Mission Contents and Rewards",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "reach-100-points",
+    "heading": "Earn 100 Points Total to Finish Your Dailies",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Mission",
+         "header": true
+        },
+        {
+         "text": "Footprints",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Log in"
+        },
+        {
+         "text": "+20"
+        }
+       ],
+       [
+        {
+         "text": "Use Ultimate 3 times"
+        },
+        {
+         "text": "+20"
+        }
+       ],
+       [
+        {
+         "text": "Expose an enemy's true identity and defeat it once"
+        },
+        {
+         "text": "+40"
+        }
+       ],
+       [
+        {
+         "text": "Collect 3 gatherables"
+        },
+        {
+         "text": "+20"
+        }
+       ],
+       [
+        {
+         "text": "Use 1 consumable"
+        },
+        {
+         "text": "+20"
+        }
+       ],
+       [
+        {
+         "text": "Give 1 gift to any character"
+        },
+        {
+         "text": "+20"
+        }
+       ],
+       [
+        {
+         "text": "Collect Real Estate Certificates once"
+        },
+        {
+         "text": "+30"
+        }
+       ],
+       [
+        {
+         "text": "Spend a total of 10 Free Time points"
+        },
+        {
+         "text": "+30"
+        }
+       ],
+       [
+        {
+         "text": "Spend a total of 150 Stamina"
+        },
+        {
+         "text": "+60"
+        }
+       ],
+       [
+        {
+         "text": "Clear the Hilbert Hotel once"
+        },
+        {
+         "text": "+80"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Silver Palace's daily missions work like most daily mission systems: you earn a total of 100 points from 10 available missions. Since you only need 100 points, start with the missions that are easiest to complete."
+     }
+    ]
+   },
+   {
+    "id": "daily-rewards",
+    "heading": "Earn 1,500 Reputation EXP and 50 Gacha Currency",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/reputation-rank-leveling/5ba2078085-en.webp",
+      "alt": "Daily mission rewards screen",
+      "width": 1000,
+      "height": 563
+     },
+     {
+      "type": "p",
+      "text": "Daily missions reward 1,500 Reputation EXP and 50 gacha currency every day. They're key to raising your Reputation Rank efficiently in the early game, so make sure to finish them even on busy days."
+     },
+     {
+      "type": "p",
+      "text": "The gacha currency is Reactor Crystals, 50 per day, which adds up to about 1,500 Reactor Crystals per month, so keep completing your missions every day."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "horse-mount-unlock",
+  "title": "Horse Mount: Unlock Conditions and Controls",
+  "category": "Exploration",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "How to unlock and ride horses in Silver Palace, including how to learn Horsemanship skills, the materials they cost, and the three horses available.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/horse-mount-unlock/9ef3b64c54-en.webp",
+   "alt": "Horse mount unlock conditions and controls",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "unlock-conditions",
+    "heading": "Horse Unlock Conditions",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "unlock-at-crime-scene",
+    "heading": "Unlocked by Reaching the Crime Scene in \"Cinderella Returns to Ashes\"",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/horse-mount-unlock/145ac2739c-en.webp",
+      "alt": "Horse unlocked upon reaching the Crime Scene in Cinderella Returns to Ashes",
+      "width": 1280,
+      "height": 720
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Unlock Condition",
+         "header": true
+        },
+        {
+         "text": "Reach the \"Crime Scene\" in the Major Case \"Cinderella Returns to Ashes\""
+        }
+       ],
+       [
+        {
+         "text": "Unlocked Ability",
+         "header": true
+        },
+        {
+         "text": "Horsemanship (also grants Tack Set x1)"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Horses in Silver Palace unlock once you progress through the Major Case \"Cinderella Returns to Ashes\" and reach the \"Crime Scene\". They unlock automatically just by advancing the story, so if getting around feels tedious, push ahead to the Crime Scene first."
+     }
+    ]
+   },
+   {
+    "id": "flying-requirement",
+    "heading": "Flying Requires Clearing Act 2, Chapter 1",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Mounted Flight",
+         "header": true
+        },
+        {
+         "text": "Can be learned after clearing \"Cinderella Returns to Ashes, Act 2, Chapter 1\""
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "\"Mounted Flight\", which lets you fly through the sky on horseback, isn't available right after unlocking horses. You need to learn it through Horsemanship after clearing Act 2, Chapter 1, so if you can't fly yet, advance the story first."
+     }
+    ]
+   },
+   {
+    "id": "tack-sets-from-exploration",
+    "heading": "Unlock Items Come from Map Exploration",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Tack Sets, used to unlock Horsemanship skills, are earned as rewards when your map exploration progress reaches certain thresholds. You get 3 when you hit 20% on each map, so it's a good idea to bring every area up to 20% first."
+     }
+    ]
+   },
+   {
+    "id": "how-to-ride",
+    "heading": "How to Ride a Horse",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "summon-horse",
+    "heading": "Summon and Mount Your Horse with V (Y Button)",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/horse-mount-unlock/a6387e3bb0-en.webp",
+      "alt": "Summoning a horse with the V key",
+      "width": 1280,
+      "height": 720
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Summon Horse",
+         "header": true
+        },
+        {
+         "text": "V key"
+        }
+       ],
+       [
+        {
+         "text": "Sprint",
+         "header": true
+        },
+        {
+         "text": "Shift key while riding (consumes the horse's stamina)"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Press V in the field to summon your horse, then ride it to get around. While riding, you can sprint with Shift, but sprinting consumes the horse's stamina, so keep an eye on the stamina gauge on the right side of the screen."
+     }
+    ]
+   },
+   {
+    "id": "learning-horsemanship",
+    "heading": "How to Learn Horsemanship",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "tack-sets-and-coins",
+    "heading": "Learn Skills with Tack Sets and Antique Coins",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/horse-mount-unlock/0fe26d684e-en.webp",
+      "alt": "Horsemanship skill tree learned with Tack Sets and Antique Coins",
+      "width": 1280,
+      "height": 720
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "How to Open",
+         "header": true
+        },
+        {
+         "text": "Main Menu > Ability Manifestation > Horsemanship"
+        }
+       ],
+       [
+        {
+         "text": "Requirements",
+         "header": true
+        },
+        {
+         "text": "Tack Sets / Antique Coins"
+        }
+       ],
+       [
+        {
+         "text": "Number of Skills",
+         "header": true
+        },
+        {
+         "text": "39 in total"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Horsemanship skills are learned and upgraded by spending Tack Sets and Antique Coins. They raise stats like riding speed and flying speed, so once you have Tack Sets, start with the speed-related skills."
+     }
+    ]
+   },
+   {
+    "id": "material-costs",
+    "heading": "Example Material Costs per Skill",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Horsemanship Skill",
+         "header": true
+        },
+        {
+         "text": "Tack Sets / Coins",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Speed"
+        },
+        {
+         "text": "3 / 5,000"
+        }
+       ],
+       [
+        {
+         "text": "Flying Speed"
+        },
+        {
+         "text": "3 / 5,000"
+        }
+       ],
+       [
+        {
+         "text": "Quick Recovery Efficiency"
+        },
+        {
+         "text": "1 / 3,000"
+        }
+       ],
+       [
+        {
+         "text": "Rein Handling"
+        },
+        {
+         "text": "3 / 15,000"
+        }
+       ],
+       [
+        {
+         "text": "Midair Step"
+        },
+        {
+         "text": "5 / 20,000 (exploration progress requirement)"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Higher-tier skills require more Tack Sets and Antique Coins. Some, such as Midair Step, also have conditions like reaching 20% exploration progress in 8 blocks."
+     }
+    ]
+   },
+   {
+    "id": "prerequisite-skills",
+    "heading": "Prerequisite Skills Must Be Learned First",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Horsemanship skills are learned in connected order, and you can't select later skills until you've learned all of their prerequisites. Skills with conditions can't be learned until those conditions are met, so keep that in mind."
+     }
+    ]
+   },
+   {
+    "id": "horse-types",
+    "heading": "Horse Types",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "three-horses",
+    "heading": "There Are 3 Horses",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/horse-mount-unlock/0d665b8cea-en.webp",
+      "alt": "Horse selection screen showing three horses, with Elron available from the start",
+      "width": 1280,
+      "height": 720
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Horse",
+         "header": true
+        },
+        {
+         "text": "How to Obtain",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Elron"
+        },
+        {
+         "text": "Available from the start"
+        }
+       ],
+       [
+        {
+         "text": "Nox"
+        },
+        {
+         "text": "Obtained from \"Star of Dusk\""
+        }
+       ],
+       [
+        {
+         "text": "Alize"
+        },
+        {
+         "text": "Obtained from \"14-Day Reenactment\""
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "There are 3 horses, and only Elron is available at first. Nox and Alize can be obtained from the sources listed in the table, and once you have them you can switch your mount via \"Change Horse\"."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "daily-checklist",
+  "title": "Daily Checklist: What to Do Every Day",
+  "category": "Beginner",
+  "updatedAt": "Dec 15, 2026",
+  "lead": "A rundown of the tasks worth doing every day in Silver Palace, from claiming Login Bonuses and clearing Street Echoes to spending Stamina and Free Time.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/daily-checklist/9457a980c9-en.webp",
+   "alt": "Silver Palace daily checklist",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "daily-tasks-summary",
+    "heading": "Daily Tasks at a Glance",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "title": "What to do every day in Silver Palace",
+      "items": [
+       "Claim your Login Bonus",
+       "Clear Street Echoes (daily quests)",
+       "Spend Stamina on Challenges",
+       "Collect income from City Real Estate",
+       "Spend Free Time"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "login-bonus",
+    "heading": "Claim Your Login Bonus",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/daily-checklist/82a2167586-en.webp",
+      "alt": "Login Bonus claim screen",
+      "width": 600,
+      "height": 278
+     },
+     {
+      "type": "p",
+      "text": "In Silver Palace, you have to claim Login Bonuses manually."
+     },
+     {
+      "type": "p",
+      "text": "Be especially careful not to miss the more generous Login Bonuses, such as those offered during campaigns."
+     }
+    ]
+   },
+   {
+    "id": "street-echoes",
+    "heading": "Clear Street Echoes (Daily Quests)",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/daily-checklist/c78f9c70ab-en.webp",
+      "alt": "Street Echoes daily mission screen",
+      "width": 600,
+      "height": 275
+     },
+     {
+      "type": "p",
+      "text": "In Street Echoes, you clear missions and collect points to earn general-purpose items that can be exchanged for materials and more."
+     },
+     {
+      "type": "p",
+      "text": "Mission progress and claimed rewards reset every day, so clear them daily and collect your items."
+     }
+    ]
+   },
+   {
+    "id": "spend-stamina",
+    "heading": "Spend Stamina on Challenges",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/daily-checklist/ef8be16405-en.webp",
+      "alt": "Challenges menu for spending Stamina",
+      "width": 1000,
+      "height": 459
+     },
+     {
+      "type": "p",
+      "text": "Silver Palace has a mode called \"Challenges\" where you can gather the materials and EXP items needed for character upgrades, and attempting them costs Stamina."
+     },
+     {
+      "type": "p",
+      "text": "Stamina regenerates naturally up to its cap, so spend it so that it doesn't overflow before your next play session."
+     },
+     {
+      "type": "p",
+      "text": "Recovering from 0 to the maximum of 240 takes 24 hours, so it's best to spend a good amount each time you log in daily."
+     }
+    ]
+   },
+   {
+    "id": "city-real-estate",
+    "heading": "Collect Income from City Real Estate",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/daily-checklist/8debc0fa62-en.webp",
+      "alt": "City Real Estate income screen",
+      "width": 1000,
+      "height": 459
+     },
+     {
+      "type": "p",
+      "text": "Collect the accumulated income from City Real Estate to grow your \"Securities\" and \"Antique Coins\", then invest in new properties."
+     },
+     {
+      "type": "p",
+      "text": "Antique Coins can be exchanged for materials, Reactor Crystals, and more at the dedicated \"Information Exchange\" shop."
+     },
+     {
+      "type": "p",
+      "text": "This is the fastest route when you want materials quickly, so it never hurts to stock up on Antique Coins."
+     }
+    ]
+   },
+   {
+    "id": "free-time",
+    "heading": "Spend Free Time",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/daily-checklist/5e185ee685-en.webp",
+      "alt": "Free Time resource in the All-Purpose Office",
+      "width": 1000,
+      "height": 459
+     },
+     {
+      "type": "p",
+      "text": "Free Time is a stamina-like resource spent as a cost to earn rewards from the various activities in the \"All-Purpose Office\"."
+     },
+     {
+      "type": "p",
+      "text": "Free Time regenerates over time, but recovering to its maximum of 300 takes 5 days (120 hours), so just spend a moderate amount each day to keep it from overflowing."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "mind-node-fast-travel",
+  "title": "How to Unlock Mind Nodes and How to Use Them",
+  "category": "Exploration",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "How to find and unlock Mind Nodes in Silver Palace, and how to use them for fast travel around the map.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/mind-node-fast-travel/b8b58185bc-en.webp",
+   "alt": "How to unlock Mind Nodes in Silver Palace",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "overview",
+    "heading": "Overview",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "This guide explains how to unlock Mind Nodes in Silver Palace, what they're used for, and how to find these warp points for fast travel."
+     }
+    ]
+   },
+   {
+    "id": "how-to-unlock",
+    "heading": "How to Unlock Mind Nodes",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "diamond-icons",
+    "heading": "Look for the Diamond Icons on the Map",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/mind-node-fast-travel/be6c00dfe1-en.webp",
+      "alt": "Map showing diamond-shaped Mind Node icons",
+      "width": 1000,
+      "height": 554
+     },
+     {
+      "type": "p",
+      "text": "Mind Node locations are marked on the map with diamond-shaped icons. Locked Mind Nodes are shown in white, so use the icons as a guide and head to the spot."
+     }
+    ]
+   },
+   {
+    "id": "step-on-light",
+    "heading": "Step on the Light on the Ground to Unlock",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/mind-node-fast-travel/fdbbc71eb1-en.webp",
+      "alt": "Character standing on the glowing Mind Node on the ground",
+      "width": 1000,
+      "height": 563
+     },
+     {
+      "type": "p",
+      "text": "Once you reach the icon's location, step on the pale blue light on the ground. Standing on it unlocks the Mind Node automatically, and \"Mind Node Unlocked\" appears at the top of the screen."
+     }
+    ]
+   },
+   {
+    "id": "uses",
+    "heading": "How to Use Mind Nodes",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "fast-travel",
+    "heading": "Warp to Unlocked Mind Nodes",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/mind-node-fast-travel/ee096b439d-en.webp",
+      "alt": "Selecting an unlocked Mind Node on the map to fast travel",
+      "width": 1000,
+      "height": 559
+     },
+     {
+      "type": "p",
+      "text": "Open the map and select an unlocked Mind Node to fast travel (quick travel) to that location. Unlocked icons are shown in blue, which makes it easy to pick your destination."
+     },
+     {
+      "type": "note",
+      "text": "If you spot a locked Mind Node during the story or while exploring, unlock it as you pass by. It will cut down travel time when you return to that area later."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "login-bonus-rewards",
+  "title": "Login Bonus Rewards and How to Claim Them",
+  "category": "Beginner",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "All current Silver Palace login bonuses, their full reward lists, and where to claim them in the Town Events menu.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/login-bonus-rewards/2d3c9026f9-en.webp",
+   "alt": "Silver Palace login bonus banner",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "login-bonus-list",
+    "heading": "Login Bonus List",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "current-login-bonuses",
+    "heading": "Current Login Bonuses",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Login Bonus",
+         "header": true
+        },
+        {
+         "text": "Period",
+         "header": true
+        },
+        {
+         "text": "Featured Rewards",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "14-Day Reenactment",
+         "img": "/banners/guides/silver-palace/login-bonus-rewards/9907e4ea23-en.webp"
+        },
+        {
+         "text": "No end date"
+        },
+        {
+         "text": "Bentham / Cynthia II / Mystery of Daydream / Silver horse \"Alize\""
+        }
+       ],
+       [
+        {
+         "text": "Opening Login",
+         "img": "/banners/guides/silver-palace/login-bonus-rewards/1392afa306-en.webp"
+        },
+        {
+         "text": "Until Jan 23, 2027 (Sat) 4:00 AM"
+        },
+        {
+         "text": "Scrutiny Bullets (limited gacha ticket)"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "14-day-reenactment",
+    "heading": "14-Day Reenactment",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/login-bonus-rewards/9907e4ea23-en.webp",
+      "alt": "14-Day Reenactment login bonus in Town Events",
+      "width": 1000,
+      "height": 460
+     },
+     {
+      "type": "p",
+      "text": "The 14-Day Reenactment is a login bonus with no end date, so even players just starting Silver Palace are guaranteed to receive its rewards."
+     },
+     {
+      "type": "p",
+      "text": "You get the 4-star character Bentham on day 2, the 5-star character Cynthia II on day 3, and the 5-star Motive Mystery of Daydream on day 14."
+     }
+    ]
+   },
+   {
+    "id": "14-day-reenactment-rewards",
+    "heading": "14-Day Reenactment Reward List",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Day",
+         "header": true
+        },
+        {
+         "text": "Reward",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Day 1"
+        },
+        {
+         "text": "Deduction Bullets x2 (Standard gacha ticket)"
+        }
+       ],
+       [
+        {
+         "text": "Day 2"
+        },
+        {
+         "text": "Bentham",
+         "img": "/banners/guides/silver-palace/login-bonus-rewards/266f2c0e12.webp"
+        }
+       ],
+       [
+        {
+         "text": "Day 3"
+        },
+        {
+         "text": "Cynthia II",
+         "img": "/banners/guides/silver-palace/login-bonus-rewards/cbb711094c.webp"
+        }
+       ],
+       [
+        {
+         "text": "Day 4"
+        },
+        {
+         "text": "Deduction Bullets x3"
+        }
+       ],
+       [
+        {
+         "text": "Day 5"
+        },
+        {
+         "text": "Deduction Bullets x5"
+        }
+       ],
+       [
+        {
+         "text": "Day 6"
+        },
+        {
+         "text": "Deduction Bullets x2"
+        }
+       ],
+       [
+        {
+         "text": "Day 7"
+        },
+        {
+         "text": "Silver horse \"Alize\" (horse skin)"
+        }
+       ],
+       [
+        {
+         "text": "Day 8"
+        },
+        {
+         "text": "Deduction Bullets x3"
+        }
+       ],
+       [
+        {
+         "text": "Day 9"
+        },
+        {
+         "text": "Deduction Bullets x5"
+        }
+       ],
+       [
+        {
+         "text": "Day 10"
+        },
+        {
+         "text": "Scrutiny Bullets x1 (Limited gacha ticket)"
+        }
+       ],
+       [
+        {
+         "text": "Day 11"
+        },
+        {
+         "text": "Scrutiny Bullets x2"
+        }
+       ],
+       [
+        {
+         "text": "Day 12"
+        },
+        {
+         "text": "Scrutiny Bullets x5"
+        }
+       ],
+       [
+        {
+         "text": "Day 13"
+        },
+        {
+         "text": "Scrutiny Bullets x2"
+        }
+       ],
+       [
+        {
+         "text": "Day 14"
+        },
+        {
+         "text": "Mystery of Daydream",
+         "img": "/banners/guides/silver-palace/login-bonus-rewards/96c52b740b.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "opening-login",
+    "heading": "Opening Login",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/login-bonus-rewards/1392afa306-en.webp",
+      "alt": "Opening Login bonus in Town Events",
+      "width": 1000,
+      "height": 460
+     },
+     {
+      "type": "p",
+      "text": "The Opening Login is a 7-day login bonus that gives a total of 10 Scrutiny Bullets."
+     },
+     {
+      "type": "p",
+      "text": "It's only available until 1/23, so be sure to log in every day."
+     }
+    ]
+   },
+   {
+    "id": "opening-login-rewards",
+    "heading": "Opening Login Reward List",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Day",
+         "header": true
+        },
+        {
+         "text": "Reward",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Day 1"
+        },
+        {
+         "text": "Scrutiny Bullets x1 (Limited gacha ticket)"
+        }
+       ],
+       [
+        {
+         "text": "Day 2"
+        },
+        {
+         "text": "Scrutiny Bullets x2"
+        }
+       ],
+       [
+        {
+         "text": "Day 3"
+        },
+        {
+         "text": "Scrutiny Bullets x1"
+        }
+       ],
+       [
+        {
+         "text": "Day 4"
+        },
+        {
+         "text": "Scrutiny Bullets x1"
+        }
+       ],
+       [
+        {
+         "text": "Day 5"
+        },
+        {
+         "text": "Scrutiny Bullets x2"
+        }
+       ],
+       [
+        {
+         "text": "Day 6"
+        },
+        {
+         "text": "Scrutiny Bullets x1"
+        }
+       ],
+       [
+        {
+         "text": "Day 7"
+        },
+        {
+         "text": "Scrutiny Bullets x2"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "how-to-claim",
+    "heading": "How to Claim Login Bonuses",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "claim-from-town-events",
+    "heading": "Claim Them from Town Events",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "From the Quick Menu (Top Right)",
+         "header": true
+        },
+        {
+         "text": "From the Menu Screen",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "",
+         "img": "/banners/guides/silver-palace/login-bonus-rewards/86a4dc5fac-en.webp"
+        },
+        {
+         "text": ""
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "All login bonus campaigns can be viewed and claimed by opening \"Town Events.\""
+     },
+     {
+      "type": "note",
+      "text": "Town Events is the hub page for all events and campaigns, so make a habit of checking it daily to avoid missing any rewards or events."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "charge-center-guide",
+  "title": "Charge Center: How to Use It and Its Benefits",
+  "category": "Shop & Packs",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "How to top up through the Silver Palace Charge Center web store, its benefits and caveats, and what to do if a purchase doesn't show up in game.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/charge-center-guide/80ae895ef5-en.webp",
+   "alt": "Silver Palace Charge Center banner",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "how-to-purchase",
+    "heading": "How to Purchase Through the Charge Center",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "official-site",
+    "heading": "Purchase from the Official Website",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Mobile View",
+         "header": true
+        },
+        {
+         "text": "PC View",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "",
+         "img": "/banners/guides/silver-palace/charge-center-guide/d9dd9b14a8-en.webp"
+        },
+        {
+         "text": "",
+         "img": "/banners/guides/silver-palace/charge-center-guide/12515f510d-en.webp"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "The Silver Palace Charge Center is the official online store where you can make purchases from your browser."
+     },
+     {
+      "type": "p",
+      "text": "You can access it via the \"Charge Center\" link on the official website."
+     }
+    ]
+   },
+   {
+    "id": "purchase-steps",
+    "heading": "Steps to Purchase Through the Charge Center",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Step",
+         "header": true
+        },
+        {
+         "text": "How to Use the Charge Center",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "1",
+         "header": true
+        },
+        {
+         "text": "Access the official Charge Center"
+        }
+       ],
+       [
+        {
+         "text": "2",
+         "header": true
+        },
+        {
+         "text": "Log in with the Elementa account you use in the game"
+        }
+       ],
+       [
+        {
+         "text": "3",
+         "header": true
+        },
+        {
+         "text": "Confirm your server and character information"
+        }
+       ],
+       [
+        {
+         "text": "4",
+         "header": true
+        },
+        {
+         "text": "Select the item you want to buy and complete payment"
+        }
+       ],
+       [
+        {
+         "text": "5",
+         "header": true
+        },
+        {
+         "text": "Check the purchased item in the game"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "You need to log in with an Elementa account to use the Charge Center."
+     },
+     {
+      "type": "p",
+      "text": "If you have characters on multiple servers, make sure you've selected the character you want to purchase for."
+     },
+     {
+      "type": "p",
+      "text": "If you have multiple accounts, make sure you're logged in to the account of the character you want to purchase for."
+     }
+    ]
+   },
+   {
+    "id": "login-methods",
+    "heading": "Available Login Methods",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/charge-center-guide/f7169c4e27-en.webp",
+      "alt": "Charge Center login screen showing the available login methods",
+      "width": 1000,
+      "height": 524
+     },
+     {
+      "type": "list",
+      "title": "Login Methods",
+      "items": [
+       "Email address (verification code)",
+       "Email address (password)",
+       "Google account",
+       "Facebook account",
+       "Apple account"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "If you used a Google or Apple account when you started the game, choose the same login method."
+     }
+    ]
+   },
+   {
+    "id": "display-language",
+    "heading": "The Display Language Can Be Changed",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "If the Charge Center is displayed in English, you can switch it to Japanese by clicking \"English\" at the top of the screen and selecting Japanese."
+     }
+    ]
+   },
+   {
+    "id": "benefits",
+    "heading": "Benefits of Using the Charge Center",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "no-game-launch",
+    "heading": "Purchase Without Launching the Game",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Since the Charge Center works in a browser, its main benefit is that you can make purchases without launching the game."
+     },
+     {
+      "type": "p",
+      "text": "Even if you usually play on your phone, you can make purchases from a browser on your PC."
+     }
+    ]
+   },
+   {
+    "id": "delivered-directly",
+    "heading": "Purchases Are Delivered Directly to Your Character",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Items bought at the Charge Center are delivered directly to the selected character."
+     },
+     {
+      "type": "p",
+      "text": "Even if you buy while not logged in to the game, you can check the delivery status in game later."
+     }
+    ]
+   },
+   {
+    "id": "caveats",
+    "heading": "Things to Keep in Mind",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "no-exclusive-items",
+    "heading": "There Are No Charge Center Exclusives",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Some games offer free bonuses or value packs that are exclusive to their web store, but no such perks have been confirmed for the Silver Palace Charge Center."
+     },
+     {
+      "type": "p",
+      "text": "They may be added in the future, but for now, keep in mind that there's no particular advantage to insisting on using the Charge Center."
+     }
+    ]
+   },
+   {
+    "id": "first-purchase-bonus",
+    "heading": "The First-Purchase Bonus Is Shared with the In-Game Shop",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/charge-center-guide/1770ae0e07-en.webp",
+      "alt": "Philosopher's Stone packs showing the first-purchase double bonus",
+      "width": 1000,
+      "height": 328
+     },
+     {
+      "type": "p",
+      "text": "The \"First Purchase Bonus (2x)\" applied when you buy Philosopher's Stones (paid premium currency) for the first time is shared between the in-game shop and the Charge Center."
+     },
+     {
+      "type": "note",
+      "text": "If you've already used the first-time 2x bonus in game, buying the same-priced item at the Charge Center will not double it again."
+     }
+    ]
+   },
+   {
+    "id": "shared-purchase-limits",
+    "heading": "Purchase Limits Are Also Shared",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Items with purchase limits share their purchase count between the in-game shop and the Charge Center."
+     },
+     {
+      "type": "p",
+      "text": "You can't buy additional copies at the Charge Center of an item that has already reached its purchase limit in game."
+     }
+    ]
+   },
+   {
+    "id": "official-servers-only",
+    "heading": "Official Servers Only",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The Charge Center only supports top-ups for official servers."
+     },
+     {
+      "type": "p",
+      "text": "Purchased items are delivered to the selected character on the logged-in account, so double-check your character information before paying."
+     }
+    ]
+   },
+   {
+    "id": "purchase-not-received",
+    "heading": "What to Do If a Purchase Isn't Delivered",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "delivery-delay",
+    "heading": "There's a Delay Between Payment and Delivery",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Items bought at the Charge Center are delivered to the game a short while after payment is completed."
+     },
+     {
+      "type": "p",
+      "text": "If your purchase doesn't show up right away, wait a while before checking in game to avoid buying it twice."
+     }
+    ]
+   },
+   {
+    "id": "contact-support",
+    "heading": "Contact Support If the Issue Persists",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "If the item still hasn't arrived after 30 minutes or more, contact support via \"Customer Support\" at the top of the Charge Center."
+     },
+     {
+      "type": "p",
+      "text": "Having your payment details ready, such as the purchase date and time, item name, and order number, will help the inquiry go smoothly."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "crisis-level-guide",
+  "title": "How to Raise Crisis Level and Its Benefits",
+  "category": "Systems",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "How to raise your Crisis Level in Silver Palace through Reputation Rank and Promotion Reviews, plus the benefits and drawbacks of leveling it up.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/crisis-level-guide/2d798cf9e8-en.webp",
+   "alt": "How to raise Crisis Level in Silver Palace",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "overview",
+    "heading": "Overview",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "This guide covers Crisis Level in Silver Palace: how to raise it, and its benefits and drawbacks."
+     }
+    ]
+   },
+   {
+    "id": "how-to-raise",
+    "heading": "How to Raise Crisis Level",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "raise-reputation-rank",
+    "heading": "Raise Your Reputation Rank",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/crisis-level-guide/a1d1009442-en.webp",
+      "alt": "Reputation Rank screen",
+      "width": 1000,
+      "height": 559
+     },
+     {
+      "type": "p",
+      "text": "To raise your Crisis Level, you first need to raise your Reputation Rank (player level). From Reputation Rank 20 onward, a Promotion Review Commission unlocks every 10 ranks."
+     },
+     {
+      "type": "p",
+      "text": "Reputation Rank goes up as you collect Reputation EXP, so earn it by progressing the Main Story, Street Echoes (daily quests), the Phase Plan and more."
+     }
+    ]
+   },
+   {
+    "id": "promotion-review",
+    "heading": "Clear the Promotion Review \"Mindset Breakthrough\"",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/crisis-level-guide/af6ef6f083-en.webp",
+      "alt": "Promotion Review \"Mindset Breakthrough\" Commission screen",
+      "width": 1000,
+      "height": 559
+     },
+     {
+      "type": "p",
+      "text": "Once you reach the required Reputation Rank, the Promotion Review \"Mindset Breakthrough\" appears in your Commissions. Start tracking it from the Commissions screen and clear the specified missions to raise your Crisis Level by one stage."
+     }
+    ]
+   },
+   {
+    "id": "benefits",
+    "heading": "Benefits of Raising Crisis Level",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Challenge rewards increase",
+       "More difficulty options become available",
+       "Reputation Rank and character level caps are raised",
+       "Equipment unlocks at Crisis Level 2"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "challenge-rewards",
+    "heading": "Challenge Rewards Increase",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/crisis-level-guide/c3f7d8bd2f-en.webp",
+      "alt": "Challenge reward preview screen",
+      "width": 1000,
+      "height": 547
+     },
+     {
+      "type": "p",
+      "text": "Raising your Crisis Level makes Challenge rewards more generous. You can collect upgrade materials, Ounces and more efficiently, making it easier to build up your characters."
+     }
+    ]
+   },
+   {
+    "id": "difficulty-options",
+    "heading": "More Difficulty Options",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/crisis-level-guide/1032cc9e09-en.webp",
+      "alt": "Challenge difficulty selection screen",
+      "width": 1000,
+      "height": 547
+     },
+     {
+      "type": "p",
+      "text": "As your Crisis Level rises, you can select higher difficulties in Challenges."
+     },
+     {
+      "type": "p",
+      "text": "Higher difficulties spawn stronger enemies, so check the enemy level before you attempt one."
+     }
+    ]
+   },
+   {
+    "id": "level-caps",
+    "heading": "Reputation Rank and Character Level Caps Are Raised",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/crisis-level-guide/15ca213113-en.webp",
+      "alt": "Screen showing raised level caps after a Crisis Level increase",
+      "width": 1000,
+      "height": 566
+     },
+     {
+      "type": "p",
+      "text": "Raising your Crisis Level raises the level caps for your Reputation Rank, characters and Motives."
+     }
+    ]
+   },
+   {
+    "id": "equipment-unlock",
+    "heading": "Equipment Unlocks at Crisis Level 2",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/crisis-level-guide/1d9d306528-en.webp",
+      "alt": "Equipment feature unlocked at Crisis Level 2",
+      "width": 1000,
+      "height": 563
+     },
+     {
+      "type": "p",
+      "text": "Clearing your first Promotion Review and reaching Crisis Level 2 unlocks the Equipment feature. Equipment boosts your characters' stats, so don't forget to equip it once it's unlocked."
+     }
+    ]
+   },
+   {
+    "id": "equipment-source",
+    "heading": "Get Equipment from Gear Heist Challenges",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Equipment can be obtained from the \"Gear Heist\" Challenges in the Agenda. If you're short on equipment, spend Stamina to collect gear for your main characters."
+     }
+    ]
+   },
+   {
+    "id": "stronger-enemies",
+    "heading": "Note: Enemies Also Get Stronger",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/crisis-level-guide/0b8e95dc7d-en.webp",
+      "alt": "Higher-level enemies in the field after raising Crisis Level",
+      "width": 1000,
+      "height": 545
+     },
+     {
+      "type": "p",
+      "text": "Raising your Crisis Level also makes field enemies stronger. If your character upgrades haven't kept pace, you may struggle against enemies you used to defeat easily."
+     }
+    ]
+   },
+   {
+    "id": "cannot-lower",
+    "heading": "No Known Way to Lower Crisis Level",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Currently, there is no confirmed way to lower your Crisis Level once it has been raised. If you're unsure about your team's strength, fully upgrade your main characters and Motives before taking on a Promotion Review."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "account-linking-data-transfer",
+  "title": "How to Link Your Account and Transfer Data",
+  "category": "Settings",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "How to link your Silver Palace account to an email address or an external account, and how to carry your save data over to a new device, PC, or PS5.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/account-linking-data-transfer/cd4cde18fd-en.webp",
+   "alt": "Silver Palace account linking guide",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "how-to-link-account",
+    "heading": "How to Link Your Account",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "title": "Steps",
+      "items": [
+       "Open Options from the menu screen",
+       "Open My Page from the Account tab",
+       "Link an email address or an external account"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "open-options",
+    "heading": "Open Options from the Menu Screen",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/account-linking-data-transfer/dc9ba2a51e-en.webp",
+      "alt": "Opening Options via the gear icon on the menu screen",
+      "width": 1000,
+      "height": 527
+     },
+     {
+      "type": "p",
+      "text": "To link your account, first open the menu screen, then tap the gear icon in the top-right corner to open Options."
+     }
+    ]
+   },
+   {
+    "id": "open-my-page",
+    "heading": "Open My Page from the Account Tab",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/account-linking-data-transfer/264fedc6ac-en.webp",
+      "alt": "Account tab in Options with the My Page button",
+      "width": 1000,
+      "height": 544
+     },
+     {
+      "type": "p",
+      "text": "In Options, select the Account tab at the top of the screen and press \"Go\" next to My Page."
+     },
+     {
+      "type": "p",
+      "text": "On My Page you can register an email address, link external accounts, change your password, and more."
+     }
+    ]
+   },
+   {
+    "id": "link-email-or-external",
+    "heading": "Link an Email Address or External Account",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/account-linking-data-transfer/731937149c-en.webp",
+      "alt": "My Page showing Account Management and External Accounts options",
+      "width": 1000,
+      "height": 562
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Method",
+         "header": true
+        },
+        {
+         "text": "Link To",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Account Management",
+         "header": true
+        },
+        {
+         "text": "Email address"
+        }
+       ],
+       [
+        {
+         "text": "External Accounts",
+         "header": true
+        },
+        {
+         "text": "Apple / Google / Facebook"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "register-email",
+    "heading": "Register an Email via Account Management",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "To register an email address, select \"Account Management\" on the left side of My Page and register it under the Email field."
+     },
+     {
+      "type": "p",
+      "text": "If you have already registered an email address, you can change it via \"Change Link\"."
+     }
+    ]
+   },
+   {
+    "id": "link-apple-google",
+    "heading": "Link Apple or Google via External Accounts",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "To use an Apple, Google, or Facebook account, select \"External Accounts\" on the left side of My Page."
+     },
+     {
+      "type": "p",
+      "text": "Press \"Link\" to the right of the service you want to connect, then log in following the on-screen instructions to complete the link."
+     }
+    ]
+   },
+   {
+    "id": "how-to-transfer-data",
+    "heading": "How to Transfer Your Data",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "title": "Steps",
+      "items": [
+       "Link your account on the original device",
+       "Install Silver Palace on the new device",
+       "Log in with the linked account",
+       "Select the same server you played on before"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "log-in-linked-account",
+    "heading": "Log In with the Linked Account",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/account-linking-data-transfer/03566a73f5-en.webp",
+      "alt": "Login screen for signing in with a linked account",
+      "width": 1000,
+      "height": 533
+     },
+     {
+      "type": "p",
+      "text": "Logging in on your new device with the account you linked before switching devices lets you carry over your previous play data."
+     },
+     {
+      "type": "p",
+      "text": "Before changing devices or reinstalling the app, check your account's link status on My Page."
+     }
+    ]
+   },
+   {
+    "id": "select-same-server",
+    "heading": "Select the Same Server",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/account-linking-data-transfer/a18ff6ef32-en.webp",
+      "alt": "Server selection screen",
+      "width": 1000,
+      "height": 547
+     },
+     {
+      "type": "p",
+      "text": "Play data in Silver Palace is stored per server, so even with the same account you won't be able to access your previous data if you pick a different server."
+     },
+     {
+      "type": "p",
+      "text": "If the game starts over from the beginning after you log in, check that you've selected the server you were playing on before."
+     }
+    ]
+   },
+   {
+    "id": "cross-save",
+    "heading": "Mobile and PC Versions Share Data",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Silver Palace supports cross-save, so the mobile and PC versions can share the same play data."
+     },
+     {
+      "type": "p",
+      "text": "You can switch devices to suit where you're playing, such as your phone when you're out and your PC at home."
+     }
+    ]
+   },
+   {
+    "id": "ps5-email-required",
+    "heading": "Linking with the PS5 Version Requires a Registered Email",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The PS5 version doesn't let you log in directly with external accounts such as Google or Facebook, so register an email address on My Page beforehand."
+     },
+     {
+      "type": "p",
+      "text": "After launching the PS5 version, select \"Already have an Elementa account\" and log in with your registered email address to carry over your data."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "controller-setup-pc-mobile",
+  "title": "How to Set Up a Controller on PC and Mobile",
+  "category": "Settings",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "Step-by-step instructions for connecting and configuring a controller in Silver Palace on mobile and PC, including sensitivity and button layout settings.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/controller-setup-pc-mobile/e81c713387-en.webp",
+   "alt": "Silver Palace controller setup guide banner",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "mobile-setup",
+    "heading": "How to Set Up a Controller on Mobile",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Open the Bluetooth settings screen",
+       "Pair and connect the controller",
+       "Launch the game and adjust sensitivity"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bluetooth-connect",
+    "heading": "Connect the Controller from the Bluetooth Screen",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Connect the controller from the Bluetooth screen in your device settings. When setting up a DualSense for the first time, hold the PS button to enter pairing mode, then hold the Share button + PS button together, and the controller will appear in the Bluetooth list."
+     }
+    ]
+   },
+   {
+    "id": "dualshock-4",
+    "heading": "DualShock 4 Is Not Supported",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The DualShock 4 is not currently supported. Support may be added later, so waiting for that is also an option."
+     }
+    ]
+   },
+   {
+    "id": "mobile-sensitivity",
+    "heading": "Adjust Sensitivity in the In-Game Settings",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once connected, launch the game and you can play with the controller. You can adjust sensitivity under \"Controls\" in the settings, so set it to your liking."
+     },
+     {
+      "type": "note",
+      "text": "The button layout cannot be changed on the mobile version."
+     }
+    ]
+   },
+   {
+    "id": "pc-setup",
+    "heading": "How to Set Up a Controller on PC",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Connect via USB to your PC and wait a moment",
+       "Configure the button layout and sensitivity"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pc-usb",
+    "heading": "Connect via USB to Your PC and Wait a Moment",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "On PC, simply connect the controller via USB and wait a moment for it to connect."
+     },
+     {
+      "type": "note",
+      "text": "If it won't connect, your audio output may have been switched to the controller, so check whether the controller is selected in your PC's audio settings."
+     }
+    ]
+   },
+   {
+    "id": "pc-layout-sensitivity",
+    "heading": "Configure the Button Layout and Sensitivity",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "On PC you can also change the button layout, so set it up however you like along with sensitivity. Camera sensitivity is under \"Controls,\" and the button layout is under \"Controller.\""
+     }
+    ]
+   },
+   {
+    "id": "pc-sensitivity-mouse",
+    "heading": "On PC, Controller Sensitivity Can't Be Adjusted with the Mouse",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The keyboard/mouse and controller settings aren't all shown from the start; the available options change depending on the device you're currently using. This means that once you connect a controller, you need to adjust its sensitivity using the controller itself."
+     }
+    ]
+   },
+   {
+    "id": "button-layout",
+    "heading": "Controller Button Layout",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "change-button-layout",
+    "heading": "Change the Button Layout from \"Controller\" in Settings",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The button layout can be configured from \"Controller\" in the settings."
+     },
+     {
+      "type": "note",
+      "text": "You can only choose between 2 presets; specific remaps such as setting Confirm to the A button are not possible."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "stamina-usage-and-recovery",
+  "title": "Best Ways to Spend Stamina and How to Recover It",
+  "category": "Systems",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "The best ways to spend Stamina in Silver Palace, plus every method for recovering it, from natural regeneration to Sedatives and Reactor Crystals.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/stamina-usage-and-recovery/00b11b8f07-en.webp",
+   "alt": "Silver Palace Stamina spending guide banner",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "best-stamina-uses",
+    "heading": "Best Ways to Spend Stamina",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "case-files",
+    "heading": "Clear Case Files Every Week",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/stamina-usage-and-recovery/c5fee8acc2-en.webp",
+      "alt": "Case Files challenge screen",
+      "width": 1280,
+      "height": 704
+     },
+     {
+      "type": "p",
+      "text": "Case Files is content where you defeat bosses to obtain Method Research materials."
+     },
+     {
+      "type": "p",
+      "text": "Rewards can only be earned up to 3 times per week, so once the mode is unlocked, make sure to clear it every week."
+     }
+    ]
+   },
+   {
+    "id": "case-files-weekend",
+    "heading": "Clearing Them All at the End of the Week Is Also Recommended",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "As your Crisis Level rises, you can take on higher difficulties and the rewards become more generous."
+     },
+     {
+      "type": "p",
+      "text": "If you expect to raise your Crisis Level within the week, it's best to raise your Reputation Rank first and then challenge Case Files."
+     }
+    ]
+   },
+   {
+    "id": "daily-tasks-early",
+    "heading": "Daily Tasks Are Best in the Early Game",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/stamina-usage-and-recovery/4bedc25a34-en.webp",
+      "alt": "Daily task selection screen",
+      "width": 1280,
+      "height": 718
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Daily Task",
+         "header": true
+        },
+        {
+         "text": "Obtainable Items",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Combat Training",
+         "header": true
+        },
+        {
+         "text": "Level-up materials"
+        }
+       ],
+       [
+        {
+         "text": "Motive Analysis",
+         "header": true
+        },
+        {
+         "text": "Motive enhancement materials"
+        }
+       ],
+       [
+        {
+         "text": "Fundraising",
+         "header": true
+        },
+        {
+         "text": "Ounces"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "In the early game, Daily Tasks are recommended because they provide the materials needed to level up characters and Motives."
+     },
+     {
+      "type": "p",
+      "text": "Level-up materials and Ounces in particular tend to run short when you raise multiple characters, so if you're unsure how to spend your Stamina, farm Combat Training or Fundraising."
+     }
+    ]
+   },
+   {
+    "id": "potential-exploration",
+    "heading": "Use Potential Exploration Once You Hit the Level Cap",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/stamina-usage-and-recovery/0612db9715-en.webp",
+      "alt": "Potential Exploration challenge screen",
+      "width": 1280,
+      "height": 709
+     },
+     {
+      "type": "p",
+      "text": "Potential Exploration rewards Potential Breakthrough materials, which are needed to raise a character's level cap."
+     },
+     {
+      "type": "p",
+      "text": "The required materials differ depending on the character's attribute, so check which breakthrough materials the character you want to build needs before challenging it."
+     }
+    ]
+   },
+   {
+    "id": "method-accumulation",
+    "heading": "Upgrade Skills with Method Accumulation",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/stamina-usage-and-recovery/8eddf0b54a-en.webp",
+      "alt": "Method Accumulation challenge screen",
+      "width": 1280,
+      "height": 715
+     },
+     {
+      "type": "p",
+      "text": "Method Accumulation rewards Method Research materials, which are needed to upgrade character skills."
+     },
+     {
+      "type": "p",
+      "text": "Once you've finished leveling your characters and Motives for the time being, prioritize upgrading the skills your main attacker uses most often."
+     }
+    ]
+   },
+   {
+    "id": "equipment-later",
+    "heading": "Farming for Ideal Equipment Can Wait",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/stamina-usage-and-recovery/f33dd57d62-en.webp",
+      "alt": "Equipment Maintenance challenge screen",
+      "width": 1280,
+      "height": 720
+     },
+     {
+      "type": "p",
+      "text": "Equipment Maintenance rewards equipment that boosts your characters' stats."
+     },
+     {
+      "type": "p",
+      "text": "In the early game, higher difficulties unlock as your Crisis Level rises, so limit yourself to getting a basic set of equipment for your main characters."
+     }
+    ]
+   },
+   {
+    "id": "reputation-points",
+    "heading": "Spending Stamina Also Earns Reputation Points",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/stamina-usage-and-recovery/b6d3d4e4ef-en.webp",
+      "alt": "Challenge results showing Reputation points earned",
+      "width": 1280,
+      "height": 701
+     },
+     {
+      "type": "p",
+      "text": "Clearing challenges and spending Stamina earns you Reputation points along with upgrade materials."
+     },
+     {
+      "type": "p",
+      "text": "To raise your Reputation Rank efficiently, spend your Stamina every day so it never hits the cap."
+     }
+    ]
+   },
+   {
+    "id": "stamina-recovery",
+    "heading": "How to Recover Stamina",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Recovers naturally over time",
+       "Use Sedatives",
+       "Use Reactor Crystals"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "natural-recovery",
+    "heading": "Stamina Recovers 1 Point Every 6 Minutes",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Time Elapsed",
+         "header": true
+        },
+        {
+         "text": "Stamina Recovered",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "6 minutes",
+         "header": true
+        },
+        {
+         "text": "1"
+        }
+       ],
+       [
+        {
+         "text": "1 hour",
+         "header": true
+        },
+        {
+         "text": "10"
+        }
+       ],
+       [
+        {
+         "text": "3 hours",
+         "header": true
+        },
+        {
+         "text": "30"
+        }
+       ],
+       [
+        {
+         "text": "6 hours",
+         "header": true
+        },
+        {
+         "text": "60"
+        }
+       ],
+       [
+        {
+         "text": "12 hours",
+         "header": true
+        },
+        {
+         "text": "120"
+        }
+       ],
+       [
+        {
+         "text": "24 hours",
+         "header": true
+        },
+        {
+         "text": "240"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Stamina recovers 1 point every 6 minutes and regenerates naturally up to a maximum of 240. If you use it all up, it fully recovers in 24 hours."
+     },
+     {
+      "type": "p",
+      "text": "One day of natural recovery alone lets you run Daily Tasks 8 times, so spend it every day without fail to gather upgrade materials."
+     }
+    ]
+   },
+   {
+    "id": "check-recovery-time",
+    "heading": "Check the Time to Full Recovery from the Agenda",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Open the Agenda from the menu screen and tap the \"+\" next to Stamina in the top right of the Challenges screen to bring up the Stamina recovery screen."
+     },
+     {
+      "type": "p",
+      "text": "The Stamina recovery screen shows the time until the next point recovers and the time until Stamina is fully restored."
+     }
+    ]
+   },
+   {
+    "id": "sedatives",
+    "heading": "Use Sedatives",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/stamina-usage-and-recovery/276aaf240d-en.webp",
+      "alt": "Stamina recovery screen with a Sedative selected",
+      "width": 1280,
+      "height": 701
+     },
+     {
+      "type": "p",
+      "text": "A Sedative is an item that restores 60 Stamina per use. Select a Sedative on the Stamina recovery screen and press \"OK\" to use it."
+     },
+     {
+      "type": "p",
+      "text": "Sedatives can be obtained from the Detective Pass, Phase Plans, and other sources."
+     }
+    ]
+   },
+   {
+    "id": "save-sedatives",
+    "heading": "Don't Overuse Sedatives Early On",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Challenge rewards improve as your Crisis Level rises, so saving Sedatives until higher difficulties unlock lets you gather materials more efficiently."
+     },
+     {
+      "type": "p",
+      "text": "In the early game, use them when you're short on materials for your main characters or when you're just short of the next Reputation Rank."
+     }
+    ]
+   },
+   {
+    "id": "reactor-crystals",
+    "heading": "Use Reactor Crystals",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/stamina-usage-and-recovery/4c1efbd24f-en.webp",
+      "alt": "Stamina recovery screen using Reactor Crystals",
+      "width": 1280,
+      "height": 698
+     },
+     {
+      "type": "p",
+      "text": "Spending 60 Reactor Crystals restores 60 Stamina. Even without Sedatives on hand, you can recover Stamina instantly and keep farming challenges."
+     },
+     {
+      "type": "note",
+      "text": "Reactor Crystals are also used for gacha pulls, so free-to-play and light spenders are better off saving them for Revelations."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "mystery-of-the-resurrection-walkthrough",
+  "title": "Mystery of the Resurrection: Walkthrough and Route Branch Answers (Reenactment of Strange Cases)",
+  "category": "Story & Quests",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "A full walkthrough of the Reenactment of Strange Cases event \"Mystery of the Resurrection,\" covering rewards, all three endings, and every Deduction Board answer needed to reach the true ending.",
+  "eyecatch": {
+   "src": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/4330cf0400-en.webp",
+   "alt": "Mystery of the Resurrection walkthrough cover image",
+   "width": 740,
+   "height": 389
+  },
+  "sections": [
+   {
+    "id": "basic-info-rewards",
+    "heading": "Basic Info and Rewards",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "limited-time",
+    "heading": "Available for a Limited Time",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/19024f04d1-en.webp",
+      "alt": "Mystery of the Resurrection event info screen",
+      "width": 600,
+      "height": 296
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Event Period",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Until 2027/1/25 (Mon)"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "\"Mystery of the Resurrection\" is limited-time content playable until the daily reset on January 25, 2027."
+     },
+     {
+      "type": "p",
+      "text": "Once it ends, you won't be able to play it, so clear it when you reach a good stopping point in your progression."
+     }
+    ]
+   },
+   {
+    "id": "four-star-motive-reward",
+    "heading": "Get the 4-Star Motive \"Mystery of the Resurrection\"",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/89b91ee030-en.webp",
+      "alt": "Mystery of the Resurrection Motive reward",
+      "width": 600,
+      "height": 276
+     },
+     {
+      "type": "p",
+      "text": "Clearing the true ending rewards you with the 4-star Motive \"Mystery of the Resurrection.\""
+     },
+     {
+      "type": "p",
+      "text": "It is a Motive for Guardian characters that increases Ultimate energy recharge efficiency."
+     }
+    ]
+   },
+   {
+    "id": "other-rewards",
+    "heading": "Other Rewards",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Rewards Besides the Motive",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Reputation points ×1200"
+        },
+        {
+         "text": "Reactor Crystal ×150"
+        }
+       ],
+       [
+        {
+         "text": "Ounces ×40,000"
+        },
+        {
+         "text": "\"Study of All Things\" Advancement ×5"
+        }
+       ],
+       [
+        {
+         "text": "Gilded Bookmark of Deduction ×5"
+        },
+        {
+         "text": "Echo of Strange Cases ×1"
+        }
+       ],
+       [
+        {
+         "text": "Quartz Instrument Set ×1"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "endings",
+    "heading": "About the Endings",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "three-endings",
+    "heading": "There Are 3 Endings",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The Reenactment of Strange Cases \"Mystery of the Resurrection\" has three endings, one of which is the True Ending."
+     },
+     {
+      "type": "note",
+      "text": "You won't receive the Motive or the other rewards unless you reach the True Ending."
+     }
+    ]
+   },
+   {
+    "id": "re-deduce-achievement",
+    "heading": "Achievement for Re-Deducing",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "After reaching any ending, there is an achievement for opening the Mystery of the Resurrection Deduction Board again and selecting \"Re-deduce.\""
+     },
+     {
+      "type": "p",
+      "text": "It unlocks the moment you select it, so if you only care about the True Ending, you can stop right away."
+     },
+     {
+      "type": "p",
+      "text": "Re-deducing takes you back to just before the branch point, so you can immediately try a different route."
+     }
+    ]
+   },
+   {
+    "id": "common-route",
+    "heading": "Common Route Walkthrough",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "1. Select \"Read the newspaper\" at the Detective Agency to start",
+       "2. Follow the instructions",
+       "3. Complete the deduction \"Firtho's Whereabouts\"",
+       "4. Follow the instructions and search for Firtho in the cemetery (battle)",
+       "5. Follow the instructions (battle)",
+       "6. Complete the deduction \"Clues to the Time of Death\"",
+       "7. Follow the instructions",
+       "8. Complete the deduction \"The Witnesses' Lies\"",
+       "9. Follow the instructions"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "common-step-1",
+    "heading": "1. Select \"Read the Newspaper\" at the Detective Agency to Start",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/3d26bb8284-en.webp",
+      "alt": "Reading the newspaper on the sofa at the Detective Agency",
+      "width": 600,
+      "height": 276
+     },
+     {
+      "type": "p",
+      "text": "Go to the Detective Agency and select \"Read the newspaper\" at the sofa on the first floor to start Mystery of the Resurrection."
+     }
+    ]
+   },
+   {
+    "id": "common-step-2",
+    "heading": "2. Follow the Instructions",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/a84edbf47b-en.webp",
+      "alt": "Story scene in Mystery of the Resurrection",
+      "width": 1080,
+      "height": 480
+     },
+     {
+      "type": "p",
+      "text": "There's nothing tricky here, so just follow the in-game instructions to advance the story."
+     }
+    ]
+   },
+   {
+    "id": "common-step-3",
+    "heading": "3. Complete the Deduction \"Firtho's Whereabouts\"",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/fb6142b1c9-en.webp",
+      "alt": "Deduction Board for Firtho's Whereabouts",
+      "width": 600,
+      "height": 276
+     },
+     {
+      "type": "p",
+      "text": "Solve \"Firtho's Whereabouts\" on the Deduction Board. There are only a few options, so it shouldn't give you much trouble."
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "\"Firtho is nowhere to be seen, but she left plenty of clues at the clinic...\"",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Crumbled lump of mud",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/ff0fda03ab.webp"
+        },
+        {
+         "text": "Drag marks",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/877e44234a.webp"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "\"What Firtho took was a body bag. Her leaving might have something to do with someone's death...\"",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Williams",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/1b28c47f4f.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "common-step-4",
+    "heading": "4. Follow the Instructions and Search for Firtho in the Cemetery",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Follow the instructions, and once you reach the cemetery, find Firtho and talk to her. The footprints are a bit hard to see, but just follow them."
+     }
+    ]
+   },
+   {
+    "id": "battle-after-firtho",
+    "heading": "Battle After Talking to Firtho",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/6523fde170-en.webp",
+      "alt": "Event battle with a fixed team",
+      "width": 600,
+      "height": 276
+     },
+     {
+      "type": "p",
+      "text": "An event battle begins after your conversation with Firtho. The team is fixed to The Detective, Firtho, and Alf."
+     }
+    ]
+   },
+   {
+    "id": "common-step-5",
+    "heading": "5. Follow the Instructions",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/0898ccfb54-en.webp",
+      "alt": "Continuing the story after the battle",
+      "width": 600,
+      "height": 276
+     },
+     {
+      "type": "p",
+      "text": "After the battle, keep following the instructions."
+     }
+    ]
+   },
+   {
+    "id": "battle-howard-manor",
+    "heading": "Battle in Front of the Howard Manor",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "An event battle begins when you reach the front of the Howard Manor. This time, you fight with your own team."
+     }
+    ]
+   },
+   {
+    "id": "common-step-6",
+    "heading": "6. Complete the Deduction \"Clues to the Time of Death\"",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Solve \"Clues to the Time of Death\" on the Deduction Board by identifying the two contradictory testimonies."
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "\"The two testimonies about the time of death contradict each other.\"",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Sydney's testimony",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/d7da7ab1ff.webp"
+        },
+        {
+         "text": "Firtho's testimony",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/81b278b473.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "common-step-7",
+    "heading": "7. Follow the Instructions",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Keep following the instructions until you reach the next Deduction Board."
+     }
+    ]
+   },
+   {
+    "id": "common-step-8",
+    "heading": "8. Complete the Deduction \"The Witnesses' Lies\"",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/d3fd5dd0bd-en.webp",
+      "alt": "Deduction Board for The Witnesses' Lies",
+      "width": 600,
+      "height": 276
+     },
+     {
+      "type": "p",
+      "text": "Solve \"The Witnesses' Lies\" on the Deduction Board."
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "\"The testimonies about Howard's face in death don't match. Considered together with 'that thing'...\"",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Conflicting testimonies",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/aa8f164c37.webp"
+        },
+        {
+         "text": "Silver mask",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/ae01eb3b93.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "common-step-9",
+    "heading": "9. Follow the Instructions",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/0898ccfb54-en.webp",
+      "alt": "Continuing the story after the battle",
+      "width": 600,
+      "height": 276
+     },
+     {
+      "type": "p",
+      "text": "After the battle, keep following the instructions until you reach the next Deduction Board section. Everything up to this point is the common route shared by all endings."
+     }
+    ]
+   },
+   {
+    "id": "ending-1",
+    "heading": "Ending 1 Walkthrough",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "ending-1-overview",
+    "heading": "The Culprit Gripped by Fear Ending",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "1. Complete the deduction \"Mystery of the Resurrection\"",
+       "2. Present your conclusion and follow the instructions"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ending-1-step-1",
+    "heading": "1. Complete the Deduction \"Mystery of the Resurrection\" (Ending 1)",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The route splits in two depending on how you answer the \"Mystery of the Resurrection\" deduction. For \"The Culprit Gripped by Fear\" ending, select the following answers."
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "\"Howard Williams. The bruises Firtho saw on the body have now disappeared.\"",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "The masked body",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/2dd4bc12c1.webp"
+        },
+        {
+         "text": "Vampire ritual",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/1df1d519ae.webp"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "\"The other question is the 'locked-room murder.' Based on the previous hypothesis...\"",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "The key holder",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/0ef97ed9eb.webp"
+        },
+        {
+         "text": "Obstruction of the investigation",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/214a569cbf.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ending-1-step-2",
+    "heading": "2. Present Your Conclusion and Follow the Instructions (Ending 1)",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once the Deduction Board is filled in, present your conclusion and follow the instructions to reach the ending."
+     }
+    ]
+   },
+   {
+    "id": "ending-2",
+    "heading": "Ending 2 Walkthrough",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "ending-2-overview",
+    "heading": "The Culprit Who Gambled Everything Ending",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "1. Complete the deduction \"Mystery of the Resurrection\"",
+       "2. Present your conclusion and follow the instructions"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ending-2-step-1",
+    "heading": "1. Complete the Deduction \"Mystery of the Resurrection\" (Ending 2)",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "For \"The Culprit Who Gambled Everything\" ending, select the following answers."
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "\"Howard Williams. The bruises Firtho saw on the body have now disappeared.\"",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "The masked body",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/2dd4bc12c1.webp"
+        },
+        {
+         "text": "Cause of the bluish-purple bruises",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/c907909c5b.webp"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "\"The other question is the 'locked-room murder.' Based on the previous hypothesis...\"",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "The other \"body\"",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/f3cc5a2124.webp"
+        },
+        {
+         "text": "Traces inside the closet",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/a911fe8759.webp"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "On \"The Culprit Who Gambled Everything\" route, two more deductions follow."
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "\"The culprit faked their death to escape the manor. What did they do during those 3 hours?\"",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Used-up medicine",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/d964507973.webp"
+        },
+        {
+         "text": "Burned items",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/4a3de1b109.webp"
+        },
+        {
+         "text": "Scream from the locked room",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/0f51eb27b3.webp"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "\"But the real body was definitely returned to the cemetery at night...\"",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Jekyll's testimony",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/a6a174b0d1.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ending-2-step-2",
+    "heading": "2. Present Your Conclusion and Follow the Instructions (Ending 2)",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once the Deduction Board is filled in, present your conclusion and follow the instructions to reach the ending."
+     }
+    ]
+   },
+   {
+    "id": "true-ending",
+    "heading": "True Ending Walkthrough",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "true-ending-overview",
+    "heading": "The True Mastermind Ending",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "1. Complete the deduction \"Mystery of the Resurrection\"",
+       "2. Fill in the Mind Branch Points",
+       "3. Present your conclusion and follow the instructions"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "true-ending-step-1",
+    "heading": "1. Complete the Deduction \"Mystery of the Resurrection\" (True Ending)",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "For \"The True Mastermind\" ending, select the following answers."
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "\"Howard Williams. The bruises Firtho saw on the body have now disappeared.\"",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "The masked body",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/2dd4bc12c1.webp"
+        },
+        {
+         "text": "Cause of the bluish-purple bruises",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/c907909c5b.webp"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "\"The other question is the 'locked-room murder.' Based on the previous hypothesis...\"",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "The other \"body\"",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/f3cc5a2124.webp"
+        },
+        {
+         "text": "Traces inside the closet",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/a911fe8759.webp"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Like \"The Culprit Who Gambled Everything\" route, \"The True Mastermind\" (True Ending) route has two more deductions."
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "\"The culprit faked their death to escape the manor. What did they do during those 3 hours?\"",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Used-up medicine",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/d964507973.webp"
+        },
+        {
+         "text": "Burned items",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/4a3de1b109.webp"
+        },
+        {
+         "text": "Scream from the locked room",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/0f51eb27b3.webp"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "\"But the real body was definitely returned to the cemetery at night...\"",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Firtho's condition",
+         "img": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/341f86deba.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "true-ending-step-2",
+    "heading": "2. Fill in the Mind Branch Points",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Changing the answer below makes new answer slots appear. Filling them in connects the route to the True Ending."
+     },
+     {
+      "type": "p",
+      "text": "First answer: \"Last night, I was investigating the cemetery with Alf and Firtho. Alf had brought a special cake...\" → A sweet and bitter smell I remember"
+     },
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/9402acb808.webp",
+      "alt": "Clue: A sweet and bitter smell I remember",
+      "width": 178,
+      "height": 129
+     },
+     {
+      "type": "p",
+      "text": "Second answer: \"The culprit has already been revealed. But it's hard to believe they acted alone...\" → The key holder"
+     },
+     {
+      "type": "img",
+      "src": "/banners/guides/silver-palace/mystery-of-the-resurrection-walkthrough/7d3753d0c3.webp",
+      "alt": "Clue: The key holder",
+      "width": 178,
+      "height": 129
+     }
+    ]
+   },
+   {
+    "id": "true-ending-step-3",
+    "heading": "3. Present Your Conclusion and Follow the Instructions (True Ending)",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once the Deduction Board is filled in, present your conclusion and follow the instructions to reach the ending."
+     },
+     {
+      "type": "p",
+      "text": "Finally, an event battle occurs with a fixed team of The Detective and Firtho. After that, just keep advancing the story to clear the True Ending."
+     }
+    ]
+   }
+  ]
+ }
+]

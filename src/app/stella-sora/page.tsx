@@ -15,6 +15,7 @@ import {
   STELLA_SORA_DISCS,
   STELLA_SORA_FAQS,
   STELLA_SORA_GAME,
+  STELLA_SORA_GUIDE_ARTICLES,
   STELLA_SORA_TEAMS,
 } from '@/di/container';
 
@@ -171,6 +172,11 @@ export default function StellaSoraHubPage() {
               .filter((c): c is NonNullable<typeof c> => Boolean(c))
               .map((c) => ({ slug: c.slug, name: c.name, portraitUrl: c.portraitUrl })),
           }))}
+          guidesTitle="Star Tower, Gacha & Progression Guides"
+          guidesBasePath="/stella-sora/guides"
+          guidesMoreHref="/stella-sora/guides"
+          guidesMoreLabel={`Browse All ${STELLA_SORA_GUIDE_ARTICLES.length} Stella Sora Strategy Guides →`}
+          guideArticles={STELLA_SORA_GUIDE_ARTICLES.slice(0, 8)}
           faqs={STELLA_SORA_FAQS}
         />
       </StellaSoraShell>

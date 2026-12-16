@@ -16,6 +16,7 @@ import {
   AZUR_PROMILIA_FAQS,
   AZUR_PROMILIA_GACHA_SPECS,
   AZUR_PROMILIA_GAME,
+  AZUR_PROMILIA_GUIDE_ARTICLES,
   AZUR_PROMILIA_TEAMS,
 } from '@/di/container';
 
@@ -171,6 +172,11 @@ export default function AzurPromiliaHubPage() {
               .filter((c): c is NonNullable<typeof c> => Boolean(c))
               .map((c) => ({ slug: c.slug, name: c.name, portraitUrl: c.portraitUrl })),
           }))}
+          guidesTitle="Selector & Event Strategy Guides"
+          guidesBasePath="/azur-promilia/guides"
+          guidesMoreHref="/azur-promilia/guides"
+          guidesMoreLabel={`Browse All ${AZUR_PROMILIA_GUIDE_ARTICLES.length} Azur Promilia Guides →`}
+          guideArticles={AZUR_PROMILIA_GUIDE_ARTICLES}
           faqs={AZUR_PROMILIA_FAQS}
         />
       </AzurPromiliaShell>

@@ -17,6 +17,8 @@ const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? 'G-MPFLWWY7TP';
 // Ads are ON by default; set the env var to '0' on the host to switch a group off.
 const ADSTERRA_BANNERS_ENABLED = process.env.NEXT_PUBLIC_ADSTERRA_ENABLED !== '0';
 const ADSTERRA_INTRUSIVE_ENABLED = process.env.NEXT_PUBLIC_ADSTERRA_ENABLE_INTRUSIVE !== '0';
+// Popunder ("tab-under") scripts replace the current tab URL by design; keep OFF unless explicitly opted in.
+const ADSTERRA_POPUNDER_ENABLED = process.env.NEXT_PUBLIC_ADSTERRA_ENABLE_POPUNDER === '1';
 const ADSTERRA_BANNER_BASE_URL =
   process.env.NEXT_PUBLIC_ADSTERRA_BANNER_BASE_URL ?? 'https://bauval.org/22';
 const ADSTERRA_POPUNDER_SRC =
@@ -287,7 +289,35 @@ function extractReferrerHost(): string {
   }
 }
 
-/** Global GA4 + Adsterra Popunder/Social Bar loader + Brave/AdBlocker Delivery Telemetry. */
+function enforceNewTabOnAdAnchors(root: ParentNode): void {
+  const anchors = root.querySelectorAll<HTMLAnchorElement>('a[href]');
+  anchors.forEach((a) => {
+    if (a.target !== '_blank') {
+      a.target = '_blank';
+    }
+    const rel = new Set((a.rel || '').split(/\s+/).filter(Boolean));
+    rel.add('noopener');
+    rel.add('noreferrer');
+    a.rel = Array.from(rel).join(' ');
+  });
+}
+
+function isExternalAdAnchor(anchor: HTMLAnchorElement): boolean {
+  const rawHref = anchor.getAttribute('href');
+  if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('javascript:')) return false;
+  try {
+    const resolved = new URL(anchor.href, window.location.href);
+    if (resolved.origin === window.location.origin) return false;
+  } catch {
+    return false;
+  }
+  return Boolean(
+    anchor.closest('[data-partner-slot], [id^="container-"]') ||
+      !anchor.closest('main, header, nav, footer'),
+  );
+}
+
+/** Global GA4 + Adsterra Social Bar loader + Brave/AdBlocker Delivery Telemetry. */
 export function AnalyticsTelemetry() {
   const pathname = usePathname();
   const isFounderDashboard = Boolean(pathname?.startsWith('/analytics'));
@@ -356,13 +386,28 @@ export function AnalyticsTelemetry() {
       }
     };
 
+    const onCaptureAdClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest('a[href]');
+      if (!(anchor instanceof HTMLAnchorElement)) return;
+      if (!isExternalAdAnchor(anchor)) return;
+      anchor.target = '_blank';
+      const rel = new Set((anchor.rel || '').split(/\s+/).filter(Boolean));
+      rel.add('noopener');
+      rel.add('noreferrer');
+      anchor.rel = Array.from(rel).join(' ');
+    };
+
     window.addEventListener('message', onMessage);
+    document.addEventListener('click', onCaptureAdClick, true);
     const probeTimer = window.setTimeout(() => {
       markProbeTimeout();
     }, 3400);
 
     return () => {
       window.removeEventListener('message', onMessage);
+      document.removeEventListener('click', onCaptureAdClick, true);
       window.clearTimeout(probeTimer);
     };
   }, [isFounderDashboard]);
@@ -413,7 +458,7 @@ export function AnalyticsTelemetry() {
         </>
       ) : null}
 
-      {ADSTERRA_INTRUSIVE_ENABLED && ADSTERRA_POPUNDER_SRC ? (
+      {ADSTERRA_POPUNDER_ENABLED && ADSTERRA_POPUNDER_SRC ? (
         <Script
           id="ascalon-popunder-loader"
           src={ADSTERRA_POPUNDER_SRC}
@@ -461,6 +506,7 @@ function buildAdsterraIframeSrcDoc(
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<base target="_blank" />
 <style>
   html, body {
     margin: 0;
@@ -498,6 +544,28 @@ function buildAdsterraIframeSrcDoc(
     } catch (_e) {
       notify('blocked');
       return;
+    }
+
+    document.addEventListener('click', function (ev) {
+      try {
+        var el = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+        if (el) {
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener noreferrer');
+        }
+      } catch (_e) {}
+    }, true);
+
+    if (typeof MutationObserver === 'function') {
+      new MutationObserver(function () {
+        var links = document.querySelectorAll('a[href]');
+        for (var i = 0; i < links.length; i++) {
+          if (links[i].getAttribute('target') !== '_blank') {
+            links[i].setAttribute('target', '_blank');
+            links[i].setAttribute('rel', 'noopener noreferrer');
+          }
+        }
+      }).observe(document.body, { childList: true, subtree: true });
     }
 
     var tag = document.createElement('script');
@@ -578,13 +646,16 @@ function AdsterraNativeSlot() {
     const observer = new MutationObserver(() => {
       const containerNode = document.getElementById(`container-${ADSTERRA_NATIVE_KEY}`);
       if (containerNode && containerNode.children.length > 0) {
-        settled = true;
-        reportSlotPopulated('native-container');
-        observer.disconnect();
+        enforceNewTabOnAdAnchors(containerNode);
+        if (!settled) {
+          settled = true;
+          reportSlotPopulated('native-container');
+        }
       }
     });
     const nativeContainer = document.getElementById(`container-${ADSTERRA_NATIVE_KEY}`);
     if (nativeContainer) {
+      enforceNewTabOnAdAnchors(nativeContainer);
       observer.observe(nativeContainer, { childList: true, subtree: true });
     }
 

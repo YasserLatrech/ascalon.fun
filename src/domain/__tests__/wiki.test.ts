@@ -52,6 +52,11 @@ import {
   SILVER_PALACE_WEAPONS,
   getSilverPalaceCharacterBuild,
 } from '../../infrastructure/db/silver-palace-builds-data';
+import { SILVER_PALACE_GUIDE_ARTICLES } from '../../infrastructure/db/silver-palace-guides-data';
+import { NTE_GUIDE_ARTICLES } from '../../infrastructure/db/nte-guides-data';
+import { STELLA_SORA_GUIDE_ARTICLES } from '../../infrastructure/db/stella-sora-guides-data';
+import { ENDFIELD_GUIDE_ARTICLES } from '../../infrastructure/db/endfield-guides-data';
+import { AZUR_PROMILIA_GUIDE_ARTICLES } from '../../infrastructure/db/azur-promilia-guides-data';
 import { ANANTA_CHARACTERS } from '../../infrastructure/db/ananta-data';
 import {
   ANANTA_CODES,
@@ -2062,5 +2067,93 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     for (const b of ENDFIELD_BANNERS) {
       expect(b.bannerUrl.startsWith('/banners/gacha/')).toBe(true);
     }
+  });
+
+  it('validates all 92 translated WikiGuideArticle guides across all 5 games: unique slugs, 0 CJK, 0 rival wiki names, 100% existing approved images', () => {
+    const rootDir = process.cwd();
+    const publicDir = path.join(rootDir, 'public');
+    const datasets = [
+      { game: 'silver-palace', articles: SILVER_PALACE_GUIDE_ARTICLES, min: 16 },
+      { game: 'nte', articles: NTE_GUIDE_ARTICLES, min: 24 },
+      { game: 'stella-sora', articles: STELLA_SORA_GUIDE_ARTICLES, min: 24 },
+      { game: 'arknights-endfield', articles: ENDFIELD_GUIDE_ARTICLES, min: 24 },
+      { game: 'azur-promilia', articles: AZUR_PROMILIA_GUIDE_ARTICLES, min: 4 },
+    ] as const;
+
+    const bannedBrandRe = /\b(appmedia|game8|famitsu|dengeki)\b/i;
+    const referencedGuideImages = new Set<string>();
+    const problems: string[] = [];
+
+    for (const ds of datasets) {
+      expect(ds.articles.length).toBeGreaterThanOrEqual(ds.min);
+      const slugs = new Set<string>();
+      for (const a of ds.articles) {
+        if (slugs.has(a.slug)) problems.push(`${ds.game}: duplicate slug ${a.slug}`);
+        slugs.add(a.slug);
+
+        const checkText = (label: string, val: string | undefined) => {
+          if (!val) return;
+          if (CJK_REGEX.test(val)) problems.push(`${ds.game}/${a.slug} ${label}: CJK text`);
+          if (bannedBrandRe.test(val)) problems.push(`${ds.game}/${a.slug} ${label}: banned wiki mention`);
+        };
+
+        checkText('title', a.title);
+        checkText('lead', a.lead);
+        if (a.eyecatch) {
+          checkText('eyecatch.alt', a.eyecatch.alt);
+          referencedGuideImages.add(a.eyecatch.src);
+        }
+
+        for (const sec of a.sections) {
+          checkText(`sec:${sec.id}`, sec.heading);
+          for (const b of sec.blocks) {
+            if (b.type === 'p' || b.type === 'note') checkText(`sec:${sec.id}`, b.text);
+            else if (b.type === 'list') {
+              checkText(`sec:${sec.id}:title`, b.title);
+              for (const item of b.items) checkText(`sec:${sec.id}:li`, item);
+            } else if (b.type === 'table') {
+              for (const row of b.rows) {
+                for (const cell of row) {
+                  checkText(`sec:${sec.id}:cell`, cell.text);
+                  if (cell.img) referencedGuideImages.add(cell.img);
+                }
+              }
+            } else if (b.type === 'img') {
+              checkText(`sec:${sec.id}:img`, b.alt);
+              referencedGuideImages.add(b.src);
+            }
+          }
+        }
+      }
+    }
+
+    for (const rel of referencedGuideImages) {
+      const diskPath = path.join(publicDir, rel.replace(/^\//, ''));
+      if (!fs.existsSync(diskPath) || fs.statSync(diskPath).size < 100) {
+        problems.push(`Missing guide image on disk: ${rel}`);
+      }
+    }
+
+    // Ensure zero stray/unapproved image files sit inside public/banners/guides/
+    const guidesImgDir = path.join(publicDir, 'banners', 'guides');
+    const walk = (d: string): string[] => {
+      if (!fs.existsSync(d)) return [];
+      const out: string[] = [];
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const full = path.join(d, e.name);
+        if (e.isDirectory()) out.push(...walk(full));
+        else out.push('/' + path.relative(publicDir, full).replace(/\\/g, '/'));
+      }
+      return out;
+    };
+    const diskGuideFiles = walk(guidesImgDir);
+    for (const f of diskGuideFiles) {
+      if (!referencedGuideImages.has(f)) {
+        problems.push(`Unreferenced file in public/banners/guides: ${f}`);
+      }
+    }
+
+    expect(referencedGuideImages.size).toBeGreaterThanOrEqual(400);
+    expect(problems).toEqual([]);
   });
 });

@@ -97,6 +97,7 @@ export function buildStarSaviorSitemapEntries(
     readonly azurPromiliaSlugs?: readonly string[];
     readonly silverPalaceSlugs?: readonly string[];
     readonly anantaSlugs?: readonly string[];
+    readonly guideArticlePaths?: readonly string[];
   }
 ): SitemapUrlEntry[] {
   const seen = new Set<string>();
@@ -135,6 +136,9 @@ export function buildStarSaviorSitemapEntries(
   }
   for (const slug of extraGameSlugs?.anantaSlugs ?? []) {
     pushPath(`/ananta/characters/${slug}`);
+  }
+  for (const articlePath of extraGameSlugs?.guideArticlePaths ?? []) {
+    pushPath(articlePath);
   }
 
   return entries;

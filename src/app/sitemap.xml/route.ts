@@ -1,12 +1,17 @@
 import {
   ANANTA_CHARACTERS,
   AZUR_PROMILIA_CHARACTERS,
+  AZUR_PROMILIA_GUIDE_ARTICLES,
+  ENDFIELD_GUIDE_ARTICLES,
   ENDFIELD_OPERATORS,
   getAllStarSaviorGuides,
   getStarSaviorWikiData,
   NTE_CHARACTERS,
+  NTE_GUIDE_ARTICLES,
   SILVER_PALACE_CHARACTERS,
+  SILVER_PALACE_GUIDE_ARTICLES,
   STELLA_SORA_CHARACTERS,
+  STELLA_SORA_GUIDE_ARTICLES,
 } from '@/di/container';
 import { getIndexableStarSaviorGuides, SITE_LASTMOD_ISO } from '@/application/seo.service';
 import { buildStarSaviorSitemapEntries, renderSitemapXml } from '@/application/sitemap.service';
@@ -29,6 +34,13 @@ export async function GET(): Promise<Response> {
       azurPromiliaSlugs: AZUR_PROMILIA_CHARACTERS.map((c) => c.slug),
       silverPalaceSlugs: SILVER_PALACE_CHARACTERS.map((c) => c.slug),
       anantaSlugs: ANANTA_CHARACTERS.map((c) => c.slug),
+      guideArticlePaths: [
+        ...SILVER_PALACE_GUIDE_ARTICLES.map((a) => `/silver-palace/guides/${a.slug}`),
+        ...NTE_GUIDE_ARTICLES.map((a) => `/nte/guides/${a.slug}`),
+        ...STELLA_SORA_GUIDE_ARTICLES.map((a) => `/stella-sora/guides/${a.slug}`),
+        ...ENDFIELD_GUIDE_ARTICLES.map((a) => `/arknights-endfield/guides/${a.slug}`),
+        ...AZUR_PROMILIA_GUIDE_ARTICLES.map((a) => `/azur-promilia/guides/${a.slug}`),
+      ],
     }
   );
   const xml = renderSitemapXml(entries);

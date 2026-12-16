@@ -15,6 +15,7 @@ import {
   NTE_FAQS,
   NTE_GACHA_BANNERS,
   NTE_GAME,
+  NTE_GUIDE_ARTICLES,
   NTE_TEAMS,
   NTE_WEAPONS,
 } from '@/di/container';
@@ -160,6 +161,11 @@ export default function NteHubPage() {
               .filter((c): c is NonNullable<typeof c> => Boolean(c))
               .map((c) => ({ slug: c.slug, name: c.name, portraitUrl: c.portraitUrl })),
           }))}
+          guidesTitle="Beginner, City Life & System Guides"
+          guidesBasePath="/nte/guides"
+          guidesMoreHref="/nte/guides"
+          guidesMoreLabel={`Browse All ${NTE_GUIDE_ARTICLES.length} NTE Strategy Guides →`}
+          guideArticles={NTE_GUIDE_ARTICLES.slice(0, 8)}
           faqs={NTE_FAQS}
         />
       </NteShell>

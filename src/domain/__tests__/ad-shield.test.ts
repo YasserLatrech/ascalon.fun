@@ -127,4 +127,25 @@ describe('AdShield & Brave/AdBlocker Recovery Domain', () => {
     expect(adsSrc).toContain('extractReferrerHost');
     expect(adsSrc).toContain('referrerHost');
   });
+
+  it('prevents ads from hijacking the current page URL and forces new-tab opens', () => {
+    const rootDir = path.resolve(__dirname, '../../..');
+    const adsSrc = fs.readFileSync(
+      path.join(rootDir, 'src/components/micro/AnalyticsAndAds.tsx'),
+      'utf8',
+    );
+    // Popunder (tab-under) must be opt-in only so it cannot replace the active tab URL by default
+    expect(adsSrc).toContain(
+      "const ADSTERRA_POPUNDER_ENABLED = process.env.NEXT_PUBLIC_ADSTERRA_ENABLE_POPUNDER === '1';",
+    );
+    // Banner iframes must forbid top-level navigation and default links to _blank
+    expect(adsSrc).not.toContain('allow-top-navigation');
+    expect(adsSrc).toContain(
+      'sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin"',
+    );
+    expect(adsSrc).toContain('<base target="_blank" />');
+    // Native & external ad links must be forced to open in a new tab
+    expect(adsSrc).toContain('enforceNewTabOnAdAnchors');
+    expect(adsSrc).toContain('isExternalAdAnchor');
+  });
 });

@@ -1,0 +1,1000 @@
+[
+ {
+  "slug": "kibo-camp-operation-guide",
+  "title": "Kibo Camp Operation Web Event Guide: How to Play and Rewards",
+  "category": "Exploration",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "A complete guide to the Kibo Camp Operation web event in Azur Promilia, covering how to log in and grow your camp, team Prosperity multipliers, Special Quest requirements for the Cabbird outfit, and all event rewards.",
+  "sections": [
+   {
+    "id": "what-is-kibo-camp-operation",
+    "heading": "What Is Kibo Camp Operation?",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "web-event-overview",
+    "heading": "A Web Event Where You Grow a Camp Alongside Kibo",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Event Period",
+         "header": true
+        },
+        {
+         "text": "Oct 23, 2026 (Fri) - Dec 31, 2026 (Thu)"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Kibo Camp Operation is a web event where you build and grow a camp together with Kibo, earning rewards based on the Prosperity you accumulate."
+     },
+     {
+      "type": "p",
+      "text": "Alongside various upgrade materials, you can also obtain the Cabbird Outfit: Fluffy Sakura Whip, so be sure to complete the requirements and claim your rewards within the event period."
+     }
+    ]
+   },
+   {
+    "id": "how-to-play",
+    "heading": "How to Play Kibo Camp Operation",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "login-yostar-account",
+    "heading": "Log In with Your Yostar Account First",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "To start Kibo Camp Operation, log in with your Yostar Account. Tapping \"Find a Helper\" takes you to the login screen."
+     },
+     {
+      "type": "p",
+      "text": "Make sure to log in with the account you plan to play on (or are already playing on), as you will not be able to claim the rewards in-game otherwise."
+     }
+    ]
+   },
+   {
+    "id": "answer-quiz-for-helper",
+    "heading": "Answer the Quiz to Summon a Helper",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Answer a total of 6 questions to receive a quiz result and a recommended Helper."
+     },
+     {
+      "type": "p",
+      "text": "Your result changes based on your answers, so if you prefer a different character, tap \"Retake Quiz to Change Helper\" to redo the quiz."
+     },
+     {
+      "type": "p",
+      "text": "There is no performance difference between characters in the web event, so you can safely start with whichever character you like."
+     }
+    ]
+   },
+   {
+    "id": "follow-camp-tutorial",
+    "heading": "Follow the Instructions to Manage Your Camp",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once you finish the quiz, follow the on-screen instructions to start managing your camp. Completing the camp construction missions unlocks Daily Quests, so clear the missions in order."
+     }
+    ]
+   },
+   {
+    "id": "complete-daily-missions",
+    "heading": "Complete Daily Missions",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once Daily Missions are unlocked, clear them to earn Prosperity."
+     },
+     {
+      "type": "p",
+      "text": "Claiming the Kibo Camp Operation rewards requires reaching set Prosperity totals, so keep clearing missions steadily every day."
+     }
+    ]
+   },
+   {
+    "id": "team-size-multiplier",
+    "heading": "Team Size Increases Prosperity Earned",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Team Size",
+         "header": true
+        },
+        {
+         "text": "Multiplier",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "1 Member"
+        },
+        {
+         "text": "1x"
+        }
+       ],
+       [
+        {
+         "text": "2 Members"
+        },
+        {
+         "text": "2x"
+        }
+       ],
+       [
+        {
+         "text": "3 Members"
+        },
+        {
+         "text": "4x"
+        }
+       ],
+       [
+        {
+         "text": "4 Members"
+        },
+        {
+         "text": "8x"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Each additional member in your team increases the Prosperity you earn. Solo players only receive the base 1x amount, while a 4-member team earns 8x Prosperity, letting you claim all web event rewards much faster."
+     },
+     {
+      "type": "p",
+      "text": "For the fastest progress, fill your team up to the maximum 4 members whenever possible."
+     }
+    ]
+   },
+   {
+    "id": "cabbird-outfit-unlock",
+    "heading": "How to Get the Cabbird Outfit",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "clear-special-quest",
+    "heading": "Clearing the Special Quest Is Required",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "To obtain the featured reward of Kibo Camp Operation, the Cabbird Outfit: Fluffy Sakura Whip, you must clear the Special Quest."
+     },
+     {
+      "type": "p",
+      "text": "The Special Quest requires reaching 8,500 Prosperity and having 4 team members, so aim to complete both objectives to unlock the Cabbird outfit."
+     }
+    ]
+   },
+   {
+    "id": "event-rewards",
+    "heading": "Kibo Camp Operation Rewards",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "materials-and-items",
+    "heading": "Earn Upgrade Materials and Useful Items",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "You can earn upgrade materials such as \"Uni\" and \"Pure Star Pulse Crystals,\" along with \"Radiant Stella Cards\" used to capture Kibo."
+     },
+     {
+      "type": "p",
+      "text": "Progressing through the event and claiming these rewards ahead of time helps you enjoy a smoother start after launch."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "standard-5-star-character-selector",
+  "title": "Standard 5-Star Character Selector Guide: Who Should You Pick?",
+  "category": "Gacha",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "A guide to the Standard 5-Star character selector in Azur Promilia, covering the best picks based on your current 5-Star roster, who to avoid, and when to save your selector.",
+  "sections": [
+   {
+    "id": "recommended-picks",
+    "heading": "Best Standard 5-Star Character Selector Picks",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "match-your-5-star-roster",
+    "heading": "Pick Based on the 5-Star Characters You Already Own",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Attacker",
+         "header": true
+        },
+        {
+         "text": "Best Synergy Partners",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Morwyn",
+         "img": "/banners/guides/azur-promilia/standard-5-star-character-selector/5e1ab1f337.webp"
+        },
+        {
+         "text": "Metsa",
+         "img": "/banners/guides/azur-promilia/standard-5-star-character-selector/a5cec154bd.webp"
+        }
+       ],
+       [
+        {
+         "text": "Rubina",
+         "img": "/banners/guides/azur-promilia/standard-5-star-character-selector/ed61e2e0fc.webp"
+        },
+        {
+         "text": "Luruka",
+         "img": "/banners/guides/azur-promilia/standard-5-star-character-selector/5d9a4d6412.webp"
+        }
+       ],
+       [
+        {
+         "text": "Shalle",
+         "img": "/banners/guides/azur-promilia/standard-5-star-character-selector/6fdc0fcf14.webp"
+        },
+        {
+         "text": "Abby",
+         "img": "/banners/guides/azur-promilia/standard-5-star-character-selector/fa4241b8c4.webp"
+        },
+        {
+         "text": "Luruka",
+         "img": "/banners/guides/azur-promilia/standard-5-star-character-selector/5d9a4d6412.webp"
+        }
+       ],
+       [
+        {
+         "text": "Peipei",
+         "img": "/banners/guides/azur-promilia/standard-5-star-character-selector/bbb40fabf2.webp"
+        },
+        {
+         "text": "Metsa",
+         "img": "/banners/guides/azur-promilia/standard-5-star-character-selector/a5cec154bd.webp"
+        }
+       ],
+       [
+        {
+         "text": "Faranta",
+         "img": "/banners/guides/azur-promilia/standard-5-star-character-selector/75fac48d2c.webp"
+        },
+        {
+         "text": "Metsa",
+         "img": "/banners/guides/azur-promilia/standard-5-star-character-selector/a5cec154bd.webp"
+        }
+       ],
+       [
+        {
+         "text": "Casbel",
+         "img": "/banners/guides/azur-promilia/standard-5-star-character-selector/18714efb44.webp"
+        },
+        {
+         "text": "Lan Xiangzi",
+         "img": "/banners/guides/azur-promilia/standard-5-star-character-selector/4833c4aa6c.webp"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "For the Standard 5-Star character selector, the best approach is to choose someone who pairs well with a 5-Star attacker you already own. Because your first goal is to finish one complete team, prioritize a supporter who complements your core attacker."
+     }
+    ]
+   },
+   {
+    "id": "tushan-xiaoyu-flexibility",
+    "heading": "More Flexibility If You Pulled Limited Character Tushan Xiaoyu",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/azur-promilia/standard-5-star-character-selector/1901200a66.webp",
+      "alt": "Tushan Xiaoyu attacker showcase",
+      "width": 1000,
+      "height": 400
+     },
+     {
+      "type": "p",
+      "text": "If you managed to pull the limited 5-Star character Tushan Xiaoyu, you have much wider freedom with your selector pick. Tushan Xiaoyu already forms a complete team alongside Maple and the Protagonist, so you do not need another 5-Star just to round out her lineup."
+     },
+     {
+      "type": "p",
+      "text": "Metsa and Luruka are the most versatile picks overall, though if you want a second attacker, Morwyn or Rubina are also strong choices."
+     }
+    ]
+   },
+   {
+    "id": "prioritize-attacker-if-missing",
+    "heading": "Prioritize an Attacker If You Don't Have One Yet",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "If you do not own any 5-Star attackers yet, use the Standard selector to claim one. You can pick an attacker who matches a 5-Star supporter you already own, and having a strong carry such as Morwyn, Rubina, or Shalle will make progression noticeably smoother."
+     }
+    ]
+   },
+   {
+    "id": "skip-peipei",
+    "heading": "Do Not Pick Peipei",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Progressing through the \"Little Hero Training\" event rewards both the 5-Star character Peipei and her signature weapon \"In Training.\""
+     },
+     {
+      "type": "p",
+      "text": "Since anyone can earn her for free by playing the event, spending your Standard 5-Star selector on Peipei is not recommended."
+     }
+    ]
+   },
+   {
+    "id": "hold-for-minamoto-chiyo",
+    "heading": "Saving the Selector for Minamoto Chiyo Is Also Viable",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/azur-promilia/standard-5-star-character-selector/6f6935590b.webp",
+      "alt": "Starstring Observation banner preview for Minamoto Chiyo",
+      "width": 1000,
+      "height": 580
+     },
+     {
+      "type": "p",
+      "text": "If you plan to pull for Minamoto Chiyo, holding onto your selector until she releases and then picking a synergistic partner is also a smart option."
+     },
+     {
+      "type": "p",
+      "text": "Minamoto Chiyo is a Dark-element Burst character, so she is likely to pair well with Lan Xiangzi, who can generate Dark Sigils. Because the selector has no expiration date, saving it instead of redeeming right away is completely viable."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "standard-5-star-anima-selector",
+  "title": "Standard 5-Star Anima Selector Guide: Which One Should You Pick?",
+  "category": "Gacha",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "A priority guide to the Standard 5-Star Anima selector in Azur Promilia, listing each character's signature Anima, why attacker Anima take top priority, and which free Anima to skip.",
+  "sections": [
+   {
+    "id": "recommended-anima",
+    "heading": "Which Standard 5-Star Anima Should You Pick?",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "match-your-5-star-characters",
+    "heading": "Pick One That Matches Your 5-Star Characters",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Character",
+         "header": true
+        },
+        {
+         "text": "Anima",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Metsa",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/a5cec154bd.webp"
+        },
+        {
+         "text": "Newborn",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/3b5093c44b.webp"
+        }
+       ],
+       [
+        {
+         "text": "Morwyn",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/5e1ab1f337.webp"
+        },
+        {
+         "text": "Kitchen Secret",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/9daf61ff22.webp"
+        }
+       ],
+       [
+        {
+         "text": "Faranta",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/75fac48d2c.webp"
+        },
+        {
+         "text": "Under Azure Skies",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/5508465203.webp"
+        }
+       ],
+       [
+        {
+         "text": "Luruka",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/5d9a4d6412.webp"
+        },
+        {
+         "text": "Voice of Spirit",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/f0c89a21f3.webp"
+        }
+       ],
+       [
+        {
+         "text": "Shalle",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/6fdc0fcf14.webp"
+        },
+        {
+         "text": "Thoughts Flapping in the Night",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/6f788b66ad.webp"
+        }
+       ],
+       [
+        {
+         "text": "Abby",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/fa4241b8c4.webp"
+        },
+        {
+         "text": "Energy Supply",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/ad24e2ae5b.webp"
+        }
+       ],
+       [
+        {
+         "text": "Rubina",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/ed61e2e0fc.webp"
+        },
+        {
+         "text": "Secret Ritual Under the Moon",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/f3e7acd838.webp"
+        }
+       ],
+       [
+        {
+         "text": "Lan Xiangzi",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/4833c4aa6c.webp"
+        },
+        {
+         "text": "Dream of a Thousand Dawns",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/b061fb3040.webp"
+        }
+       ],
+       [
+        {
+         "text": "Casbel",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/18714efb44.webp"
+        },
+        {
+         "text": "Thorough Cleaning!",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/cf96cb7b71.webp"
+        }
+       ],
+       [
+        {
+         "text": "Peipei",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/bbb40fabf2.webp"
+        },
+        {
+         "text": "In Training",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/fc61751bda.webp"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "For the Standard 5-Star Anima selector, it is best to pick an Anima that pairs well with a 5-Star character you already own. Each character has a dedicated signature Anima, so choose the one that corresponds to a unit you use."
+     }
+    ]
+   },
+   {
+    "id": "prioritize-attacker-anima",
+    "heading": "Attackers Have the Highest Priority",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Among the Standard 5-Star characters you own, your attacker's signature Anima should be your top priority. Because teams in Azur Promilia consist of 3 characters, dual-attacker setups are difficult to run, leaving most of your damage reliant on a single main attacker."
+     },
+     {
+      "type": "p",
+      "text": "Having or lacking a signature Anima creates a major gap in damage output, so if you do not yet have the signature Anima for your Standard 5-Star attacker, prioritize claiming it first."
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Attackers",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Morwyn",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/5e1ab1f337.webp"
+        },
+        {
+         "text": "Shalle",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/6fdc0fcf14.webp"
+        },
+        {
+         "text": "Rubina",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/ed61e2e0fc.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "main-team-supporters-next",
+    "heading": "Main Team Supporters Are Next in Priority",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "If you already own your attacker's signature Anima, the next best pick is the signature Anima for a supporter in your main team."
+     },
+     {
+      "type": "p",
+      "text": "Choose the matching Anima for the supporter you actually run, such as Metsa or Luruka."
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Supporters",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Metsa",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/a5cec154bd.webp"
+        },
+        {
+         "text": "Luruka",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/5d9a4d6412.webp"
+        },
+        {
+         "text": "Lan Xiangzi",
+         "img": "/banners/guides/azur-promilia/standard-5-star-anima-selector/4833c4aa6c.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "skip-in-training",
+    "heading": "Do Not Pick \"In Training\" (Available for Free)",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Peipei's signature 5-Star Anima, \"In Training,\" can be obtained by progressing through the \"Little Hero Training\" event."
+     },
+     {
+      "type": "p",
+      "text": "Because any player can earn this Anima through the event, spending your Standard 5-Star Anima selector on it is not recommended."
+     }
+    ]
+   },
+   {
+    "id": "no-rush-to-redeem",
+    "heading": "No Need to Redeem Right Away",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "There is no expiration date on the selector, so there is no need to force a pick immediately. Unless you urgently need an Anima right now, consider holding onto it and choosing based on your future gacha pulls."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "flower-meeting-bond-event-guide",
+  "title": "Flower-Meeting Bond Event Guide: Walkthrough and How to Raise Stats",
+  "category": "Story & Quests",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "A complete guide to the Flower-Meeting Bond event in Azur Promilia, covering unlock conditions, the daily training loop, tips for raising stats, all ending requirements, and event rewards.",
+  "sections": [
+   {
+    "id": "event-overview",
+    "heading": "Flower-Meeting Bond Overview",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "event-period",
+    "heading": "Event Period",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Event Period",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Nov 26, 2026 - Jan 5, 2027"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "unlock-fleece-city",
+    "heading": "Unlock the City-State of Fleece to Access the Event",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "To participate in \"Flower-Meeting Bond,\" you must first unlock the City-State of Fleece. The event appears once you unlock the City-State of Fleece, so advance through the Main Story if you do not see it yet."
+     }
+    ]
+   },
+   {
+    "id": "early-access-without-prereq",
+    "heading": "Playable Even Without Clearing Prerequisite Quests",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once the City-State of Fleece is unlocked, you can join via Early Access by selecting \"Unlock Immediately\" on the event screen, even before clearing the prerequisite quests."
+     }
+    ]
+   },
+   {
+    "id": "how-to-play",
+    "heading": "How to Play Flower-Meeting Bond",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "training-and-trials",
+    "heading": "Train Across 3-, 4-, and 5-Day Phases Before Each Trial",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Phase",
+         "header": true
+        },
+        {
+         "text": "Progression",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "1st Phase"
+        },
+        {
+         "text": "Train for 3 days, then take on the Trial"
+        }
+       ],
+       [
+        {
+         "text": "2nd Phase"
+        },
+        {
+         "text": "Train for 4 days, then take on the Trial"
+        }
+       ],
+       [
+        {
+         "text": "3rd Phase"
+        },
+        {
+         "text": "Train for 5 days, choose your story branch, and challenge the Final Trial"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Each training phase ends with a boss Trial that increases your stats when cleared. After finishing the final training phase, choose a story branch from your unlocked routes and clear the Final Trial to reach an ending."
+     }
+    ]
+   },
+   {
+    "id": "daily-action-cycle",
+    "heading": "Complete 3 Training Turns and 2 Encounter Turns Each Day",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Each day follows a cycle of 3 Training turns followed by 2 Encounter turns, repeating throughout the run. Since you resume from Encounters after each Trial, check your remaining SP and target stats during Training before a Trial to decide how to balance training sessions and resting."
+     }
+    ]
+   },
+   {
+    "id": "choose-training-for-target-stats",
+    "heading": "Choose Training Sessions Based on Target Stats",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Training Type",
+         "header": true
+        },
+        {
+         "text": "Primary Stat Raised",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Mystic Power Training"
+        },
+        {
+         "text": "Mystic Power"
+        }
+       ],
+       [
+        {
+         "text": "Courage Training"
+        },
+        {
+         "text": "Courage"
+        }
+       ],
+       [
+        {
+         "text": "Bond Training"
+        },
+        {
+         "text": "Bond"
+        }
+       ],
+       [
+        {
+         "text": "Insight Training"
+        },
+        {
+         "text": "Insight"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Each of the 4 training types focuses on raising a different stat. When aiming for a specific ending, check the projected stat gains before committing and prioritize the stat needed for that route's unlock condition."
+     }
+    ]
+   },
+   {
+    "id": "rest-when-sp-is-low",
+    "heading": "Rest When Your SP Gets Low",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Training consumes SP, and the lower your remaining SP, the more likely \"Groping in the Dark\" is to occur. Triggering it shrinks your stat gains while still spending SP, so check the trigger chance before training and rest to recover SP whenever the risk is high."
+     }
+    ]
+   },
+   {
+    "id": "how-to-raise-stats",
+    "heading": "How to Raise Stats",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "recruit-support-companions-early",
+    "heading": "Recruit Support Companions Through Early Encounters",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Early on, use Encounters to recruit Support Companions. Having more Support Companions increases your training effect bonus, so prioritize adding them first."
+     },
+     {
+      "type": "p",
+      "text": "Recruiting companions late in the run leaves fewer chances to build their gauges, so choose Encounter options that add Support Companions whenever they appear early."
+     }
+    ]
+   },
+   {
+    "id": "trigger-fated-guidance",
+    "heading": "Fill 3 Gauge Bars to Trigger \"Fated Guidance\"",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "When a Support Companion has 3 full gauge bars, selecting the training session where that companion is stationed triggers \"Fated Guidance.\""
+     },
+     {
+      "type": "p",
+      "text": "This boosts your training effect bonus well above normal for major stat gains, so always check companion placements and gauges before choosing where to train."
+     }
+    ]
+   },
+   {
+    "id": "always-train-on-final-turn",
+    "heading": "Always Train on the Final Turn Before the Final Trial",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Finishing the last training turn takes you straight into the Final Trial, so resting to recover SP will not give you another chance to spend it."
+     },
+     {
+      "type": "p",
+      "text": "Even if your SP is low and the chance of \"Groping in the Dark\" is high, pick a training session for the stat you want to raise on the final turn."
+     }
+    ]
+   },
+   {
+    "id": "ending-unlock-conditions",
+    "heading": "Ending Unlock Conditions",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "route-stat-requirements",
+    "heading": "Each Route Requires a Different Stat",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Route",
+         "header": true
+        },
+        {
+         "text": "Unlock Condition",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Defeating the Foe"
+        },
+        {
+         "text": "Mystic Power exceeds Rank S"
+        }
+       ],
+       [
+        {
+         "text": "Courage Route"
+        },
+        {
+         "text": "Courage reaches Rank S (800)"
+        }
+       ],
+       [
+        {
+         "text": "Bond Route"
+        },
+        {
+         "text": "Bond reaches Rank S (800)"
+        }
+       ],
+       [
+        {
+         "text": "Insight Route"
+        },
+        {
+         "text": "Insight reaches Rank S (800)"
+        }
+       ],
+       [
+        {
+         "text": "Mystic Power Route"
+        },
+        {
+         "text": "Clear another ending and raise Mystic Power to Rank S (800)"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "You can review every ending's unlock condition under \"Reminiscence\" on the event screen. Because you pick your story branch right before the Final Trial, make sure you fulfill your target route's requirement during the training phases."
+     }
+    ]
+   },
+   {
+    "id": "unlock-new-training-policies",
+    "heading": "Clearing Endings Unlocks New Training Policies",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Clearing any 1 ending unlocks 3 Training Policies corresponding to Courage, Bond, and Insight."
+     },
+     {
+      "type": "p",
+      "text": "Once you clear 4 endings, \"Overcoming Calamity Through Compassion\" also unlocks, so plan your runs with ending progression in mind."
+     }
+    ]
+   },
+   {
+    "id": "event-rewards",
+    "heading": "Flower-Meeting Bond Rewards",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "first-ending-reward",
+    "heading": "Clear 1 Ending to Earn \"A Calm Day\"",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Your first ending completion rewards \"A Calm Day.\" Additional rewards also unlock based on the total number of endings you achieve, so check the rewards tab in \"Reminiscence\" after clearing a run."
+     }
+    ]
+   },
+   {
+    "id": "starlight-exchange",
+    "heading": "Spend Flowing Light Shards at the Starlight Exchange",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "\"Flowing Light Shards\" earned from training quests and other activities can be spent at the event's \"Starlight Exchange.\" The shop stocks items such as \"Innocent Traces\" and \"Prismatic Stella Cards,\" so trade for the rewards you need first."
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -17,6 +17,8 @@ import { AdSlotBox } from '@/components/micro/AdSlotBox';
 import { FaqAccordion, type FaqEntry } from '@/components/micro/FaqAccordion';
 import { GalleryStrip, type GalleryItem } from '@/components/micro/GalleryStrip';
 import { PortraitCard } from '@/components/micro/PortraitCard';
+import { WikiGuideListGrid } from '@/components/medium/WikiGuideListGrid';
+import type { WikiGuideArticle } from '@/domain/wiki-guide';
 
 export interface HubCharacterCard {
   readonly slug: string;
@@ -58,6 +60,11 @@ export interface GameHubViewProps {
   readonly teamsTitle: string;
   readonly teamsHref: string;
   readonly teams: ReadonlyArray<HubTeamPreview>;
+  readonly guidesTitle?: string;
+  readonly guidesBasePath?: string;
+  readonly guidesMoreHref?: string;
+  readonly guidesMoreLabel?: string;
+  readonly guideArticles?: ReadonlyArray<WikiGuideArticle>;
   readonly galleryTitle?: string;
   readonly galleryItems?: ReadonlyArray<GalleryItem>;
   readonly faqs: ReadonlyArray<FaqEntry>;
@@ -84,6 +91,11 @@ export function GameHubView({
   teamsTitle,
   teamsHref,
   teams,
+  guidesTitle,
+  guidesBasePath,
+  guidesMoreHref,
+  guidesMoreLabel,
+  guideArticles,
   galleryTitle,
   galleryItems,
   faqs,
@@ -96,6 +108,9 @@ export function GameHubView({
     { label: 'Top Characters', href: '#characters' },
     { label: 'Equipment & Gear', href: '#equipment' },
     { label: 'Best Teams', href: '#teams' },
+    ...(guideArticles && guideArticles.length > 0
+      ? [{ label: 'Strategy Guides', href: '#strategy-guides' }]
+      : []),
     ...(faqs.length > 0 ? [{ label: 'FAQ', href: '#faq' }] : []),
   ];
 
@@ -220,6 +235,18 @@ export function GameHubView({
           </div>
         </div>
       </section>
+
+      {guideArticles && guideArticles.length > 0 && guidesBasePath && (
+        <section className="space-y-3">
+          <AppMediaH2 id="strategy-guides">{guidesTitle ?? 'Strategy & Progression Guides'}</AppMediaH2>
+          <WikiGuideListGrid
+            basePath={guidesBasePath}
+            articles={guideArticles}
+            moreHref={guidesMoreHref}
+            moreLabel={guidesMoreLabel}
+          />
+        </section>
+      )}
 
       {galleryItems && galleryItems.length > 0 && galleryTitle && (
         <GalleryStrip title={galleryTitle} items={galleryItems} />

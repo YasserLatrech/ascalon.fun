@@ -1,0 +1,6336 @@
+[
+ {
+  "slug": "early-game-progression-guide",
+  "title": "Early-Game Progression Guide: Key Tips & Priorities",
+  "category": "Beginner",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "A beginner's guide to progressing efficiently in the early game of Arknights: Endfield, covering main story priorities, Operator leveling, AIC Factory automation, and essential tips.",
+  "sections": [
+   {
+    "id": "early-game-progression",
+    "heading": "How to Progress Efficiently in the Early Game",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Advance the main story to unlock items and features",
+       "Build and level up your Operators",
+       "Automate resource production with the AIC Factory system",
+       "Raise your Action Level and Outpost Construction Level"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "advance-main-story",
+    "heading": "Advance the Main Story to Unlock Items and Features",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Advancing the main story unlocks core progression and upgrade systems, including the AIC Factory, Protocol Space, and the Dijiang."
+     },
+     {
+      "type": "p",
+      "text": "Early on, prioritize clearing the main story until you hit a roadblock so you can expand everything available to you in-game."
+     },
+     {
+      "type": "p",
+      "text": "Unlocking the AIC Factory system in particular boosts efficiency across the board through automated item production and Zipline placement, so it is best to push straight through Chapter 1 without getting sidetracked."
+     }
+    ]
+   },
+   {
+    "id": "level-up-operators",
+    "heading": "Build and Level Up Your Operators",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Use upgrade materials earned from various activities to enhance the levels, skills, Talents, weapons, and gear of Operators obtained through story rewards and headhunting."
+     },
+     {
+      "type": "p",
+      "text": "Arknights: Endfield is balanced so that any Operator can perform well when properly upgraded, meaning you do not need to hoard resources waiting for a top-tier pull."
+     },
+     {
+      "type": "p",
+      "text": "However, because resource income is slow in the early game, spreading upgrades across your entire roster will quickly leave you short on materials. Pick a single core squad of 4 Operators and focus your investments on them first."
+     }
+    ]
+   },
+   {
+    "id": "automate-aic-factory",
+    "heading": "Automate Resource Production with the AIC Factory System",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Unlocked in Chapter 1, Process I (\"Valley Reopening\"), the AIC Factory system lets you process and mass-produce materials gathered in the field."
+     },
+     {
+      "type": "p",
+      "text": "Building solid production lines early gives you an automatic supply of materials used for consumables and gear crafting, so make sure to get it running right away."
+     }
+    ]
+   },
+   {
+    "id": "raise-action-and-outpost-levels",
+    "heading": "Raise Your Action Level and Outpost Construction Level",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once you have assembled a solid roster through story rewards and headhunting, farm Rifts and turn in Outpost deliveries to raise your Action Level and Outpost Construction Level."
+     },
+     {
+      "type": "p",
+      "text": "Action Level is not only required to unlock further story chapters—it also increases your maximum Sanity cap and unlocks new gear recipes, directly driving both content unlocks and Operator growth."
+     },
+     {
+      "type": "p",
+      "text": "Raising your Outpost Construction Level increases mining output for various resources, making it easier to expand and upgrade your AIC Factory for even higher efficiency."
+     }
+    ]
+   },
+   {
+    "id": "key-points-to-remember",
+    "heading": "Key Points to Keep in Mind",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Progress through and complete the Operational Manual",
+       "Gather upgrade materials consistently",
+       "Set up Ziplines across each area"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "complete-operation-phases",
+    "heading": "Progress Through and Complete Operation Phases",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Completing the missions listed in Operation Phases rewards a wide range of items, including upgrade materials and gacha currency."
+     },
+     {
+      "type": "p",
+      "text": "Following Operation Phases in the early game helps you advance smoothly through the story, so check your current phase objectives whenever you run into trouble in combat or progression."
+     }
+    ]
+   },
+   {
+    "id": "gather-upgrade-materials",
+    "heading": "Gather Upgrade Materials Consistently",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Operator and weapon upgrades require increasingly large quantities of materials at higher levels, so make a habit of collecting upgrade materials steadily."
+     },
+     {
+      "type": "p",
+      "text": "In particular, rare materials required for Promotion and skill upgrades cannot be mass-produced via AIC Factory lines, so remember to collect them every day."
+     }
+    ]
+   },
+   {
+    "id": "set-up-ziplines",
+    "heading": "Set Up Ziplines Across Each Area",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Ziplines become craftable as you advance the story and allow high-speed travel between any two connected locations."
+     },
+     {
+      "type": "p",
+      "text": "As long as they are connected to power, Ziplines let you travel quickly anywhere you place them—linking them to spots with valuable resources makes daily material gathering far easier."
+     },
+     {
+      "type": "p",
+      "text": "They are especially useful when running delivery jobs to farm Regional Stock Bills efficiently, so put them to good use."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "aic-factory-base-dev-guide",
+  "title": "AIC Factory System Guide: Base Development Tips & Benefits",
+  "category": "Exploration",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "A beginner-to-intermediate breakdown of the AIC Factory system in Arknights: Endfield, covering eight essential base development tips and the rewards of building automated production lines.",
+  "sections": [
+   {
+    "id": "base-development-tips",
+    "heading": "Base Development Tips",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Expand your base and unlock the Depot Bus",
+       "Place Electric Mining Rigs on every mining node",
+       "Set up Planting Units for raw-material plants",
+       "Build power generation facilities to keep the base running",
+       "Optimize synthesis production facilities",
+       "Use spare space to produce basic parts",
+       "Balance base-wide production and consumption",
+       "Raise your Regional Development Level to increase base production capacity"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "expand-base-and-depot-bus",
+    "heading": "Expand Your Base and Unlock the Depot Bus",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "When developing your base, start by spending Regional Stock Bills earned from Outpost Trading and Packing & Delivery to unlock Area Expansion and the Depot Bus."
+     },
+     {
+      "type": "p",
+      "text": "Expanding the base increases your facility placement capacity and lets you streamline production lines, dramatically boosting item output."
+     },
+     {
+      "type": "p",
+      "text": "Unlocking the Depot Bus is especially high priority because it lets you add extra Output Ports, enabling you to automate multiple facilities that draw different raw materials at the same time."
+     }
+    ]
+   },
+   {
+    "id": "place-electric-mining-rigs",
+    "heading": "Place Electric Mining Rigs on Every Mining Node",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "After expanding your base as much as possible, explore the field and place Electric Mining Rigs on every mining node."
+     },
+     {
+      "type": "p",
+      "text": "Your base's output efficiency and production cap depend directly on raw ore extraction such as Originium Ore. Knowing your map-wide extraction ceiling before laying out production lines makes it easy to calculate how many facilities and how much power you will need."
+     },
+     {
+      "type": "p",
+      "text": "Originium Ore and Ferrium Ore are consumed in massive quantities, so prioritize placing Mining Rigs on those deposits as soon as you find them."
+     }
+    ]
+   },
+   {
+    "id": "set-up-plant-cultivation",
+    "heading": "Set Up Planting Units for Raw-Material Plants",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once your Electric Mining Rigs are in place, mass-produce key plants such as Buckflower and Sandleaf by pairing Seed-Picking Units with Planting Units."
+     },
+     {
+      "type": "p",
+      "text": "Buckflower is needed to craft healing consumables, while Sandleaf is required across a wide range of high-tier recipes—you can never have too much of either."
+     },
+     {
+      "type": "p",
+      "text": "Unlike mineral deposits that have fixed extraction caps, plants can be multiplied infinitely starting from a single raw sample, so feel free to scale up plant lines whenever you have spare space."
+     }
+    ]
+   },
+   {
+    "id": "build-power-generation",
+    "heading": "Build Power Generation Facilities to Run Your Base",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Early on, feeding Originium Ore directly into Generators covers your power needs, but electricity demand rises sharply as your base grows larger and more complex."
+     },
+     {
+      "type": "p",
+      "text": "Once your base reaches mid-size, build a dedicated power setup that manufactures and burns Batteries so your grid never suffers a blackout."
+     },
+     {
+      "type": "p",
+      "text": "As a rule of thumb, keeping power generation above 4k helps prevent power shortages even when both your PAC and all Sub-PACs are fully expanded."
+     }
+    ]
+   },
+   {
+    "id": "optimize-synthesis-facilities",
+    "heading": "Optimize Synthesis Production Facilities",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Synthesis facilities like Packaging Units and Filling Units run at peak efficiency when you match both the input material ratio and items-per-second throughput to the recipe's crafting cycle."
+     },
+     {
+      "type": "p",
+      "text": "For example, when crafting HC Valley Batteries in a Packaging Unit, feeding 1 Dense Originium Powder and 1 Ferrium Part at a time produces 1 battery every 30 seconds. By building a line that supplies 3 Dense Originium Powder and 2 Ferrium Parts per cycle instead, output jumps to 1 battery every 10 seconds—triple the efficiency."
+     },
+     {
+      "type": "p",
+      "text": "Rather than placing multiple underfed synthesis machines, focus on running each machine at full efficiency."
+     }
+    ]
+   },
+   {
+    "id": "produce-basic-parts",
+    "heading": "Use Extra Space to Produce Basic Parts",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "After setting up synthesis lines for Buck Capsules and Batteries, use leftover grid space to manufacture basic components such as Origocrust and Amethyst Parts."
+     },
+     {
+      "type": "p",
+      "text": "Basic parts are used to build additional facilities, and any surplus can be turned into Regional Stock Bills through Regional Trading, making them always worthwhile to stockpile."
+     }
+    ]
+   },
+   {
+    "id": "balance-production-and-consumption",
+    "heading": "Balance Base-Wide Production and Consumption",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once your production lines are built, open Menu -> Report to check the overall production-to-consumption ratio across your base."
+     },
+     {
+      "type": "p",
+      "text": "If consumption exceeds production for a raw material like Originium Ore, every facility relying on that resource will grind to a halt the moment your PAC depot reserves run dry."
+     },
+     {
+      "type": "p",
+      "text": "Running out of resources used for power generation causes a blackout that shuts down your entire factory, so adjust facility counts to ensure raw material production always stays ahead of consumption."
+     }
+    ]
+   },
+   {
+    "id": "raise-regional-development-level",
+    "heading": "Raise Regional Development Level to Boost Base Production",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Raising your Regional Development Level through activities like Regional Trading increases mineral extraction output and other base stats across the entire region."
+     },
+     {
+      "type": "p",
+      "text": "Higher ore extraction lets you support more facilities and push overall production efficiency even further."
+     }
+    ]
+   },
+   {
+    "id": "benefits-of-base-development",
+    "heading": "Benefits of Base Development",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Earn Regional Stock Bills regularly",
+       "Craft healing items and character equipment",
+       "Obtain valuable items through Stock Redistribution"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "earn-regional-stock-bills",
+    "heading": "Earn Regional Stock Bills Regularly",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Mass-producing tradeable goods like HC Valley Batteries and Buck Capsules gives you a steady income of Regional Stock Bills (such as Valley Stock Bills)."
+     },
+     {
+      "type": "p",
+      "text": "Regional Stock Bills are used for a wide range of upgrades, including base expansions, additional Depot Bus units, gear crafting, and leveling up facilities like Storage Crates."
+     }
+    ]
+   },
+   {
+    "id": "craft-healing-items-and-gear",
+    "heading": "Craft Healing Items and Equipment",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Building synthesis lines lets you mass-produce Buck Capsule [A]—useful for both combat healing and regional trading—as well as the Gear Components needed to craft character equipment."
+     },
+     {
+      "type": "p",
+      "text": "Each piece of character gear requires a large amount of Regional Stock Bills and Gear Components, so setting up production lines ahead of time keeps your character progression smooth."
+     }
+    ]
+   },
+   {
+    "id": "buy-rare-items-stock-redistribution",
+    "heading": "Obtain Valuable Items Through Stock Redistribution",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once your base generates a reliable supply of Regional Stock Bills, you can purchase high-value items in Stock Redistribution."
+     },
+     {
+      "type": "p",
+      "text": "The shop stocks gacha tickets, Arsenal Tickets, and special items that reveal the locations of Aurylene and treasure chests, so developing your base early pays off significantly."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "daily-checklist",
+  "title": "Daily Checklist: What to Do Every Day",
+  "category": "Beginner",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "A complete checklist of daily and periodic tasks in Arknights: Endfield, covering daily missions, Depot Node deliveries, Stock Redistribution, Dijiang production, FP Shop buys, and weekly activities.",
+  "sections": [
+   {
+    "id": "daily-tasks",
+    "heading": "What to Do Every Day",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "daily-tasks-summary",
+    "heading": "Daily Tasks Summary",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Complete Daily Quests",
+       "Run Packing & Delivery in each region",
+       "Check and sell Elastic Goods via Stock Redistribution",
+       "Collect materials at Resource Recycling Stations",
+       "Claim items from Dijiang facilities",
+       "Give gifts to Operators",
+       "Check and buy items in the Acquisition Center",
+       "Harvest and replant crops at Cultivation Plots"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "complete-daily-quests",
+    "heading": "Complete Daily Quests",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Daily Quests, accessible from the Guide section of the menu, are missions that reset every day at 5:00 AM."
+     },
+     {
+      "type": "p",
+      "text": "The missions themselves are easy to clear and reward valuable items such as Oroberyl (gacha currency) and Sanity recovery items, so make sure to complete them every day."
+     }
+    ]
+   },
+   {
+    "id": "packing-and-delivery",
+    "heading": "Run Packing & Delivery in Each Region",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Unlocked once you open Depot Nodes, Packing & Delivery lets you accept and complete transport missions for large quantities of Regional Stock Bills."
+     },
+     {
+      "type": "p",
+      "text": "Delivery missions refresh daily at 5:00 AM, so clearing them every day lets you expand Outposts and upgrade facilities efficiently."
+     },
+     {
+      "type": "p",
+      "text": "After accepting a delivery mission, you can also select \"Outsource\" from the mission screen to let another player complete the delivery for you—a helpful option whenever you are short on time."
+     }
+    ]
+   },
+   {
+    "id": "help-other-players-deliveries",
+    "heading": "Help with Up to 3 Other Players' Deliveries Daily",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Just as you can outsource your deliveries to other players, you can also help complete deliveries posted by others."
+     },
+     {
+      "type": "p",
+      "text": "You can complete up to 3 deliveries per day to earn extra Regional Stock Bills, so when you have spare time, head to \"Depot Node -> Delivery Requests\" to pick them up."
+     }
+    ]
+   },
+   {
+    "id": "stock-redistribution-elastic-goods",
+    "heading": "Check and Sell Elastic Goods via Stock Redistribution",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Unlocking Stock Redistribution lets you buy and sell Elastic Goods whose market prices fluctuate daily. Buying low-priced goods and selling them aboard a friend's Dijiang is a great way to multiply your Regional Stock Bills."
+     },
+     {
+      "type": "p",
+      "text": "Prices refresh every day at 5:00 AM, so check daily to spot good bargains."
+     }
+    ]
+   },
+   {
+    "id": "resource-recycling-stations",
+    "heading": "Collect Materials at Resource Recycling Stations",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Unlocking Resource Recycling Stations scattered across the field lets you collect Aerospace Materials, which are needed to construct and upgrade the Control Center and cabins aboard the Dijiang."
+     },
+     {
+      "type": "p",
+      "text": "Because Aerospace Materials are primarily obtained from Resource Recycling Stations and reset every day at 5:00 AM, make sure not to skip collecting them."
+     }
+    ]
+   },
+   {
+    "id": "dijiang-facilities",
+    "heading": "Claim Items from Dijiang Facilities",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "On the Dijiang, the Manufacturing Cabin produces EXP items while the Growth Chamber cultivates rare materials."
+     },
+     {
+      "type": "p",
+      "text": "Although Dijiang facilities generate items automatically over time, unlike Outposts they do not transfer finished output to your Depot automatically—be sure to collect them every day."
+     }
+    ]
+   },
+   {
+    "id": "give-gifts",
+    "heading": "Give Gifts to Operators",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Giving gifts is the most efficient way to raise an Operator's Trust, but the amount of high-efficiency Trust you can gain from gifts is capped per day."
+     },
+     {
+      "type": "p",
+      "text": "Make a habit of giving gifts steadily each day to build up Trust over time."
+     }
+    ]
+   },
+   {
+    "id": "acquisition-center-fp-shop",
+    "heading": "Check and Buy Items in the Acquisition Center",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The FP Shop inside the Acquisition Center menu refreshes every day at 4:00 AM."
+     },
+     {
+      "type": "p",
+      "text": "Items in the FP Shop can be purchased with FP earned for free each day and include Arsenal Tickets and various upgrade materials, so be sure to buy them daily."
+     },
+     {
+      "type": "p",
+      "text": "Arsenal Tickets are especially high priority since they can be spent on the weapon gacha."
+     }
+    ]
+   },
+   {
+    "id": "cultivation-plots",
+    "heading": "Harvest and Replant Crops at Cultivation Plots",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Cultivation Plots unlock in each region as you progress through the story and let you grow specialty plants that cannot be produced through the AIC Factory system, such as Jinshi Rice."
+     },
+     {
+      "type": "p",
+      "text": "Plants exclusive to Cultivation Plots can be crafted into powerful tactical items, so harvest and replant them regularly to prepare for boss fights and high-difficulty content."
+     }
+    ]
+   },
+   {
+    "id": "periodic-tasks",
+    "heading": "What to Do Periodically",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "title": "Periodic Tasks Summary",
+      "items": [
+       "Spend Sanity",
+       "Gather rare materials",
+       "Complete Environmental Observation Requests",
+       "Clear Etched Exploration up to the point cap"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "spend-sanity",
+    "heading": "Spend Sanity",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Sanity is a stamina resource that regenerates over time and is spent to farm Operator upgrade materials and other rewards."
+     },
+     {
+      "type": "p",
+      "text": "In Arknights: Endfield, Sanity does not overflow over the course of a single day, so you do not need to force yourself to burn it every single day."
+     },
+     {
+      "type": "p",
+      "text": "However, leaving it untouched for too long will cause it to cap out, so spend it whenever you notice it getting full or have time to play."
+     }
+    ]
+   },
+   {
+    "id": "gather-rare-materials",
+    "heading": "Gather Rare Materials",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Rare materials that cannot be grown in AIC Factory cultivation facilities have a limited supply, so gather them whenever they are available."
+     },
+     {
+      "type": "p",
+      "text": "When rare materials reach their accumulation cap, a notification appears in the top-right corner of the map—use that alert as your cue to go collect them."
+     }
+    ]
+   },
+   {
+    "id": "environmental-observation-requests",
+    "heading": "Complete Environmental Observation Requests",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Unlocked after reaching Wuling, Environmental Observation Requests award large amounts of Stock Bills when accepted and completed."
+     },
+     {
+      "type": "p",
+      "text": "Observation missions refresh on a weekly basis, so clearing them every week lets you expand Outposts and upgrade facilities efficiently."
+     }
+    ]
+   },
+   {
+    "id": "etched-exploration",
+    "heading": "Clear Etched Exploration Up to the Point Cap",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Etched Exploration rewards highly valuable items, including Oroberyl."
+     },
+     {
+      "type": "p",
+      "text": "Its reset cycle appears to be once per version update, so as long as you reach the point cap within each version period, you will not miss anything."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "sanity-spending-priority",
+  "title": "Sanity Spending Priority and Recovery Guide",
+  "category": "Beginner",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "Where to spend Sanity in Arknights: Endfield as you progress, when to start farming Substrates, and every method for recovering Sanity.",
+  "sections": [
+   {
+    "id": "best-ways-to-spend-sanity",
+    "heading": "Best Ways to Spend Sanity",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "farm-skill-upgrade-materials",
+    "heading": "When in Doubt, Farm Skill Upgrade Materials",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "If you are not sure where to spend your Sanity, farming skill upgrade materials is the best all-purpose choice."
+     },
+     {
+      "type": "p",
+      "text": "The skill upgrade material Protoprism is required in massive quantities for everything from skill upgrades to Talents and Base Skills, so stocking up early is never a waste."
+     },
+     {
+      "type": "p",
+      "text": "Especially in the early game, whenever you have spare Sanity and don't know what to farm, run the Protocol Space that drops skill upgrade materials."
+     }
+    ]
+   },
+   {
+    "id": "delay-substrate-farming",
+    "heading": "Wait Until You Have One Complete Team Before Farming Substrates",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Substrates are upgrade items equipped onto weapons that provide a substantial boost to your stats."
+     },
+     {
+      "type": "p",
+      "text": "Although Substrates offer major gains and are an important part of building an Operator, they rely heavily on RNG and do not guarantee steady progress. Hold off on farming Substrates until your first main squad is up and running."
+     },
+     {
+      "type": "p",
+      "text": "As a rough milestone, it is best to start Substrate farming once your main DPS reaches Promotion 4 (Lv. 80+), your supports reach Promotion 3 (unlocking gold gear), and their key skills and Talents are unlocked."
+     }
+    ]
+   },
+   {
+    "id": "how-to-recover-sanity",
+    "heading": "How to Recover Sanity",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "title": "Sanity Recovery Methods",
+      "items": [
+       "Natural regeneration over time",
+       "Using Sanity Boosters",
+       "Spending Origeometry"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "natural-regeneration",
+    "heading": "Natural Regeneration Over Time",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Sanity regenerates automatically over time, refilling up to your current cap even while you are offline."
+     },
+     {
+      "type": "p",
+      "text": "Keep in mind that Sanity recovers at a rate of 1 point every 7 minutes, so as your Action Level rises, it takes longer to reach a full bar."
+     },
+     {
+      "type": "p",
+      "text": "The current maximum Sanity cap is 360, unlocked at Action Level 60. At that cap it takes 42 hours to refill completely, so you can leave it for 1 day and 18 hours without overflowing."
+     }
+    ]
+   },
+   {
+    "id": "use-sanity-boosters",
+    "heading": "Use Sanity Boosters",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Sanity Boosters obtained from story mission rewards and other sources instantly restore Sanity when consumed."
+     },
+     {
+      "type": "p",
+      "text": "They come in Lower-Tier and Advanced grades, each restoring a different amount of Sanity."
+     },
+     {
+      "type": "p",
+      "text": "Because Sanity restored through items can temporarily exceed your cap, you can freely use plenty of them early on to build Operators and raise your Action Level."
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Grade",
+         "header": true
+        },
+        {
+         "text": "Sanity Restored",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Lower-Tier"
+        },
+        {
+         "text": "40"
+        }
+       ],
+       [
+        {
+         "text": "Advanced"
+        },
+        {
+         "text": "100"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "spend-origeometry",
+    "heading": "Spend Origeometry",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Origeometry earned from story clears or purchases can also be used like Sanity Boosters to immediately restore 40 Sanity."
+     },
+     {
+      "type": "p",
+      "text": "However, because Origeometry can be converted into Oroberyl for gacha pulls and the Sanity exchange rate is poor, spending it on Sanity refreshes is generally not recommended."
+     },
+     {
+      "type": "p",
+      "text": "Even if you choose to refresh, limit yourself to at most 2 refreshes per day, when each refresh only costs 1 Origeometry."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "operator-upgrade-systems",
+  "title": "Operator Upgrade Systems and Progression Order",
+  "category": "Systems",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "A complete overview of every Operator upgrade system in Arknights: Endfield, the key modes for gathering materials, and the recommended order to build your characters.",
+  "sections": [
+   {
+    "id": "upgrade-systems-overview",
+    "heading": "Operator Upgrade Systems Overview",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "System",
+         "header": true
+        },
+        {
+         "text": "Summary",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Leveling"
+        },
+        {
+         "text": "How to level up: Consume Combat Records or Cognitive Carriers (required material varies by Operator level). Operators also earn small amounts of EXP from combat."
+        }
+       ],
+       [
+        {
+         "text": "Promotion"
+        },
+        {
+         "text": "How to promote: Reach the current level cap and spend Promotion materials including Protodisks. Effects: Raises the level cap, raises the Tactical Skill upgrade cap, and enables Talent unlocks."
+        }
+       ],
+       [
+        {
+         "text": "Talents"
+        },
+        {
+         "text": "How to unlock: Perform Promotions and raise Trust (requirements vary by stage). Effects: Boosts specific stats, enhances or adds effects to Tactical Skills, and grants combat passives (effects vary greatly by Operator)."
+        }
+       ],
+       [
+        {
+         "text": "Potential"
+        },
+        {
+         "text": "How to upgrade: Obtain duplicate copies of the same Operator. Effects: Boosts specific stats, enhances Tactical Skills or Ultimates, and unlocks commemorative display art for the Dijiang (stat gains are small, so priority is low)."
+        }
+       ],
+       [
+        {
+         "text": "Tactical Skills"
+        },
+        {
+         "text": "How to upgrade: Spend skill upgrade materials (the maximum rank rises with each Promotion stage)."
+        }
+       ],
+       [
+        {
+         "text": "Weapons"
+        },
+        {
+         "text": "Overview: Equip weapons matching the Operator's weapon type. Increases base ATK and grants stat bonuses and combat passives, all of which scale as you upgrade the weapon."
+        }
+       ],
+       [
+        {
+         "text": "Gear"
+        },
+        {
+         "text": "Overview: Equip 2 armor pieces and 2 accessories. Increases base DEF and grants stat bonuses and combat passives; matching pieces from the same category activates set bonuses."
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "protocol-space",
+    "heading": "Protocol Space",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Protocol Space unlocks as you progress through the story and lets you farm essential upgrade materials across stages such as Operator Training and Weapon Enhancement."
+     },
+     {
+      "type": "p",
+      "text": "You can farm Protocol Space as many times as your Sanity allows, so running it every day keeps your Operator progression moving smoothly."
+     }
+    ]
+   },
+   {
+    "id": "aic-factory-system",
+    "heading": "AIC Factory System",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "By building production lines in the AIC Factory system, you can mass-produce the gear components needed to craft equipment."
+     },
+     {
+      "type": "p",
+      "text": "Gear is essential for raising your Operators' DEF and needs to be replaced periodically as your Operators and story progress, so setting up your AIC Factory early makes strengthening your team much more efficient."
+     }
+    ]
+   },
+   {
+    "id": "dijiang",
+    "heading": "Dijiang",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The Dijiang unlocks as you advance the story. Opening up its ship cabins gives you access to the Growth Chamber and the Manufacturing Cabin."
+     },
+     {
+      "type": "p",
+      "text": "The Growth Chamber produces rare materials needed for Promotions, Talent unlocks, and Tactical Skill upgrades, while the Manufacturing Cabin produces EXP materials for Operators and weapons. Keep both running daily to stockpile resources."
+     },
+     {
+      "type": "p",
+      "text": "Rare materials in particular are required in huge quantities even for a single Operator, so keep producing them even after finishing every Operator you currently own."
+     }
+    ]
+   },
+   {
+    "id": "operator-upgrade-order",
+    "heading": "Operator Upgrade Order",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "1. Level up the Operator to the current level cap",
+       "2. Perform a Promotion",
+       "3. Unlock Outfitting (gear proficiency)",
+       "4. Repeat steps 1–3 as far as possible",
+       "5. Unlock Innate Talents",
+       "6. Upgrade Tactical Skill ranks",
+       "7. Equip a suitable weapon",
+       "8. Equip suitable gear",
+       "9. Assign the Operator to the Dijiang to raise Trust",
+       "10. Unlock Attribute Talents",
+       "Optional: Upgrade Potential"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "prioritize-leveling-and-promotion",
+    "heading": "Prioritize Leveling and Promotion First",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "When building an Operator, prioritize leveling and Promotion above everything else."
+     },
+     {
+      "type": "p",
+      "text": "Raising an Operator's level directly increases all of their stats, including damage output and survivability, giving a major boost to overall performance."
+     },
+     {
+      "type": "p",
+      "text": "Keep in mind that the maximum level cap depends not only on Promotion stage, but also on your Exploration Level."
+     }
+    ]
+   },
+   {
+    "id": "innate-talents-and-tactical-skills",
+    "heading": "Next, Upgrade Innate Talents and Tactical Skills",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "After raising your Operator's level, move on to Innate Talents and Tactical Skills."
+     },
+     {
+      "type": "p",
+      "text": "Unlocking Innate Talents grants or enhances combat passives and Ultimate abilities, while leveling Tactical Skills increases damage multipliers and special effect strength for noticeably higher DPS."
+     },
+     {
+      "type": "p",
+      "text": "Leaving Tactical Skills at low ranks will bottleneck your damage even if your Operator's level and gear are fully upgraded, so be careful not to overlook them."
+     }
+    ]
+   },
+   {
+    "id": "attribute-talents-can-wait",
+    "heading": "Attribute Talents Can Wait Since They Depend on Trust",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Attribute Talents are versatile upgrades that provide straightforward stat increases, but unlocking them requires raising Trust with the Operator."
+     },
+     {
+      "type": "p",
+      "text": "Because Trust can only be raised by assigning Operators to the Dijiang or giving them gifts, it cannot be maxed out quickly—so it is completely fine to leave Attribute Talents for later."
+     }
+    ]
+   },
+   {
+    "id": "potential-only-when-available",
+    "heading": "Only Upgrade Potential When You Can",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Upgrading Potential requires pulling duplicate copies of the same Operator from gacha banners to obtain Potential Tokens, making it much harder to raise."
+     },
+     {
+      "type": "p",
+      "text": "Tokens for 6-Star and limited Operators are especially difficult to acquire, so there is no need to actively chase Potential upgrades unless the Operator is a personal favorite."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "promotion-guide",
+  "title": "Operator Promotion Guide: How to Promote and Benefits",
+  "category": "Systems",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "How to promote Operators in Arknights: Endfield, what materials are required, and every benefit unlocked at each Promotion stage—from higher level and skill caps to Talents and gear tiers.",
+  "sections": [
+   {
+    "id": "how-to-promote",
+    "heading": "How to Promote Operators",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "reach-level-cap",
+    "heading": "Raise Your Operator to the Level Cap",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "To promote an Operator, you first need to level them up to their current level cap."
+     },
+     {
+      "type": "p",
+      "text": "Since reaching the cap through combat EXP alone is difficult, farm Operator Training in Protocol Space to gather EXP items if you want to promote quickly."
+     }
+    ]
+   },
+   {
+    "id": "spend-promotion-materials",
+    "heading": "Spend Protodisks, Rare Materials, and T-Creds",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once your Operator reaches the level cap, open the Promotion screen from their status page and select Unlock to promote them."
+     },
+     {
+      "type": "p",
+      "text": "Promotion requires Protodisks, rare materials, and T-Creds, so farm Protocol Space whenever you are short on materials."
+     }
+    ]
+   },
+   {
+    "id": "four-promotion-stages",
+    "heading": "Every Operator Can Be Promoted Up to 4 Times",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Regardless of rarity, every Operator can be promoted up to 4 times."
+     },
+     {
+      "type": "p",
+      "text": "Because the types and quantities of required upgrade materials change with each Promotion stage, check your inventory carefully before raising an Operator across multiple stages at once."
+     }
+    ]
+   },
+   {
+    "id": "benefits-of-promotion",
+    "heading": "Benefits of Promoting Operators",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Raises the Operator level cap",
+       "Raises the Tactical Skill upgrade cap",
+       "Unlocks Talents",
+       "Lifts gear tier restrictions"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "higher-level-cap",
+    "heading": "Raises the Operator Level Cap",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Promoting an Operator increases their maximum level cap according to their Promotion stage."
+     },
+     {
+      "type": "p",
+      "text": "A higher level cap lets you significantly increase their base stats, making Promotion well worth the investment."
+     }
+    ]
+   },
+   {
+    "id": "higher-skill-cap",
+    "heading": "Raises the Tactical Skill Upgrade Cap",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Tactical Skills start capped at Rank 3, and each Promotion raises that maximum rank higher."
+     },
+     {
+      "type": "p",
+      "text": "Because Tactical Skills gain much stronger effects at higher ranks, be sure to promote your Operators and upgrade their skills before taking on high-difficulty content."
+     }
+    ]
+   },
+   {
+    "id": "promotion-skill-cap-table",
+    "heading": "Promotion Stage and Skill Cap Table",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Promotion Stage",
+         "header": true
+        },
+        {
+         "text": "Skill Upgrade Cap",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Promotion I",
+         "img": "/banners/guides/arknights-endfield/promotion-guide/8ddb2803a0.webp"
+        },
+        {
+         "text": "Up to Rank 3"
+        }
+       ],
+       [
+        {
+         "text": "Promotion II",
+         "img": "/banners/guides/arknights-endfield/promotion-guide/48d05dd8c4.webp"
+        },
+        {
+         "text": "Up to Rank 6"
+        }
+       ],
+       [
+        {
+         "text": "Promotion III",
+         "img": "/banners/guides/arknights-endfield/promotion-guide/ca8285459c.webp"
+        },
+        {
+         "text": "Up to Rank 9"
+        }
+       ],
+       [
+        {
+         "text": "Promotion IV",
+         "img": "/banners/guides/arknights-endfield/promotion-guide/7bd1899b3d.webp"
+        },
+        {
+         "text": "Up to Skill Mastery III"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "unlocks-talents",
+    "heading": "Unlocks Talents",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Promoting an Operator lets you unlock Talents, which provide targeted stat boosts and powerful combat passives."
+     },
+     {
+      "type": "p",
+      "text": "Talents can be unlocked and upgraded up to stage 3 depending on your Promotion tier. Since these effects have a major impact in battle, make sure not to skip them."
+     }
+    ]
+   },
+   {
+    "id": "lifts-gear-restrictions",
+    "heading": "Lifts Gear Tier Restrictions",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Promoting allows you to unlock Outfitting nodes, enabling the Operator to equip higher-level gear produced through Gear Crafting."
+     },
+     {
+      "type": "p",
+      "text": "Because gear heavily affects both DEF and damage output, prioritize unlocking Outfitting as soon as you promote."
+     }
+    ]
+   },
+   {
+    "id": "promotion-talent-unlock-table",
+    "heading": "Promotion Stage and Talent Unlock Table",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Promotion Stage",
+         "header": true
+        },
+        {
+         "text": "Talent Unlocks",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Promotion I",
+         "img": "/banners/guides/arknights-endfield/promotion-guide/8ddb2803a0.webp"
+        },
+        {
+         "text": "Attribute Enhancement I / Innate Talent I / Outfitting I"
+        }
+       ],
+       [
+        {
+         "text": "Promotion II",
+         "img": "/banners/guides/arknights-endfield/promotion-guide/48d05dd8c4.webp"
+        },
+        {
+         "text": "Attribute Enhancement II / Innate Talent II / Core Talent I / Outfitting II"
+        }
+       ],
+       [
+        {
+         "text": "Promotion III",
+         "img": "/banners/guides/arknights-endfield/promotion-guide/ca8285459c.webp"
+        },
+        {
+         "text": "Attribute Enhancement III / Core Talent II / Outfitting III"
+        }
+       ],
+       [
+        {
+         "text": "Promotion IV",
+         "img": "/banners/guides/arknights-endfield/promotion-guide/7bd1899b3d.webp"
+        },
+        {
+         "text": "Attribute Enhancement IV"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "potential-upgrade-guide",
+  "title": "Potential Upgrade Guide: Should You Pull for Dupes?",
+  "category": "Systems",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "A complete guide to Potential upgrades (character and weapon dupes) in Arknights: Endfield, covering whether duplicates are worth chasing and how to enhance Potential.",
+  "sections": [
+   {
+    "id": "should-you-upgrade-potential",
+    "heading": "Should You Upgrade Potential?",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "character-potential-not-required",
+    "heading": "Character Potential (Dupes) Is Not Required",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "In Arknights: Endfield, character Potential upgrades (dupes) are not required to clear the main story or high-difficulty content, so there is no need to force pulls for them."
+     },
+     {
+      "type": "p",
+      "text": "Upgrading a character's Potential does improve performance through moderate stat increases and tactical skill enhancements, but the overall impact is best thought of as quality-of-life convenience rather than a necessity."
+     },
+     {
+      "type": "p",
+      "text": "Because of this, spending your pulls to acquire a wider roster of different characters is generally far more valuable than chasing Potential duplicates."
+     }
+    ]
+   },
+   {
+    "id": "endministrator-potential-story",
+    "heading": "Upgrade Endministrator's Potential Through Story Progression",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Endministrator cannot be obtained from the gacha; instead, you earn Potential Tokens for Endministrator simply by progressing through the main story."
+     },
+     {
+      "type": "p",
+      "text": "Since Endministrator is frequently required in your squad during main story stages and specific missions, prioritize advancing the story to collect their Tokens whenever you can."
+     }
+    ]
+   },
+   {
+    "id": "weapon-potential-recommended",
+    "heading": "Weapon Potential Is Recommended If You Have Spare Resources",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Upgrading a weapon's Potential raises the ranks of its weapon skills, giving it higher value per duplicate than character Potential."
+     },
+     {
+      "type": "p",
+      "text": "However, weapon Potential only pays off if you already own a character suited to that weapon. Aim for weapon duplicates only when you have a matching operator and spare Arsenal Tickets."
+     }
+    ]
+   },
+   {
+    "id": "how-to-upgrade-potential",
+    "heading": "How to Upgrade Potential",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "obtain-duplicates",
+    "heading": "Obtain Duplicate Characters or Weapons",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "You can upgrade Potential by obtaining duplicate copies of the same character or weapon from the gacha or rewards to receive a Potential Token."
+     },
+     {
+      "type": "p",
+      "text": "Each Potential Token grants one upgrade stage, and both characters and weapons can be upgraded up to 5 stages."
+     }
+    ]
+   },
+   {
+    "id": "upgrade-from-details-screen",
+    "heading": "Upgrade from the Character or Weapon Details Screen",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "img",
+      "src": "/banners/guides/arknights-endfield/potential-upgrade-guide/91bd796b66.webp",
+      "alt": "Potential button icon",
+      "width": 323,
+      "height": 323
+     },
+     {
+      "type": "p",
+      "text": "Once you hold a Potential Token, select the Potential icon shown above on the character or weapon details screen to open the upgrade menu."
+     },
+     {
+      "type": "p",
+      "text": "Potential upgrades consume only the Token itself, so you do not need to farm extra upgrade materials or T-Creds."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "power-outage-fix-guide",
+  "title": "How to Fix Power Outages in Your AIC Factory",
+  "category": "Exploration",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "What causes power outages in Arknights: Endfield's AIC Factory and the step-by-step actions to restore power and prevent future blackouts.",
+  "sections": [
+   {
+    "id": "causes-of-power-outages",
+    "heading": "What Causes Power Outages",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Total power consumption exceeds total power generation",
+       "Generators are no longer receiving Originium or battery fuel"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "power-usage-exceeds-generation",
+    "heading": "Power Usage Exceeds Total Power Generation",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Power outages mainly happen when a base's total power consumption exceeds its total power generation."
+     },
+     {
+      "type": "p",
+      "text": "You rarely run into power shortages early on while you only have a few facilities, but as you add processing units and expand into larger production lines, power draw rises steadily and needs active management."
+     },
+     {
+      "type": "note",
+      "text": "When a power outage occurs, every facility connected to that grid shuts down completely, so keep an eye on your power headroom."
+     }
+    ]
+   },
+   {
+    "id": "combat-facilities-increase-power-draw",
+    "heading": "Adding Combat Facilities Rapidly Increases Power Usage",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Deploying combat structures in the field—such as Sentry Towers and HE Grenade Towers—increases power consumption and makes blackouts much more likely. Only place them when you have plenty of spare power generation."
+     }
+    ]
+   },
+   {
+    "id": "generators-not-receiving-fuel",
+    "heading": "Generators Are Not Receiving Fuel",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Power is generated by feeding Originium or batteries into your placed generators. If Originium consumption overtakes your mining output, or if something breaks in your battery production line, the grid will lose power."
+     },
+     {
+      "type": "p",
+      "text": "Battery production lines in particular tend to grow complex, making wiring mistakes or equipment malfunctions easy to introduce when reworking a layout for better efficiency."
+     }
+    ]
+   },
+   {
+    "id": "how-to-fix-power-outages",
+    "heading": "How to Fix a Power Outage",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Turn off large facilities with high power consumption",
+       "Feed fuel directly into your generators",
+       "Upgrade or add more power generators",
+       "Raise your Regional Development Level"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "turn-off-high-consumption-facilities",
+    "heading": "1. Turn Off High-Consumption Large Facilities",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "When a power outage hits, your first priority is restoring enough net generation for your power facilities to run normally again."
+     },
+     {
+      "type": "p",
+      "text": "Start by turning off power-hungry units—such as Buckflower Capsule III manufacturing facilities—to bring total power consumption down."
+     }
+    ]
+   },
+   {
+    "id": "feed-fuel-directly-into-generators",
+    "heading": "2. Feed Fuel Directly Into Generators",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once you have lowered power demand by shutting down large facilities, collect Originium or batteries from your depot or mining rigs and load them directly into your generators."
+     },
+     {
+      "type": "p",
+      "text": "If you have no Originium or batteries in stock, place Portable Originium Rigs—which operate without power—around the field to gather Originium, then feed the collected ore into your generators all at once."
+     }
+    ]
+   },
+   {
+    "id": "upgrade-and-expand-generators",
+    "heading": "3. Upgrade or Add More Power Generators",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "After refueling your generators and bringing your existing power equipment back online, upgrade your current generators or build additional ones."
+     },
+     {
+      "type": "p",
+      "text": "A power outage means either a facility in your supply chain has stalled or too many machines are running simultaneously. Do not leave the grid as-is once power returns—track down and fix the underlying bottleneck."
+     }
+    ]
+   },
+   {
+    "id": "raise-regional-development-level",
+    "heading": "4. Raise Your Regional Development Level",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "If power outages are happening because you are running short of raw materials like Originium Ore or Ferrium Ore, raise your Regional Development Level."
+     },
+     {
+      "type": "p",
+      "text": "Increasing your Regional Development Level boosts the mining yield per node and unlocks additional mining nodes, expanding your overall resource output."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "equipment-crafting-guide",
+  "title": "Equipment Crafting & Upgrade Guide: How to Get Gear Blueprints",
+  "category": "Systems",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "How to craft and upgrade equipment in Arknights: Endfield, including Promotion rarity limits, Precision Processing basics, and every way to unlock Gear Blueprints.",
+  "sections": [
+   {
+    "id": "crafting-equipment",
+    "heading": "Crafting Equipment",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "craft-from-gear-assembly",
+    "heading": "Craft Equipment from Gear Assembly in the Menu",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Equipment used to strengthen your characters can be crafted by opening Menu -> Gear Assembly."
+     },
+     {
+      "type": "p",
+      "text": "Crafting requires Regional Stock Bills and specific Gear Components. Both can be accumulated in large quantities by manufacturing and delivering goods through the AIC Factory system, so set up automated production lines early."
+     },
+     {
+      "type": "p",
+      "text": "Higher-level gear demands significantly more materials. Even after outfitting your entire squad, keep at least one production line running to prepare for future gear."
+     }
+    ]
+   },
+   {
+    "id": "promotion-rarity-limits",
+    "heading": "Equippable Rarity Depends on Character Promotion",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Although obtaining a Gear Blueprint (covered below) lets you craft that piece right away, characters cannot equip every tier from the start."
+     },
+     {
+      "type": "p",
+      "text": "Equippable gear rarity unlocks in stages as you promote a character—progressing from Green -> Blue -> Purple -> Gold—so keep raising your characters alongside your gear crafting."
+     }
+    ]
+   },
+   {
+    "id": "upgrading-equipment",
+    "heading": "How to Upgrade Equipment",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "precision-processing-gold-gear",
+    "heading": "Gold Gear Can Be Enhanced with Precision Processing",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Advancing the main story unlocks Precision Processing, allowing you to strengthen the stats on Gold Gear."
+     },
+     {
+      "type": "p",
+      "text": "To perform Precision Processing, you need another piece of Gold Gear from the same slot plus a Precision Processing Catalyst."
+     },
+     {
+      "type": "p",
+      "text": "Upgrade success is chance-based, but if an attempt fails, only the material gear and Precision Processing Catalyst are consumed—your base piece of gear is never lost."
+     }
+    ]
+   },
+   {
+    "id": "catalysts-regional-trading",
+    "heading": "Obtain Catalysts Through Regional Trading",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Precision Processing requires a catalyst matching the region of the gear you are upgrading. You can buy these with Regional Stock Bills via Menu -> Regional Development -> Stock Redistribution."
+     }
+    ]
+   },
+   {
+    "id": "processing-attempt-cap",
+    "heading": "Be Mindful of the Processing Limit",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Precision Processing cannot be repeated indefinitely; each stat line has a fixed maximum number of upgrades."
+     }
+    ]
+   },
+   {
+    "id": "material-gear-stat-matching",
+    "heading": "Material Gear Must Share the Same Stat Type",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Beyond matching the equipment slot, the sacrifice gear must share the same stat line as your target piece, and its value for the stat you want to boost must exceed the target gear's base value."
+     },
+     {
+      "type": "p",
+      "text": "Because of this requirement, building top-end equipment can sometimes involve running Precision Processing on fodder pieces first to prepare them as materials."
+     }
+    ]
+   },
+   {
+    "id": "how-to-get-gear-blueprints",
+    "heading": "How to Get Gear Blueprints",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Raise your Action Level",
+       "Collect Gear Blueprint Crates",
+       "Purchase from Stock Redistribution"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "raise-action-level",
+    "heading": "Raise Your Action Level",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Most Gear Blueprints are unlocked automatically as you advance the main story and raise your Action Level."
+     },
+     {
+      "type": "p",
+      "text": "Up through clearing Chapter 1, focusing on story progression is the most efficient way to gather blueprints."
+     }
+    ]
+   },
+   {
+    "id": "collect-blueprint-crates",
+    "heading": "Collect Gear Blueprint Crates",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once the story reaches Wuling, you can unlock additional blueprints by collecting Gear Blueprint Crates placed across the field."
+     },
+     {
+      "type": "p",
+      "text": "Gear Blueprint Crate locations can be checked and tracked directly from map icons, so explore and gather them once your initial gear is ready."
+     }
+    ]
+   },
+   {
+    "id": "buy-from-stock-redistribution",
+    "heading": "Purchase from Stock Redistribution",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Certain Gear Blueprints can be purchased with Regional Stock Bills under Menu -> Regional Development -> Stock Redistribution."
+     },
+     {
+      "type": "p",
+      "text": "With AIC Factory production lines running, earning enough currency is straightforward—mass-produce delivery goods early and buy out all available blueprints."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "account-linking-data-transfer",
+  "title": "Account Registration and Linking Guide",
+  "category": "Settings",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "How to register a GRYPHLINE account for Arknights: Endfield on the official website or at game launch, and how to link external accounts for seamless login and data transfer.",
+  "sections": [
+   {
+    "id": "how-to-register-an-account",
+    "heading": "How to Register an Account",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Register via the official website",
+       "Register when launching the game"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "register-via-official-website",
+    "heading": "Register via the Official Website",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Open the left-hand menu on PC—or tap the three-line menu icon at the top on mobile—and select \"Account\" or \"Log In\" to open the registration and login screen."
+     },
+     {
+      "type": "p",
+      "text": "If you want to link an external service such as a Google account right away, select its icon at the bottom. To register using only an email address, select \"Sign Up.\""
+     }
+    ]
+   },
+   {
+    "id": "register-at-game-launch",
+    "heading": "Register When Launching the Game",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Arknights: Endfield requires a GRYPHLINE account to play, so the game prompts you to register or log in upon launch."
+     },
+     {
+      "type": "p",
+      "text": "If you downloaded the client without registering beforehand, you can create your account directly from this startup screen."
+     }
+    ]
+   },
+   {
+    "id": "how-to-link-your-account",
+    "heading": "How to Link Your Account",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Link during account registration",
+       "Link accounts individually afterward"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "link-during-registration",
+    "heading": "Link During Account Registration",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "As noted above, choosing one of the third-party service icons when creating your account links that service automatically."
+     },
+     {
+      "type": "p",
+      "text": "Once linked, you can sign in smoothly on future sessions simply by selecting that service's icon."
+     }
+    ]
+   },
+   {
+    "id": "link-accounts-individually",
+    "heading": "Link External Accounts Individually",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "You can also link external accounts individually at any time by opening your account information page on the official game website."
+     },
+     {
+      "type": "p",
+      "text": "From the same page, you can check your Account ID or request account deletion."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "best-purchases-and-packs",
+  "title": "Best Purchases and Shop Pack List",
+  "category": "Shop & Packs",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "A breakdown of the best real-money purchases and shop packs in Arknights: Endfield, covering every pack's value rating and the most cost-effective ways to buy Origeometry.",
+  "sections": [
+   {
+    "id": "pack-list-and-recommendations",
+    "heading": "Shop Pack List and Recommendations",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Pack",
+         "header": true
+        },
+        {
+         "text": "Price & Items",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Grand Vision Weapon Pack (One-time only)",
+         "img": "/banners/guides/arknights-endfield/best-purchases-and-packs/8774f084ad.webp"
+        },
+        {
+         "text": "Rating: ★★★★★ / Price: ¥120 / Items: Origeometry ×6, Grand Vision (6-Star Sword)"
+        }
+       ],
+       [
+        {
+         "text": "Monthly Pass",
+         "img": "/banners/guides/arknights-endfield/best-purchases-and-packs/e7d2b811cb.webp"
+        },
+        {
+         "text": "Rating: ★★★★★ / Price: ¥610 / Items: Origeometry ×12, Oroberyl ×6,000, Elementary Sanity Booster ×30"
+        }
+       ],
+       [
+        {
+         "text": "Protocol Pass (Once per version)"
+        },
+        {
+         "text": "Rating: ★★★★★ / Price: ¥1,220 / Items: Origeometry ×36, Weapon Supply: Awakening ×1, Various Upgrade Materials"
+        }
+       ],
+       [
+        {
+         "text": "Operator Recruitment Pack (One-time only)",
+         "img": "/banners/guides/arknights-endfield/best-purchases-and-packs/7e15630fbf.webp"
+        },
+        {
+         "text": "Rating: ★★★★☆ / Price: ¥2,900 / Items: Chartered Headhunting Permit ×10, Arsenal Tickets ×2,000"
+        }
+       ],
+       [
+        {
+         "text": "Origeometry Mining Plan I (First Purchase)"
+        },
+        {
+         "text": "Rating: ★★★★☆ / Price: ¥280 / Items: Origeometry ×12"
+        }
+       ],
+       [
+        {
+         "text": "Origeometry Mining Plans II–VI (First Purchase)"
+        },
+        {
+         "text": "Rating: ★★★☆☆ / Price: ¥1,200–¥10,000 / Items: Origeometry"
+        }
+       ],
+       [
+        {
+         "text": "Limited Headhunting Pack (Once per period)",
+         "img": "/banners/guides/arknights-endfield/best-purchases-and-packs/cf952d482d.webp"
+        },
+        {
+         "text": "Rating: ★★★☆☆ / Price: ¥2,200 / Items: Chartered Headhunting Permit ×10, T-Creds ×80,000"
+        }
+       ],
+       [
+        {
+         "text": "Protocol Origin Pack (Once per period)",
+         "img": "/banners/guides/arknights-endfield/best-purchases-and-packs/5b65f1824c.webp"
+        },
+        {
+         "text": "Rating: ★★☆☆☆ / Price: ¥4,500 / Items: Chartered Headhunting Permit ×10, Arsenal Tickets ×2,000, Mark of Perseverance ×10"
+        }
+       ],
+       [
+        {
+         "text": "Special Arsenal Ticket Pack",
+         "img": "/banners/guides/arknights-endfield/best-purchases-and-packs/bba2d25741.webp"
+        },
+        {
+         "text": "Rating: ★★☆☆☆ / Price: ¥2,000 / Items: Arsenal Tickets ×2,000"
+        }
+       ],
+       [
+        {
+         "text": "Value Arsenal Pack",
+         "img": "/banners/guides/arknights-endfield/best-purchases-and-packs/6d7caac845.webp"
+        },
+        {
+         "text": "Rating: ★★☆☆☆ / Price: ¥2,400 / Items: Arsenal Tickets ×2,000, Arms INSP Kit ×200"
+        }
+       ],
+       [
+        {
+         "text": "Standard Arsenal Pack",
+         "img": "/banners/guides/arknights-endfield/best-purchases-and-packs/7a64532251.webp"
+        },
+        {
+         "text": "Rating: ★☆☆☆☆ / Price: ¥2,900 / Items: Arsenal Tickets ×2,000, T-Creds ×30,000, Heavy Cast Die ×5, Arms INSP Kit ×200"
+        }
+       ],
+       [
+        {
+         "text": "Origeometry Mining Plans (Standard)",
+         "img": "/banners/guides/arknights-endfield/best-purchases-and-packs/1fcc9ba2d0.webp"
+        },
+        {
+         "text": "Rating: ★☆☆☆☆ / Price: ¥1,200–¥10,000 / Items: Origeometry"
+        }
+       ],
+       [
+        {
+         "text": "HR Support Pack (Once per period)",
+         "img": "/banners/guides/arknights-endfield/best-purchases-and-packs/bd634887ba.webp"
+        },
+        {
+         "text": "Rating: ★☆☆☆☆ / Price: ¥2,200 / Items: Basic Headhunting Permit ×10, T-Creds ×100,000"
+        }
+       ],
+       [
+        {
+         "text": "Monthly Material Pack (Once per month)",
+         "img": "/banners/guides/arknights-endfield/best-purchases-and-packs/074b6bb16f.webp"
+        },
+        {
+         "text": "Rating: ★☆☆☆☆ / Price: ¥2,200 / Items: T-Creds ×100,000, Advanced Cognitive Carrier ×10, Arms INSP Set ×25, Protoset ×20, Heavy Cast Die ×20, Protohedron ×50, Advanced Operator Growth Box I ×20"
+        }
+       ],
+       [
+        {
+         "text": "Weekly Material Pack (Once per week)",
+         "img": "/banners/guides/arknights-endfield/best-purchases-and-packs/050e1dc3fb.webp"
+        },
+        {
+         "text": "Rating: ★☆☆☆☆ / Price: ¥610 / Items: T-Creds ×30,000, Elementary Cognitive Carrier ×120, Arms INSP Kit ×240"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "grand-vision-weapon-pack",
+    "heading": "Grand Vision Weapon Pack",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The Grand Vision Weapon Pack lets you pick up Origeometry at an exceptionally low price."
+     },
+     {
+      "type": "p",
+      "text": "For just ¥120, you get a total of 6 Origeometry plus the 6-Star weapon \"Grand Vision,\" which pairs well with the Endministrator and makes early-game progression noticeably smoother."
+     },
+     {
+      "type": "p",
+      "text": "If you want the most value per yen spent, the Grand Vision Weapon Pack is especially recommended."
+     }
+    ]
+   },
+   {
+    "id": "monthly-pass",
+    "heading": "Monthly Pass",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Items",
+         "header": true
+        },
+        {
+         "text": "Price / Purchase Limit",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Origeometry ×12 / Oroberyl ×6,000 (200 daily) / Elementary Sanity Booster (1 daily)"
+        },
+        {
+         "text": "¥610 / (1 purchase per month)"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "A staple monthly subscription pack that grants daily rewards over 30 days."
+     },
+     {
+      "type": "p",
+      "text": "Because every reward except Origeometry is delivered daily, it is not suited for grabbing a large lump sum right away. However, combining the Origeometry and Oroberyl equals roughly 11 gacha pulls, giving it outstanding long-term cost efficiency. If you plan to play continuously, this should be your top priority purchase."
+     }
+    ]
+   },
+   {
+    "id": "protocol-pass",
+    "heading": "Protocol Pass (Battle Pass)",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The Protocol Pass costs ¥1,220 and rewards a 6-Star weapon, Origeometry, and a wide range of upgrade materials. Unlocking it immediately grants 20 Origeometry, so you only need 9 Origeometry of your own to unlock the Originium Supply tier as well."
+     },
+     {
+      "type": "p",
+      "text": "Unlocking both tracks together lets you quickly raise the Potential of Protocol Pass weapons, which can even outperform 0-Potential gacha weapons in some situations. It is well worth considering if you want steady account power growth."
+     }
+    ]
+   },
+   {
+    "id": "best-origeometry-purchases",
+    "heading": "Best Origeometry Purchases",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "origeometry-mining-plan-1",
+    "heading": "Origeometry Mining Plan I",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "With its first-time purchase bonus, Origeometry Mining Plan I gives you 12 Origeometry for ¥280."
+     },
+     {
+      "type": "p",
+      "text": "Even Origeometry Mining Plan VI with its bonus works out to around ¥26 per Origeometry, whereas Plan I comes out to ¥23 per Origeometry, making Plan I the best one to pick up first."
+     }
+    ]
+   },
+   {
+    "id": "first-time-double-origeometry",
+    "heading": "First-Time 2x Bonus Origeometry",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Every tier on the Origeometry top-up screen includes a first-time purchase bonus that doubles the base Origeometry amount."
+     },
+     {
+      "type": "p",
+      "text": "Looking purely at raw Origeometry yield, these first-time bonuses far outperform other shop packs, so buy them whenever you need more Origeometry."
+     }
+    ]
+   },
+   {
+    "id": "origeometry-bonus-comparison",
+    "heading": "Origeometry Comparison: Standard vs. 2x Bonus",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Price",
+         "header": true
+        },
+        {
+         "text": "Standard",
+         "header": true
+        },
+        {
+         "text": "2x Bonus",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "¥280"
+        },
+        {
+         "text": "6"
+        },
+        {
+         "text": "12"
+        }
+       ],
+       [
+        {
+         "text": "¥1,200"
+        },
+        {
+         "text": "26"
+        },
+        {
+         "text": "42"
+        }
+       ],
+       [
+        {
+         "text": "¥1,800"
+        },
+        {
+         "text": "40"
+        },
+        {
+         "text": "68"
+        }
+       ],
+       [
+        {
+         "text": "¥3,000"
+        },
+        {
+         "text": "68"
+        },
+        {
+         "text": "114"
+        }
+       ],
+       [
+        {
+         "text": "¥4,800"
+        },
+        {
+         "text": "112"
+        },
+        {
+         "text": "184"
+        }
+       ],
+       [
+        {
+         "text": "¥10,000"
+        },
+        {
+         "text": "242"
+        },
+        {
+         "text": "388"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "gacha-pity-and-rates",
+  "title": "Gacha Pity, Drop Rates & Banner Mechanics Explained",
+  "category": "Gacha",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "A complete breakdown of Arknights: Endfield's Operator and weapon gacha systems, covering pity thresholds, carryover rules, drop rates, top-up costs, and Arsenal Ticket mechanics.",
+  "sections": [
+   {
+    "id": "operator-gacha-pity-and-rates",
+    "heading": "Operator Gacha (Headhunting) Pity System & Drop Rates",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "operator-gacha-pity-overview",
+    "heading": "Operator Gacha Pity Overview",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Banner Type",
+         "header": true
+        },
+        {
+         "text": "Pity Mechanics",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Chartered Headhunting (Featured Banner)",
+         "header": true
+        },
+        {
+         "text": "Pity 1: Guaranteed featured 6-star Operator within 120 pulls (one-time only; expires if you pull the featured 6-star before 120 pulls). Pity 2: Guaranteed 6-star Operator within 80 pulls (from pull 66 onward, 6-star drop rate rises by +5% per pull; resets upon pulling a 6-star). Note: The free 10-pull from Urgent Recruitment does not count toward pity."
+        }
+       ],
+       [
+        {
+         "text": "Basic Headhunting (Standard Banner)",
+         "header": true
+        },
+        {
+         "text": "Pity 1: Guaranteed 6-star Operator within 80 pulls (from pull 66 onward, 6-star drop rate rises by +5% per pull; resets upon pulling a 6-star). Pity 2: Choose one 6-star Operator after 300 cumulative pulls."
+        }
+       ],
+       [
+        {
+         "text": "New Horizons Headhunting",
+         "header": true
+        },
+        {
+         "text": "Earn headhunting tickets by clearing main missions (up to 40 pulls) / Guaranteed 1 6-star Operator within 40 pulls / Choose 1 6-star weapon after completing 40 pulls."
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "operator-gacha-rates",
+    "heading": "Operator Gacha Drop Rates",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Rarity",
+         "header": true
+        },
+        {
+         "text": "Drop Rate",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "6-Star Operator"
+        },
+        {
+         "text": "Base rate: 0.8% (Featured: 0.4%)"
+        }
+       ],
+       [
+        {
+         "text": "5-Star Operator"
+        },
+        {
+         "text": "8.0%"
+        }
+       ],
+       [
+        {
+         "text": "4-Star Operator"
+        },
+        {
+         "text": "91.2%"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "operator-gacha-mechanics",
+    "heading": "Operator Gacha (Headhunting) Mechanics Explained",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "chartered-headhunting",
+    "heading": "Chartered Headhunting (Featured Banner)",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "list",
+      "title": "Chartered Headhunting Highlights",
+      "items": [
+       "10-pull = 5,000 Oroberyl",
+       "Pity 1: Guaranteed featured 6-star Operator within 120 pulls (one-time only)",
+       "Pity 2: Guaranteed 6-star Operator within 80 pulls (50% chance to be the featured 6-star)",
+       "Earn a \"Headhunting Dossier\" at 60 pulls (a 10-pull ticket usable on the next Chartered Headhunting banner)",
+       "Featured Operators remain available until 3 Chartered Headhunting banners have ended"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Chartered Headhunting is the limited-time featured banner, costing 5,000 Oroberyl per 10-pull. It features two pity tracks: a guaranteed 6-star Operator within 80 pulls and a guaranteed featured 6-star Operator within 120 pulls. In addition, reaching 60 pulls awards a \"Headhunting Dossier\" worth 10 pulls on the next Chartered Headhunting banner."
+     },
+     {
+      "type": "p",
+      "text": "Keep in mind that the 120-pull featured 6-star guarantee triggers only once per banner. If you pull the featured 6-star Operator before reaching 120 pulls, Pity 1 disappears."
+     }
+    ]
+   },
+   {
+    "id": "featured-pool-3-banners",
+    "heading": "Featured Operators Remain Available Through 3 Chartered Banners",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "In Arknights: Endfield, a featured Operator is not removed from the pull pool immediately when their Chartered Headhunting banner ends. They remain obtainable until a total of 3 Chartered Headhunting banners have concluded."
+     },
+     {
+      "type": "p",
+      "text": "Remember that you still have a chance to pull recently featured Operators on subsequent Chartered Headhunting banners for a limited window after their own rate-up ends."
+     }
+    ]
+   },
+   {
+    "id": "80-pull-pity-carryover",
+    "heading": "80-Pull 6-Star Pity Count Carries Over",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Chartered Headhunting has two separate pity counters: the 120-pull featured Operator guarantee and the 80-pull 6-star Operator guarantee."
+     },
+     {
+      "type": "p",
+      "text": "The 120-pull featured Operator counter does not carry over to the next banner. By contrast, your 80-pull 6-star Operator pity count carries over into future Chartered Headhunting banners."
+     }
+    ]
+   },
+   {
+    "id": "basic-headhunting",
+    "heading": "Basic Headhunting (Standard Banner)",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "list",
+      "title": "Basic Headhunting Highlights",
+      "items": [
+       "10-pull = 5,000 Oroberyl",
+       "Pity 1: Guaranteed 6-star Operator within 80 pulls",
+       "Pity 2: Choose one 6-star Operator after 300 cumulative pulls"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Basic Headhunting is the permanent Operator banner. Like Chartered Headhunting, it guarantees a 6-star Operator within 80 pulls, and once you reach 300 cumulative pulls, you can select any 6-star Operator from the Basic Headhunting pool."
+     }
+    ]
+   },
+   {
+    "id": "new-horizons-headhunting",
+    "heading": "New Horizons Headhunting",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "list",
+      "title": "New Horizons Headhunting Highlights",
+      "items": [
+       "Headhunting tickets are earned by clearing main missions (up to 40 pulls)",
+       "Guaranteed 1 6-star Operator within 40 pulls",
+       "Choose 1 6-star weapon after completing 40 pulls"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "New Horizons Headhunting is a beginner banner pulled using tickets earned from main missions. You can pull up to 40 times and are guaranteed one 6-star Operator within those 40 pulls."
+     },
+     {
+      "type": "p",
+      "text": "After completing all 40 pulls on New Horizons Headhunting, you also receive the \"Departure Weapon Supply\" box, which lets you choose one 6-star weapon."
+     }
+    ]
+   },
+   {
+    "id": "operator-gacha-pity-cost",
+    "heading": "Cost to Reach Operator Gacha Pity",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "cost-for-80-pulls",
+    "heading": "Origeometry and Cost for 80 Pulls",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Required Origeometry (Oroberyl)",
+         "header": true
+        },
+        {
+         "text": "534 Origeometry (40,050 Oroberyl)"
+        }
+       ],
+       [
+        {
+         "text": "Estimated Cost (With First-Time Bonus)",
+         "header": true
+        },
+        {
+         "text": "Origeometry Mining Plans II, IV, VI (544 Origeometry) / ¥14,200"
+        }
+       ],
+       [
+        {
+         "text": "Estimated Cost (Without First-Time Bonus)",
+         "header": true
+        },
+        {
+         "text": "Origeometry Mining Plans IV, VI, VI (555 Origeometry) / ¥23,000"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Buying 80 Operator pulls directly through the Origeometry Exchange costs ¥14,200 with first-time purchase bonuses and ¥23,000 on subsequent top-ups."
+     },
+     {
+      "type": "p",
+      "text": "Because of bundle denominations, both routes leave you with slightly more than 80 pulls' worth of Origeometry. Since first-time top-up bonuses offer much better value, prioritize those first if you plan to spend."
+     }
+    ]
+   },
+   {
+    "id": "cost-for-120-pulls",
+    "heading": "Origeometry and Cost for 120 Pulls",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Required Origeometry (Oroberyl)",
+         "header": true
+        },
+        {
+         "text": "800 Origeometry (60,000 Oroberyl)"
+        }
+       ],
+       [
+        {
+         "text": "Estimated Cost (With First-Time Bonus)",
+         "header": true
+        },
+        {
+         "text": "Origeometry Mining Plans II, III, IV, V, VI (796 Origeometry) / ¥20,800"
+        }
+       ],
+       [
+        {
+         "text": "Estimated Cost (Without First-Time Bonus)",
+         "header": true
+        },
+        {
+         "text": "Origeometry Mining Plans IV, VI, VI, VI (797 Origeometry) / ¥33,000"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Buying 120 Operator pulls through the Origeometry Exchange costs roughly ¥20,800 with first-time bonuses and roughly ¥33,000 afterward. Note that due to bundle totals, you will be 4 Origeometry short on the first-time route and 3 Origeometry short on the repeat route. If you spend regularly, hold onto leftover Origeometry rather than spending it impulsively, and make up the small gap with story progression or mission rewards."
+     },
+     {
+      "type": "p",
+      "text": "For first-time buyers specifically, purchasing Origeometry Mining Plans II through VI once each gets you almost the entire 120 pulls needed to guarantee a featured Operator. Even so, limited-purchase shop packs generally offer better overall value per yen, so check available packs before buying raw top-ups."
+     }
+    ]
+   },
+   {
+    "id": "weapon-gacha-pity-and-rates",
+    "heading": "Weapon Gacha (Arsenal Issue) Pity System & Drop Rates",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "weapon-gacha-pity-overview",
+    "heading": "Weapon Gacha Pity Overview",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Banner Type",
+         "header": true
+        },
+        {
+         "text": "Pity Mechanics",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Arsenal Issue (Featured Banner)",
+         "header": true
+        },
+        {
+         "text": "Guaranteed 6-star weapon within 40 pulls / Guaranteed featured 6-star weapon at 80 pulls / Receive a 6-star weapon selector item at 100 pulls (featured 6-star weapon cannot be chosen) / Guaranteed featured 6-star weapon at 180 pulls / Thereafter, alternates between a 6-star weapon selector item and the featured 6-star weapon every 80 pulls."
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "weapon-gacha-rates",
+    "heading": "Weapon Gacha Drop Rates",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Rarity",
+         "header": true
+        },
+        {
+         "text": "Drop Rate",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "6-Star Weapon"
+        },
+        {
+         "text": "Base rate: 4.0% (Featured: 1.0%)"
+        }
+       ],
+       [
+        {
+         "text": "5-Star Weapon"
+        },
+        {
+         "text": "15.0%"
+        }
+       ],
+       [
+        {
+         "text": "4-Star Weapon"
+        },
+        {
+         "text": "81.0%"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "weapon-gacha-mechanics",
+    "heading": "Weapon Gacha Mechanics Explained",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "arsenal-tickets",
+    "heading": "Pull on Weapon Banners Using Arsenal Tickets",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "list",
+      "title": "How to Obtain Arsenal Tickets",
+      "items": [
+       "10-pull = 1,980 Arsenal Tickets",
+       "Earned when headhunting Operators (amount varies by Operator rarity)",
+       "Quests, shops, pack purchases, and other sources"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Weapon banners are pulled using Arsenal Tickets. Pulls are fixed at 10-pulls only, costing 1,980 Arsenal Tickets each, and your primary source of Arsenal Tickets is headhunting Operators."
+     }
+    ]
+   },
+   {
+    "id": "arsenal-tickets-by-rarity",
+    "heading": "Arsenal Tickets Earned per Operator Rarity",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Operator Rarity",
+         "header": true
+        },
+        {
+         "text": "Arsenal Tickets Earned",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "6-Star Operator"
+        },
+        {
+         "text": "2,000"
+        }
+       ],
+       [
+        {
+         "text": "5-Star Operator"
+        },
+        {
+         "text": "200"
+        }
+       ],
+       [
+        {
+         "text": "4-Star Operator"
+        },
+        {
+         "text": "20"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "weapon-banner-duration",
+    "heading": "Weapon Banners Run Until 3 Chartered Headhunting Banners End",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Featured weapon banners stay active until a total of 3 Chartered Headhunting banners have ended."
+     },
+     {
+      "type": "p",
+      "text": "As a rule, the featured weapon corresponds to the signature weapon of the Operator featured in Chartered Headhunting, ensuring you can pull their signature weapon for the entire window that the Operator remains available."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "departure-weapon-supply-picks",
+  "title": "Departure Weapon Supply Guide: Best 6-Star Weapon Picks",
+  "category": "Gacha",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "Find out which 6-star weapon to pick from the Departure Weapon Supply selector box in Arknights: Endfield, including the safest universal pick and the best Operators for all five selectable weapons.",
+  "sections": [
+   {
+    "id": "best-departure-weapon-picks",
+    "heading": "Which Departure Weapon Supply Weapon Should You Pick?",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "match-main-team",
+    "heading": "Choose a Weapon for an Operator on Your Main Team",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The best way to redeem your Departure Weapon Supply is to pick a weapon that matches an Operator you actively use in your main squad."
+     },
+     {
+      "type": "p",
+      "text": "Powering up a single core team is enough to carry you smoothly through early-game progression."
+     }
+    ]
+   },
+   {
+    "id": "thermite-cutter-safe-pick",
+    "heading": "When in Doubt, Pick Thermite Cutter",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Thermite Cutter is an extremely versatile weapon recommended for Vanguard Operators across the board."
+     },
+     {
+      "type": "p",
+      "text": "Its weapon passive is powerful, and Vanguards are an indispensable part of almost every squad—so if you are undecided on what to choose, Thermite Cutter is the safest pick."
+     }
+    ]
+   },
+   {
+    "id": "recommended-operators-by-weapon",
+    "heading": "Recommended Operators by Weapon",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "weapon-operator-table",
+    "heading": "Best Operators for Each Selectable Weapon",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Weapon",
+         "header": true
+        },
+        {
+         "text": "Recommended Operators",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Former Finery",
+         "img": "/banners/guides/arknights-endfield/departure-weapon-supply-picks/f2a7b93871.webp"
+        },
+        {
+         "text": "Ember",
+         "img": "/banners/guides/arknights-endfield/departure-weapon-supply-picks/4d239ec73c.webp"
+        },
+        {
+         "text": "Snowshine",
+         "img": "/banners/guides/arknights-endfield/departure-weapon-supply-picks/eb3e25ff75.webp"
+        },
+        {
+         "text": "Catcher",
+         "img": "/banners/guides/arknights-endfield/departure-weapon-supply-picks/a961da0380.webp"
+        }
+       ],
+       [
+        {
+         "text": "Valiant",
+         "img": "/banners/guides/arknights-endfield/departure-weapon-supply-picks/77d3773128.webp"
+        },
+        {
+         "text": "Lifeng",
+         "img": "/banners/guides/arknights-endfield/departure-weapon-supply-picks/403dc7cfbd.webp"
+        },
+        {
+         "text": "Estella",
+         "img": "/banners/guides/arknights-endfield/departure-weapon-supply-picks/d67c1de7ce.webp"
+        }
+       ],
+       [
+        {
+         "text": "Oblivion",
+         "img": "/banners/guides/arknights-endfield/departure-weapon-supply-picks/9d6106f938.webp"
+        },
+        {
+         "text": "Perlica",
+         "img": "/banners/guides/arknights-endfield/departure-weapon-supply-picks/c740ae6fe7.webp"
+        }
+       ],
+       [
+        {
+         "text": "Sundered Prince",
+         "img": "/banners/guides/arknights-endfield/departure-weapon-supply-picks/dad5706877.webp"
+        },
+        {
+         "text": "Last Rite",
+         "img": "/banners/guides/arknights-endfield/departure-weapon-supply-picks/b307d76553.webp"
+        },
+        {
+         "text": "Da Pan",
+         "img": "/banners/guides/arknights-endfield/departure-weapon-supply-picks/72833437b8.webp"
+        }
+       ],
+       [
+        {
+         "text": "Thermite Cutter",
+         "img": "/banners/guides/arknights-endfield/departure-weapon-supply-picks/046e81c022.webp"
+        },
+        {
+         "text": "Pogranichnik",
+         "img": "/banners/guides/arknights-endfield/departure-weapon-supply-picks/b69ecae07e.webp"
+        },
+        {
+         "text": "Akekuri",
+         "img": "/banners/guides/arknights-endfield/departure-weapon-supply-picks/e5b7ef51a0.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "what-is-departure-weapon-supply",
+    "heading": "What Is Departure Weapon Supply?",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "new-horizons-40-pull-box",
+    "heading": "A Weapon Selector Box Earned After 40 New Horizons Pulls",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Departure Weapon Supply is a 6-star weapon selector box awarded after you complete 40 pulls on the New Horizons Headhunting banner."
+     },
+     {
+      "type": "p",
+      "text": "Since New Horizons Headhunting also guarantees one 6-star Operator within 40 pulls, this system lets you kick off the game with both a 6-star Operator and a 6-star weapon right from the start."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "weapon-gacha-pull-guide",
+  "title": "Weapon Gacha Pull Guide: Which Arsenal Issue Banner Should You Pull?",
+  "category": "Gacha",
+  "updatedAt": "Nov 25, 2026",
+  "lead": "Recommendations on which Arsenal Issue weapon banner to pull in Arknights: Endfield, how many Arsenal Tickets to save before pulling, weapon dupe priority, and full weapon gacha pity and drop rate rules.",
+  "sections": [
+   {
+    "id": "which-weapon-banner-to-pull",
+    "heading": "Which Weapon Banner Should You Pull?",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "active-weapon-banners",
+    "heading": "Active Weapon Banners",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Banner",
+         "header": true
+        },
+        {
+         "text": "Rating / Duration / Featured Weapon",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Jade Scroll Issue"
+        },
+        {
+         "text": "Rating: ★★★★★ | Duration: Ends after 3 Chartered Headhunting banners | Featured: Jade Vessel",
+         "img": "/banners/guides/arknights-endfield/weapon-gacha-pull-guide/a06b234801.webp"
+        }
+       ],
+       [
+        {
+         "text": "Moonlit Issue"
+        },
+        {
+         "text": "Rating: ★★★★☆ | Duration: Ends after 3 Chartered Headhunting banners | Featured: Questioning Moon",
+         "img": "/banners/guides/arknights-endfield/weapon-gacha-pull-guide/52a51ec7d9.webp"
+        }
+       ],
+       [
+        {
+         "text": "Journey Issue"
+        },
+        {
+         "text": "Rating: ★★★★☆ | Duration: Ends after 3 Chartered Headhunting banners | Featured: Sweet Deal",
+         "img": "/banners/guides/arknights-endfield/weapon-gacha-pull-guide/f36d65d342.webp"
+        }
+       ],
+       [
+        {
+         "text": "Crimson Fang Issue"
+        },
+        {
+         "text": "Rating: ★★★★☆ | Duration: Dec 16 (Wed) 13:00 – end of Ver 1.7 | Featured: Lupine Scarlet",
+         "img": "/banners/guides/arknights-endfield/weapon-gacha-pull-guide/7dda916d84.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "how-to-pull-weapon-banners",
+    "heading": "Recommended Way to Pull on Weapon Banners",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "save-80-or-100-pulls",
+    "heading": "Save 80 or 100 Pulls Before Pulling",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Pull Count",
+         "header": true
+        },
+        {
+         "text": "Arsenal Tickets Required",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "10 Pulls"
+        },
+        {
+         "text": "1,980"
+        }
+       ],
+       [
+        {
+         "text": "80 Pulls"
+        },
+        {
+         "text": "15,840"
+        }
+       ],
+       [
+        {
+         "text": "100 Pulls"
+        },
+        {
+         "text": "19,800"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Because the weapon gacha guarantees the featured 6-star weapon at 80 pulls and lets you select a non-featured 6-star weapon at 100 pulls, the standard approach is to save enough Arsenal Tickets for pity before pulling."
+     },
+     {
+      "type": "p",
+      "text": "Unlike Operator banners, there is no soft pity that increases your 6-star rate with each pull, so pulling partway is strongly discouraged. Once you commit to a banner, plan around hitting pity."
+     }
+    ]
+   },
+   {
+    "id": "weapon-potential-low-priority",
+    "heading": "Weapon Potential Upgrades Are Low Priority",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Pulling a single copy of your target weapon is enough. Although duplicate copies allow you to upgrade a weapon's Potential, the stat and passive gains are relatively modest. Just like with Operators, there is no need to chase duplicates—unless you have spare resources, save them for upcoming Operators and weapons."
+     }
+    ]
+   },
+   {
+    "id": "weapon-gacha-mechanics",
+    "heading": "Weapon Gacha Mechanics Overview",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "pull-with-arsenal-tickets",
+    "heading": "Pull on Weapon Banners Using Arsenal Tickets",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "list",
+      "title": "How to Obtain Arsenal Tickets",
+      "items": [
+       "10-pull = 1,980 Arsenal Tickets",
+       "Earned when headhunting Operators (amount varies by Operator rarity)",
+       "Quests, shops, pack purchases, and other sources"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Weapon banners are pulled using Arsenal Tickets. Pulls are fixed at 10-pulls only, costing 1,980 Arsenal Tickets each, and your primary source of Arsenal Tickets is headhunting Operators."
+     }
+    ]
+   },
+   {
+    "id": "arsenal-tickets-by-rarity",
+    "heading": "Arsenal Tickets Earned per Operator Rarity",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Operator Rarity",
+         "header": true
+        },
+        {
+         "text": "Arsenal Tickets Earned",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "6-Star Operator"
+        },
+        {
+         "text": "2,000"
+        }
+       ],
+       [
+        {
+         "text": "5-Star Operator"
+        },
+        {
+         "text": "200"
+        }
+       ],
+       [
+        {
+         "text": "4-Star Operator"
+        },
+        {
+         "text": "20"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "weapon-banner-duration",
+    "heading": "Weapon Banners Run Until 3 Chartered Headhunting Banners End",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Featured weapon banners remain active until a total of 3 Chartered Headhunting banners have concluded."
+     },
+     {
+      "type": "p",
+      "text": "As a rule, the featured weapon matches the signature weapon of the featured Chartered Headhunting Operator, so you can obtain their signature weapon throughout the window the Operator is available."
+     }
+    ]
+   },
+   {
+    "id": "weapon-gacha-pity",
+    "heading": "Weapon Gacha Pity System",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Banner Type",
+         "header": true
+        },
+        {
+         "text": "Pity Mechanics",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Arsenal Issue (Featured Banner)"
+        },
+        {
+         "text": "Guaranteed 6-star weapon within 40 pulls / Guaranteed featured 6-star weapon at 80 pulls / Receive a 6-star weapon selector item at 100 pulls (featured 6-star weapon cannot be chosen) / Guaranteed featured 6-star weapon at 180 pulls / Thereafter, alternates between a 6-star weapon selector item and the featured 6-star weapon every 80 pulls."
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "weapon-gacha-rates",
+    "heading": "Weapon Gacha Drop Rates",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Rarity",
+         "header": true
+        },
+        {
+         "text": "Drop Rate",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "6-Star Weapon"
+        },
+        {
+         "text": "Base rate: 4.0% (Featured: 1.0%)"
+        }
+       ],
+       [
+        {
+         "text": "5-Star Weapon"
+        },
+        {
+         "text": "15.0%"
+        }
+       ],
+       [
+        {
+         "text": "4-Star Weapon"
+        },
+        {
+         "text": "81.0%"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "missables-and-irreversible-choices",
+  "title": "Missables and Irreversible Choices Guide",
+  "category": "Beginner",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "Which decisions and upgrades are permanent in Arknights: Endfield—such as protagonist name, Potential upgrades, and spent materials—and which choices like protagonist gender can be changed later.",
+  "sections": [
+   {
+    "id": "irreversible-choices",
+    "heading": "Irreversible Choices and Permanent Actions",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Protagonist name",
+       "Potential upgrades cannot be undone",
+       "Spent upgrade materials are not refunded",
+       "No story replay feature"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "protagonist-name",
+    "heading": "Protagonist Name",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The protagonist name you enter shortly after starting the game currently has no confirmed way to be changed."
+     },
+     {
+      "type": "p",
+      "text": "If you ever want to play under a different name, you would have to create a new account or delete your existing one, so choose carefully."
+     }
+    ]
+   },
+   {
+    "id": "potential-upgrades-cannot-be-undone",
+    "heading": "Potential Upgrades Cannot Be Undone",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once you upgrade an operator's or weapon's Potential, you cannot revert it to an earlier rank and the materials used are not refunded."
+     },
+     {
+      "type": "p",
+      "text": "While this is rarely an issue for operators, keeping duplicate copies of strong weapons can be useful when multiple operators in your squad share the same weapon type, so think twice before merging duplicates."
+     }
+    ]
+   },
+   {
+    "id": "upgrade-materials-not-refunded",
+    "heading": "Spent Upgrade Materials Are Not Refunded",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "There is no reset or refund feature for materials spent on leveling operators or upgrading skills."
+     },
+     {
+      "type": "p",
+      "text": "Because some upgrade materials come from respawning nodes with daily collection limits, it is best to carefully pick which operators you invest in."
+     }
+    ]
+   },
+   {
+    "id": "replaying-story-scenes",
+    "heading": "Replaying Story Cutscenes",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "There is currently no confirmed feature to replay or re-read story scenes you have already viewed."
+     },
+     {
+      "type": "p",
+      "text": "Just like with changing your name, revisiting earlier story scenes would require starting a fresh playthrough, so be careful not to skip scenes you want to see."
+     }
+    ]
+   },
+   {
+    "id": "reversible-choices",
+    "heading": "What Can Be Changed Later",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "protagonist-gender",
+    "heading": "Protagonist Gender",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Your protagonist's gender can be changed once you progress further into the main story."
+     },
+     {
+      "type": "p",
+      "text": "Keep in mind that you will play with your initial choice until the switching feature unlocks."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "arts-and-physical-anomalies",
+  "title": "Arts Anomaly and Physical Anomaly Mechanics Guide",
+  "category": "Systems",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "How Arts Infliction, Arts Burst, Arts Anomaly, Vulnerable stacks, and Physical Anomaly work in Arknights: Endfield, along with a complete summary of every element's effects.",
+  "sections": [
+   {
+    "id": "what-are-arts-and-physical-anomalies",
+    "heading": "What Are Arts Anomalies and Physical Anomalies?",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "combo-system-from-arts-inflictions",
+    "heading": "A Synergy System Triggered by Stacking Inflictions",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Physical",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/fa6b537f78.webp"
+        },
+        {
+         "text": "Heat",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/0c79b7f557.webp"
+        },
+        {
+         "text": "Electric",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/a86175fa5c.webp"
+        },
+        {
+         "text": "Cryo",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/2f9f38b999.webp"
+        },
+        {
+         "text": "Nature",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/3c55230f92.webp"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Arts Anomalies and Physical Anomalies are synergy effects triggered by applying any of the 5 elements to enemies (Arts Infliction) and combining 2 or more inflictions. Mixing different operators' infliction skills produces a wide range of effects and forms the core of squad building and combat strategy."
+     }
+    ]
+   },
+   {
+    "id": "reaction-names-by-combination",
+    "heading": "Reaction Names Depend on the Element Combination",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Name",
+         "header": true
+        },
+        {
+         "text": "Example",
+         "header": true
+        },
+        {
+         "text": "Trigger Condition",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Physical Anomaly",
+         "header": true
+        },
+        {
+         "text": "Physical + Physical",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/fa6b537f78.webp"
+        },
+        {
+         "text": "Triggered by applying any Physical Anomaly skill (Lift / Knock Down / Crush / Breach) to a Vulnerable enemy"
+        }
+       ],
+       [
+        {
+         "text": "Arts Burst",
+         "header": true
+        },
+        {
+         "text": "Heat + Heat",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/0c79b7f557.webp"
+        },
+        {
+         "text": "Triggered by applying the same Arts element twice (excludes Physical)"
+        }
+       ],
+       [
+        {
+         "text": "Arts Anomaly",
+         "header": true
+        },
+        {
+         "text": "Heat + Electric, Cryo + Nature, etc."
+        },
+        {
+         "text": "Triggered by applying two different Arts elements (excludes Physical)"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "The reaction name changes based on how elements are combined: Physical triggers a Physical Anomaly, whereas the four Arts elements (Heat, Electric, Cryo, Nature) trigger an Arts Burst when matched with the same element or an Arts Anomaly when combined with a different element."
+     }
+    ]
+   },
+   {
+    "id": "physical-anomalies-and-arts-inflictions-coexist",
+    "heading": "Physical Anomalies and Arts Inflictions Can Coexist",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Physical statuses and the four Arts Inflictions can exist on the same enemy simultaneously, allowing setups that combine Physical Anomalies with Arts Bursts."
+     },
+     {
+      "type": "p",
+      "text": "In particular, Solidification (Freeze) triggered via Cryo boosts Physical Anomaly damage taken, making hybrid squads that intentionally pair Cryo with Physical Anomalies especially effective."
+     }
+    ]
+   },
+   {
+    "id": "arts-anomaly-triggers-and-effects",
+    "heading": "Arts Anomaly Triggers and Effects",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "different-elements-trigger-arts-anomaly",
+    "heading": "Applying a Different Element Triggers an Arts Anomaly",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "First Arts Infliction",
+         "header": true
+        },
+        {
+         "text": "Second Arts Infliction",
+         "header": true
+        },
+        {
+         "text": "Effect",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Any non-Heat Arts (Cryo / Electric / Nature)"
+        },
+        {
+         "text": "Heat",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/0c79b7f557.webp"
+        },
+        {
+         "text": "Combustion: Deals continuous Heat damage over time"
+        }
+       ],
+       [
+        {
+         "text": "Any non-Electric Arts (Heat / Cryo / Nature)"
+        },
+        {
+         "text": "Electric",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/a86175fa5c.webp"
+        },
+        {
+         "text": "Electrification: Increases the enemy's Arts damage taken"
+        }
+       ],
+       [
+        {
+         "text": "Any non-Cryo Arts (Heat / Electric / Nature)"
+        },
+        {
+         "text": "Cryo",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/2f9f38b999.webp"
+        },
+        {
+         "text": "Solidification (Freeze): Immobilizes the enemy and increases Physical Anomaly damage taken"
+        }
+       ],
+       [
+        {
+         "text": "Any non-Nature Arts (Heat / Cryo / Electric)"
+        },
+        {
+         "text": "Nature",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/3c55230f92.webp"
+        },
+        {
+         "text": "Corrosion: Gradually reduces all of the enemy's resistances"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "An Arts Anomaly activates when you inflict a different Arts element on an enemy that already has an Arts Infliction. The resulting effect is always determined by the second element applied. Because every Arts Anomaly is powerful, most teams are built around triggering them consistently."
+     }
+    ]
+   },
+   {
+    "id": "same-element-triggers-arts-burst",
+    "heading": "Stacking the Same Element Strengthens the Effect (Arts Burst)",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Applying the same Arts element again adds 1 stack and strengthens the effect—this is called an Arts Burst. Arts Infliction can stack up to 4 levels, and higher stacks amplify the power of the Arts Anomaly triggered afterward."
+     }
+    ]
+   },
+   {
+    "id": "arts-infliction-dedicated-skills",
+    "heading": "Arts Infliction Only Comes From Dedicated Skills",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Arts Infliction can only be applied by skills that specifically include an Infliction effect. Standard basic attacks do not apply Arts Infliction."
+     }
+    ]
+   },
+   {
+    "id": "physical-anomaly-triggers-and-effects",
+    "heading": "Physical Anomaly Triggers and Effects",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "vulnerable-to-physical-anomaly-flow",
+    "heading": "Apply Vulnerable First, Then Trigger a Physical Anomaly",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "list",
+      "title": "Physical Anomaly Flow",
+      "items": [
+       "1. Hit a normal enemy with any Physical Anomaly skill (Lift, Knock Down, Crush, or Breach) — instead of triggering the anomaly, the enemy becomes Vulnerable.",
+       "2. Hit the Vulnerable enemy with another Physical Anomaly skill.",
+       "3. The corresponding Physical Anomaly effect triggers."
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Physical Anomalies only trigger when you apply a Physical Anomaly skill to an enemy already in the Vulnerable state. Hitting a normal enemy with Lift, Knock Down, Crush, or Breach does not trigger the anomaly directly—it puts the enemy into Vulnerable first, setting up the follow-up hit to activate the actual effect."
+     }
+    ]
+   },
+   {
+    "id": "lift-and-knock-down-build-vulnerable",
+    "heading": "Lift and Knock Down Build Vulnerable Stacks",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Physical Anomaly",
+         "header": true
+        },
+        {
+         "text": "Effect",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Lift"
+        },
+        {
+         "text": "Launches the enemy into the air, temporarily immobilizing them / Adds 1 Vulnerable stack"
+        }
+       ],
+       [
+        {
+         "text": "Knock Down"
+        },
+        {
+         "text": "Knocks the enemy to the ground, temporarily immobilizing them / Adds 1 Vulnerable stack"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Triggering Lift or Knock Down applies its crowd-control effect and adds 1 Vulnerable stack. Vulnerable stacks up to 4 times, and higher stacks empower Crush and Breach."
+     }
+    ]
+   },
+   {
+    "id": "crush-and-breach-consume-vulnerable",
+    "heading": "Crush and Breach Consume All Vulnerable Stacks",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Physical Anomaly",
+         "header": true
+        },
+        {
+         "text": "Effect",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Crush"
+        },
+        {
+         "text": "Deals burst damage scaling with Vulnerable stacks / Consumes all Vulnerable stacks"
+        }
+       ],
+       [
+        {
+         "text": "Breach"
+        },
+        {
+         "text": "Increases the enemy's Physical damage taken scaling with Vulnerable stacks / Consumes all Vulnerable stacks"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Triggering Crush or Breach consumes every active Vulnerable stack and scales its effect based on how many stacks were consumed. Both effects can still be triggered with just 1 stack of Vulnerable."
+     }
+    ]
+   },
+   {
+    "id": "physical-anomaly-dedicated-skills",
+    "heading": "Physical Anomalies Also Require Dedicated Skills",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Neither Vulnerable nor Physical Anomalies can be triggered by basic attacks—they only come from skills that explicitly state Lift, Knock Down, Crush, or Breach."
+     }
+    ]
+   },
+   {
+    "id": "all-elements-and-effects-summary",
+    "heading": "Summary of All Elements and Effects",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Element",
+         "header": true
+        },
+        {
+         "text": "Effects",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Physical",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/fa6b537f78.webp"
+        },
+        {
+         "text": "[Standard] Attacking with a Lift, Knock Down, Crush, or Breach skill inflicts Vulnerable. / [Physical Anomaly] Lift: Launches and immobilizes enemy + adds 1 Vulnerable stack. Knock Down: Knocks down and immobilizes enemy + adds 1 Vulnerable stack. Crush: Deals damage scaling with Vulnerable stacks + consumes all stacks. Breach: Increases enemy's Physical damage taken scaling with Vulnerable stacks + consumes all stacks. / [Vs. Solidification] Triggering a Physical Anomaly on a Solidified (Frozen) enemy deals bonus Physical damage and removes Solidification."
+        }
+       ],
+       [
+        {
+         "text": "Heat",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/0c79b7f557.webp"
+        },
+        {
+         "text": "[Arts Burst] Deals a fixed burst of Heat damage. / [Arts Anomaly] Combustion: Deals continuous Heat damage over time."
+        }
+       ],
+       [
+        {
+         "text": "Electric",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/a86175fa5c.webp"
+        },
+        {
+         "text": "[Arts Burst] Deals a fixed burst of Electric damage. / [Arts Anomaly] Electrification: Increases the enemy's Arts damage taken."
+        }
+       ],
+       [
+        {
+         "text": "Cryo",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/2f9f38b999.webp"
+        },
+        {
+         "text": "[Arts Burst] Deals a fixed burst of Cryo damage. / [Arts Anomaly] Solidification (Freeze): Immobilizes the enemy and increases Physical Anomaly damage taken. Applying a Physical Anomaly to a Solidified enemy deals bonus Physical damage and removes Solidification."
+        }
+       ],
+       [
+        {
+         "text": "Nature",
+         "img": "/banners/guides/arknights-endfield/arts-and-physical-anomalies/3c55230f92.webp"
+        },
+        {
+         "text": "[Arts Burst] Deals a fixed burst of Nature damage. / [Arts Anomaly] Corrosion: Gradually reduces all of the enemy's resistances."
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "best-aic-factory-blueprints",
+  "title": "Best AIC Factory Blueprints: Final Wuling & Valley IV Codes",
+  "category": "Exploration",
+  "updatedAt": "Dec 16, 2026",
+  "lead": "Recommended endgame AIC Factory Blueprint Codes for Wuling (Ver. 1.4/1.5) and Valley IV in Arknights: Endfield, covering Xiranite, Heavy Xiranite, Flame Copper Gear Components, batteries, and consumables.",
+  "sections": [
+   {
+    "id": "latest-blueprints",
+    "heading": "Latest Blueprint Updates",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "earthly-ties-blueprint",
+    "heading": "Blueprint for Earthly Ties",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Blueprint Code",
+         "header": true
+        },
+        {
+         "text": "EFO01Ue36i08AeOEA7Oa8"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wuling-v1-5-final-blueprints",
+    "heading": "Final Blueprints for Wuling (Ver. 1.5)",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "wuling-city",
+    "heading": "Wuling City",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "note",
+      "text": "Batteries are manufactured in \"Wuling City - Top Right\" and \"Wuling City - Top Left\" (hidden behind the Sandleaf label on the overview map)."
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Industrial Zone",
+         "header": true
+        },
+        {
+         "text": "Blueprint Code",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Wuling City - Top Right"
+        },
+        {
+         "text": "EFO01I3A58UuIA9765o08"
+        }
+       ],
+       [
+        {
+         "text": "Wuling City - Top Left"
+        },
+        {
+         "text": "EFO01a658941a5A9uoe5e"
+        }
+       ],
+       [
+        {
+         "text": "Wuling City - Center Right"
+        },
+        {
+         "text": "EFO01eAo0UIieo4a9oAi8"
+        }
+       ],
+       [
+        {
+         "text": "Wuling City - Center"
+        },
+        {
+         "text": "EFO0101O365a0Oi19E179"
+        }
+       ],
+       [
+        {
+         "text": "Wuling City - Bottom Left 1"
+        },
+        {
+         "text": "EFO01194o02614U2u34O7"
+        }
+       ],
+       [
+        {
+         "text": "Wuling City - Bottom Left 2"
+        },
+        {
+         "text": "EFO012O9A50E29850eIOo"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wuling-city-piping",
+    "heading": "Piping Setup",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Underground Pipe (In) - Bottom-Left",
+         "header": true
+        },
+        {
+         "text": "Underground Pipe (In) - Top-Left",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Bottom-left of overview",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/7ac2826445.webp"
+        },
+        {
+         "text": "Top-left of overview",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/f8def5b4fb.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wuling-city-pump-9",
+    "heading": "Place the Fluid Pump for #9 in a Separate Location",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Appearance",
+         "header": true
+        },
+        {
+         "text": "Map Location",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Fluid pump placement",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/927e64da0b.webp"
+        },
+        {
+         "text": "Small pond at bottom of map"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Because space constraints prevent placing the Fluid Pump for #9 along the main river, this setup uses the small pond at the bottom of the map instead. Any water source works, so placing it on the opposite side of the river is also fine."
+     }
+    ]
+   },
+   {
+    "id": "jingyu-valley",
+    "heading": "Jingyu Valley",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Industrial Zone",
+         "header": true
+        },
+        {
+         "text": "Blueprint Code",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Jingyu Valley - Left"
+        },
+        {
+         "text": "EFO019aEu1O09EeAO5uI2"
+        }
+       ],
+       [
+        {
+         "text": "Jingyu Valley - Right"
+        },
+        {
+         "text": "EFO01iUIa7uAiI2e672U4"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "yinglong-pass",
+    "heading": "Yinglong Pass",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Industrial Zone",
+         "header": true
+        },
+        {
+         "text": "Blueprint Code",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Yinglong Pass - Top"
+        },
+        {
+         "text": "EFO01a658941a5A90oe5e"
+        }
+       ],
+       [
+        {
+         "text": "Yinglong Pass - Bottom"
+        },
+        {
+         "text": "EFO019aEu1O09EeA45uI2"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "xiranite-gas-connections",
+    "heading": "Connect Xiranite Gas According to the Map Numbers",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Xiranite Gas requires three external connections plus one connection inside the industrial area. Because extraction output differs by location, be sure to match each Underground Pipe connection to the exact numbers shown on the map."
+     }
+    ]
+   },
+   {
+    "id": "inert-gas-connections",
+    "heading": "Prepare Four 2-to-1 Inert Gas Connections",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Prepare four sets of 2 Gas Extraction Pumps feeding into 1 Underground Pipe (In) for Inert Gas. The recommended layout places three sets at the collection point directly below the Yinglong Pass industrial zone and one set at the collection point slightly to the bottom-left."
+     }
+    ]
+   },
+   {
+    "id": "wuling-prerequisites",
+    "heading": "Prerequisites Before Applying Blueprints",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "list",
+      "title": "Required Conditions",
+      "items": [
+       "Ver. 1.4 main story cleared",
+       "Mission \"Quelling the Rift\" cleared",
+       "Wuling Development Level 21 or higher"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wuling-setup-steps",
+    "heading": "Step-by-Step Blueprint Application Flow",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "list",
+      "items": [
+       "Clear all industrial zones so they are completely empty.",
+       "Route Medium-Capacity Batteries from the Wuling City PAC to the Generators (2 lanes).",
+       "Start with Wuling City and place each blueprint according to the overview diagram.",
+       "Prepare 2 sets of \"1 Fluid Pump + 1 Underground Pipe\" and 7 sets of \"2 Fluid Pumps + 1 Underground Pipe\" (the river on the left runs out of room, so use the small pond on the right).",
+       "Connect the Underground Pipe (Out) on the right side of Wuling City to the \"1 Fluid Pump\" Underground Pipe (In).",
+       "Connect the Underground Pipes (Out) in Wuling City - Center and Wuling City - Bottom Left 1 & 2 to the \"2 Fluid Pumps\" Underground Pipes (In).",
+       "Wuling City - Bottom Left 2 also requires Inert Gas, so connect it via Underground Pipe from the Inert Gas point below Wuling City.",
+       "Once piping is complete, load Sandleaf and Sandleaf Seeds into the Planting Units and Seed-Picking Units in Wuling City - Top Right and Top Left.",
+       "Load Yazhen Seeds into the Planting Units in Wuling City - Bottom Right and Bottom Left (Bottom Left loops automatically, so placing seeds in the four corners is enough).",
+       "Next, place the Jingyu Valley blueprints according to the diagram.",
+       "Prepare 3 sets of \"2 Fluid Pumps + 1 Underground Pipe\".",
+       "Connect each Underground Pipe to complete Jingyu Valley.",
+       "Finally, place the Yinglong Pass blueprints according to the diagram.",
+       "Required pipe connections: 1 Water, 1 Precipitated Acid, 4 Inert Gas, and 3 Xiranite Gas.",
+       "Set the PAC output ports from top to bottom to: Heavy Xiranite, Heavy Xiranite, and Flame Copper Parts."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "xiranite-gas-pipe-warning",
+    "heading": "Incorrect Xiranite Gas Pipe Connections Will Stop Production",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "There is a single isolated Xiranite Gas extraction spot in the upper-right corner of the Northern Quarantine Zone. Make sure this specific source connects to the Underground Pipe (Out) at the top-left of Yinglong Pass, or the line will stall."
+     },
+     {
+      "type": "p",
+      "text": "The remaining two connections can be linked from the other two Xiranite Gas extraction spots without issue."
+     }
+    ]
+   },
+   {
+    "id": "flame-copper-flow-control",
+    "heading": "Flame Copper Gear Components Use a Flow Control Port",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The Flame Copper Gear Components line in Yinglong Pass includes a Flow Control Port with a preconfigured output cap. Whenever you want to produce another batch of Flame Copper Gear Components, press the reset button to resume production."
+     },
+     {
+      "type": "p",
+      "text": "Because Flame Copper Parts are also spent for Wuling Stock Bill exchanges at Yinglong Pass, avoid converting all of your Flame Copper Parts into Gear Components."
+     }
+    ]
+   },
+   {
+    "id": "shouchu-not-needed",
+    "heading": "No Setup Required in Shouchu",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Since the three zones above already manufacture every needed material, you do not need to place any facilities in Shouchu."
+     },
+     {
+      "type": "p",
+      "text": "These blueprints are already tuned close to the maximum production capacity as of Ver. 1.4, so adding extra production lines may cause upstream resource shortages."
+     }
+    ]
+   },
+   {
+    "id": "valley-iv-final-blueprints",
+    "heading": "Final Blueprints for Valley IV",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "the-hub",
+    "heading": "The Hub",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Facility / Layout",
+         "header": true
+        },
+        {
+         "text": "Blueprint Code",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "HC Valley Battery"
+        },
+        {
+         "text": "EFO01E50U43e29oU3uIa"
+        }
+       ],
+       [
+        {
+         "text": "Quad Grinding Unit"
+        },
+        {
+         "text": "EFO0101O367o9Ei0E179"
+        }
+       ],
+       [
+        {
+         "text": "Buck Capsule [A]"
+        },
+        {
+         "text": "EFO01u8U4o6EIA0IAoOU"
+        }
+       ],
+       [
+        {
+         "text": "Fitting Unit Set"
+        },
+        {
+         "text": "EFO014E6iOIU5132E71A"
+        }
+       ],
+       [
+        {
+         "text": "Moulding Unit Set"
+        },
+        {
+         "text": "EFO01E50U43e29o563uIa"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Produced Items (The Hub)",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "HC Valley Battery",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/1f9148a561.webp"
+        }
+       ],
+       [
+        {
+         "text": "Buck Capsule [A]",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/9ce92d6bcb.webp"
+        }
+       ],
+       [
+        {
+         "text": "Amethyst Part",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/61bc363937.webp"
+        }
+       ],
+       [
+        {
+         "text": "Ferrium Part",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/6554c579ee.webp"
+        }
+       ],
+       [
+        {
+         "text": "Cryston Part",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/3cd984ec57.webp"
+        }
+       ],
+       [
+        {
+         "text": "Steel Part",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/ef9c0d469e.webp"
+        }
+       ],
+       [
+        {
+         "text": "Dense Ferrium Powder",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/bb9bedd3d2.webp"
+        }
+       ],
+       [
+        {
+         "text": "Cryston Powder",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/00379bf838.webp"
+        }
+       ],
+       [
+        {
+         "text": "Dense Origocrust Powder",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/17f96db261.webp"
+        }
+       ],
+       [
+        {
+         "text": "Amethyst Bottle",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/82371620b6.webp"
+        }
+       ],
+       [
+        {
+         "text": "Ferrium Bottle",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/00ac6bcf7f.webp"
+        }
+       ],
+       [
+        {
+         "text": "Cryston Bottle",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/095420057a.webp"
+        }
+       ],
+       [
+        {
+         "text": "Steel Bottle",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/ce03f403a5.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "valley-pass",
+    "heading": "Valley Pass",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Facility / Layout",
+         "header": true
+        },
+        {
+         "text": "Blueprint Code",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Buck Capsule [A]"
+        },
+        {
+         "text": "EFO01602IaA31470O83e"
+        }
+       ],
+       [
+        {
+         "text": "In-Line Planting Unit"
+        },
+        {
+         "text": "EFO017i89AEaU350O0Ai"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Produced Items (Valley Pass)",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Buck Capsule [A]",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/9ce92d6bcb.webp"
+        }
+       ],
+       [
+        {
+         "text": "Buckflower",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/54469398e0.webp"
+        }
+       ],
+       [
+        {
+         "text": "Sandleaf",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/46ad6e5809.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "originium-science-park",
+    "heading": "Originium Science Park",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Facility / Layout",
+         "header": true
+        },
+        {
+         "text": "Blueprint Code",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "HC Valley Battery"
+        },
+        {
+         "text": "EFO0101O367o9EiOE179"
+        }
+       ],
+       [
+        {
+         "text": "Industrial Explosive"
+        },
+        {
+         "text": "EFO018IeEu053712iUI73"
+        }
+       ],
+       [
+        {
+         "text": "Sandleaf Planting Unit"
+        },
+        {
+         "text": "EFO012O9A5u7468ieIOo"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Produced Items (Originium Science Park)",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "HC Valley Battery",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/1f9148a561.webp"
+        }
+       ],
+       [
+        {
+         "text": "Sandleaf",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/46ad6e5809.webp"
+        }
+       ],
+       [
+        {
+         "text": "Industrial Explosive",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/ce91bc4da7.webp"
+        }
+       ],
+       [
+        {
+         "text": "Origocrust",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/a21842a940.webp"
+        }
+       ],
+       [
+        {
+         "text": "Carbon",
+         "img": "/banners/guides/arknights-endfield/best-aic-factory-blueprints/5b89521b56.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "covers-all-exploration-items",
+    "heading": "Covers Every Item Needed for Exploration and Progression",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "This Valley IV layout generates enough power for every facility while mass-producing HC Valley Batteries and Buck Capsule [A] for outpost trading."
+     },
+     {
+      "type": "p",
+      "text": "It also covers parts and bottles needed to build new facilities, Dense Origocrust Powder for crafting specialty crystals, and Industrial Explosives for field exploration, so you will not run short on supplies."
+     }
+    ]
+   },
+   {
+    "id": "power-plateau-free-slot",
+    "heading": "Power Plateau Sub-PAC Remains Free to Use",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Because The Hub, Valley Pass, and Originium Science Park supply all required goods, the Sub-PAC in Power Plateau is left completely free."
+     },
+     {
+      "type": "p",
+      "text": "Use it however you like—such as crafting Gear Components or reserving space for new facilities and items added in future updates."
+     }
+    ]
+   },
+   {
+    "id": "raise-regional-dev-level-warning",
+    "heading": "Raise Your Regional Development Level First",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Because this layout is designed as an endgame setup for the current version, ore extraction rates for Originium and other minerals will not keep up if your Regional Development Level is too low."
+     },
+     {
+      "type": "p",
+      "text": "If you experience power outages or supply bottlenecks, focus on raising your Regional Development Level first."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "general-blueprint-codes",
+  "title": "General AIC Factory Blueprint Codes List",
+  "category": "Exploration",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "A collection of versatile AIC Factory Blueprint Codes for Valley IV and Wuling in Arknights: Endfield, covering Sandleaf farms, batteries, gear components, explosives, and healing consumables.",
+  "sections": [
+   {
+    "id": "valley-iv-blueprints",
+    "heading": "Recommended Blueprints: Valley IV",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "valley-iv-available-blueprints",
+    "heading": "Blueprints Available from Valley IV",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Blueprint",
+         "header": true
+        },
+        {
+         "text": "Product",
+         "header": true
+        },
+        {
+         "text": "Main Facility",
+         "header": true
+        },
+        {
+         "text": "Blueprint Code",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Sandleaf Planting Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "Sandleaf",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/46ad6e5809.webp"
+        },
+        {
+         "text": "Planting Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/fcdf6f2ed4.webp"
+        },
+        {
+         "text": "EFO013o72IUu96ai0579"
+        }
+       ],
+       [
+        {
+         "text": "LC Valley Battery",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "LC Valley Battery",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/66159dbf6c.webp"
+        },
+        {
+         "text": "Packaging Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/9da607e134.webp"
+        },
+        {
+         "text": "EFO01iUIa7oe5O2872U4"
+        }
+       ],
+       [
+        {
+         "text": "SC Valley Battery",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "SC Valley Battery",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/951b6f0969.webp"
+        },
+        {
+         "text": "Packaging Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/9da607e134.webp"
+        },
+        {
+         "text": "EFO01A7u1eIi45EU91eO"
+        }
+       ],
+       [
+        {
+         "text": "HC Valley Battery",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "HC Valley Battery",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/1f9148a561.webp"
+        },
+        {
+         "text": "Packaging Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/9da607e134.webp"
+        },
+        {
+         "text": "EFO0101O367o9EiOE179"
+        }
+       ],
+       [
+        {
+         "text": "Industrial Explosive",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "Industrial Explosive",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/ce91bc4da7.webp"
+        },
+        {
+         "text": "Packaging Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/9da607e134.webp"
+        },
+        {
+         "text": "EFO01ouiO3e8a0638IieO"
+        }
+       ],
+       [
+        {
+         "text": "Amethyst Gear Components",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "Amethyst Gear Components",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/50ebf91c2c.webp"
+        },
+        {
+         "text": "Gearing Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/c2bb207572.webp"
+        },
+        {
+         "text": "EFO01602Ia41Ai71IOa3e"
+        }
+       ],
+       [
+        {
+         "text": "Ferrium Gear Components",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "Ferrium Gear Components",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/1a2d82dc13.webp"
+        },
+        {
+         "text": "Gearing Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/c2bb207572.webp"
+        },
+        {
+         "text": "EFO01I3A58io1a9745o08"
+        }
+       ],
+       [
+        {
+         "text": "Cryston Gear Components (Compact)",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "Cryston Gear Components",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/5a6458851d.webp"
+        },
+        {
+         "text": "Gearing Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/c2bb207572.webp"
+        },
+        {
+         "text": "EFO01194o05aieU2434O7"
+        }
+       ],
+       [
+        {
+         "text": "Cryston Gear Components (Max Efficiency)",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "Cryston Gear Components",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/5a6458851d.webp"
+        },
+        {
+         "text": "Gearing Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/c2bb207572.webp"
+        },
+        {
+         "text": "EFO01u8U4oAI610aUAoOU"
+        }
+       ],
+       [
+        {
+         "text": "Buck Capsule [C]",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "Buck Capsule [C]",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/51efccafc6.webp"
+        },
+        {
+         "text": "Filling Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/b42eb087dd.webp"
+        },
+        {
+         "text": "EFO01A7u1eIi45EIe9ieO"
+        }
+       ],
+       [
+        {
+         "text": "Buck Capsule [B]",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "Buck Capsule [B]",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/1b1db9b096.webp"
+        },
+        {
+         "text": "Filling Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/b42eb087dd.webp"
+        },
+        {
+         "text": "EFO01I3A58io1a9795o08"
+        }
+       ],
+       [
+        {
+         "text": "Buck Capsule [A]",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "Buck Capsule [A]",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/9ce92d6bcb.webp"
+        },
+        {
+         "text": "Filling Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/b42eb087dd.webp"
+        },
+        {
+         "text": "EFO01u8U4o6EIA0IAoOU"
+        }
+       ],
+       [
+        {
+         "text": "Canned Citrome [C]",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "Canned Citrome [C]",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/01d2b24a91.webp"
+        },
+        {
+         "text": "Filling Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/b42eb087dd.webp"
+        },
+        {
+         "text": "EFO01602Ia41Ai71oO83e"
+        }
+       ],
+       [
+        {
+         "text": "Canned Citrome [B]",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "Canned Citrome [B]",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/5f34ae84a8.webp"
+        },
+        {
+         "text": "Filling Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/b42eb087dd.webp"
+        },
+        {
+         "text": "EFO018IeEu7309120UI73"
+        }
+       ],
+       [
+        {
+         "text": "Canned Citrome [A]",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "Canned Citrome [A]",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/c0a6d91d94.webp"
+        },
+        {
+         "text": "Filling Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/b42eb087dd.webp"
+        },
+        {
+         "text": "EFO017i89A3UE2550O0Ai"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wuling-blueprints",
+    "heading": "Recommended Blueprints: Wuling",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "wuling-city-available-blueprints",
+    "heading": "Blueprints Available from Wuling City",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Blueprint",
+         "header": true
+        },
+        {
+         "text": "Product",
+         "header": true
+        },
+        {
+         "text": "Main Facility",
+         "header": true
+        },
+        {
+         "text": "Blueprint Code",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "LC Wuling Battery",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "LC Wuling Battery",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/5c2e37541e.webp"
+        },
+        {
+         "text": "Packaging Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/9da607e134.webp"
+        },
+        {
+         "text": "EFO01ouiO3a48e639IieO"
+        }
+       ],
+       [
+        {
+         "text": "Xiranite Gear Components",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/06e031ed07.webp"
+        },
+        {
+         "text": "Xiranite Gear Components",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/699e7e083d.webp"
+        },
+        {
+         "text": "Gearing Unit",
+         "img": "/banners/guides/arknights-endfield/general-blueprint-codes/c2bb207572.webp"
+        },
+        {
+         "text": "EFO012O9A5u746854eIOo"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "6-star-selector-ticket-guide",
+  "title": "6-Star Headhunting Selector Ticket Guide: Who Should You Pick?",
+  "category": "Gacha",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "A priority guide and tier list for the 6-Star Headhunting Selector Ticket in Arknights: Endfield, covering the best unowned Operators to pick and top Potential breakpoints if you already own everyone.",
+  "sections": [
+   {
+    "id": "best-selector-ticket-picks",
+    "heading": "Best Operators to Pick with the Headhunting Selector Ticket",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "selector-ticket-tier-list",
+    "heading": "Headhunting Selector Ticket Priority Tier List",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Tier",
+         "header": true
+        },
+        {
+         "text": "Recommended Operators",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "SS",
+         "header": true
+        },
+        {
+         "text": "Ember",
+         "img": "/banners/guides/arknights-endfield/6-star-selector-ticket-guide/4d239ec73c.webp"
+        },
+        {
+         "text": "Last Rite",
+         "img": "/banners/guides/arknights-endfield/6-star-selector-ticket-guide/b307d76553.webp"
+        }
+       ],
+       [
+        {
+         "text": "S",
+         "header": true
+        },
+        {
+         "text": "Pogranichnik",
+         "img": "/banners/guides/arknights-endfield/6-star-selector-ticket-guide/b69ecae07e.webp"
+        },
+        {
+         "text": "Lifeng",
+         "img": "/banners/guides/arknights-endfield/6-star-selector-ticket-guide/403dc7cfbd.webp"
+        }
+       ],
+       [
+        {
+         "text": "A",
+         "header": true
+        },
+        {
+         "text": "Ardelia",
+         "img": "/banners/guides/arknights-endfield/6-star-selector-ticket-guide/c8d4557e9f.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "prioritize-unowned-operators",
+    "heading": "Prioritize Unowned Operators First",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The Headhunting Selector Ticket lets you pick one standard 6-star Operator from the Basic Headhunting pool."
+     },
+     {
+      "type": "p",
+      "text": "Every standard 6-star Operator available in Basic Headhunting is strong, and because Arknights: Endfield has low dupe dependency, redeeming an unowned Operator to widen your team-building options is generally the best choice."
+     }
+    ]
+   },
+   {
+    "id": "ember-top-versatile-pick",
+    "heading": "Ember Is Recommended for Her Versatility and Reliability",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Although Ember is a Physical Defender, she excels at survivability support even more than Ardelia or Gilberta—simply slotting her into a team drastically raises your squad's overall durability."
+     },
+     {
+      "type": "p",
+      "text": "She also synergizes well with the starter Endministrator, making her easy to recommend for both beginners and experienced players alike. If you do not own Ember yet, prioritize picking her."
+     }
+    ]
+   },
+   {
+    "id": "why-ardelia-ranked-lower",
+    "heading": "Why Ardelia Is Ranked Lower",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Because Ardelia is guaranteed for free on Day 3 of the event, she is placed one tier lower in this selector priority ranking."
+     },
+     {
+      "type": "p",
+      "text": "However, Ardelia's Potential 1 upgrade is exceptionally strong, making her a top-tier pick if you already own every standard 6-star Operator."
+     }
+    ]
+   },
+   {
+    "id": "recommended-potentials-by-operator",
+    "heading": "Recommended Potential Breakpoints by Operator",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Operator",
+         "header": true
+        },
+        {
+         "text": "Recommended Potential",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Lifeng",
+         "img": "/banners/guides/arknights-endfield/6-star-selector-ticket-guide/403dc7cfbd.webp"
+        },
+        {
+         "text": "Potential 1"
+        }
+       ],
+       [
+        {
+         "text": "Pogranichnik",
+         "img": "/banners/guides/arknights-endfield/6-star-selector-ticket-guide/b69ecae07e.webp"
+        },
+        {
+         "text": "Potential 5"
+        }
+       ],
+       [
+        {
+         "text": "Ember",
+         "img": "/banners/guides/arknights-endfield/6-star-selector-ticket-guide/4d239ec73c.webp"
+        },
+        {
+         "text": "Potential 5"
+        }
+       ],
+       [
+        {
+         "text": "Last Rite",
+         "img": "/banners/guides/arknights-endfield/6-star-selector-ticket-guide/b307d76553.webp"
+        },
+        {
+         "text": "Potential 3"
+        }
+       ],
+       [
+        {
+         "text": "Ardelia",
+         "img": "/banners/guides/arknights-endfield/6-star-selector-ticket-guide/c8d4557e9f.webp"
+        },
+        {
+         "text": "Potential 1"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Lifeng and Ardelia both have standout Potential 1 effects, giving them the highest exchange priority if you already own all five standard 6-star Operators."
+     },
+     {
+      "type": "p",
+      "text": "At Potential 1, Lifeng gains an upgraded Fragility effect along with easier application conditions, while Ardelia gains an upgraded Fragility effect. Pick Lifeng if you focus on Physical teams, or Ardelia if you want stronger all-around versatility."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "monthly-pass-worth-it",
+  "title": "Is the Monthly Pass Worth Buying? Stacking & Rewards Guide",
+  "category": "Shop & Packs",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "Whether the Monthly Pass is worth buying in Arknights: Endfield, how duration stacking works, the Version 1.2 Sanity Usage Permit upgrade, and a full breakdown of its rewards.",
+  "sections": [
+   {
+    "id": "latest-monthly-pass-updates",
+    "heading": "Latest Monthly Pass Updates",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "ver-1-2-sanity-usage-permits",
+    "heading": "4 Bonus Sanity Usage Permits Daily Starting in Ver. 1.2",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Starting with the Ver. 1.2 update, Sanity Usage Permit ×4 is added to the Monthly Pass's daily rewards. Sanity Usage Permits double both the Sanity consumed and the rewards earned on a stage, making them great for farming materials efficiently in less time."
+     }
+    ]
+   },
+   {
+    "id": "pre-update-compensation",
+    "heading": "Players Who Purchased Before the Update Receive 120 Permits at Once",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Players who purchased the Monthly Pass before the Ver. 1.2 update receive a one-time lump sum of 120 Sanity Usage Permits (30 days' worth) after the update. Only Sanity Usage Permits are compensated this way; continuing to receive Origeometry and Oroberyl still requires keeping an active Monthly Pass."
+     }
+    ]
+   },
+   {
+    "id": "is-monthly-pass-worth-it",
+    "heading": "Should You Buy the Monthly Pass?",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "buy-if-playing-regularly",
+    "heading": "Worth Buying If You Play Regularly",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The Monthly Pass stands out as one of the highest-value packs in the shop."
+     },
+     {
+      "type": "p",
+      "text": "While you will not receive all 6,000 Oroberyl immediately upon purchase, over 30 days you get 6,000 Oroberyl for ¥610, making it the top-priority purchase if you can log in every day."
+     }
+    ]
+   },
+   {
+    "id": "skip-if-cant-log-in-daily",
+    "heading": "Skip It If You Cannot Log In Every Day",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Because Monthly Pass rewards are only granted on days you log in, missing days means you cannot claim everything and lose value. If logging in daily is difficult for you, it is better to skip it."
+     }
+    ]
+   },
+   {
+    "id": "can-monthly-pass-stack",
+    "heading": "Can You Stack the Monthly Pass?",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "stacking-up-to-180-days",
+    "heading": "Monthly Passes Can Be Stacked Up to 180 Days",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "You can stack the Monthly Pass up to a maximum of 180 days, letting you buy roughly 6 months' worth in advance."
+     },
+     {
+      "type": "p",
+      "text": "Each purchase extends your active duration rather than overwriting it, so renewing before your current pass expires wastes nothing. If you plan to play long-term, buying multiple months up front is a convenient option."
+     }
+    ]
+   },
+   {
+    "id": "monthly-pass-item-details",
+    "heading": "Monthly Pass Item Details",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Price",
+         "header": true
+        },
+        {
+         "text": "¥610"
+        }
+       ],
+       [
+        {
+         "text": "#",
+         "header": true
+        },
+        {
+         "text": "Included Items",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "1"
+        },
+        {
+         "text": "Origeometry ×12",
+         "img": "/banners/guides/arknights-endfield/monthly-pass-worth-it/310cf1425c.webp"
+        }
+       ],
+       [
+        {
+         "text": "2"
+        },
+        {
+         "text": "Oroberyl ×6,000 (200 daily × 30 days)",
+         "img": "/banners/guides/arknights-endfield/monthly-pass-worth-it/31fa500a23.webp"
+        }
+       ],
+       [
+        {
+         "text": "3"
+        },
+        {
+         "text": "Elementary Sanity Booster (1 daily)",
+         "img": "/banners/guides/arknights-endfield/monthly-pass-worth-it/a680d4e8ae.webp"
+        }
+       ],
+       [
+        {
+         "text": "4"
+        },
+        {
+         "text": "Sanity Usage Permit ×120 (4 daily)",
+         "img": "/banners/guides/arknights-endfield/monthly-pass-worth-it/20089d2b39.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "daily-rewards-for-30-days",
+    "heading": "Daily Rewards for 30 Days After Purchase",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "For 30 days starting on the day of purchase, the Monthly Pass gives you 200 Oroberyl, 1 Elementary Sanity Booster, and 4 Sanity Usage Permits every day."
+     },
+     {
+      "type": "p",
+      "text": "Claiming all 30 days yields a total of 6,000 Oroberyl. That covers a 10-pull and is equivalent to roughly ¥3,000 in standard top-ups, making it an extraordinarily cost-effective pack to prioritize if you play consistently."
+     }
+    ]
+   },
+   {
+    "id": "instant-origeometry-on-purchase",
+    "heading": "Instant Origeometry Upon Purchase",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "You immediately receive 12 Origeometry as soon as you purchase the Monthly Pass. Origeometry can be exchanged for Oroberyl, with 12 Origeometry converting to 900 Oroberyl."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "skill-upgrade-priority",
+  "title": "Skill Upgrade Guide and Priority",
+  "category": "Systems",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "How to upgrade Operator skills in Arknights: Endfield, which materials are required, and how to prioritize Talents, Attribute Enhancements, combat skills, and Base Skills.",
+  "sections": [
+   {
+    "id": "how-to-upgrade-skills",
+    "heading": "How to Upgrade Skills",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "upgrade-via-ability-expansion",
+    "heading": "Upgrade Through Ability Expansion on the Operator Screen",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "You can upgrade skills from the Ability Expansion tab on the Operator upgrade screen. Be sure to level up your skills alongside your Operator's character level."
+     },
+     {
+      "type": "note",
+      "text": "Navigation: Menu → Operators → Select Operator → Ability Expansion"
+     }
+    ]
+   },
+   {
+    "id": "consume-skill-upgrade-materials",
+    "heading": "Consume Skill Upgrade Materials",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Upgrading skills consumes items such as Protoprisms and Dendra materials. From Rank 9 onward, you will also need a high-rarity item called Mark of Perseverance, so check the required materials in advance."
+     }
+    ]
+   },
+   {
+    "id": "skill-upgrade-priority",
+    "heading": "Skill Upgrade Priority",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "talents-and-attributes-first",
+    "heading": "Talents and Attribute Enhancements Are Top Priority",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Talent",
+         "header": true
+        },
+        {
+         "text": "Attribute Enhancement",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": ""
+        },
+        {
+         "text": ""
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Upgrade Talents and Attribute Enhancements first. Talents strengthen an Operator's unique skill effects, while Attribute Enhancements increase their main attribute—boosting both ATK and any skills that scale with their main attribute."
+     }
+    ]
+   },
+   {
+    "id": "frequently-used-skills-next",
+    "heading": "Next, Upgrade Frequently Used Skills",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "After base stat upgrades, focus on the skills an Operator uses most often and leave rarely used skills for later. For example, a support Operator's Basic Attack sees little use and gains minimal damage per rank, making it low priority. Decide your upgrade order based on each Operator's role and kit."
+     }
+    ]
+   },
+   {
+    "id": "base-skills-can-wait",
+    "heading": "Base Skills Can Be Left for Later",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Base Skills do not directly affect combat, so you can generally put them off. Only consider upgrading them once you have spare materials after building your core team."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "precision-processing-guide",
+  "title": "Precision Processing Guide: High Compatibility, Priority & Unlock",
+  "category": "Systems",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "A complete guide to Precision Processing in Arknights: Endfield, covering High Compatibility success rates, recommended stat priorities, step-by-step workflow, and unlock conditions.",
+  "sections": [
+   {
+    "id": "what-is-high-compatibility",
+    "heading": "What Is High Compatibility in Precision Processing?",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "high-compatibility-higher-rate",
+    "heading": "High Compatibility Means a Higher Success Rate",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Aim to use High Compatibility materials whenever you run Precision Processing. High Compatibility refers to material gear that grants a higher upgrade success rate than Standard processing. On the Precision Processing screen, eligible fodder pieces are clearly sorted into High Compatibility and Standard categories."
+     }
+    ]
+   },
+   {
+    "id": "higher-stat-than-base",
+    "heading": "Requires a Higher Stat Value Than the Target Gear",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "High Compatibility",
+         "header": true
+        },
+        {
+         "text": "Standard",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": ""
+        },
+        {
+         "text": ""
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "To qualify as High Compatibility, the sacrifice gear must have a higher value on the targeted stat than the gear being enhanced. Identical stat values do not count as High Compatibility, so double-check stat numbers before crafting fodder or confirming an upgrade."
+     }
+    ]
+   },
+   {
+    "id": "high-compatibility-rate-comparison",
+    "heading": "Roughly 1.8x Higher Success Rate with High Compatibility",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "note",
+      "text": "Success rates are subject to RNG variance, so treat the test data below as a general reference."
+     },
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Attempts",
+         "header": true
+        },
+        {
+         "text": "High Compatibility",
+         "header": true
+        },
+        {
+         "text": "Standard",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "50 each"
+        },
+        {
+         "text": "26%"
+        },
+        {
+         "text": "14%"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Across 50 attempts each for High Compatibility and Standard materials, High Compatibility achieved roughly 1.8x the success rate. Keep in mind that the base odds are still fairly low even with High Compatibility; however, because it significantly outperforms Standard materials, you should actively use High Compatibility fodder for efficient upgrades."
+     }
+    ]
+   },
+   {
+    "id": "recommended-upgrade-priority",
+    "heading": "Recommended Precision Processing Priority",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Stat Category",
+         "header": true
+        },
+        {
+         "text": "Reason",
+         "header": true
+        },
+        {
+         "text": "Recommended Priority",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Unique Stat (e.g., Ultimate Charge Efficiency UP, Elemental / Battle Skill DMG UP)"
+        },
+        {
+         "text": "Very few other ways to boost these stats. Top priority for every character."
+        },
+        {
+         "text": "★★★"
+        }
+       ],
+       [
+        {
+         "text": "Main Attribute (e.g., Laevatain: Intellect)"
+        },
+        {
+         "text": "Directly scales ATK and skill effects. Especially impactful for main DPS damage."
+        },
+        {
+         "text": "★★☆"
+        }
+       ],
+       [
+        {
+         "text": "Sub Attribute (e.g., Laevatain: Strength)"
+        },
+        {
+         "text": "Lower impact; prioritize Precision Processing on other party members first."
+        },
+        {
+         "text": "★☆☆"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "prioritize-unique-stats",
+    "heading": "Prioritize Unique Stats First",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Unique Stats are especially valuable because almost no other upgrade systems can raise them. Stats like Ultimate Charge Efficiency UP and Elemental or Battle Skill DMG UP benefit every character greatly, making them your first priority."
+     }
+    ]
+   },
+   {
+    "id": "main-attribute-strong",
+    "heading": "Main Attributes Are Also Very Strong",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Once you finish upgrading Unique Stats, focus on each character's Main Attribute. Raising a character's Main Attribute increases Base ATK and strengthens skill effects—main DPS units see a particularly large jump in damage, so prioritize them ahead of other squad members."
+     }
+    ]
+   },
+   {
+    "id": "sub-attributes-later",
+    "heading": "Leave Sub Attributes for Last",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Sub Attributes and other secondary lines should generally be saved for later. They contribute much less combat power than Unique Stats or Main Attributes while costing the exact same number of Processing Catalysts."
+     }
+    ]
+   },
+   {
+    "id": "precision-processing-workflow",
+    "heading": "Precision Processing Workflow",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "open-from-gear-assembly",
+    "heading": "Select Precision Processing from Gear Assembly in the Menu",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Precision Processing is accessed through Gear Assembly in the main menu. Note that you cannot run Precision Processing directly from a character's equipment loadout screen."
+     },
+     {
+      "type": "img",
+      "src": "/banners/guides/arknights-endfield/precision-processing-guide/c947747a51.webp",
+      "alt": "Main Menu icon",
+      "width": 70,
+      "height": 70
+     },
+     {
+      "type": "img",
+      "src": "/banners/guides/arknights-endfield/precision-processing-guide/257f4ff243.webp",
+      "alt": "Gear Assembly icon",
+      "width": 94,
+      "height": 76
+     },
+     {
+      "type": "note",
+      "text": "Path: Menu -> Gear Assembly -> Precision Processing."
+     }
+    ]
+   },
+   {
+    "id": "processing-catalysts-required",
+    "heading": "Precision Processing Catalysts Are Required",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Item Name",
+         "header": true
+        },
+        {
+         "text": "Stock Bills Required",
+         "header": true
+        },
+        {
+         "text": "Stock",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Wuling Processing Catalyst"
+        },
+        {
+         "text": "12,000"
+        },
+        {
+         "text": "200 (One-time purchase, no restock)"
+        }
+       ],
+       [
+        {
+         "text": "Wuling Processing Catalyst"
+        },
+        {
+         "text": "60,000"
+        },
+        {
+         "text": "40 (Weekly restock)"
+        }
+       ],
+       [
+        {
+         "text": "Wuling Processing Catalyst"
+        },
+        {
+         "text": "120,000"
+        },
+        {
+         "text": "20 (Weekly restock)"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Processing Catalysts are purchased with Stock Bills in Regional Development -> Stock Redistribution. Note that the Special Goods tab does not unlock until you upgrade the Stock Redistribution Terminal to Lv. 2 or higher."
+     },
+     {
+      "type": "p",
+      "text": "Early on, invest your Stock Bills into raising the Stock Redistribution Terminal to Lv. 2 before buying catalysts directly. Once Lv. 2 is unlocked, regularly pick up catalysts to push your Precision Processing upgrades."
+     }
+    ]
+   },
+   {
+    "id": "same-slot-gold-gear-material",
+    "heading": "Requires Gold Gear of the Same Slot as Material",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Each Precision Processing attempt consumes another piece of Gold Gear from the same equipment slot as upgrade material."
+     },
+     {
+      "type": "p",
+      "text": "The material piece must have the same Precision Processing stat line with a base value equal to or greater than the target gear's base value. Using an identical copy of the same Gold Gear is the safest fallback, while choosing a High Compatibility piece with a higher initial value greatly boosts your success rate."
+     }
+    ]
+   },
+   {
+    "id": "upgrade-limit-varies",
+    "heading": "Maximum Upgrade Count Varies by Gear",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "You can check a piece's remaining upgrade limit in the top-right corner of the Precision Processing screen. Body and Hand gear commonly feature 3 stats x 3 stages (9 upgrades total), while Accessories commonly feature 2 stats x 3 stages (6 upgrades total). Gear with more stat lines offers more room to grow, so keep that in mind when choosing pieces to craft."
+     }
+    ]
+   },
+   {
+    "id": "precision-processing-can-fail",
+    "heading": "Precision Processing Can Fail",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Success Example",
+         "header": true
+        },
+        {
+         "text": "Failure Example",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": ""
+        },
+        {
+         "text": ""
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Precision Processing operates on probability rather than guaranteed success, and failing still consumes the sacrifice Gold Gear. As a safety net, the Processing Guarantee pity system triggers a guaranteed success after a set number of failed attempts."
+     }
+    ]
+   },
+   {
+    "id": "unlock-conditions",
+    "heading": "How to Unlock Precision Processing",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "clear-sub-mission",
+    "heading": "Clear the \"Precision Processing\" Sub-Mission",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "To unlock Precision Processing, clear the \"Precision Processing\" sub-mission in Wuling. The mission includes a built-in tutorial that walks you through the basics. Reaching Wuling is a prerequisite, so progress the main story until you arrive there."
+     }
+    ]
+   },
+   {
+    "id": "what-is-precision-processing",
+    "heading": "What Is Precision Processing?",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "enhance-gold-gear-stats",
+    "heading": "Enhances Gold Gear Secondary Stats",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Before Upgrade (Base Values)",
+         "header": true
+        },
+        {
+         "text": "After Upgrade (Max Values)",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": ""
+        },
+        {
+         "text": ""
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Precision Processing strengthens a piece of gear's substats. The difference between base and maxed values is substantial, so once every character on your team has a full set of gear, start investing in Precision Processing. Note that a piece's primary base stat cannot be upgraded."
+     }
+    ]
+   },
+   {
+    "id": "red-gear-eligibility",
+    "heading": "Whether Red Gear Supports Precision Processing Is Unconfirmed",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Red Gear 1",
+         "header": true
+        },
+        {
+         "text": "Red Gear 2",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": ""
+        },
+        {
+         "text": ""
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "It has not yet been confirmed whether Red Gear arriving in the \"Old Deep Water Dies, by Rising Tide It is Denied\" update will be eligible for Precision Processing. However, because the official broadcast stated that its performance matches Gold Gear, Red Gear is expected to support Precision Processing as well."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "dijiang-best-assignments",
+  "title": "Dijiang Best Operator Assignments and Unlock Conditions",
+  "category": "Systems",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "Recommended operator assignments for every Dijiang facility—Control Center, Reception Room, Manufacturing Cabins, and Growth Chamber—plus unlock conditions and Control Center upgrade milestones.",
+  "sections": [
+   {
+    "id": "dijiang-best-assignments-summary",
+    "heading": "Best Dijiang Operator Assignments",
+    "level": 2,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Facility",
+         "header": true
+        },
+        {
+         "text": "Recommended Operator 1",
+         "header": true
+        },
+        {
+         "text": "Recommended Operator 2",
+         "header": true
+        },
+        {
+         "text": "Recommended Operator 3",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Control Center"
+        },
+        {
+         "text": "Lifeng",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/403dc7cfbd.webp"
+        },
+        {
+         "text": "Da Pan",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/72833437b8.webp"
+        },
+        {
+         "text": "Snowshine",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/eb3e25ff75.webp"
+        }
+       ],
+       [
+        {
+         "text": "Reception Room"
+        },
+        {
+         "text": "Ardelia",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/c8d4557e9f.webp"
+        },
+        {
+         "text": "Rossi",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/55fbc1af0a.webp"
+        },
+        {
+         "text": "Estella",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/d67c1de7ce.webp"
+        }
+       ],
+       [
+        {
+         "text": "Manufacturing Cabin (Operator EXP)"
+        },
+        {
+         "text": "Laevatain",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/847ed26a73.webp"
+        },
+        {
+         "text": "Ember",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/4d239ec73c.webp"
+        },
+        {
+         "text": "Zhuang Fangyi",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/baedc9f605.webp"
+        }
+       ],
+       [
+        {
+         "text": "Manufacturing Cabin (Weapon EXP)"
+        },
+        {
+         "text": "Pogranichnik",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/b69ecae07e.webp"
+        },
+        {
+         "text": "Gilberta",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/1665d99b82.webp"
+        },
+        {
+         "text": "Perlica",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/c740ae6fe7.webp"
+        }
+       ],
+       [
+        {
+         "text": "Growth Chamber (Vitrified Plants)"
+        },
+        {
+         "text": "Last Rite",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/b307d76553.webp"
+        },
+        {
+         "text": "Tangtang",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/20cdb4a5f6.webp"
+        },
+        {
+         "text": "Catcher",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/a961da0380.webp"
+        }
+       ],
+       [
+        {
+         "text": "Growth Chamber (Fungi)"
+        },
+        {
+         "text": "Yvonne",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/19bef74545.webp"
+        },
+        {
+         "text": "Da Pan",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/72833437b8.webp"
+        },
+        {
+         "text": "Catcher",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/a961da0380.webp"
+        }
+       ],
+       [
+        {
+         "text": "Growth Chamber (Minerals)"
+        },
+        {
+         "text": "Chen Qianyu",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/a252368835.webp"
+        },
+        {
+         "text": "Wulfgard",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/1776585ee2.webp"
+        },
+        {
+         "text": "Fluorite",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/3f22661e66.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "control-center-assignments",
+    "heading": "Best Control Center Assignments",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "control-center-recommended-team",
+    "heading": "Lifeng, Da Pan, and Snowshine Are Recommended",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The best operators to assign to the Control Center are Lifeng, Da Pan, and Snowshine."
+     },
+     {
+      "type": "p",
+      "text": "Stacking operators with high stamina recovery bonuses boosts overall recovery across the ship, letting you keep the Dijiang running efficiently."
+     }
+    ]
+   },
+   {
+    "id": "control-center-trust-slot",
+    "heading": "Using One Slot for Trust Farming Is Also Viable",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Operators assigned to the Control Center passively gain Trust over time. Because Trust is mainly raised through gifts and the Control Center, assigning an operator you want to raise Trust with—regardless of their base skill—is a practical way to build Trust efficiently."
+     }
+    ]
+   },
+   {
+    "id": "reception-room-assignments",
+    "heading": "Best Reception Room Assignments",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "reception-room-recommended-team",
+    "heading": "Ardelia, Rossi, and Estella Are Recommended",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The best operators for the Reception Room are Ardelia, Rossi, and Estella."
+     },
+     {
+      "type": "p",
+      "text": "Ardelia and Rossi both provide Clue search speed boosts alongside reduced stamina consumption, while Estella adds further Clue search speed—giving you the fastest overall Clue generation."
+     }
+    ]
+   },
+   {
+    "id": "swap-for-specific-clues",
+    "heading": "Swap Operators In When Targeting a Specific Clue",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "In addition to search speed and stamina reduction, some Reception Room assignment skills raise the drop rate of a specific Clue. These skills are very helpful when you are missing one particular Clue, so swap in the matching operator whenever needed."
+     }
+    ]
+   },
+   {
+    "id": "clue-specific-assignment-skills",
+    "heading": "Operators With Clue-Specific Assignment Skills",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Skill Effect",
+         "header": true
+        },
+        {
+         "text": "Operator",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Clue 1 Drop Rate Up"
+        },
+        {
+         "text": "Alesh",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/c9686bb7f1.webp"
+        }
+       ],
+       [
+        {
+         "text": "Clue 2 Drop Rate Up"
+        },
+        {
+         "text": "Avywenna",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/b31b438b82.webp"
+        }
+       ],
+       [
+        {
+         "text": "Clue 3 Drop Rate Up"
+        },
+        {
+         "text": "Lifeng",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/403dc7cfbd.webp"
+        }
+       ],
+       [
+        {
+         "text": "Clue 4 Drop Rate Up"
+        },
+        {
+         "text": "Ember",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/4d239ec73c.webp"
+        }
+       ],
+       [
+        {
+         "text": "Clue 5 Drop Rate Up"
+        },
+        {
+         "text": "Xaihi",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/7c4947dd5f.webp"
+        }
+       ],
+       [
+        {
+         "text": "Clue 6 Drop Rate Up"
+        },
+        {
+         "text": "Arclight",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/7e4436b302.webp"
+        }
+       ],
+       [
+        {
+         "text": "Clue 7 Drop Rate Up"
+        },
+        {
+         "text": "Last Rite",
+         "img": "/banners/guides/arknights-endfield/dijiang-best-assignments/b307d76553.webp"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "manufacturing-cabin-assignments",
+    "heading": "Best Manufacturing Cabin Assignments",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "manufacturing-cabin-1-operator-exp",
+    "heading": "Manufacturing Cabin 1: Laevatain, Ember, and Zhuang Fangyi",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "For producing Operator EXP materials in the Manufacturing Cabin, Laevatain, Ember, and Zhuang Fangyi are the top choices."
+     },
+     {
+      "type": "p",
+      "text": "Both Laevatain and Zhuang Fangyi combine +30% Operator EXP manufacturing efficiency with reduced stamina consumption, making them standout picks. Ember also grants +30% manufacturing efficiency, allowing you to produce Operator EXP materials at maximum speed."
+     }
+    ]
+   },
+   {
+    "id": "manufacturing-cabin-2-weapon-exp",
+    "heading": "Manufacturing Cabin 2: Pogranichnik, Gilberta, and Perlica",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "For Weapon EXP materials in the Manufacturing Cabin, Pogranichnik, Gilberta, and Perlica are recommended."
+     },
+     {
+      "type": "p",
+      "text": "Pogranichnik and Gilberta are especially valuable because they provide high Weapon EXP manufacturing efficiency together with stamina consumption reduction."
+     }
+    ]
+   },
+   {
+    "id": "split-manufacturing-between-character-and-weapon",
+    "heading": "Dedicate One Cabin to Operator EXP and One to Weapon EXP",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Because only a small number of operators currently boost Operator EXP manufacturing efficiency, running two Operator EXP cabins is hard to staff effectively. Assign one cabin to Operator EXP materials and one to Weapon EXP materials for optimal output."
+     },
+     {
+      "type": "p",
+      "text": "Once more operators with Operator EXP manufacturing bonuses are added, you can freely adjust each cabin's production between Operator EXP and Weapon EXP as needed."
+     }
+    ]
+   },
+   {
+    "id": "growth-chamber-assignments",
+    "heading": "Best Growth Chamber Assignments",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "growth-chamber-match-material",
+    "heading": "Change Assignments Based on the Material Being Cultivated",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Growth Chamber assignment skills boost cultivation speed for specific material categories, so rotate your operators depending on whether you are growing Vitrified Plants, Fungi, or Minerals."
+     },
+     {
+      "type": "p",
+      "text": "For material categories that have fewer speed-boost operators available, fill the remaining slot with an operator who reduces stamina consumption."
+     }
+    ]
+   },
+   {
+    "id": "dijiang-unlock-conditions",
+    "heading": "Dijiang Unlock Conditions",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "unlock-dijiang-main-story",
+    "heading": "Clear Chapter I - Process II \"Maintenance Progress\"",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The Dijiang unlocks upon clearing Main Mission Chapter I - Process II \"Maintenance Progress.\" Xaihi walks you through a tutorial during the mission, so pay close attention to how each onboard facility works."
+     }
+    ]
+   },
+   {
+    "id": "control-center-level-unlocks",
+    "heading": "Upgrade the Control Center to Unlock Manufacturing Cabin II and the Growth Chamber",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Control Center Level",
+         "header": true
+        },
+        {
+         "text": "Unlocks",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "2"
+        },
+        {
+         "text": "Unlocks Growth Chamber / Control Center operator slots increased from 1 to 2 / Manufacturing Cabin max level increased from 1 to 2"
+        }
+       ],
+       [
+        {
+         "text": "3"
+        },
+        {
+         "text": "Unlocks Manufacturing Cabin II (Basic Construction Area) / Control Center operator slots increased from 2 to 3 / Growth Chamber max level increased from 1 to 2"
+        }
+       ],
+       [
+        {
+         "text": "4"
+        },
+        {
+         "text": "Manufacturing Cabin max level increased from 2 to 3 / Reception Room max level increased from 1 to 2"
+        }
+       ],
+       [
+        {
+         "text": "5"
+        },
+        {
+         "text": "Growth Chamber max level increased from 2 to 3 / Reception Room max level increased from 2 to 3"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "By default, only the Control Center, Manufacturing Cabin I, and the Reception Room are available. Manufacturing Cabin II and the Growth Chamber remain locked until you raise your Control Center level."
+     },
+     {
+      "type": "note",
+      "text": "Promotion materials run scarce early on, so reaching Control Center Level 2 to unlock the Growth Chamber should be your top priority."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "combat-system-guide",
+  "title": "Combat System Guide and How to Beat Tough Fights",
+  "category": "Systems",
+  "updatedAt": "Sep 10, 2026",
+  "lead": "A complete overview of Arknights: Endfield's real-time squad combat—Final Strikes, Stagger, Perfect Dodges, Battle Skills, Combo Skills, and Ultimates—plus practical ways to overcome tough encounters.",
+  "sections": [
+   {
+    "id": "combat-system",
+    "heading": "Combat System",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "four-operator-squads",
+    "heading": "Build Squads of Up to 4 Operators",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "In Arknights: Endfield, a squad can hold up to 4 operators. You directly control one operator at a time, and you can switch freely to pilot any of the four members."
+     },
+     {
+      "type": "p",
+      "text": "The three operators you are not actively controlling attack automatically alongside you."
+     }
+    ]
+   },
+   {
+    "id": "final-strike-and-stagger",
+    "heading": "Land Final Strikes to Build Stagger",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "table",
+      "rows": [
+       [
+        {
+         "text": "Platform",
+         "header": true
+        },
+        {
+         "text": "Controls",
+         "header": true
+        }
+       ],
+       [
+        {
+         "text": "Mobile"
+        },
+        {
+         "text": "Hold the Attack button",
+         "img": "/banners/guides/arknights-endfield/combat-system-guide/726bf1b50e.webp"
+        }
+       ],
+       [
+        {
+         "text": "PC"
+        },
+        {
+         "text": "Hold Right-Click",
+         "img": "/banners/guides/arknights-endfield/combat-system-guide/18b055c800.webp"
+        }
+       ],
+       [
+        {
+         "text": "Controller"
+        },
+        {
+         "text": "Hold Square or X (default layout)",
+         "img": "/banners/guides/arknights-endfield/combat-system-guide/e7343dac96.webp"
+        }
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Landing the last hit of a basic attack combo—known as a Final Strike (Heavy Attack)—builds up the enemy's Stagger gauge. Once the Stagger gauge is full, the enemy enters a Staggered (Break) state, becoming temporarily immobilized and taking increased damage. Because this opens a huge damage window, make frequent use of Final Strikes."
+     },
+     {
+      "type": "p",
+      "text": "Connecting with a Final Strike also restores a small amount of Skill Points (SP)."
+     }
+    ]
+   },
+   {
+    "id": "dodge-and-perfect-dodge",
+    "heading": "Reduce Incoming Damage With Dodge",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "When fighting at close range, make active use of dodging. Watch for the red flash telegraph to read enemy attack timing. Dodging does not reset your basic attack combo sequence, so there is no downside to dodging mid-combo."
+     },
+     {
+      "type": "p",
+      "text": "Timing your dodge cleanly triggers a Perfect Dodge and restores a small amount of Skill Points (SP)."
+     }
+    ]
+   },
+   {
+    "id": "battle-skills",
+    "heading": "Deal Key Impact With Battle Skills",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "You can spend accumulated Skill Points (SP) to activate Battle Skills. Each operator's Battle Skill serves a different role—such as heavy burst damage, healing, or team buffs. Because SP is limited and cannot be spammed endlessly, read the battle before casting."
+     },
+     {
+      "type": "p",
+      "text": "In addition to Final Strikes and Perfect Dodges, Skill Points also regenerate slowly over time."
+     }
+    ]
+   },
+   {
+    "id": "combo-skills",
+    "heading": "Take Advantage of Combo Skills",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Meeting specific combat conditions lets operators trigger Combo Skills (follow-up attacks) that generate strong team-wide synergy. Because trigger conditions and effects differ for every operator, check each squad member's Combo Skill ahead of time."
+     }
+    ]
+   },
+   {
+    "id": "ultimates",
+    "heading": "Close Out Fights With Ultimates",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Ultimates are each operator's trump card. Activating an Ultimate consumes the entire Ultimate gauge, so save it for decisive moments."
+     },
+     {
+      "type": "p",
+      "text": "The Ultimate gauge charges as you use Battle Skills and Combo Skills."
+     }
+    ]
+   },
+   {
+    "id": "what-to-do-when-you-cannot-win",
+    "heading": "What to Do When You Cannot Win",
+    "level": 2,
+    "blocks": []
+   },
+   {
+    "id": "upgrade-your-operators",
+    "heading": "Upgrade Your Operators",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "First, review your operator levels, weapons, and equipped gear. Even upgrading your main DPS or swapping to better gear alone produces a major jump in combat power."
+     },
+     {
+      "type": "p",
+      "text": "Because upgrade materials are limited early on, focus your resources on one core 4-operator squad rather than spreading them thin."
+     }
+    ]
+   },
+   {
+    "id": "include-a-healer-or-tank",
+    "heading": "Bring a Healer or Tank",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "If heavy enemy attacks are wiping your squad, slot in a healer or tank. If you are unsure who to use, the free 6-star operator Ardelia is an ideal choice."
+     }
+    ]
+   },
+   {
+    "id": "equip-healing-and-revive-items",
+    "heading": "Equip Healing and Revive Items",
+    "level": 3,
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Equipping survival items significantly boosts your team's survivability. Items placed in the Tactical slot trigger automatically during combat. While they have a limited number of uses per battle, there is no downside aside from automatic consumption, so always equip them if you have them."
+     }
+    ]
+   }
+  ]
+ }
+]

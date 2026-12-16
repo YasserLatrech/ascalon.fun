@@ -9,9 +9,14 @@ import {
   buildPublisherReference,
 } from '@/application/seo.service';
 import { AzurPromiliaShell } from '@/components/AzurPromiliaShell';
+import { WikiGuideListGrid } from '@/components/medium/WikiGuideListGrid';
 import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
 import { JsonLd } from '@/components/micro/JsonLd';
-import { AZUR_PROMILIA_CONTENT_GUIDES, AZUR_PROMILIA_GAME } from '@/di/container';
+import {
+  AZUR_PROMILIA_CONTENT_GUIDES,
+  AZUR_PROMILIA_GAME,
+  AZUR_PROMILIA_GUIDE_ARTICLES,
+} from '@/di/container';
 
 export const revalidate = 300;
 
@@ -84,6 +89,15 @@ export default function AzurPromiliaGuidesPage() {
               </a>
             ))}
           </nav>
+
+          <section aria-labelledby="all-ap-guides">
+            <WikiGuideListGrid
+              basePath="/azur-promilia/guides"
+              articles={AZUR_PROMILIA_GUIDE_ARTICLES}
+              heading={`All Azur Promilia Guides (${AZUR_PROMILIA_GUIDE_ARTICLES.length})`}
+              headingId="all-ap-guides"
+            />
+          </section>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {AZUR_PROMILIA_CONTENT_GUIDES.map((guide) => (

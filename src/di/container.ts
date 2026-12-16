@@ -107,7 +107,26 @@ import {
   SILVER_PALACE_WEAPONS,
   getSilverPalaceCharacterBuild,
 } from '../infrastructure/db/silver-palace-builds-data';
-
+export {
+  SILVER_PALACE_GUIDE_ARTICLES,
+  getSilverPalaceGuideArticle,
+} from '../infrastructure/db/silver-palace-guides-data';
+export {
+  NTE_GUIDE_ARTICLES,
+  getNteGuideArticle,
+} from '../infrastructure/db/nte-guides-data';
+export {
+  AZUR_PROMILIA_GUIDE_ARTICLES,
+  getAzurPromiliaGuideArticle,
+} from '../infrastructure/db/azur-promilia-guides-data';
+export {
+  ENDFIELD_GUIDE_ARTICLES,
+  getEndfieldGuideArticle,
+} from '../infrastructure/db/endfield-guides-data';
+export {
+  STELLA_SORA_GUIDE_ARTICLES,
+  getStellaSoraGuideArticle,
+} from '../infrastructure/db/stella-sora-guides-data';
 const wikiRepository = new NeonWikiRepository();
 const voteRepository = new NeonVoteRepository();
 const analyticsRepository = new NeonAnalyticsRepository();

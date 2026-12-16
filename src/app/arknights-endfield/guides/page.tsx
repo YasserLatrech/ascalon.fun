@@ -9,9 +9,10 @@ import {
   buildPublisherReference,
 } from '@/application/seo.service';
 import { EndfieldShell } from '@/components/EndfieldShell';
+import { WikiGuideListGrid } from '@/components/medium/WikiGuideListGrid';
 import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
 import { JsonLd } from '@/components/micro/JsonLd';
-import { ENDFIELD_CONTENT_GUIDES, ENDFIELD_GAME } from '@/di/container';
+import { ENDFIELD_CONTENT_GUIDES, ENDFIELD_GAME, ENDFIELD_GUIDE_ARTICLES } from '@/di/container';
 
 export const revalidate = 300;
 
@@ -84,6 +85,15 @@ export default function EndfieldGuidesPage() {
               </a>
             ))}
           </nav>
+
+          <section aria-labelledby="all-endfield-guides">
+            <WikiGuideListGrid
+              basePath="/arknights-endfield/guides"
+              articles={ENDFIELD_GUIDE_ARTICLES}
+              heading={`All Arknights: Endfield Guides (${ENDFIELD_GUIDE_ARTICLES.length})`}
+              headingId="all-endfield-guides"
+            />
+          </section>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {ENDFIELD_CONTENT_GUIDES.map((guide) => (
