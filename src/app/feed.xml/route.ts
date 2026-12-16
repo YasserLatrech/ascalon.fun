@@ -208,13 +208,12 @@ export async function GET(): Promise<Response> {
     [...coreItems, ...multiGameGuideItems, ...guideItems, ...topCharacterItems],
     SITE_LASTMOD_ISO
   );
-  const byteLength = Buffer.byteLength(xml, 'utf8');
 
   return new Response(xml, {
     status: 200,
     headers: {
       'Content-Type': 'application/rss+xml; charset=utf-8',
-      'Content-Length': String(byteLength),
+      'Last-Modified': new Date(SITE_LASTMOD_ISO).toUTCString(),
       'Cache-Control': 'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400',
       'X-Content-Type-Options': 'nosniff',
     },

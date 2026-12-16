@@ -48,13 +48,12 @@ export async function GET(): Promise<Response> {
     }
   );
   const xml = renderSitemapXml(entries);
-  const byteLength = Buffer.byteLength(xml, 'utf8');
 
   return new Response(xml, {
     status: 200,
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Content-Length': String(byteLength),
+      'Last-Modified': new Date(SITE_LASTMOD_ISO).toUTCString(),
       'Cache-Control': 'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400',
       'X-Content-Type-Options': 'nosniff',
     },

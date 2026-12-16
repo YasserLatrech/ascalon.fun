@@ -741,6 +741,7 @@ export function buildStarSaviorHubJsonLd(opts: {
       url,
       inLanguage: 'en-US',
       creator: { '@id': `${SITE_URL}/#organization` },
+      license: 'https://creativecommons.org/licenses/by-nc/4.0/',
       dateModified: SITE_LASTMOD_ISO,
       isAccessibleForFree: true,
       variableMeasured: [...opts.datasetSchema.variableMeasured],
