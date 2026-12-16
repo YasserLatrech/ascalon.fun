@@ -23,7 +23,7 @@ export function HomeHeader({
                 ASCALON<span className="text-[#38bdf8]">.FUN</span>
               </span>
               <span className="hidden md:inline-block text-[11.5px] font-semibold text-[#9fb3d1] whitespace-nowrap">
-                English Gacha &amp; Strategy Wiki Portal
+                Gacha &amp; Strategy Wiki Portal
               </span>
             </div>
           </Link>
