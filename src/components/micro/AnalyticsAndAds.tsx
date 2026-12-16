@@ -850,21 +850,18 @@ export function AdsterraSlot({
       <div
         data-partner-slot="leaderboard"
         aria-label={displayLabel}
-        className={`flex flex-col items-center justify-center rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)]/80 px-2 py-2 ${className}`}
+        className={`flex w-full items-center justify-center overflow-hidden ${className}`}
       >
-        <span className="mb-1 text-[9px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-          {displayLabel}
-        </span>
         {isBlocked ? (
           <div className="w-full max-w-[728px]">
             <BlockedSlotRecoveryCard variant="leaderboard" client={snapshot.client} />
           </div>
         ) : (
           <>
-            <div className="hidden md:flex items-center justify-center min-h-[90px] w-full max-w-[728px] overflow-hidden">
+            <div className="hidden md:flex items-center justify-center min-h-[90px] w-full overflow-hidden">
               <AdIframe spec={FRAME_SPECS.leaderboard} />
             </div>
-            <div className="flex md:hidden items-center justify-center min-h-[50px] w-full max-w-[320px] overflow-hidden">
+            <div className="flex md:hidden items-center justify-center min-h-[50px] w-full overflow-hidden">
               <AdIframe spec={FRAME_SPECS.mobileLeaderboard} />
             </div>
           </>
@@ -878,21 +875,18 @@ export function AdsterraSlot({
       <div
         data-partner-slot="midbanner"
         aria-label={displayLabel}
-        className={`flex flex-col items-center justify-center rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)]/80 px-2 py-2 ${className}`}
+        className={`flex w-full items-center justify-center overflow-hidden ${className}`}
       >
-        <span className="mb-1 text-[9px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-          {displayLabel}
-        </span>
         {isBlocked ? (
           <div className="w-full max-w-[468px]">
             <BlockedSlotRecoveryCard variant="midbanner" client={snapshot.client} />
           </div>
         ) : (
           <>
-            <div className="hidden sm:flex items-center justify-center min-h-[60px] w-full max-w-[468px] overflow-hidden">
+            <div className="hidden sm:flex items-center justify-center min-h-[60px] w-full overflow-hidden">
               <AdIframe spec={FRAME_SPECS.midbanner} />
             </div>
-            <div className="flex sm:hidden items-center justify-center min-h-[50px] w-full max-w-[320px] overflow-hidden">
+            <div className="flex sm:hidden items-center justify-center min-h-[50px] w-full overflow-hidden">
               <AdIframe spec={FRAME_SPECS.mobileLeaderboard} />
             </div>
           </>
@@ -906,12 +900,9 @@ export function AdsterraSlot({
       <div
         data-partner-slot="sidebar"
         aria-label={displayLabel}
-        className={`flex flex-col items-center justify-center rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)]/80 p-2 ${className}`}
+        className={`flex w-full items-center justify-center overflow-hidden ${className}`}
       >
-        <span className="mb-1.5 text-[9px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-          {displayLabel}
-        </span>
-        <div className="min-h-[250px] w-[300px] max-w-full flex items-center justify-center overflow-hidden">
+        <div className="min-h-[250px] w-full max-w-[300px] flex items-center justify-center overflow-hidden">
           {isBlocked ? (
             <BlockedSlotRecoveryCard variant="sidebar" client={snapshot.client} />
           ) : (
@@ -929,11 +920,8 @@ export function AdsterraSlot({
       <div
         data-partner-slot={variant}
         aria-label={displayLabel}
-        className={`hidden md:flex flex-col items-center justify-center rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)]/80 p-2 ${className}`}
+        className={`hidden md:flex w-full items-center justify-center overflow-hidden ${className}`}
       >
-        <span className="mb-1.5 text-[9px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-          {displayLabel}
-        </span>
         <div
           className="flex items-center justify-center overflow-hidden"
           style={{ width: spec.width, height: spec.height }}
@@ -953,13 +941,10 @@ export function AdsterraSlot({
       <div
         data-partner-slot="duo-box"
         aria-label={displayLabel}
-        className={`flex flex-col items-center justify-center rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)]/80 p-3 ${className}`}
+        className={`flex w-full items-center justify-center overflow-hidden ${className}`}
       >
-        <span className="mb-2 text-[9px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-          {displayLabel}
-        </span>
         <div className="flex flex-col md:flex-row items-center justify-center gap-4 w-full">
-          <div className="min-h-[250px] w-[300px] max-w-full flex items-center justify-center overflow-hidden">
+          <div className="min-h-[250px] w-full max-w-[300px] flex items-center justify-center overflow-hidden">
             {isBlocked ? (
               <BlockedSlotRecoveryCard variant="duo-box" client={snapshot.client} />
             ) : (
@@ -982,11 +967,8 @@ export function AdsterraSlot({
     <div
       data-partner-slot="native"
       aria-label={displayLabel}
-      className={`rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)]/80 p-3 ${className}`}
+      className={`w-full overflow-hidden ${className}`}
     >
-      <div className="mb-2 text-[9px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-        {displayLabel}
-      </div>
       {isBlocked ? (
         <BlockedSlotRecoveryCard variant="native" client={snapshot.client} />
       ) : (

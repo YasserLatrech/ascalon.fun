@@ -29,17 +29,8 @@ function ReservedSlotFrame({
   readonly children: React.ReactNode;
 }) {
   return (
-    <div
-      data-reserved-ad={variant}
-      className={`relative rounded-none border border-[#1a2234] bg-[#0b0f19]/60 ${minHeightClass}`}
-    >
+    <div data-reserved-ad={variant} className={`w-full ${minHeightClass}`}>
       {children}
-      <span
-        aria-hidden="true"
-        className="select-none pointer-events-none absolute bottom-1 right-1.5 text-[9px] font-medium uppercase tracking-widest text-[#2a364f]"
-      >
-        SPONSORED
-      </span>
     </div>
   );
 }
@@ -313,6 +304,10 @@ export function WikiShell({
               ))}
             </div>
           </nav>
+
+          <div className="mt-4 hidden lg:flex justify-center">
+            <AdsterraSlot variant="half-skyscraper" />
+          </div>
         </aside>
 
         {/* Column 2: Flat Sharp Center Editorial Column */}
@@ -340,8 +335,8 @@ export function WikiShell({
             footerLabel={isPortal ? 'View All Strategy Guides' : 'Star Savior Wiki Top'}
           />
 
-          <ReservedSlotFrame variant="duo-box" minHeightClass="min-h-[250px]">
-            <AdsterraSlot variant="duo-box" />
+          <ReservedSlotFrame variant="sidebar" minHeightClass="min-h-[250px]">
+            <AdsterraSlot variant="sidebar" />
           </ReservedSlotFrame>
 
           {/* Strategy Wikis AppMedia Underlined Heading + 3-Col Icon Grid */}
@@ -391,19 +386,29 @@ export function WikiShell({
               </div>
             </div>
           </section>
+
+          <ReservedSlotFrame variant="sidebar" minHeightClass="min-h-[250px]">
+            <AdsterraSlot variant="sidebar" />
+          </ReservedSlotFrame>
         </aside>
       </div>
 
-      {/* Ultrawide Sticky Skyscrapers (>=1640px, zero content overlap) */}
+      <div className="mx-auto max-w-[1150px] px-2 sm:px-0 pb-4">
+        <ReservedSlotFrame variant="duo-box" minHeightClass="min-h-[250px]">
+          <AdsterraSlot variant="duo-box" />
+        </ReservedSlotFrame>
+      </div>
+
+      {/* Ultrawide Sticky Skyscrapers (>=1500px, fills side margins with zero content overlap) */}
       <aside
-        aria-label="Sponsored side rails"
-        className="pointer-events-none fixed inset-x-0 top-24 z-30 hidden min-[1640px]:flex justify-between px-3"
+        aria-label="Partner side rails"
+        className="pointer-events-none fixed inset-x-0 top-24 z-30 hidden min-[1500px]:flex justify-between px-3"
       >
-        <div className="pointer-events-auto w-[172px]">
-          <AdsterraSlot variant="skyscraper" minViewportWidth={1640} />
+        <div className="pointer-events-auto w-[164px]">
+          <AdsterraSlot variant="skyscraper" minViewportWidth={1500} />
         </div>
-        <div className="pointer-events-auto w-[172px]">
-          <AdsterraSlot variant="half-skyscraper" minViewportWidth={1640} />
+        <div className="pointer-events-auto w-[164px]">
+          <AdsterraSlot variant="half-skyscraper" minViewportWidth={1500} />
         </div>
       </aside>
 

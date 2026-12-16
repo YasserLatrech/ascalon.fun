@@ -27,9 +27,16 @@ function SidebarGuideRow({ article }: { readonly article: SidebarGuideArticle })
   );
 }
 
-export function HomeSidebar({ adSlot }: { readonly adSlot?: React.ReactNode }) {
+export function HomeSidebar({
+  topAdSlot,
+  adSlot,
+}: {
+  readonly topAdSlot?: React.ReactNode;
+  readonly adSlot?: React.ReactNode;
+}) {
   return (
     <aside className="space-y-5 min-w-0">
+      {topAdSlot}
       {/* AppMedia Sidebar Part 1: Featured Strategy Guides (ピックアップ攻略記事) */}
       <section className="space-y-3">
         <AppMediaPortalHeading id="featured-guides">

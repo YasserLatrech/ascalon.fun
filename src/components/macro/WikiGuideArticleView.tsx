@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import type { WikiGuideArticle, WikiGuideBlock } from '@/domain/wiki-guide';
 import { AppMediaEyecatchBanner, AppMediaH2, AppMediaH3 } from '@/components/micro/AppMediaHeadings';
+import { AdSlotBox } from '@/components/micro/AdSlotBox';
 
 export interface WikiGuideArticleViewProps {
   readonly article: WikiGuideArticle;
@@ -109,6 +110,7 @@ function GuideBlock({ block }: { readonly block: WikiGuideBlock }) {
 
 export function WikiGuideArticleView({ article, backHref, backLabel }: WikiGuideArticleViewProps) {
   const toc = article.sections.filter((s) => s.level === 2);
+  const midSectionIdx = article.sections.length >= 4 ? Math.floor(article.sections.length / 2) - 1 : -1;
 
   return (
     <article className="space-y-4">
@@ -141,17 +143,22 @@ export function WikiGuideArticleView({ article, backHref, backLabel }: WikiGuide
         </nav>
       )}
 
-      {article.sections.map((section) => (
-        <section key={section.id} className="space-y-3">
-          {section.level === 2 ? (
-            <AppMediaH2 id={section.id}>{section.heading}</AppMediaH2>
-          ) : (
-            <AppMediaH3 id={section.id}>{section.heading}</AppMediaH3>
-          )}
-          {section.blocks.map((block, i) => (
-            <GuideBlock key={`${section.id}-${i}`} block={block} />
-          ))}
-        </section>
+      <AdSlotBox variant="midbanner" />
+
+      {article.sections.map((section, sectionIdx) => (
+        <React.Fragment key={section.id}>
+          <section className="space-y-3">
+            {section.level === 2 ? (
+              <AppMediaH2 id={section.id}>{section.heading}</AppMediaH2>
+            ) : (
+              <AppMediaH3 id={section.id}>{section.heading}</AppMediaH3>
+            )}
+            {section.blocks.map((block, i) => (
+              <GuideBlock key={`${section.id}-${i}`} block={block} />
+            ))}
+          </section>
+          {sectionIdx === midSectionIdx && <AdSlotBox variant="native" />}
+        </React.Fragment>
       ))}
 
       <div className="pt-1">

@@ -21,67 +21,30 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
 
         <HomeInteractivePortal
           portalData={portalData}
-          leaderboardAd={
-            <div className="relative rounded-none border border-[#1a2234] bg-[#0b0f19]/60 min-h-[60px] md:min-h-[90px]">
-              <AdsterraSlot variant="leaderboard" />
-              <span
-                aria-hidden="true"
-                className="select-none pointer-events-none absolute bottom-1 right-1.5 text-[9px] font-medium uppercase tracking-widest text-[#2a364f]"
-              >
-                SPONSORED
-              </span>
-            </div>
-          }
-          midbannerAd={
-            <div className="relative rounded-none border border-[#1a2234] bg-[#0b0f19]/60 min-h-[70px] sm:min-h-[90px]">
-              <AdsterraSlot variant="midbanner" />
-              <span
-                aria-hidden="true"
-                className="select-none pointer-events-none absolute bottom-1 right-1.5 text-[9px] font-medium uppercase tracking-widest text-[#2a364f]"
-              >
-                SPONSORED
-              </span>
-            </div>
-          }
-          nativeAd={
-            <div className="relative rounded-none border border-[#1a2234] bg-[#0b0f19]/60 min-h-[110px]">
-              <AdsterraSlot variant="native" />
-              <span
-                aria-hidden="true"
-                className="select-none pointer-events-none absolute bottom-1 right-1.5 text-[9px] font-medium uppercase tracking-widest text-[#2a364f]"
-              >
-                SPONSORED
-              </span>
-            </div>
-          }
+          leaderboardAd={<AdsterraSlot variant="leaderboard" />}
+          midbannerAd={<AdsterraSlot variant="midbanner" />}
+          nativeAd={<AdsterraSlot variant="native" />}
           sidebar={
             <HomeSidebar
-              adSlot={
-                <div className="relative rounded-none border border-[#1a2234] bg-[#0b0f19]/60 min-h-[250px]">
-                  <AdsterraSlot variant="duo-box" />
-                  <span
-                    aria-hidden="true"
-                    className="select-none pointer-events-none absolute bottom-1 right-1.5 text-[9px] font-medium uppercase tracking-widest text-[#2a364f]"
-                  >
-                    SPONSORED
-                  </span>
-                </div>
-              }
+              topAdSlot={<AdsterraSlot variant="sidebar" />}
+              adSlot={<AdsterraSlot variant="sidebar" />}
             />
           }
         />
+
+        <AdsterraSlot variant="duo-box" />
       </main>
 
-      {/* Ultrawide Desktop Sticky Skyscrapers (>=1640px, zero content overlap) */}
+      {/* Ultrawide Desktop Sticky Skyscrapers (>=1500px, fills side margins with zero content overlap) */}
       <aside
-        aria-label="Sponsored side rails"
-        className="pointer-events-none fixed inset-x-0 top-24 z-30 hidden min-[1640px]:flex justify-between px-3"
+        aria-label="Partner side rails"
+        className="pointer-events-none fixed inset-x-0 top-24 z-30 hidden min-[1500px]:flex justify-between px-3"
       >
-        <div className="pointer-events-auto w-[172px]">
-          <AdsterraSlot variant="skyscraper" minViewportWidth={1640} />
+        <div className="pointer-events-auto w-[164px]">
+          <AdsterraSlot variant="skyscraper" minViewportWidth={1500} />
         </div>
-        <div className="pointer-events-auto w-[172px]">
-          <AdsterraSlot variant="half-skyscraper" minViewportWidth={1640} />
+        <div className="pointer-events-auto w-[164px]">
+          <AdsterraSlot variant="half-skyscraper" minViewportWidth={1500} />
         </div>
       </aside>
 

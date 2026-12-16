@@ -36,11 +36,7 @@ export function AdSlotBox({
     <div
       data-reserved-ad={variant}
       aria-hidden="true"
-      className={`relative rounded-none border border-[#1a2234] bg-[#0b0f19]/60 ${RESERVED_BOX_STYLES[variant]} ${className}`}
-    >
-      <span className="select-none absolute bottom-1 right-1.5 text-[9px] font-medium uppercase tracking-widest text-[#2a364f]">
-        SPONSORED
-      </span>
-    </div>
+      className={`relative ${RESERVED_BOX_STYLES[variant]} ${className}`}
+    />
   );
 }

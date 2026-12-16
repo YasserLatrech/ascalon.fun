@@ -237,12 +237,17 @@ export function GameWikiShell({
               ))}
             </div>
           </nav>
+
+          <div className="mt-4 hidden lg:flex justify-center">
+            <AdSlotBox variant="half-skyscraper" />
+          </div>
         </aside>
 
         {/* Column 2: Flat Sharp Center Editorial Column */}
         <main className="order-1 lg:order-2 min-w-0 rounded-none border border-[#232e47] bg-[#101624] px-3.5 py-4 sm:px-4 sm:py-5 space-y-5 text-[14px] leading-[1.65]">
           {children}
           <AdSlotBox variant="midbanner" />
+          <AdSlotBox variant="native" />
         </main>
 
         {/* Column 3: AppMedia Right Sidebar (#side 300px) */}
@@ -312,16 +317,20 @@ export function GameWikiShell({
         </aside>
       </div>
 
-      {/* Ultrawide Sticky Skyscrapers (>=1640px, zero content overlap) */}
+      <div className="mx-auto max-w-[1150px] px-2 sm:px-0 pb-4">
+        <AdSlotBox variant="duo-box" />
+      </div>
+
+      {/* Ultrawide Sticky Skyscrapers (>=1500px, fills side margins with zero content overlap) */}
       <aside
-        aria-label="Sponsored side rails"
-        className="pointer-events-none fixed inset-x-0 top-24 z-30 hidden min-[1640px]:flex justify-between px-3"
+        aria-label="Partner side rails"
+        className="pointer-events-none fixed inset-x-0 top-24 z-30 hidden min-[1500px]:flex justify-between px-3"
       >
-        <div className="pointer-events-auto w-[172px]">
-          <AdsterraSlot variant="skyscraper" minViewportWidth={1640} />
+        <div className="pointer-events-auto w-[164px]">
+          <AdsterraSlot variant="skyscraper" minViewportWidth={1500} />
         </div>
-        <div className="pointer-events-auto w-[172px]">
-          <AdsterraSlot variant="half-skyscraper" minViewportWidth={1640} />
+        <div className="pointer-events-auto w-[164px]">
+          <AdsterraSlot variant="half-skyscraper" minViewportWidth={1500} />
         </div>
       </aside>
 

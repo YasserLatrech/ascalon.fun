@@ -147,5 +147,15 @@ describe('AdShield & Brave/AdBlocker Recovery Domain', () => {
     // Native & external ad links must be forced to open in a new tab
     expect(adsSrc).toContain('enforceNewTabOnAdAnchors');
     expect(adsSrc).toContain('isExternalAdAnchor');
+    // Zero visible FEATURED / SPONSORED label tags inside ad wrappers
+    expect(adsSrc).not.toContain('>{displayLabel}<');
+    for (const rel of [
+      'src/components/micro/AdSlotBox.tsx',
+      'src/components/macro/AscalonHomeMacro.tsx',
+      'src/components/WikiShell.tsx',
+    ]) {
+      const content = fs.readFileSync(path.join(rootDir, rel), 'utf8');
+      expect(content).not.toContain('SPONSORED');
+    }
   });
 });
