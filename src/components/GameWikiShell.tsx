@@ -29,6 +29,8 @@ export interface GameWikiShellProps {
   readonly activeNav: string;
   readonly breadcrumbLabel?: string;
   readonly navItems: ReadonlyArray<WikiShellNavItem>;
+  readonly guidesHref?: string;
+  readonly guidesLabel?: string;
   readonly footerNote: string;
   readonly children: React.ReactNode;
 }
@@ -45,6 +47,8 @@ export function GameWikiShell({
   activeNav,
   breadcrumbLabel,
   navItems,
+  guidesHref,
+  guidesLabel,
   footerNote,
   children,
 }: GameWikiShellProps) {
@@ -258,8 +262,8 @@ export function GameWikiShell({
             accentHex={accentHex}
             popularArticles={meta.popularArticles}
             latestUpdates={meta.latestUpdates}
-            footerHref={isHub ? `${hubHref}/guides` : hubHref}
-            footerLabel={isHub ? 'View All Strategy Guides' : `${gameTitle} Top`}
+            footerHref={isHub ? (guidesHref ?? `${hubHref}/guides`) : hubHref}
+            footerLabel={isHub ? (guidesLabel ?? 'View All Strategy Guides') : `${gameTitle} Top`}
           />
 
           <AdSlotBox variant="sidebar" />

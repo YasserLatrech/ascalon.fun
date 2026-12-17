@@ -35,6 +35,15 @@ function toTierRank(val: string): TierRank {
   return 'S';
 }
 
+function mergeSeedMissingBySlug<T extends { slug: string }>(
+  dbItems: ReadonlyArray<T>,
+  seedItems: ReadonlyArray<T>
+): T[] {
+  const seen = new Set(dbItems.map((item) => item.slug));
+  const missing = seedItems.filter((item) => !seen.has(item.slug));
+  return missing.length === 0 ? [...dbItems] : [...dbItems, ...missing];
+}
+
 interface L1CacheEntry {
   dataset: GameWikiDataset;
   expiresAt: number;
@@ -228,6 +237,17 @@ export class NeonWikiRepository implements IWikiRepository {
           featuredCharacterSlugs: b.featuredCharacterSlugs,
         }));
 
+        const seedDataset = gameSlug === 'starsavior' ? getSeedDataset() : undefined;
+        const mergedCharacters = seedDataset
+          ? mergeSeedMissingBySlug(characters, seedDataset.characters).sort((a, b) => b.score - a.score)
+          : characters;
+        const mergedArcana = seedDataset
+          ? mergeSeedMissingBySlug(arcana, seedDataset.arcana).sort((a, b) => b.score - a.score)
+          : arcana;
+        const mergedBanners = seedDataset
+          ? mergeSeedMissingBySlug(banners, seedDataset.banners)
+          : banners;
+
         return {
           game: {
             slug: gameRow.slug,
@@ -244,9 +264,9 @@ export class NeonWikiRepository implements IWikiRepository {
             rolesConfig: gameRow.rolesConfig,
             shortcutsConfig: gameRow.shortcutsConfig,
           },
-          characters,
-          arcana,
-          banners,
+          characters: mergedCharacters,
+          arcana: mergedArcana,
+          banners: mergedBanners,
         };
       })();
 

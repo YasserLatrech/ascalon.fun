@@ -12,6 +12,11 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: [
           'Googlebot',
+          'Google-InspectionTool',
+          'GoogleOther',
+          'FeedFetcher-Google',
+          'AdsBot-Google',
+          'AdsBot-Google-Mobile',
           'Bingbot',
           'Applebot',
           'Applebot-Extended',
@@ -30,6 +35,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/', '/analytics'],
       },
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/sitemap-index.xml`],
   };
 }

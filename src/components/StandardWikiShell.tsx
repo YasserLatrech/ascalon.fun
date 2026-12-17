@@ -52,6 +52,8 @@ export function StandardWikiShell({
       activeNav={activeNav}
       breadcrumbLabel={breadcrumbLabel}
       navItems={navItems}
+      guidesHref={`${basePath}/tier-list`}
+      guidesLabel={`${game.shortName} Tier List & Guides`}
       footerNote={game.footerNote}
     >
       {children}

@@ -1642,6 +1642,15 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
 
     const robotsSrc = fs.readFileSync(path.join(rootDir, 'src/app/robots.ts'), 'utf8');
     expect(robotsSrc).not.toContain('host:');
+    expect(robotsSrc).toContain('/sitemap.xml');
+    expect(robotsSrc).toContain('/sitemap-index.xml');
+    expect(robotsSrc).toContain('Google-InspectionTool');
+
+    const standardShellSrc = fs.readFileSync(path.join(rootDir, 'src/components/StandardWikiShell.tsx'), 'utf8');
+    expect(standardShellSrc).toContain('guidesHref={`${basePath}/tier-list`}');
+
+    const repoSrc = fs.readFileSync(path.join(rootDir, 'src/infrastructure/repositories/wiki.repository.ts'), 'utf8');
+    expect(repoSrc).toContain('mergeSeedMissingBySlug');
 
     // Content freshness & Dec 14 2026 live parity + CTR/First-Mover SEO checks
     const patchGuide = getStarSaviorGuideBySlug('patch-notes');
@@ -1852,7 +1861,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/reroll</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/teams</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/codes</loc>');
-    expect(xml).toContain('<lastmod>2026-12-16</lastmod>');
+    expect(xml).toContain('<lastmod>2026-12-17</lastmod>');
     expect([...xml.matchAll(/<loc>/g)].length).toBe(220);
 
     const escapedXml = renderSitemapXml([
