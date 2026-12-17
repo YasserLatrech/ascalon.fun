@@ -84,7 +84,7 @@ const nextConfig: NextConfig = {
 
     return [
       {
-        source: '/((?!sitemap\\.xml$|feed\\.xml$|robots\\.txt$).*)',
+        source: '/((?!sitemap\\.xml$|sitemap-index\\.xml$|feed\\.xml$|robots\\.txt$).*)',
         headers: SECURITY_HEADERS,
       },
       {
@@ -144,6 +144,10 @@ const nextConfig: NextConfig = {
         headers: sitemapXmlHeaders,
       },
       {
+        source: '/sitemap-index.xml',
+        headers: sitemapXmlHeaders,
+      },
+      {
         source: '/feed.xml',
         headers: [
           {
@@ -173,7 +177,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: 'Cache-Control',
-            value: 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800',
+            value: 'public, max-age=300, must-revalidate',
           },
         ],
       },
