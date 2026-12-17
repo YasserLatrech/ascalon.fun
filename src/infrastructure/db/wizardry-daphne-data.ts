@@ -63,6 +63,7 @@ export const WIZARDRY_DAPHNE_DATASET: GachaWikiDataset = {
       title: "Owen's Flash: 1.5th Anniversary Abenius Pickup Rerun",
       period: 'Active Until Dec 31, 2026',
       priority: 'S',
+      bannerUrl: '/banners/gacha/wizardry-daphne/abenius-rerun.webp',
       summary:
         'SS-rank speed-farming powerhouse with opening-turn preemptive strikes and follow-up attacks that dramatically accelerate Abyss clearing and daily dungeon loops.',
       featuredNames: ['1.5th Anniv Abenius', 'Abenius'],
@@ -72,6 +73,7 @@ export const WIZARDRY_DAPHNE_DATASET: GachaWikiDataset = {
       title: 'Chronicle of Domain Heroes Part 2 (Rinne / Sheririnya / Rafael / Elvin)',
       period: 'Active Until Jan 13, 2027',
       priority: 'S',
+      bannerUrl: '/banners/gacha/wizardry-daphne/which-banner.webp',
       summary:
         'Features SS-tier sustain mage Sheririnya and fast-farming Ninja Rinne alongside Heroic Domain Season 2 event rewards and the Dec 17 Monk class debut.',
       featuredNames: ['Sheririnya', 'Eternal Darkness Rinne'],
@@ -81,6 +83,7 @@ export const WIZARDRY_DAPHNE_DATASET: GachaWikiDataset = {
       title: 'Ashen War Demon Pickup (Ashen Gillion)',
       period: 'Active Until Dec 23, 2026',
       priority: 'A',
+      bannerUrl: '/banners/gacha/wizardry-daphne/ashen-gillion.webp',
       summary:
         'Specialized frontline damage dealer pickup; prioritize Alice, Lanavaille, or 1.5th Anniv Abenius first if building your core 6-member dungeon squad.',
       featuredNames: ['Ashen Gillion'],

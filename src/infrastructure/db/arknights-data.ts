@@ -63,6 +63,7 @@ export const ARKNIGHTS_DATASET: GachaWikiDataset = {
       title: 'Crystallized Chaos — Event Standard Headhunting (Afriza)',
       period: 'Dec 17 – Dec 31, 2026 03:59',
       priority: 'S',
+      bannerUrl: '/banners/gacha/arknights/crystallized-chaos.webp',
       summary:
         'Single featured ★6 pickup for ★6 Afriza (with ★5 Pedro & Cairn). Standard single-PU rule guarantees your next ★6 is Afriza if you do not pull her within 150 pulls.',
       featuredNames: ['Afriza', 'Pedro', 'Cairn'],
@@ -72,6 +73,7 @@ export const ARKNIGHTS_DATASET: GachaWikiDataset = {
       title: 'Joint Operation Focused Headhunting',
       period: 'Dec 10 – Dec 24, 2026 03:59',
       priority: 'A',
+      bannerUrl: '/banners/gacha/arknights/joint-operation.webp',
       summary:
         'Every ★6 and ★5 pulled is restricted strictly to the 4 featured ★6 / 6 featured ★5 lineup with zero off-banners — high value only if your roster is missing nearly all featured ★6 ops.',
       featuredNames: ['Featured 4 ★6 Lineup'],
@@ -81,6 +83,7 @@ export const ARKNIGHTS_DATASET: GachaWikiDataset = {
       title: 'Kernel Headhunting & Standard Pool Rotation',
       period: 'Dec 15 – Dec 29, 2026 / Dec 4 – Dec 18, 2026',
       priority: 'B',
+      bannerUrl: '/banners/gacha/arknights/kernel-pool.webp',
       summary:
         'Kernel Cert Shop features Eyjafjalla / Specter; Standard Cert Shop features Ascalon / Cantabile. Spend Senior Certificates instead of Orundum and save pulls for quarterly Limited Headhunting banners (Jan/Apr/Jul/Oct).',
       featuredNames: ['Ascalon', 'Eyjafjalla', 'Cantabile'],

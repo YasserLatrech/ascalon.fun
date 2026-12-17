@@ -221,6 +221,58 @@ export const LIVE_WIKI_GAMES: ReadonlyArray<LiveGameCardProps> = [
       { label: 'Codes', href: '/slime-isekai-memories/codes' },
     ],
   },
+  {
+    title: 'Monster Strike',
+    href: '/monster-strike',
+    bannerUrl: '/banners/menu/monster-strike/tier-list.webp',
+    objectPosition: 'object-center',
+    iconUrl: '/banners/games/monster-strike-icon.webp',
+    links: [
+      { label: 'Tier List', href: '/monster-strike/tier-list' },
+      { label: 'Godfest', href: '/monster-strike/reroll' },
+      { label: 'Squads', href: '/monster-strike/teams' },
+      { label: 'Free ★6', href: '/monster-strike/codes' },
+    ],
+  },
+  {
+    title: 'Puzzle & Dragons',
+    href: '/puzzle-and-dragons',
+    bannerUrl: '/banners/menu/puzzle-and-dragons/tier-list.webp',
+    objectPosition: 'object-center',
+    iconUrl: '/banners/games/puzzle-and-dragons-icon.webp',
+    links: [
+      { label: 'Tier List', href: '/puzzle-and-dragons/tier-list' },
+      { label: 'Reroll', href: '/puzzle-and-dragons/reroll' },
+      { label: 'Teams', href: '/puzzle-and-dragons/teams' },
+      { label: 'Present', href: '/puzzle-and-dragons/codes' },
+    ],
+  },
+  {
+    title: 'Pixel Heroes',
+    href: '/pixel-heroes',
+    bannerUrl: '/banners/menu/pixel-heroes/tier-list.webp',
+    objectPosition: 'object-center',
+    iconUrl: '/banners/games/pixel-heroes-icon.webp',
+    links: [
+      { label: 'Tier List', href: '/pixel-heroes/tier-list' },
+      { label: 'Stargate', href: '/pixel-heroes/reroll' },
+      { label: 'Formations', href: '/pixel-heroes/teams' },
+      { label: 'Codes', href: '/pixel-heroes/codes' },
+    ],
+  },
+  {
+    title: 'Shironeko Project',
+    href: '/shironeko-project',
+    bannerUrl: '/banners/menu/shironeko-project/tier-list.webp',
+    objectPosition: 'object-center',
+    iconUrl: '/banners/games/shironeko-project-icon.webp',
+    links: [
+      { label: 'Tier List', href: '/shironeko-project/tier-list' },
+      { label: 'Reroll', href: '/shironeko-project/reroll' },
+      { label: 'Weapons', href: '/shironeko-project/teams' },
+      { label: 'Jewels', href: '/shironeko-project/codes' },
+    ],
+  },
 ];
 
 export const FEATURED_TOP_5_CAROUSEL_GAMES: ReadonlyArray<LiveGameCardProps> =

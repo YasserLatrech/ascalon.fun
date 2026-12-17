@@ -63,6 +63,7 @@ export const SLIME_ISEKAI_MEMORIES_DATASET: GachaWikiDataset = {
       title: 'Demon Pirates On Stage! Part.3 (Pirate Carrera)',
       period: 'Active Until Jan 11, 2027',
       priority: 'S',
+      bannerUrl: '/banners/gacha/slime-isekai-memories/demon-pirates-part3.webp',
       summary:
         'SS-rank Pirate Carrera brings self-contained 3-turn Pierce-Crit buffs and versatile 2-turn Skill Soul buffs usable even on Omni orbs — top priority unless holding for the Dec 17 The Eminence in Shadow collaboration reveal.',
       featuredNames: ['Pirate Carrera'],
@@ -72,6 +73,7 @@ export const SLIME_ISEKAI_MEMORIES_DATASET: GachaWikiDataset = {
       title: 'Demon Pirates On Stage! Part.2 (Plunderer Esprit)',
       period: 'Active Until Jan 4, 2027',
       priority: 'A',
+      bannerUrl: '/banners/gacha/slime-isekai-memories/demon-pirates-part2.webp',
       summary:
         'SS-rank top anti-Fire Water AoE powerhouse tailored for Valor Cup and Hero’s Cup high scores; optional skip if your roster already handles Fire stages.',
       featuredNames: ['Plunderer Esprit'],
@@ -81,6 +83,7 @@ export const SLIME_ISEKAI_MEMORIES_DATASET: GachaWikiDataset = {
       title: 'Demon Pirates On Stage! Part.1 (Azure Rain & Agera)',
       period: 'Active Until Dec 28, 2026',
       priority: 'A',
+      bannerUrl: '/banners/gacha/slime-isekai-memories/demon-pirates-part1.webp',
       summary:
         'Features SSS Speed Protector Azure Rain (+100 max skill cost cap boost + Green/Omni conversion) alongside SS anti-Fire single-target nuker Agera. Check the Dec 17 collab reveal before deep spending.',
       featuredNames: ['Azure Rain', 'Agera'],

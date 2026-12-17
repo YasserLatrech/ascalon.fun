@@ -63,6 +63,7 @@ export const FATE_GRAND_ORDER_DATASET: GachaWikiDataset = {
       title: 'Christmas 2026 Pre-Release Pickup Summon',
       period: 'Dec 9, 18:00 – Dec 23, 12:59',
       priority: 'A',
+      bannerUrl: '/banners/gacha/fate-grand-order/christmas-2026.webp',
       summary:
         'Features Louhi (useful AoE Berserker), Vritra, Bradamante, and Ishtar (usable at NP1). Worth a few pulls if you lack an AoE Berserker, though Christmas 2026 Finale and New Year banners follow immediately.',
       featuredNames: ['Louhi', 'Vritra', 'Ishtar'],
@@ -72,6 +73,7 @@ export const FATE_GRAND_ORDER_DATASET: GachaWikiDataset = {
       title: 'Christmas 2026 Pre-Release Swimsuit Jeanne PU',
       period: 'Dec 11, 18:00 – Dec 23, 12:59',
       priority: 'B',
+      bannerUrl: '/banners/gacha/fate-grand-order/jeanne-atalante.webp',
       summary:
         'Post-strengthening Swimsuit Jeanne d’Arc and upgraded Atalante Alter return on rate-up. Pull only if you specifically want them — core account meta relies on NP1 supports first.',
       featuredNames: ['Jeanne d’Arc (Archer)', 'Atalante Alter'],
@@ -81,6 +83,7 @@ export const FATE_GRAND_ORDER_DATASET: GachaWikiDataset = {
       title: 'Winter Camp Tochigi Commemorative Pickup',
       period: 'Dec 10, 18:00 – Dec 17, 12:59',
       priority: 'B',
+      bannerUrl: '/banners/gacha/fate-grand-order/winter-camp.webp',
       summary:
         'Single rate-up for permanent ★5 Lancer Karna. Save your Saint Quartz for meta NP chargers, upcoming Christmas 2026 limited drops, and New Year summoning.',
       featuredNames: ['Karna'],

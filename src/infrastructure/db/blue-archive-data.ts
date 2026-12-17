@@ -63,6 +63,7 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
       title: 'Limited Reruns: Magical Reisa & Magical Suzumi + New Magical Shimiko',
       period: 'Dec 9 – Dec 23, 2026 (10:59 JST)',
       priority: 'S',
+      bannerUrl: '/banners/gacha/blue-archive/magical-pickup.webp',
       summary:
         'Magical Reisa is the standout Limited rerun priority (5/5 recommendation) alongside newly debuted Magical Shimiko and Magical Suzumi. Standard reruns Ui and Tsukuyo run concurrently.',
       featuredNames: ['Magical Reisa', 'Magical Suzumi', 'Magical Shimiko'],
@@ -72,6 +73,7 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
       title: 'New Sensei Limited Dash Recruitment (28-Day Starter Banner)',
       period: '28 Days From Account Creation',
       priority: 'S',
+      bannerUrl: '/banners/gacha/blue-archive/limited-dash.webp',
       summary:
         'Essential starter banner granting access to powerhouse Festival icons Swimsuit Hoshino and Mika. Prioritize securing Swimsuit Hoshino first to anchor every Explosive and Total Assault team.',
       featuredNames: ['Swimsuit Hoshino', 'Mika'],
@@ -81,6 +83,7 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
       title: 'Grand Assault: KAITEN FX Mk.0 & Final Restriction Release: Chokmah',
       period: 'Dec 16, 2026 Active Rotation',
       priority: 'A',
+      bannerUrl: '/banners/gacha/blue-archive/raid-schedule.webp',
       summary:
         'Current endgame raids reward Dress Hina, Swimsuit Hoshino, Kisaki, Rio, and Armed Aris cores. Save 24,000 Pyroxenes (200 pulls) before pulling on any Limited banner to guarantee spark exchange.',
       featuredNames: ['Dress Hina', 'Kisaki', 'Rio'],

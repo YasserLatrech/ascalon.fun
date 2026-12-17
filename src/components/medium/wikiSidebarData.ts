@@ -109,6 +109,30 @@ export const ALL_LIVE_WIKI_ICONS: ReadonlyArray<{
     href: '/slime-isekai-memories',
     iconUrl: '/banners/games/slime-isekai-memories-icon.webp',
   },
+  {
+    slug: 'monster-strike',
+    name: 'Monst',
+    href: '/monster-strike',
+    iconUrl: '/banners/games/monster-strike-icon.webp',
+  },
+  {
+    slug: 'puzzle-and-dragons',
+    name: 'P&D',
+    href: '/puzzle-and-dragons',
+    iconUrl: '/banners/games/puzzle-and-dragons-icon.webp',
+  },
+  {
+    slug: 'pixel-heroes',
+    name: 'Pixel Heroes',
+    href: '/pixel-heroes',
+    iconUrl: '/banners/games/pixel-heroes-icon.webp',
+  },
+  {
+    slug: 'shironeko-project',
+    name: 'Shironeko',
+    href: '/shironeko-project',
+    iconUrl: '/banners/games/shironeko-project-icon.webp',
+  },
 ];
 
 export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
@@ -898,6 +922,206 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
         title: 'Active Web Store & Keyword Codes',
         href: '/slime-isekai-memories/codes',
         thumbUrl: '/banners/menu/slime-isekai-memories/codes.webp',
+      },
+    ],
+  },
+  'monster-strike': {
+    bannerUrl: '/banners/games/monster-strike-hero.webp',
+    bannerObjectPosition: 'object-center',
+    featuredCharacters: [
+      { name: 'Rinne', href: '/monster-strike/characters/rinne', portraitUrl: '/banners/portraits/monster-strike/rinne.webp' },
+      { name: 'Carmilla', href: '/monster-strike/characters/carmilla', portraitUrl: '/banners/portraits/monster-strike/carmilla.webp' },
+      { name: 'Eris', href: '/monster-strike/characters/eris', portraitUrl: '/banners/portraits/monster-strike/eris.webp' },
+      { name: 'Masamune', href: '/monster-strike/characters/masamune', portraitUrl: '/banners/portraits/monster-strike/masamune.webp' },
+      { name: 'Neo', href: '/monster-strike/characters/neo', portraitUrl: '/banners/portraits/monster-strike/neo.webp' },
+    ],
+    featuredEquipment: [
+      { label: 'Rinne Omni Speed Fleet', href: '/monster-strike/teams#ms-all-content-rinne' },
+      { label: 'Dawnbreak & Stellar Tomb Core', href: '/monster-strike/teams#ms-endgame-dawnbreak' },
+      { label: 'Neo Reflection Ring Squad', href: '/monster-strike/teams#ms-neo-synergy-water' },
+    ],
+    quickGuides: [
+      { label: 'Dual-Axis Monster Tier List', href: '/monster-strike/tier-list' },
+      { label: 'Super Beast Godfest & Reroll', href: '/monster-strike/reroll' },
+      { label: 'Web Shop Free ★6 Gacha', href: '/monster-strike/codes' },
+    ],
+    popularArticles: [
+      {
+        title: 'Strongest Monster Tier List (Rinne #1)',
+        href: '/monster-strike/tier-list',
+        thumbUrl: '/banners/menu/monster-strike/tier-list.webp',
+      },
+      {
+        title: 'Super Beast & Fierce Beast Godfest Rates',
+        href: '/monster-strike/reroll',
+        thumbUrl: '/banners/menu/monster-strike/reroll.webp',
+      },
+      {
+        title: 'Dawnbreak & Omni Fleet Builds',
+        href: '/monster-strike/teams',
+        thumbUrl: '/banners/menu/monster-strike/teams.webp',
+      },
+    ],
+    latestUpdates: [
+      {
+        title: 'Top 22 Monsters & Regulars Catalog',
+        href: '/monster-strike/characters',
+        thumbUrl: '/banners/menu/monster-strike/characters.webp',
+      },
+      {
+        title: 'Web Shop Free ★6 Orb Guide',
+        href: '/monster-strike/codes',
+        thumbUrl: '/banners/menu/monster-strike/codes.webp',
+      },
+    ],
+  },
+  'puzzle-and-dragons': {
+    bannerUrl: '/banners/games/puzzle-and-dragons-hero.webp',
+    bannerObjectPosition: 'object-center',
+    featuredCharacters: [
+      { name: 'Magnard', href: '/puzzle-and-dragons/characters/magnard', portraitUrl: '/banners/portraits/puzzle-and-dragons/magnard.webp' },
+      { name: 'Yuirin', href: '/puzzle-and-dragons/characters/yuirin', portraitUrl: '/banners/portraits/puzzle-and-dragons/yuirin.webp' },
+      { name: 'Maomao & Jinshi', href: '/puzzle-and-dragons/characters/maomao-and-jinshi', portraitUrl: '/banners/portraits/puzzle-and-dragons/maomao-and-jinshi.webp' },
+      { name: 'Trial Dark Kali', href: '/puzzle-and-dragons/characters/trial-dark-kali', portraitUrl: '/banners/portraits/puzzle-and-dragons/trial-dark-kali.webp' },
+      { name: 'Dain', href: '/puzzle-and-dragons/characters/dain', portraitUrl: '/banners/portraits/puzzle-and-dragons/dain.webp' },
+    ],
+    featuredEquipment: [
+      { label: 'Magnard Awakening Skyfall Team', href: '/puzzle-and-dragons/teams#pd-magnard-sss' },
+      { label: 'Maomao x Nosferad Column Comp', href: '/puzzle-and-dragons/teams#pd-maomao-nosferad' },
+      { label: 'Uryu x Byakuya Light T-Match', href: '/puzzle-and-dragons/teams#pd-uryu-byakuya-light' },
+    ],
+    quickGuides: [
+      { label: 'Strongest Leaders & Subs', href: '/puzzle-and-dragons/tier-list' },
+      { label: '59.0% Super Godfest & Reroll', href: '/puzzle-and-dragons/reroll' },
+      { label: 'Free ★9 Present & Colosseums', href: '/puzzle-and-dragons/codes' },
+    ],
+    popularArticles: [
+      {
+        title: 'Strongest Leaders Tier List (Dec 2026)',
+        href: '/puzzle-and-dragons/tier-list',
+        thumbUrl: '/banners/menu/puzzle-and-dragons/tier-list.webp',
+      },
+      {
+        title: 'Trump Kingdom & Godfest Reroll',
+        href: '/puzzle-and-dragons/reroll',
+        thumbUrl: '/banners/menu/puzzle-and-dragons/reroll.webp',
+      },
+      {
+        title: 'Endgame Team Templates & Badges',
+        href: '/puzzle-and-dragons/teams',
+        thumbUrl: '/banners/menu/puzzle-and-dragons/teams.webp',
+      },
+    ],
+    latestUpdates: [
+      {
+        title: 'Top 22 Leaders, Subs & Assists',
+        href: '/puzzle-and-dragons/characters',
+        thumbUrl: '/banners/menu/puzzle-and-dragons/characters.webp',
+      },
+      {
+        title: 'Thanksgiving ★9 Present & Quests',
+        href: '/puzzle-and-dragons/codes',
+        thumbUrl: '/banners/menu/puzzle-and-dragons/codes.webp',
+      },
+    ],
+  },
+  'pixel-heroes': {
+    bannerUrl: '/banners/games/pixel-heroes-hero.webp',
+    bannerObjectPosition: 'object-center',
+    featuredCharacters: [
+      { name: 'Seki', href: '/pixel-heroes/characters/seki', portraitUrl: '/banners/portraits/pixel-heroes/seki.webp' },
+      { name: 'Cain & Luna', href: '/pixel-heroes/characters/cain-and-luna', portraitUrl: '/banners/portraits/pixel-heroes/cain-and-luna.webp' },
+      { name: 'Wendy', href: '/pixel-heroes/characters/wendy', portraitUrl: '/banners/portraits/pixel-heroes/wendy.webp' },
+      { name: 'Manti', href: '/pixel-heroes/characters/manti', portraitUrl: '/banners/portraits/pixel-heroes/manti.webp' },
+      { name: 'Theodore', href: '/pixel-heroes/characters/theodore', portraitUrl: '/banners/portraits/pixel-heroes/theodore.webp' },
+    ],
+    featuredEquipment: [
+      { label: 'Formation 1 · 2-2-2 Supreme Meta', href: '/pixel-heroes/teams#px-formation-1-meta' },
+      { label: 'Formation 3 · 3-2-1 Vanguard', href: '/pixel-heroes/teams#px-formation-3-bruiser' },
+      { label: 'Formation 5 · 1-4-1 Hyper Cleave', href: '/pixel-heroes/teams#px-formation-5-assault' },
+    ],
+    quickGuides: [
+      { label: 'Primal & Supreme Tier List', href: '/pixel-heroes/tier-list' },
+      { label: 'Sun / Moon Stargaze Odds', href: '/pixel-heroes/reroll' },
+      { label: 'All 23 Active Gift Codes', href: '/pixel-heroes/codes' },
+    ],
+    popularArticles: [
+      {
+        title: 'Best Heroes Tier List (Seki / Wendy)',
+        href: '/pixel-heroes/tier-list',
+        thumbUrl: '/banners/menu/pixel-heroes/tier-list.webp',
+      },
+      {
+        title: 'Stargaze Wheel & Diamond Pulls',
+        href: '/pixel-heroes/reroll',
+        thumbUrl: '/banners/menu/pixel-heroes/reroll.webp',
+      },
+      {
+        title: 'All 6 Team Formations Guide',
+        href: '/pixel-heroes/teams',
+        thumbUrl: '/banners/menu/pixel-heroes/teams.webp',
+      },
+    ],
+    latestUpdates: [
+      {
+        title: 'All 23 Ranked Heroes & Collabs',
+        href: '/pixel-heroes/characters',
+        thumbUrl: '/banners/menu/pixel-heroes/characters.webp',
+      },
+      {
+        title: '23 Permanent Gift Codes (vip3000)',
+        href: '/pixel-heroes/codes',
+        thumbUrl: '/banners/menu/pixel-heroes/codes.webp',
+      },
+    ],
+  },
+  'shironeko-project': {
+    bannerUrl: '/banners/games/shironeko-project-hero.webp',
+    bannerObjectPosition: 'object-center',
+    featuredCharacters: [
+      { name: 'Ruushe', href: '/shironeko-project/characters/ruushe', portraitUrl: '/banners/portraits/shironeko-project/ruushe.webp' },
+      { name: 'Vio', href: '/shironeko-project/characters/vio', portraitUrl: '/banners/portraits/shironeko-project/vio.webp' },
+      { name: 'Rouge', href: '/shironeko-project/characters/rouge', portraitUrl: '/banners/portraits/shironeko-project/rouge.webp' },
+      { name: 'Sierra (Xmas)', href: '/shironeko-project/characters/sierra-xmas2026', portraitUrl: '/banners/portraits/shironeko-project/sierra-xmas2026.webp' },
+      { name: 'Ainz Ooal Gown', href: '/shironeko-project/characters/ainz', portraitUrl: '/banners/portraits/shironeko-project/ainz.webp' },
+    ],
+    featuredEquipment: [
+      { label: 'Dec 2026 Score 10.0 Apex Trio', href: '/shironeko-project/teams#sn-grand-apex-core' },
+      { label: 'Christmas 2026 Tri-Weapon', href: '/shironeko-project/teams#sn-xmas-2026-squad' },
+      { label: 'Overlord Nazarick Squad', href: '/shironeko-project/teams#sn-overlord-collab-nazarick' },
+    ],
+    quickGuides: [
+      { label: 'SSS Character Tier List', href: '/shironeko-project/tier-list' },
+      { label: '10+1 Stamp Card & Rerolls', href: '/shironeko-project/reroll' },
+      { label: 'Rune Memory Jewel Farming', href: '/shironeko-project/codes' },
+    ],
+    popularArticles: [
+      {
+        title: 'Character Tier List (Score 10.0 Trio)',
+        href: '/shironeko-project/tier-list',
+        thumbUrl: '/banners/menu/shironeko-project/tier-list.webp',
+      },
+      {
+        title: 'Xmas 2026 Stamp Card & Rerolls',
+        href: '/shironeko-project/reroll',
+        thumbUrl: '/banners/menu/shironeko-project/reroll.webp',
+      },
+      {
+        title: 'Best Signature Weapons & Builds',
+        href: '/shironeko-project/teams',
+        thumbUrl: '/banners/menu/shironeko-project/teams.webp',
+      },
+    ],
+    latestUpdates: [
+      {
+        title: 'Top 22 NEW WORLD’S Roster',
+        href: '/shironeko-project/characters',
+        thumbUrl: '/banners/menu/shironeko-project/characters.webp',
+      },
+      {
+        title: 'Rune Memory & 4-for-1 Weapon Trade',
+        href: '/shironeko-project/codes',
+        thumbUrl: '/banners/menu/shironeko-project/codes.webp',
       },
     ],
   },

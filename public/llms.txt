@@ -8,10 +8,10 @@
 
 ## Primary Portal Hubs
 - [Ascalon.fun Home Portal](https://ascalon.fun/): Upcoming gacha game release calendar (81 tracked titles), reader expectation rankings, daily App Store Top Free & Top Grossing charts, Strategy Wiki Expansion Roadmap, and featured news briefs.
-- [XML Sitemap](https://ascalon.fun/sitemap.xml): Canonical index of all 620+ static indexable strategy wiki routes, character builds, strategy guides, and database tools across 13 live games.
+- [XML Sitemap](https://ascalon.fun/sitemap.xml): Canonical index of all 700+ static indexable strategy wiki routes, character builds, strategy guides, and database tools across 17 live games.
 
 ## Wiki Expansion Roadmap
-- **Active Live Wikis (13 Strategy Hubs)**:
+- **Active Live Wikis (17 Strategy Hubs)**:
   - [Star Savior English Strategy Wiki](https://ascalon.fun/starsavior) — Complete Patch v2.4 database (61 Saviors, 85 Arcana cards, Tier List, Reroll Guide, Promo Codes, Dec 3 Dress Lacy & Dec 17 Dress Carnelia Prep, Event Checker, and curated Strategy Guides at [All Guides](https://ascalon.fun/starsavior/guides)).
   - [Arknights: Endfield Strategy Wiki](https://ascalon.fun/arknights-endfield) — Published global (Jan 22, 2026) & Steam (Oct 14, 2026) tactical RPG guide: 36-operator tier list, builds, 9 meta teams, active codes & Talos-II AIC Factory automation guide.
   - [Azur Promilia Version 1.0 Strategy Wiki](https://ascalon.fun/azur-promilia) — Asia V1.0 live guide (published Nov 26, 2026; Global Open Beta Summer 2027): 22-character tier list, 90/80 Observations pity (no 50/50), Kibo breeding & active code `AZPR1126`.
@@ -25,6 +25,10 @@
   - [Fate/Grand Order Strategy Wiki](https://ascalon.fun/fate-grand-order) — Dec 16, 2026 Christmas 2026 wiki: Top 22 ranked 90++ Servants (SSS U-Olga Marie, Koyanskaya of Light, Oberon, Lord Logres, Castoria), 330-pull (900 SQ) pity rules, Immortal/Arts/Buster loop comps & free ★5 selector.
   - [Arknights Strategy Wiki](https://ascalon.fun/arknights) — Dec 17, 2026 CC#5 wiki: Top 24 SSS/SS ★6 Operators (Kal'tsit Esperanta, Wang, SilverAsh Alter, Tragodia, Wiš'adel), 50/150/300/120-pull headhunting ceilings, 12-Op Generalist & Sui Siblings squads.
   - [Slime: Isekai Memories Strategy Wiki](https://ascalon.fun/slime-isekai-memories) — Dec 15, 2026 Demon Pirates On Stage! wiki: Top 26 EX Battle & Protector units (Blood-Severing Luminous, Labyrinth Veldora, 4.5th Anniv. Guy, Pirate Carrera, Azure Rain), 5-min fast reroll, 1+5 Soul Orb squads & active promo codes.
+  - [Monster Strike Strategy Wiki](https://ascalon.fun/monster-strike) — Dec 16, 2026 Godfest & Tier List wiki: Top 22 dual-axis monsters (Rinne, Carmilla, Eris, Masamune, Neo) plus #1 Regulars, 12.0% ★5–6 Godfest rates, in-app reroll & Web Shop Free ★6 Guaranteed Gacha guide.
+  - [Puzzle & Dragons Strategy Wiki](https://ascalon.fun/puzzle-and-dragons) — Dec 16, 2026 Leaders & Subs wiki: Top 22 cards (Magnard, Yuirin, Maomao & Jinshi, Trial Dark Kali, G Phoenix, Dain), 59.0% Super Godfest rates, Trump Kingdom reroll & Coral Challenge squads.
+  - [Pixel Heroes Strategy Wiki](https://ascalon.fun/pixel-heroes) — Dec 16, 2026 Tales of Emond wiki: 23 Primal/Supreme/Radiant heroes (Seki, Cain & Luna, Wendy, Manti, Theodore, Natsu, Lucy), Sun/Moon Stargazing odds, 6 team Formations & 23 permanent Gift Codes (`saikyou`..`vip3000`).
+  - [Shironeko Project Strategy Wiki](https://ascalon.fun/shironeko-project) — Dec 16, 2026 NEW WORLD’S wiki: Top 22 SSS–S characters (Ruushe, Vio, Rouge, Christmas 2026 Sierra/Nagi/Exelia, Overlord & Hololive collabs), 1% ★5 + Stamp Card rules & 4-for-1 Weapon Exchange guide.
 - **Upcoming Pipeline**: Next Wiki **Honkai: Nexus Anima** (Spring 2027), followed by Limit Zero Breakers, and community-voted titles on [Ascalon.fun](https://ascalon.fun/#strategy-wikis).
 
 ## Star Savior Complete English Strategy Wiki (Patch v2.4)

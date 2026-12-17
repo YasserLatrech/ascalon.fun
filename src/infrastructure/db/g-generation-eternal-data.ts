@@ -63,6 +63,7 @@ export const G_GENERATION_ETERNAL_DATASET: GachaWikiDataset = {
       title: 'Missing Link Pickup: Limited UR Todesritter & Qubeley (ZZ)',
       period: 'Active Until Dec 31, 2026 (11:29 JST)',
       priority: 'S',
+      bannerUrl: '/banners/gacha/g-generation-eternal/missing-link.webp',
       summary:
         'Headlined by SSS Limited Attack UR Todesritter (Turn-1 Guaranteed Crit + Guts + Chloe Auto-CS double kills), alongside standard Quin Mantha (Annerose) and Limited Qubeley (ZZ) rerun.',
       featuredNames: ['Todesritter', 'Qubeley (ZZ)', 'Quin Mantha'],
@@ -72,6 +73,7 @@ export const G_GENERATION_ETERNAL_DATASET: GachaWikiDataset = {
       title: 'Legend Gundam & Oberon Pickup Assembly',
       period: 'Active Until Dec 31, 2026 (11:29 JST)',
       priority: 'A',
+      bannerUrl: '/banners/gacha/g-generation-eternal/legend-oberon.webp',
       summary:
         'Features new UR Legend Gundam, Oberon, and Neo alongside Large-Scale Offensive Vol. 3 and Destiny Impulse R Fierce Enemy Assault.',
       featuredNames: ['Legend Gundam', 'Oberon'],
@@ -81,6 +83,7 @@ export const G_GENERATION_ETERNAL_DATASET: GachaWikiDataset = {
       title: 'Master League Season 19 & Official Livestream Prep',
       period: 'Livestream Dec 22 · Season 19 Starts Dec 24',
       priority: 'A',
+      bannerUrl: '/banners/gacha/g-generation-eternal/livestream.webp',
       summary:
         'Season 19 rewards Psycommu, One-Shot Kill, Red Tag, and Indomitable tag synergies. Save Diamonds ahead of the Dec 22 official broadcast New Year reveals.',
       featuredNames: ['Gundam F91 (T-VSBR)', 'Nightingale', 'Zeta Gundam'],

@@ -133,6 +133,10 @@ import { G_GENERATION_ETERNAL_DATASET } from '../infrastructure/db/g-generation-
 import { FATE_GRAND_ORDER_DATASET } from '../infrastructure/db/fate-grand-order-data';
 import { ARKNIGHTS_DATASET } from '../infrastructure/db/arknights-data';
 import { SLIME_ISEKAI_MEMORIES_DATASET } from '../infrastructure/db/slime-isekai-memories-data';
+import { MONSTER_STRIKE_DATASET } from '../infrastructure/db/monster-strike-data';
+import { PUZZLE_AND_DRAGONS_DATASET } from '../infrastructure/db/puzzle-and-dragons-data';
+import { PIXEL_HEROES_DATASET } from '../infrastructure/db/pixel-heroes-data';
+import { SHIRONEKO_PROJECT_DATASET } from '../infrastructure/db/shironeko-project-data';
 import type { GachaWikiDataset } from '../domain/gacha-wiki';
 
 export const STANDARD_GACHA_WIKIS: ReadonlyArray<GachaWikiDataset> = [
@@ -142,6 +146,10 @@ export const STANDARD_GACHA_WIKIS: ReadonlyArray<GachaWikiDataset> = [
   FATE_GRAND_ORDER_DATASET,
   ARKNIGHTS_DATASET,
   SLIME_ISEKAI_MEMORIES_DATASET,
+  MONSTER_STRIKE_DATASET,
+  PUZZLE_AND_DRAGONS_DATASET,
+  PIXEL_HEROES_DATASET,
+  SHIRONEKO_PROJECT_DATASET,
 ];
 
 const wikiRepository = new NeonWikiRepository();
@@ -200,6 +208,10 @@ export {
   BLUE_ARCHIVE_DATASET,
   FATE_GRAND_ORDER_DATASET,
   G_GENERATION_ETERNAL_DATASET,
+  MONSTER_STRIKE_DATASET,
+  PIXEL_HEROES_DATASET,
+  PUZZLE_AND_DRAGONS_DATASET,
+  SHIRONEKO_PROJECT_DATASET,
   SLIME_ISEKAI_MEMORIES_DATASET,
   WIZARDRY_DAPHNE_DATASET,
   ANANTA_CHARACTERS,

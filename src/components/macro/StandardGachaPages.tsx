@@ -62,6 +62,33 @@ function buildElementStyleMap(elements: ReadonlyArray<string>): Map<string, stri
   return new Map(unique.map((el, i) => [el, ELEMENT_PALETTE[i % ELEMENT_PALETTE.length]]));
 }
 
+function buildGachaBannerRows(dataset: GachaWikiDataset, bannerHref: string) {
+  const basePath = `/${dataset.game.slug}`;
+  return dataset.gachaBanners.map((b) => {
+    const matchedUnit = b.featuredNames
+      .map((fn) => {
+        const q = fn.trim().toLowerCase();
+        return dataset.units.find(
+          (u) => u.name.toLowerCase() === q || u.name.toLowerCase().includes(q) || q.includes(u.name.toLowerCase()),
+        );
+      })
+      .find(Boolean);
+
+    return {
+      id: b.id,
+      title: b.title,
+      href: bannerHref,
+      bannerUrl: b.bannerUrl ?? dataset.menuBanners[1]?.imageUrl ?? dataset.game.bannerUrl,
+      rating: `${b.priority}-Rank Priority`,
+      period: b.period,
+      featuredIconUrl: matchedUnit?.portraitUrl,
+      featuredName: b.featuredNames.join(' / '),
+      featuredHref: matchedUnit ? `${basePath}/characters/${matchedUnit.slug}` : `${basePath}/tier-list`,
+      note: b.summary,
+    };
+  });
+}
+
 export function StandardGachaHubPage({ dataset }: { readonly dataset: GachaWikiDataset }) {
   const { game, units } = dataset;
   const unitMap = new Map(units.map((u) => [u.slug, u]));
@@ -81,17 +108,7 @@ export function StandardGachaHubPage({ dataset }: { readonly dataset: GachaWikiD
             imageUrl: m.imageUrl,
           }))}
           gachaSectionTitle={`${game.shortName} Active Banners & Pull Priority`}
-          gachaBanners={dataset.gachaBanners.map((b) => ({
-            id: b.id,
-            title: b.title,
-            href: `${basePath}/reroll`,
-            bannerUrl: b.bannerUrl ?? dataset.menuBanners[1]?.imageUrl ?? game.bannerUrl,
-            rating: `${b.priority}-Rank Priority`,
-            period: b.period,
-            featuredName: b.featuredNames.join(' / '),
-            featuredHref: `${basePath}/tier-list`,
-            note: b.summary,
-          }))}
+          gachaBanners={buildGachaBannerRows(dataset, `${basePath}/reroll`)}
           gachaMoreHref={`${basePath}/reroll`}
           gachaMoreLabel="Full Reroll & Pity Breakdown →"
           topCharactersTitle={`Top Ranked ${game.unitPluralLabel} (${units.length} Total)`}
@@ -354,17 +371,7 @@ export function StandardGachaRerollPage({ dataset }: { readonly dataset: GachaWi
           eyecatchUrl={game.bannerUrl}
           eyecatchAlt={`${game.name} Reroll & Gacha`}
           intro={dataset.rerollSummary}
-          gachaBanners={dataset.gachaBanners.map((b) => ({
-            id: b.id,
-            title: b.title,
-            href: `${basePath}/tier-list`,
-            bannerUrl: b.bannerUrl ?? dataset.menuBanners[1]?.imageUrl ?? game.bannerUrl,
-            rating: `${b.priority}-Rank Priority`,
-            period: b.period,
-            featuredName: b.featuredNames.join(' / '),
-            featuredHref: `${basePath}/tier-list`,
-            note: b.summary,
-          }))}
+          gachaBanners={buildGachaBannerRows(dataset, `${basePath}/tier-list`)}
           recommendTitle={`${game.shortName} Reroll Stopping Line`}
           recommendPoints={dataset.rerollPoints}
           pityHeaders={dataset.pityHeaders}
