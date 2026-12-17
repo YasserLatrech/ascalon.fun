@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
+  buildGameTierListFaqs,
   buildGameTierListJsonLd,
   buildPageMetadata,
 } from '@/application/seo.service';
@@ -121,6 +122,14 @@ export default function SilverPalaceTierListPage() {
             items={items}
             filterLabel="All Attributes"
             searchPlaceholder="Search unit..."
+            summaryHeading="Silver Palace Unit Evaluations (20 Ranked)"
+            faqs={buildGameTierListFaqs(
+              'Silver Palace',
+              SILVER_PALACE_CHARACTERS.map((char) => ({
+                name: char.name,
+                tier: char.betaTier === 'T0' ? 'SS' : char.betaTier === 'T0.5' ? 'S' : char.betaTier === 'TBA' ? 'Upcoming' : 'A',
+              }))
+            )}
           />
         </div>
       </SilverPalaceShell>

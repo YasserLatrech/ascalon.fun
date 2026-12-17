@@ -78,6 +78,17 @@ export default function SilverPalaceCombatGuidePage() {
               </section>
             ))}
           </div>
+
+          <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-2">
+            <h2 className="text-sm font-black text-white">
+              Boss Break Rhythm &amp; Investigation Loop Summary
+            </h2>
+            <p className="geo-summary text-xs sm:text-[13px] text-[#cbd5e1] leading-relaxed">
+              Consistent endgame clears in Silver Palace depend on weaving Builders to generate
+              resources safely, triggering timed Parries and Dodges to shred boss Toughness bars,
+              and swapping immediately into Spender finishers during Break Execution windows.
+            </p>
+          </section>
         </div>
       </SilverPalaceShell>
     </>

@@ -77,6 +77,22 @@ export default function EndfieldAicFactoryPage() {
               </section>
             ))}
           </div>
+
+          <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-2">
+            <h2 className="text-sm font-black text-white">
+              Talos-II Industrial Priorities &amp; Combat Loop Alignment
+            </h2>
+            <p className="geo-summary text-xs sm:text-[13px] text-[#cbd5e1] leading-relaxed">
+              Stabilizing AIC Factory output early revolves around keeping your Valley IV power
+              grid above peak machine draw, automating basic ore-to-component conveyor lines, and
+              unlocking craftable Talos-II gear sets before pushing high-difficulty boss nodes.
+            </p>
+            <p className="text-xs sm:text-[13px] text-[#cbd5e1] leading-relaxed">
+              In combat encounters, pair real-time four-operator combo triggers and elemental
+              inflictions with properly geared Striker, Caster, and Supporter roles so your factory
+              equipment upgrades translate directly into faster stagger windows and boss clears.
+            </p>
+          </section>
         </div>
       </EndfieldShell>
     </>

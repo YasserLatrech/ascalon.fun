@@ -9,6 +9,8 @@ import {
 } from '@/components/micro/AppMediaHeadings';
 import { AppMediaLatestUpdatesTabs } from '@/components/medium/AppMediaTocAndWidgets';
 import { AppMediaStrategyFooter } from '@/components/medium/AppMediaStrategyBlocks';
+import { STAR_SAVIOR_PORTAL_FAQS } from '@/application/seo.service';
+import { FaqAccordion } from '@/components/micro/FaqAccordion';
 import { LiveJstCountdown } from '@/components/micro/LiveJstCountdown';
 
 const TOP_INDEX_CELLS = [
@@ -1783,6 +1785,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           </div>
         </div>
       </section>
+
+      <FaqAccordion items={STAR_SAVIOR_PORTAL_FAQS} />
 
       {/* Strategy Footer + Comments */}
       <AppMediaStrategyFooter characters={characters} />

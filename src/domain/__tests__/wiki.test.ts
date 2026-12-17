@@ -2373,5 +2373,23 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       const diskPath = path.join(publicDir, thumb.replace(/^\//, ''));
       expect(fs.existsSync(diskPath), `Missing sidebar thumb on disk: ${thumb}`).toBe(true);
     }
+
+    // Verify Search Essentials compliance: single H1 on CharacterBuildView, visible FAQ parity, trust pages & zero sr-only H1
+    const buildViewSrc = fs.readFileSync(path.join(rootDir, 'src/components/macro/CharacterBuildView.tsx'), 'utf8');
+    expect(buildViewSrc).toContain('<h1 ');
+    expect(buildViewSrc).toContain('<FaqAccordion');
+    const tierBoardSrc = fs.readFileSync(path.join(rootDir, 'src/components/macro/VisualTierBoard.tsx'), 'utf8');
+    expect(tierBoardSrc).toContain('meta-evaluations');
+    expect(tierBoardSrc).toContain('<FaqAccordion');
+    const homeMacroSrc = fs.readFileSync(path.join(rootDir, 'src/components/macro/AscalonHomeMacro.tsx'), 'utf8');
+    expect(homeMacroSrc).not.toContain('sr-only');
+    expect(homeMacroSrc).toContain('<FaqAccordion');
+    const homeSrc = readAllHomePortalSources(rootDir);
+    expect(homeSrc).toContain('/about');
+    expect(homeSrc).toContain('/privacy');
+    expect(homeSrc).toContain('/terms');
+    for (const policyPage of ['src/app/about/page.tsx', 'src/app/privacy/page.tsx', 'src/app/terms/page.tsx']) {
+      expect(fs.existsSync(path.join(rootDir, policyPage)), `Missing policy page ${policyPage}`).toBe(true);
+    }
   });
 });

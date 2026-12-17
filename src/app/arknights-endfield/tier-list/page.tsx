@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
+  buildGameTierListFaqs,
   buildGameTierListJsonLd,
   buildPageMetadata,
 } from '@/application/seo.service';
@@ -108,6 +109,11 @@ export default function EndfieldTierListPage() {
             items={items}
             filterLabel="All Elements"
             searchPlaceholder="Search operator, class, weapon..."
+            summaryHeading="Endfield Operator Meta Evaluations (36 Ranked)"
+            faqs={buildGameTierListFaqs(
+              'Arknights: Endfield',
+              ENDFIELD_OPERATORS.map((op) => ({ name: op.name, tier: op.tier }))
+            )}
           />
         </div>
       </EndfieldShell>

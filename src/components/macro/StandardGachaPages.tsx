@@ -9,6 +9,7 @@ import {
   buildStandardWikiTierListJsonLd,
   buildStandardWikiUnitJsonLd,
 } from '@/application/gacha-wiki-seo.service';
+import { buildGameTierListFaqs } from '@/application/seo.service';
 import { StandardWikiShell } from '@/components/StandardWikiShell';
 import { CharacterBuildView } from '@/components/macro/CharacterBuildView';
 import { GachaGuideView } from '@/components/macro/GachaGuideView';
@@ -196,6 +197,11 @@ export function StandardGachaTierListPage({ dataset }: { readonly dataset: Gacha
             items={items}
             searchPlaceholder={`Search ${game.unitPluralLabel.toLowerCase()}...`}
             filterLabel={game.elementLabel}
+            summaryHeading={`${game.shortName} Meta Tier Evaluations (${units.length} ${game.unitPluralLabel})`}
+            faqs={buildGameTierListFaqs(
+              game.name,
+              units.map((u) => ({ name: u.name, tier: u.tier }))
+            )}
           />
         </div>
       </StandardWikiShell>
@@ -254,6 +260,11 @@ export function StandardGachaCharactersPage({ dataset }: { readonly dataset: Gac
             items={items}
             searchPlaceholder={`Filter ${game.unitPluralLabel.toLowerCase()} by name or role...`}
             filterLabel="Tier"
+            summaryHeading={`${game.shortName} ${game.unitPluralLabel} Build Summary`}
+            faqs={buildGameTierListFaqs(
+              game.name,
+              units.map((u) => ({ name: u.name, tier: u.tier }))
+            )}
           />
         </div>
       </StandardWikiShell>

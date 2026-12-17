@@ -490,7 +490,9 @@ export const HOME_FOOTER_LINKS: ReadonlyArray<FooterLinkItem> = [
   { label: 'Strategy Wikis', href: '/#strategy-wikis' },
   { label: 'Release Calendar', href: '/#upcoming-calendar' },
   { label: 'App Rankings', href: '/#appstore-rankings' },
-  { label: 'Top Games', href: '/#recommended-ranking' },
+  { label: 'About & Policy', href: '/about' },
+  { label: 'Privacy Policy', href: '/privacy' },
+  { label: 'Terms of Use', href: '/terms' },
   { label: 'Sitemap', href: '/sitemap.xml' },
   { label: 'RSS Feed', href: '/feed.xml' },
 ];

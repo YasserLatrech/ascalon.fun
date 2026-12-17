@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { AppMediaRankIcon } from '@/components/micro/AppMediaHeadings';
+import Link from 'next/link';
+import { AppMediaH2, AppMediaRankIcon } from '@/components/micro/AppMediaHeadings';
+import { FaqAccordion, type FaqEntry } from '@/components/micro/FaqAccordion';
 import { FilterBar, type FilterOption } from '@/components/micro/FilterBar';
 import { PortraitCard } from '@/components/micro/PortraitCard';
 
@@ -37,6 +39,8 @@ interface VisualTierBoardProps {
   readonly items: ReadonlyArray<VisualBoardItem>;
   readonly searchPlaceholder?: string;
   readonly filterLabel?: string;
+  readonly summaryHeading?: string;
+  readonly faqs?: ReadonlyArray<FaqEntry>;
 }
 
 const STANDARD_RANK_TIERS = new Set(['SSS', 'SS', 'S', 'A', 'B', 'C']);
@@ -73,6 +77,8 @@ export function VisualTierBoard({
   groups,
   items,
   searchPlaceholder = 'Search...',
+  summaryHeading = 'Role Evaluations & Meta Summary',
+  faqs,
 }: VisualTierBoardProps) {
   const [selectedTag, setSelectedTag] = useState<string>('ALL');
   const [query, setQuery] = useState<string>('');
@@ -152,6 +158,45 @@ export function VisualTierBoard({
           </div>
         )}
       </div>
+
+      {filteredItems.length > 0 && (
+        <section className="space-y-2.5 pt-1">
+          <AppMediaH2 id="meta-evaluations">{summaryHeading}</AppMediaH2>
+          <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#1e293b]">
+            {filteredItems.map((item) => (
+              <div
+                key={`eval-${item.slug}`}
+                className="grid grid-cols-1 sm:grid-cols-[175px_minmax(0,1fr)] gap-2 p-2.5 text-[12.5px]"
+              >
+                <div className="flex items-start gap-2 min-w-0">
+                  <span className="inline-block shrink-0 rounded border border-[#334155] bg-[#161f33] px-1.5 py-0.5 text-[10.5px] font-black text-[#fbbf24]">
+                    {item.group}
+                  </span>
+                  <div className="min-w-0">
+                    {item.detailHref ? (
+                      <Link
+                        prefetch={false}
+                        href={item.detailHref}
+                        className="font-extrabold text-[#60a5fa] hover:underline break-words"
+                      >
+                        {item.name}
+                      </Link>
+                    ) : (
+                      <span className="font-extrabold text-white break-words">{item.name}</span>
+                    )}
+                    <div className="text-[11px] font-semibold text-[#9fb3d1] truncate">
+                      {item.tag} · {item.shortRole}
+                    </div>
+                  </div>
+                </div>
+                <p className="text-[#dbe7f7] leading-relaxed min-w-0">{item.summary}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {faqs && faqs.length > 0 && <FaqAccordion items={faqs} />}
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import React from 'react';
 import type { HomePortalData } from '@/domain/schemas';
+import { HOME_PORTAL_FAQS } from '@/application/seo.service';
 import { AdsterraSlot } from '@/components/micro/AnalyticsAndAds';
+import { FaqAccordion } from '@/components/micro/FaqAccordion';
 import { HomeHeader } from '@/components/medium/home/HomeHeader';
 import { HomeTopCarousel } from '@/components/medium/home/HomeTopCarousel';
 import { HomeInteractivePortal } from '@/components/medium/home/HomeInteractivePortal';
@@ -13,9 +15,14 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
       <HomeHeader />
 
       <main className="mx-auto max-w-[1150px] px-2 sm:px-0 py-3.5 sm:py-4 space-y-5">
-        <h1 className="sr-only">
-          Ascalon.fun — English Gacha &amp; Mobile Strategy Wikis, Tier Lists &amp; Release Calendar
-        </h1>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
+          <h1 className="text-[14px] sm:text-[16px] font-black tracking-tight text-white">
+            Ascalon.fun — Gacha &amp; Strategy Wiki Portal
+          </h1>
+          <span className="text-[11px] font-semibold text-[#9fb3d1]">
+            17 Live Strategy Wikis · Tier Lists, Release Calendar &amp; Promo Codes
+          </span>
+        </div>
 
         <HomeTopCarousel />
 
@@ -31,6 +38,8 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
             />
           }
         />
+
+        <FaqAccordion items={HOME_PORTAL_FAQS} />
 
         <AdsterraSlot variant="duo-box" />
       </main>

@@ -48,14 +48,15 @@ export function RedeemCodesView({
 
       <section className="space-y-3">
         <AppMediaH2>{sectionTitle}</AppMediaH2>
-        {(updatedAt || introNote) && (
-          <div className="space-y-1">
-            {updatedAt && (
-              <div className="text-[11.5px] font-semibold text-[#9fb3d1]">{updatedAt}</div>
-            )}
-            {introNote && <p className="text-[13px] text-[#cbd5e1] leading-relaxed">{introNote}</p>}
-          </div>
-        )}
+        <div className="space-y-1.5">
+          {updatedAt && (
+            <div className="text-[11.5px] font-semibold text-[#9fb3d1]">{updatedAt}</div>
+          )}
+          <p className="geo-summary text-[13px] text-[#cbd5e1] leading-relaxed">
+            {introNote ||
+              `Live status tracker, active rewards, and account redemption steps for ${banner.title}.`}
+          </p>
+        </div>
 
         {activeOrUpcoming.length > 0 && (
           <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#232e47]">
@@ -118,6 +119,27 @@ export function RedeemCodesView({
           ))}
         </div>
       )}
+
+      <section className="rounded-none border border-[#232e47] bg-[#0e1422] p-3.5 space-y-2">
+        <h2 className="text-[13.5px] font-black text-white">
+          Redemption Rules &amp; Common Error Fixes
+        </h2>
+        <ul className="space-y-1.5 text-[12.5px] text-[#cbd5e1] leading-relaxed">
+          <li>
+            • <strong className="text-white">Exact Case &amp; Whitespace:</strong> Enter codes
+            verbatim without leading or trailing spaces; use the Copy button when available.
+          </li>
+          <li>
+            • <strong className="text-white">One Redemption Per Account:</strong> Most launch and
+            livestream gift codes can only be claimed once per game UID or regional server account.
+          </li>
+          <li>
+            • <strong className="text-white">Mailbox Expiration Window:</strong> Claim delivered
+            currencies and tickets from your in-game mail promptly before scheduled maintenance or
+            event deadlines.
+          </li>
+        </ul>
+      </section>
 
       {expired.length > 0 && (
         <section className="space-y-2.5">

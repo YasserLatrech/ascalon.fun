@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
+  buildGameTierListFaqs,
   buildGameTierListJsonLd,
   buildPageMetadata,
 } from '@/application/seo.service';
@@ -103,6 +104,11 @@ export default function StellaSoraTierListPage() {
             items={boardItems}
             filterLabel="All Elements"
             searchPlaceholder="Search Trekker..."
+            summaryHeading="Stella Sora Trekker Evaluations (41 Ranked)"
+            faqs={buildGameTierListFaqs(
+              'Stella Sora',
+              STELLA_SORA_CHARACTERS.map((ch) => ({ name: ch.name, tier: ch.tier }))
+            )}
           />
         </div>
       </StellaSoraShell>

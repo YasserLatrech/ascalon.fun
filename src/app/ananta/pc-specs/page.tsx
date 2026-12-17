@@ -90,6 +90,25 @@ export default function AnantaPcSpecsPage() {
               ))}
             </div>
           </section>
+
+          <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-2">
+            <h2 className="text-sm font-black text-white">
+              Storage, SSD Streaming &amp; Pre-Launch Readiness
+            </h2>
+            <p className="geo-summary text-xs sm:text-[13px] text-[#cbd5e1] leading-relaxed">
+              ANANTA requires 40 GB of available solid-state storage alongside 16 GB of system
+              memory and DirectX 12 graphics hardware (GTX 1060 6GB baseline or equivalent). Because
+              traversal across Nova City and Chongxiao relies on continuous open-city asset
+              streaming—including swinging, wall-running, and rapid vehicle transitions—installing
+              onto an NVMe or SATA SSD instead of a mechanical hard drive prevents texture pop-in
+              and loading stutters during combat swaps.
+            </p>
+            <p className="text-xs sm:text-[13px] text-[#cbd5e1] leading-relaxed">
+              On console and handheld devices, reserve extra free storage ahead of the January 15,
+              2027 global launch day patch so cross-platform account linking between PC (Steam),
+              PlayStation 5, iOS, and Android can download updates cleanly without interruption.
+            </p>
+          </section>
         </div>
       </AnantaShell>
     </>

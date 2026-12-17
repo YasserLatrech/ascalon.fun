@@ -123,7 +123,7 @@ export function WikiGuideArticleView({ article, backHref, backLabel }: WikiGuide
         </div>
         <h1 className="text-[19px] sm:text-[21px] font-black leading-snug tracking-tight text-white">{article.title}</h1>
         {article.eyecatch && <AppMediaEyecatchBanner src={article.eyecatch.src} alt={article.eyecatch.alt} />}
-        <p className="text-[14px] leading-[1.75] text-[#cbd5e1]">{article.lead}</p>
+        <p className="geo-summary text-[14px] leading-[1.75] text-[#cbd5e1]">{article.lead}</p>
       </header>
 
       {toc.length > 2 && (

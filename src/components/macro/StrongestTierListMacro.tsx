@@ -16,6 +16,8 @@ import {
 } from '@/components/micro/AppMediaHeadings';
 import { AppMediaTocBox, AppMediaCommunityPoll } from '@/components/medium/AppMediaTocAndWidgets';
 import { AppMediaDetailedCharEvalTable, AppMediaStrategyFooter } from '@/components/medium/AppMediaStrategyBlocks';
+import { STAR_SAVIOR_TIER_LIST_FAQS } from '@/application/seo.service';
+import { FaqAccordion } from '@/components/micro/FaqAccordion';
 
 const TIER_TOC = [
   {
@@ -821,6 +823,8 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
           </table>
         </div>
       </section>
+
+      <FaqAccordion items={STAR_SAVIOR_TIER_LIST_FAQS} />
 
       <AppMediaStrategyFooter characters={characters} />
     </div>

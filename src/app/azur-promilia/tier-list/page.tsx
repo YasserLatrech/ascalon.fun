@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
+  buildGameTierListFaqs,
   buildGameTierListJsonLd,
   buildPageMetadata,
 } from '@/application/seo.service';
@@ -113,6 +114,11 @@ export default function AzurPromiliaTierListPage() {
             items={items}
             filterLabel="All Elements"
             searchPlaceholder="Search unit, role, JP..."
+            summaryHeading="Azur Promilia V1.0 Meta Evaluations (22 Units)"
+            faqs={buildGameTierListFaqs(
+              'Azur Promilia',
+              AZUR_PROMILIA_CHARACTERS.map((char) => ({ name: char.name, tier: char.tier }))
+            )}
           />
         </div>
       </AzurPromiliaShell>

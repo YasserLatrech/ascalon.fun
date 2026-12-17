@@ -908,6 +908,34 @@ export function buildCharacterMetadata(character: CharacterEntity): Metadata {
   });
 }
 
+export function buildStarSaviorCharacterFaqs(
+  character: CharacterEntity
+): ReadonlyArray<{ q: string; a: string }> {
+  const displayTier = character.staticData?.appMediaTier || character.overallTier;
+  const rerollTier = character.staticData?.appMediaRerollTier || character.rerollTier;
+  const primaryAlias = CHARACTER_PRIMARY_ALIAS[character.slug];
+  const displayName = primaryAlias ? `${character.name} (${primaryAlias})` : character.name;
+  const topArcanaNames =
+    character.bestArcanaSlugs.length > 0
+      ? character.bestArcanaSlugs.slice(0, 3).map((s) => s.replace(/-/g, ' ')).join(', ')
+      : 'role-matched Power & Endurance SSR Arcana cards';
+
+  return [
+    {
+      q: `What tier is ${displayName} in Star Savior?`,
+      a: `${displayName} (${character.rarity} ${character.element} ${character.role}) is ranked ${displayTier} Tier Overall and ${rerollTier} Tier for Reroll in Star Savior Patch v2.4.`,
+    },
+    {
+      q: `What are ${displayName}'s max Lv.200 stats in Star Savior?`,
+      a: `At Lv.200, ${displayName} has ${character.baseStats.atk} ATK, ${character.baseStats.hp} HP, ${character.baseStats.def} DEF, and ${character.baseStats.spd} SPD.`,
+    },
+    {
+      q: `What are the best Arcana cards and build priority for ${displayName}?`,
+      a: `Top recommended Arcana synergies for ${displayName} include ${topArcanaNames}${character.recommendedDupes ? `, with recommended Limit Break investment at ${character.recommendedDupes}` : ''}.`,
+    },
+  ];
+}
+
 export function buildCharacterJsonLd(character: CharacterEntity): Record<string, unknown> {
   const path = `/starsavior/characters/${character.slug}`;
   const url = resolveAbsoluteUrl(path);
@@ -937,25 +965,7 @@ export function buildCharacterJsonLd(character: CharacterEntity): Record<string,
     });
   }
 
-  const topArcanaNames =
-    character.bestArcanaSlugs.length > 0
-      ? character.bestArcanaSlugs.slice(0, 3).map((s) => s.replace(/-/g, ' ')).join(', ')
-      : 'role-matched Power & Endurance SSR Arcana cards';
-
-  const characterFaqs: ReadonlyArray<{ q: string; a: string }> = [
-    {
-      q: `What tier is ${displayName} in Star Savior?`,
-      a: `${displayName} (${character.rarity} ${character.element} ${character.role}) is ranked ${displayTier} Tier Overall and ${rerollTier} Tier for Reroll in Star Savior Patch v2.4.`,
-    },
-    {
-      q: `What are ${displayName}'s max Lv.200 stats in Star Savior?`,
-      a: `At Lv.200, ${displayName} has ${character.baseStats.atk} ATK, ${character.baseStats.hp} HP, ${character.baseStats.def} DEF, and ${character.baseStats.spd} SPD.`,
-    },
-    {
-      q: `What are the best Arcana cards and build priority for ${displayName}?`,
-      a: `Top recommended Arcana synergies for ${displayName} include ${topArcanaNames}${character.recommendedDupes ? `, with recommended Limit Break investment at ${character.recommendedDupes}` : ''}.`,
-    },
-  ];
+  const characterFaqs = buildStarSaviorCharacterFaqs(character);
 
   return {
     '@context': 'https://schema.org',
@@ -1196,28 +1206,35 @@ export interface GameTierListJsonLdInput {
   readonly faqs?: ReadonlyArray<{ q: string; a: string }>;
 }
 
+export function buildGameTierListFaqs(
+  gameName: string,
+  rankedItems: ReadonlyArray<{ readonly name: string; readonly tier: string }>
+): ReadonlyArray<{ q: string; a: string }> {
+  if (rankedItems.length === 0) return [];
+  const topTier = rankedItems[0].tier;
+  const topTierNames = rankedItems
+    .filter((u) => u.tier === topTier)
+    .slice(0, 6)
+    .map((u) => u.name)
+    .join(', ');
+  return [
+    {
+      q: `Who are the best top-tier characters in ${gameName}?`,
+      a: `The highest-ranked ${topTier}-tier characters in ${gameName} are ${topTierNames}.`,
+    },
+  ];
+}
+
 export function buildGameTierListJsonLd(input: GameTierListJsonLdInput): Record<string, unknown> {
   const url = resolveAbsoluteUrl(input.path);
   const hubUrl = resolveAbsoluteUrl(input.hubPath);
   const image = resolveAbsoluteUrl(input.imageUrl);
   const topUnits = input.rankedItems.slice(0, 15);
-  const topTierNames = topUnits
-    .filter((u) => u.tier === topUnits[0]?.tier)
-    .slice(0, 6)
-    .map((u) => u.name)
-    .join(', ');
 
   const defaultFaqs: ReadonlyArray<{ q: string; a: string }> =
     input.faqs && input.faqs.length > 0
       ? input.faqs
-      : topUnits.length > 0
-        ? [
-            {
-              q: `Who are the best top-tier characters in ${input.gameName}?`,
-              a: `The highest-ranked ${topUnits[0].tier}-tier characters in ${input.gameName} are ${topTierNames}.`,
-            },
-          ]
-        : [];
+      : buildGameTierListFaqs(input.gameName, topUnits);
 
   const graph: Array<Record<string, unknown>> = [
     buildPublisherReference(),

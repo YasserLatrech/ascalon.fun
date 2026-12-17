@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import {
+  buildGameTierListFaqs,
   buildGameTierListJsonLd,
   buildPageMetadata,
 } from '@/application/seo.service';
@@ -100,6 +101,11 @@ export default function NteTierListPage() {
             items={boardItems}
             filterLabel="All Elements"
             searchPlaceholder="Search NTE Esper..."
+            summaryHeading="NTE Ver 1.4 Esper Evaluations (24 Ranked)"
+            faqs={buildGameTierListFaqs(
+              'NTE (Neverness to Everness)',
+              NTE_CHARACTERS.map((ch) => ({ name: ch.name, tier: ch.tier }))
+            )}
           />
         </div>
       </NteShell>

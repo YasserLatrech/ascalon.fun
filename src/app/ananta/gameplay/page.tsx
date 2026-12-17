@@ -78,6 +78,23 @@ export default function AnantaGameplayPage() {
               </section>
             ))}
           </div>
+
+          <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-2">
+            <h2 className="text-sm font-black text-white">
+              Unlocking Characters Without Gacha &amp; Daily Exploration Flow
+            </h2>
+            <p className="geo-summary text-xs sm:text-[13px] text-[#cbd5e1] leading-relaxed">
+              Unlike traditional character-banner RPGs, ANANTA lets players unlock playable
+              investigators directly through story progression and district objectives across Nova
+              City and Chongxiao, focusing optional monetization on cosmetics, outfits, and
+              customizable vehicles instead of duplicate character pulls.
+            </p>
+            <p className="text-xs sm:text-[13px] text-[#cbd5e1] leading-relaxed">
+              Stamina-free urban swinging and grappling keep district exploration fluid between
+              missions, while four-unit squad switching lets teams chain crowd-control openers,
+              elemental reactions, and burst finishers cleanly against elite street encounters.
+            </p>
+          </section>
         </div>
       </AnantaShell>
     </>

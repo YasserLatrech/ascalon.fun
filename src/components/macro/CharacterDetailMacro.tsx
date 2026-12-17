@@ -11,6 +11,8 @@ import {
 import { CharacterSkillsSection } from '@/components/micro/CharacterSkillsSection';
 import { AppMediaTocBox } from '@/components/medium/AppMediaTocAndWidgets';
 import { AppMediaStrategyFooter } from '@/components/medium/AppMediaStrategyBlocks';
+import { buildStarSaviorCharacterFaqs } from '@/application/seo.service';
+import { FaqAccordion } from '@/components/micro/FaqAccordion';
 
 const CHARACTER_DISPLAY_ALIAS: Readonly<Record<string, string>> = {
   guile: 'Gille',
@@ -1211,6 +1213,8 @@ export function CharacterDetailMacro({
           ))}
         </div>
       </section>
+
+      <FaqAccordion items={buildStarSaviorCharacterFaqs(character)} />
 
       <AppMediaStrategyFooter characters={characters} showCharacterRoster={true} />
     </div>

@@ -89,6 +89,28 @@ export function TeamFormationsView({
           </section>
         ))}
       </div>
+
+      <section className="rounded-none border border-[#232e47] bg-[#0e1422] p-3.5 space-y-2">
+        <h2 className="text-[13.5px] font-black text-white">
+          Squad Building &amp; Substitution Guidelines
+        </h2>
+        <ul className="space-y-1.5 text-[12.5px] text-[#cbd5e1] leading-relaxed">
+          <li>
+            • <strong className="text-white">Balance Carry, Amplifier &amp; Sustain:</strong> Pair
+            one primary damage dealer with dedicated defense/damage multipliers and reliable
+            survivability before slotting secondary flex units.
+          </li>
+          <li>
+            • <strong className="text-white">Match Mechanics First:</strong> Swap in elemental
+            breakers or debuff cleansers on boss stages rather than forcing raw stats off-element.
+          </li>
+          <li>
+            • <strong className="text-white">F2P &amp; Flex Substitutions:</strong> When missing a
+            featured banner unit, substitute the listed role-matched unit so skill rotations and
+            team synergy stay intact.
+          </li>
+        </ul>
+      </section>
     </div>
   );
 }

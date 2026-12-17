@@ -6,6 +6,7 @@ import {
   AppMediaH3,
   AppMediaRankIcon,
 } from '@/components/micro/AppMediaHeadings';
+import { FaqAccordion, type FaqEntry } from '@/components/micro/FaqAccordion';
 import { PortraitCard } from '@/components/micro/PortraitCard';
 
 export interface BuildWeaponRecommendation {
@@ -99,6 +100,7 @@ export interface CharacterBuildViewProps {
   readonly dupePriority: ReadonlyArray<BuildDupePriorityItem>;
   readonly rotationSteps: ReadonlyArray<string>;
   readonly recommendedTeams: ReadonlyArray<BuildRecommendedTeam>;
+  readonly faqItems?: ReadonlyArray<FaqEntry>;
   readonly prevChar?: { readonly name: string; readonly href: string };
   readonly nextChar?: { readonly name: string; readonly href: string };
 }
@@ -154,6 +156,7 @@ export function CharacterBuildView({
   dupePriority,
   rotationSteps,
   recommendedTeams,
+  faqItems,
   prevChar,
   nextChar,
 }: CharacterBuildViewProps) {
@@ -176,7 +179,26 @@ export function CharacterBuildView({
     { id: 'skills-dupes', label: 'Skill Priority & Dupe Breakpoints' },
     { id: 'combat-rotation', label: `${name}'s Combat Rotation & Usage` },
     ...(fullArtUrl ? [{ id: 'illustrations', label: `${name} Standing Artwork` }] : []),
+    { id: 'faq', label: `${name} Build FAQ` },
   ];
+
+  const resolvedFaqs: ReadonlyArray<FaqEntry> =
+    faqItems && faqItems.length > 0
+      ? faqItems
+      : [
+          {
+            q: `What tier is ${name}?`,
+            a: `${name} (${subtitle}) is ranked ${tier} Tier overall. ${overview}`,
+          },
+          ...(weapons[0]
+            ? [
+                {
+                  q: `What is the best build for ${name}?`,
+                  a: `Top recommended equipment is ${weapons[0].name} paired with ${gearSets[0]?.name ?? 'role-matched gear'} focusing on ${gearSets[0]?.priorityStats ?? 'primary offensive or utility stats'}.`,
+                },
+              ]
+            : []),
+        ];
 
   const defaultRatings: ReadonlyArray<BuildRatingMetric> =
     ratings && ratings.length > 0
@@ -196,7 +218,21 @@ export function CharacterBuildView({
 
   return (
     <div className="space-y-5">
-      {/* 1. AppMedia Evaluation Header & Basic Info */}
+      {/* 0. Page H1 Article Header */}
+      <section className="rounded-none border border-[#232e47] bg-[#0e1422] p-3.5 space-y-2">
+        <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+          <span className="rounded-[2px] border border-[#334155] bg-[#161f33] px-1.5 py-0.5 text-[#38bdf8]">
+            {tier} Tier Build Guide
+          </span>
+          <span className="text-[#9fb3d1]">{subtitle}</span>
+        </div>
+        <h1 className="text-[19px] sm:text-[21px] font-black leading-snug tracking-tight text-white">
+          {name} Best Build, Equipment &amp; Teams
+        </h1>
+        <p className="geo-summary text-[13px] leading-relaxed text-[#e2e8f0]">{overview}</p>
+      </section>
+
+      {/* 1. Evaluation Header & Basic Info */}
       <section className="space-y-3">
         <AppMediaH2 id="evaluation">{`${name} Evaluation & Basic Info`}</AppMediaH2>
 
@@ -619,6 +655,8 @@ export function CharacterBuildView({
           </div>
         </section>
       )}
+
+      <FaqAccordion items={resolvedFaqs} />
 
       {/* Prev / Next Navigation */}
       {(prevChar || nextChar) && (

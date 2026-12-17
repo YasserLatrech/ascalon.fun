@@ -866,6 +866,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
           '2. Clear With Attackers First: Attackers solo early exams effortlessly; build Defender/Supporter Archives afterward using those high-stat Attacker Archives as Blessing parents.',
           '3. Stack Focused Stat Tags + Borrow a Lv.50 Friend SSR: Run Power ×2 + Health ×2 + Focus/Endurance ×1 for DPS rather than 5 scattered tags.',
           '4. Keep Handy Fan / Hand Warmer & Vitality Potions Ready: Buying weather/recovery items with Ancient Coins prevents Mid-November Condition crashes and Training Failures.',
+          '5. Prioritize Senior Exam Ranks Early: Keep your training success rate high instead of risking sub-50% high-cost gambles so total Evaluation Score stays on pace for SG Rank Stellar Archives.',
         ],
       },
     ],
