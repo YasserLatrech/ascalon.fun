@@ -39,7 +39,8 @@ export default function PrivacyPage() {
           id: 'ads',
           heading: 'Third-Party Advertising & Cookies',
           paragraphs: [
-            'To keep all 17 wiki hubs free without subscriptions, Ascalon.fun displays third-party advertising placements across guide and portal layouts. Third-party ad partners may use standard browser cookies or non-identifying technical signals to serve and cap ad creatives in accordance with applicable privacy laws. Visitors can manage or clear cookies anytime via their browser privacy controls.',
+            'To keep all 17 wiki hubs free without subscriptions, Ascalon.fun displays third-party advertising placements across guide and portal layouts. Third-party ad partners may use standard browser cookies or non-identifying technical signals to serve and cap ad creatives in accordance with applicable privacy laws. Visitors can manage, block, or clear cookies anytime via their browser privacy controls.',
+            'Security and CDN infrastructure logs are maintained strictly to protect origin uptime, mitigate automated abusive traffic, and allow legitimate search indexing crawlers access to public guide URLs. For privacy requests or data-handling questions, contact admin@ascalon.fun.',
           ],
         },
       ]}

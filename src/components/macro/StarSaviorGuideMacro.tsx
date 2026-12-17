@@ -23,6 +23,8 @@ import {
   CommunityBoardWidget,
 } from '../micro/StarSaviorInteractiveTools';
 import { LiveJstCountdown } from '../micro/LiveJstCountdown';
+import { FaqAccordion } from '../micro/FaqAccordion';
+import { GUIDE_SPECIFIC_FAQS } from '../../application/seo.service';
 
 interface GuideDeadlineEntry {
   readonly label: string;
@@ -514,6 +516,10 @@ export function StarSaviorGuideMacro({
           </div>
         </section>
       ))}
+
+      {GUIDE_SPECIFIC_FAQS[guide.slug] && GUIDE_SPECIFIC_FAQS[guide.slug].length > 0 && (
+        <FaqAccordion items={GUIDE_SPECIFIC_FAQS[guide.slug]} />
+      )}
 
       {/* AppMedia Standard Related Rankings & Wiki Navigation Footer */}
       <section className="space-y-3 pt-2">

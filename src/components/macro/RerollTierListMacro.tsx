@@ -16,6 +16,8 @@ import {
   AppMediaDetailedArcanaEvalTable,
   AppMediaStrategyFooter,
 } from '@/components/medium/AppMediaStrategyBlocks';
+import { STAR_SAVIOR_REROLL_FAQS } from '@/application/seo.service';
+import { FaqAccordion } from '@/components/micro/FaqAccordion';
 
 const REROLL_TOC = [
   {
@@ -405,6 +407,8 @@ export function RerollTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
           <li><strong className="text-white">Arcana Evaluated on Special Potentials:</strong> Universal Class Bonus cards with Crit Rate, Crit DMG, ATK, and Speed Special Potentials rank at the top.</li>
         </ul>
       </section>
+
+      <FaqAccordion items={STAR_SAVIOR_REROLL_FAQS} />
 
       <AppMediaStrategyFooter characters={characters} />
     </div>

@@ -39,7 +39,8 @@ export default function TermsPage() {
           id: 'trademarks',
           heading: 'Game Trademarks & Copyright Notice',
           paragraphs: [
-            'All official game logos, character artwork, names, and universe assets referenced on Ascalon.fun belong exclusively to their respective developers and publishers. Rights holders may contact admin@ascalon.fun for attribution updates or takedown requests.',
+            'All official game logos, character artwork, names, and universe assets referenced on Ascalon.fun belong exclusively to their respective developers and publishers. We do not host unauthorized copyrighted game binaries, private servers, or paid exploits—every database entry is informational gameplay strategy reference.',
+            'Rights holders may contact admin@ascalon.fun for attribution updates or takedown requests, and continued use of the site constitutes acceptance of these updated terms.',
           ],
         },
       ]}

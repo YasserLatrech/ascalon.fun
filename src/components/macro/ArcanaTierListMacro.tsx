@@ -18,6 +18,8 @@ import {
   AppMediaDetailedArcanaEvalTable,
   AppMediaStrategyFooter,
 } from '@/components/medium/AppMediaStrategyBlocks';
+import { STAR_SAVIOR_ARCANA_FAQS } from '@/application/seo.service';
+import { FaqAccordion } from '@/components/micro/FaqAccordion';
 
 const ARCANA_TOC = [
   {
@@ -534,6 +536,8 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
           Matching an Arcana card with its featured Title Savior activates the <strong className="text-[#fbbf24]">Same-Character Bonus</strong> and unlocks Savior-Exclusive Unique Potentials (such as Tanya&apos;s &quot;Master of Fried Food&quot; or Smile: Sunshine Cat&apos;s &quot;Vacation Prep Starts with Shopping!&quot;).
         </p>
       </section>
+
+      <FaqAccordion items={STAR_SAVIOR_ARCANA_FAQS} />
 
       <AppMediaStrategyFooter characters={characters} />
     </div>

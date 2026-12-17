@@ -138,6 +138,12 @@ export function RedeemCodesView({
             currencies and tickets from your in-game mail promptly before scheduled maintenance or
             event deadlines.
           </li>
+          <li>
+            • <strong className="text-white">Official Source Tracking &amp; Refresh:</strong> If a
+            newly redeemed code returns no mailbox pop-up immediately after submission, restart the
+            game client and re-open your in-game mail log; expired or region-locked livestream
+            coupons automatically move to the archive section below once verified inactive.
+          </li>
         </ul>
       </section>
 

@@ -10,6 +10,8 @@ import {
   AppMediaIconCell,
 } from '@/components/micro/AppMediaHeadings';
 import { AppMediaStrategyFooter } from '@/components/medium/AppMediaStrategyBlocks';
+import { STAR_SAVIOR_CHARACTERS_FAQS } from '@/application/seo.service';
+import { FaqAccordion } from '@/components/micro/FaqAccordion';
 
 export function CharacterDatabaseMacro({ dataset }: { dataset: GameWikiDataset }) {
   const { game, characters } = dataset;
@@ -369,6 +371,8 @@ export function CharacterDatabaseMacro({ dataset }: { dataset: GameWikiDataset }
           })}
         </div>
       </section>
+
+      <FaqAccordion items={STAR_SAVIOR_CHARACTERS_FAQS} />
 
       <AppMediaStrategyFooter />
     </div>

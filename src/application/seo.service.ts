@@ -662,7 +662,7 @@ const CHARACTER_PRIMARY_ALIAS: Record<string, string> = {
   'bunny-scarlet': 'Bunny Scarlet',
 };
 
-const GUIDE_SPECIFIC_FAQS: Record<string, ReadonlyArray<{ q: string; a: string }>> = {
+export const GUIDE_SPECIFIC_FAQS: Record<string, ReadonlyArray<{ q: string; a: string }>> = {
   'promo-codes': [
     {
       q: 'What is the active Star Savior coupon code in December 2026?',

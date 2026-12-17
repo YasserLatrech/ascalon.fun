@@ -91,6 +91,8 @@ export default function EndfieldAicFactoryPage() {
               In combat encounters, pair real-time four-operator combo triggers and elemental
               inflictions with properly geared Striker, Caster, and Supporter roles so your factory
               equipment upgrades translate directly into faster stagger windows and boss clears.
+              Reviewing blueprint layouts regularly as new Talos-II zones open ensures zero
+              raw-material bottlenecks across ammunition, healing items, and upgraded weapon parts.
             </p>
           </section>
         </div>

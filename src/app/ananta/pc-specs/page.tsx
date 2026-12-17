@@ -107,6 +107,9 @@ export default function AnantaPcSpecsPage() {
               On console and handheld devices, reserve extra free storage ahead of the January 15,
               2027 global launch day patch so cross-platform account linking between PC (Steam),
               PlayStation 5, iOS, and Android can download updates cleanly without interruption.
+              Closing background overlays and keeping Windows 10/11 64-bit graphics drivers updated
+              further helps stabilize frame pacing across crowded city districts and four-character
+              combat encounters.
             </p>
           </section>
         </div>
