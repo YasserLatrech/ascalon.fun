@@ -3,12 +3,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   analyticsService,
-  getAllStarSaviorGuides,
-  getStarSaviorWikiData,
   portalService,
   voteService,
 } from '@/di/container';
-import { getIndexableStarSaviorGuides } from '@/application/seo.service';
+import { getAllSitemapEntries } from '@/di/sitemap-response';
+import { GA4_MEASUREMENT_ID } from '@/application/ga4-client';
+import { LIVE_WIKI_GAMES } from '@/components/medium/home/homeData';
+import {
+  buildGameDemandLeaderboard,
+  parseSearchAnalyticsPath,
+} from '@/domain/analytics-demand';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,16 +22,33 @@ export const metadata: Metadata = {
 };
 
 export default async function FounderAnalyticsPage() {
-  const [summary, dataset, roadmapVoteSnap] = await Promise.all([
+  const [summary, sitemapEntries, roadmapVoteSnap, upcomingVoteSnap] = await Promise.all([
     analyticsService.getDashboardSummary(14),
-    getStarSaviorWikiData(),
+    getAllSitemapEntries(),
     voteService.getVotesSnapshot('wiki-roadmap', 'founder-dashboard'),
+    voteService.getVotesSnapshot('upcoming-games', 'founder-dashboard'),
   ]);
   const portalData = portalService.getHomePortalData();
-  const totalSitemapUrls =
-    6 + dataset.characters.length + getIndexableStarSaviorGuides(getAllStarSaviorGuides()).length;
+  const totalSitemapUrls = sitemapEntries.length;
   const maxDailyPv = Math.max(1, ...summary.dailySeries.map((d) => d.pageviews));
   const isNeonStorage = summary.storageMode === 'neon';
+
+  const gameDemand = buildGameDemandLeaderboard(summary.gameBreakdown, LIVE_WIKI_GAMES);
+  const maxGamePv = Math.max(1, ...gameDemand.map((g) => g.pageviews));
+
+  const parsedSearches = summary.topSearches
+    .map((entry) => {
+      const parsed = parseSearchAnalyticsPath(entry.path);
+      if (!parsed) return null;
+      return {
+        path: entry.path,
+        term: parsed.term,
+        missing: parsed.missing,
+        count: entry.pageviews,
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null);
+  const missingSearchCount = parsedSearches.filter((s) => s.missing).length;
 
   const topRoadmapQueue = portalData.strategyWikis
     .map((w) => {
@@ -46,7 +67,23 @@ export default async function FounderAnalyticsPage() {
     .sort((a, b) => b.serverVotes - a.serverVotes || b.totalPriorityScore - a.totalPriorityScore)
     .slice(0, 8);
 
-  const ga4Configured = Boolean(process.env.NEXT_PUBLIC_GA4_ID?.trim());
+  const topUpcomingDemand = portalData.upcomingGames
+    .map((game) => {
+      const serverVotes = upcomingVoteSnap.counts[game.id] ?? 0;
+      return {
+        id: game.id,
+        title: game.title,
+        releaseDate: game.releaseDate,
+        publisher: game.publisher,
+        serverVotes,
+        totalScore: (game.votes || 0) + serverVotes,
+      };
+    })
+    .sort((a, b) => b.serverVotes - a.serverVotes || b.totalScore - a.totalScore)
+    .slice(0, 8);
+
+  const ga4Id = GA4_MEASUREMENT_ID;
+  const ga4Configured = Boolean(ga4Id);
   const activeAdUnits = [
     process.env.NEXT_PUBLIC_ADSTERRA_BANNER_728_KEY,
     process.env.NEXT_PUBLIC_ADSTERRA_BANNER_320_KEY,
@@ -187,9 +224,13 @@ export default async function FounderAnalyticsPage() {
             </div>
             <p className="text-[12.5px] text-[#c8d4e6]">
               Single-query CTE Neon PostgreSQL counter runs natively (zero third-party cookies).{' '}
-              {ga4Configured
-                ? 'GA4 Measurement ID connected.'
-                : 'Optional: set NEXT_PUBLIC_GA4_ID to stream to Google Analytics.'}
+              {ga4Configured ? (
+                <>
+                  GA4 Measurement ID <code className="text-[#93c5fd]">{ga4Id}</code> active for route views &amp; search intent.
+                </>
+              ) : (
+                'Optional: set NEXT_PUBLIC_GA4_ID to stream to Google Analytics.'
+              )}
             </p>
           </div>
 
@@ -293,6 +334,86 @@ export default async function FounderAnalyticsPage() {
           </div>
         </div>
 
+        {/* User Interest: Live Game Demand & Reader Search Queries */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="rounded-xl border border-[#28354e] bg-[#111827] overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#243049] bg-[#162033] px-4 py-3">
+              <div className="text-[14px] font-extrabold text-white">
+                What Games Users Want Most (14-Day Hub Traffic)
+              </div>
+              <span className="font-mono text-[11px] font-bold text-[#93c5fd]">
+                {LIVE_WIKI_GAMES.length} Live English Wikis
+              </span>
+            </div>
+            <div className="divide-y divide-[#1e293b] max-h-[420px] overflow-y-auto">
+              {gameDemand.map((game, idx) => {
+                const barWidth =
+                  game.pageviews > 0 ? Math.max(4, Math.round((game.pageviews / maxGamePv) * 100)) : 0;
+                return (
+                  <div key={game.href} className="px-4 py-2.5 space-y-1">
+                    <div className="flex items-center justify-between gap-2 text-[12.5px]">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="font-mono text-[11px] font-bold text-[#93c5fd]">#{idx + 1}</span>
+                        <Link href={game.href} className="truncate font-bold text-white hover:text-[#60a5fa]">
+                          {game.title}
+                        </Link>
+                      </div>
+                      <span className="shrink-0 font-mono text-[12px] font-extrabold text-emerald-400">
+                        {game.pageviews.toLocaleString('en-US')} ({game.sharePercent}%)
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1e293b]">
+                      <div
+                        className="h-full bg-[#38bdf8]"
+                        style={{ width: `${barWidth}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-[#28354e] bg-[#111827] overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#243049] bg-[#162033] px-4 py-3">
+              <div className="text-[14px] font-extrabold text-white">
+                What Readers Search For (OmniSearch Demand)
+              </div>
+              <span className="font-mono text-[11px] font-bold text-amber-300">
+                {missingSearchCount} Missing Topics
+              </span>
+            </div>
+            <div className="divide-y divide-[#1e293b] max-h-[420px] overflow-y-auto">
+              {parsedSearches.length === 0 ? (
+                <div className="p-4 text-[13px] text-[#c8d4e6]">
+                  Live search terms (including games or guides readers search for that are missing from the index) will appear here as visitors use the search bar.
+                </div>
+              ) : (
+                parsedSearches.map((item, idx) => (
+                  <div key={item.path} className="flex items-center justify-between gap-2 px-4 py-2.5 text-[13px]">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="font-mono text-[11px] font-bold text-[#93c5fd]">#{idx + 1}</span>
+                      <span className="truncate font-semibold text-white">{item.term}</span>
+                      {item.missing ? (
+                        <span className="shrink-0 rounded bg-rose-500/20 border border-rose-500/40 px-1.5 py-0.5 font-mono text-[10px] font-black text-rose-300">
+                          0 HITS · ADD?
+                        </span>
+                      ) : (
+                        <span className="shrink-0 rounded bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
+                          MATCHED
+                        </span>
+                      )}
+                    </div>
+                    <span className="shrink-0 font-mono font-extrabold text-[#93c5fd]">
+                      {item.count.toLocaleString('en-US')}×
+                    </span>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+
         {/* Reader-Voted Next Wiki Priority (wiki-roadmap) */}
         <div className="rounded-xl border border-[#28354e] bg-[#111827] overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#243049] bg-[#162033] px-4 py-3">
@@ -300,7 +421,7 @@ export default async function FounderAnalyticsPage() {
               Reader-Voted Next Wiki Priority (<code className="text-[#93c5fd]">wiki-roadmap</code>)
             </div>
             <span className="text-[12px] font-bold text-[#c8d4e6]">
-              1 Live (Star Savior) · #2 Up Next: Silver Palace (Dec 14, 2026)
+              {LIVE_WIKI_GAMES.length} Live English Wikis · Reader Expansion Queue
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:gap-px bg-[#1e293b]">
@@ -314,7 +435,7 @@ export default async function FounderAnalyticsPage() {
                         : 'bg-[#1e293b] text-[#93c5fd]'
                     }`}
                   >
-                    {item.status === 'next' ? 'NEXT #2' : `#${idx + 1} DEMAND`}
+                    {item.status === 'next' ? 'NEXT UP' : `#${idx + 1} DEMAND`}
                   </span>
                   <span className="font-mono text-[11.5px] font-extrabold text-emerald-400">
                     +{item.serverVotes} IP votes
@@ -323,6 +444,36 @@ export default async function FounderAnalyticsPage() {
                 <div className="text-[13.5px] font-extrabold text-white truncate">{item.title}</div>
                 <div className="text-[11.5px] text-[#b8c7dc] truncate">
                   {item.launchWindow} · Total demand: {item.totalPriorityScore.toLocaleString('en-US')}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Reader-Voted Upcoming Release Interest (upcoming-games) */}
+        <div className="rounded-xl border border-[#28354e] bg-[#111827] overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#243049] bg-[#162033] px-4 py-3">
+            <div className="text-[14px] font-extrabold text-white">
+              Reader-Voted Upcoming Release Demand (<code className="text-[#93c5fd]">upcoming-games</code>)
+            </div>
+            <span className="text-[12px] font-bold text-[#c8d4e6]">
+              Sorted by real visitor upvotes on the Launch Radar
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:gap-px bg-[#1e293b]">
+            {topUpcomingDemand.map((game, idx) => (
+              <div key={game.id} className="bg-[#111827] p-3.5 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded bg-[#1e293b] px-1.5 py-0.5 font-mono text-[10.5px] font-black text-[#93c5fd]">
+                    #{idx + 1} HYPE
+                  </span>
+                  <span className="font-mono text-[11.5px] font-extrabold text-emerald-400">
+                    +{game.serverVotes} IP votes
+                  </span>
+                </div>
+                <div className="text-[13.5px] font-extrabold text-white truncate">{game.title}</div>
+                <div className="text-[11.5px] text-[#b8c7dc] truncate">
+                  {game.releaseDate} · {game.publisher} ({game.totalScore.toLocaleString('en-US')} pts)
                 </div>
               </div>
             ))}

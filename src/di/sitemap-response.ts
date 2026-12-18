@@ -15,13 +15,13 @@ import {
   STELLA_SORA_GUIDE_ARTICLES,
 } from './container';
 import { getIndexableStarSaviorGuides, SITE_LASTMOD_ISO } from '../application/seo.service';
-import { buildStarSaviorSitemapEntries, renderSitemapXml } from '../application/sitemap.service';
+import { buildStarSaviorSitemapEntries, renderSitemapXml, type SitemapUrlEntry } from '../application/sitemap.service';
 
-/** Builds the canonical UTF-8 XML sitemap HTTP response shared across /sitemap.xml and /sitemap-index.xml. */
-export async function buildFullSitemapResponse(): Promise<Response> {
+/** Builds all canonical indexable sitemap URL entries from live repositories. */
+export async function getAllSitemapEntries(): Promise<SitemapUrlEntry[]> {
   const dataset = await getStarSaviorWikiData();
   const indexableGuides = getIndexableStarSaviorGuides(getAllStarSaviorGuides());
-  const entries = buildStarSaviorSitemapEntries(
+  return buildStarSaviorSitemapEntries(
     dataset.characters.map((character) => character.slug),
     indexableGuides.map((guide) => guide.slug),
     SITE_LASTMOD_ISO.slice(0, 10),
@@ -44,6 +44,11 @@ export async function buildFullSitemapResponse(): Promise<Response> {
       ),
     }
   );
+}
+
+/** Builds the canonical UTF-8 XML sitemap HTTP response shared across /sitemap.xml and /sitemap-index.xml. */
+export async function buildFullSitemapResponse(): Promise<Response> {
+  const entries = await getAllSitemapEntries();
   const xml = renderSitemapXml(entries);
 
   return new Response(xml, {

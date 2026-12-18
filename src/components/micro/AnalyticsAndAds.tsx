@@ -13,7 +13,13 @@ import {
   type AdShieldStatus,
 } from '@/domain/ad-shield';
 
-const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? 'G-MPFLWWY7TP';
+import {
+  GA4_MEASUREMENT_ID,
+  isAutomatedBrowserSession,
+  sendGa4Event,
+} from '@/application/ga4-client';
+
+const GA4_ID = GA4_MEASUREMENT_ID;
 // Ads are ON by default; set the env var to '0' on the host to switch a group off.
 const ADSTERRA_BANNERS_ENABLED = process.env.NEXT_PUBLIC_ADSTERRA_ENABLED !== '0';
 const ADSTERRA_INTRUSIVE_ENABLED = process.env.NEXT_PUBLIC_ADSTERRA_ENABLE_INTRUSIVE !== '0';
@@ -325,17 +331,20 @@ export function AnalyticsTelemetry() {
   const gaReportedRef = useRef<string | null>(null);
   const lastTrackedPathRef = useRef<string | null>(null);
 
-  // Record first-party pageviews into Neon DB via /api/analytics (independent of third-party scripts).
+  // Record first-party pageviews into Neon DB + GA4 page_view on every client route transition.
   useEffect(() => {
     if (isFounderDashboard || !pathname) return;
-    if (
-      storeAutomatedClient ||
-      (typeof navigator !== 'undefined' && navigator.webdriver)
-    ) {
+    if (storeAutomatedClient || isAutomatedBrowserSession()) {
       return;
     }
     if (lastTrackedPathRef.current === pathname) return;
     lastTrackedPathRef.current = pathname;
+
+    sendGa4Event('page_view', {
+      page_path: pathname,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
 
     void fetch('/api/analytics', {
       method: 'POST',
@@ -419,16 +428,11 @@ export function AnalyticsTelemetry() {
     if (gaReportedRef.current === key) return;
     gaReportedRef.current = key;
 
-    const w = window as Window & {
-      gtag?: (...args: unknown[]) => void;
-    };
-    if (typeof w.gtag === 'function') {
-      w.gtag('event', 'ad_shield_status', {
-        shield_status: snapshot.status,
-        shield_client: snapshot.client,
-        brave_detected: snapshot.isBraveBrowser,
-      });
-    }
+    sendGa4Event('ad_shield_status', {
+      shield_status: snapshot.status,
+      shield_client: snapshot.client,
+      brave_detected: snapshot.isBraveBrowser,
+    });
   }, [isFounderDashboard, snapshot.status, snapshot.client, snapshot.isBraveBrowser]);
 
   if (isFounderDashboard) {
@@ -447,12 +451,17 @@ export function AnalyticsTelemetry() {
           <Script id="ascalon-ga4-init" strategy="afterInteractive">
             {`
               window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${GA4_ID}', {
-                anonymize_ip: true,
-                send_page_view: true
-              });
+              if (typeof window.gtag !== 'function') {
+                window.gtag = function(){window.dataLayer.push(arguments);};
+              }
+              if (!window.__ascalonGaConfigured) {
+                window.__ascalonGaConfigured = true;
+                window.gtag('js', new Date());
+                window.gtag('config', '${GA4_ID}', {
+                  anonymize_ip: true,
+                  send_page_view: false
+                });
+              }
             `}
           </Script>
         </>

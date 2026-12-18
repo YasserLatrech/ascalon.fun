@@ -4,6 +4,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation';
 import type { GlobalSearchCategory, GlobalSearchItem } from '@/domain/schemas';
 import { queryGlobalSearchIndex } from '@/domain/search-index';
+import { buildSearchAnalyticsPath } from '@/domain/analytics-demand';
+import { isAutomatedBrowserSession, sendGa4Event } from '@/application/ga4-client';
 
 let cachedSearchItems: GlobalSearchItem[] | null = null;
 let inflightPromise: Promise<GlobalSearchItem[]> | null = null;
@@ -48,6 +50,7 @@ export function GlobalOmniSearch() {
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const mountedRef = useRef(true);
+  const lastLoggedSearchRef = useRef<string | null>(null);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -112,11 +115,54 @@ export function GlobalOmniSearch() {
     return queryGlobalSearchIndex(base, query, maxResults);
   }, [items, category, query]);
 
+  const recordSearchDemand = useCallback((rawQuery: string, resultCount: number) => {
+    if (typeof window === 'undefined') return;
+    if (window.location.pathname.startsWith('/analytics') || isAutomatedBrowserSession()) {
+      return;
+    }
+    const trimmed = rawQuery.trim();
+    const searchPath = buildSearchAnalyticsPath(trimmed, resultCount);
+    if (!searchPath || lastLoggedSearchRef.current === searchPath) return;
+    lastLoggedSearchRef.current = searchPath;
+
+    sendGa4Event('search', {
+      search_term: trimmed.slice(0, 80),
+      search_results_count: resultCount,
+      has_results: resultCount > 0,
+    });
+
+    void fetch('/api/analytics', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        path: searchPath,
+        referrerHost: 'direct',
+      }),
+      keepalive: true,
+    }).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!open || loading) return undefined;
+    if (query.trim().length < 3) return undefined;
+    const timer = window.setTimeout(() => {
+      recordSearchDemand(query, filteredResults.length);
+    }, 750);
+    return () => window.clearTimeout(timer);
+  }, [open, loading, query, filteredResults.length, recordSearchDemand]);
+
   useEffect(() => {
     setActiveIndex(0);
   }, [query, category]);
 
   const navigateToItem = (item: GlobalSearchItem) => {
+    if (query.trim().length >= 2) {
+      recordSearchDemand(query, filteredResults.length);
+    }
+    sendGa4Event('select_content', {
+      content_type: item.category,
+      item_id: item.href,
+    });
     setOpen(false);
     router.push(item.href);
   };

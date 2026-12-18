@@ -675,6 +675,11 @@ export interface AnalyticsReferrerRank {
   visits: number;
 }
 
+export interface AnalyticsGameRank {
+  gameSlug: string;
+  pageviews: number;
+}
+
 export interface AnalyticsSummary {
   storageMode: 'neon' | 'memory';
   todayUtc: string;
@@ -688,6 +693,8 @@ export interface AnalyticsSummary {
   dailySeries: AnalyticsDailyPoint[];
   topRoutes: AnalyticsRouteRank[];
   topReferrers: AnalyticsReferrerRank[];
+  topSearches: AnalyticsRouteRank[];
+  gameBreakdown: AnalyticsGameRank[];
 }
 
 export type GlobalSearchCategory = 'Hub' | 'Savior' | 'Arcana' | 'Guide' | 'Upcoming';

@@ -182,6 +182,11 @@ import {
 } from '../../application/analytics.service';
 import { InMemoryAnalyticsRepository } from '../../infrastructure/repositories/analytics.repository';
 import { StaticPortalRepository } from '../../infrastructure/repositories/portal.repository';
+import {
+  buildGameDemandLeaderboard,
+  buildSearchAnalyticsPath,
+  parseSearchAnalyticsPath,
+} from '../analytics-demand';
 import { buildCuratedStrategyWikiRoadmap } from '../wiki-roadmap';
 import { computeScrollMetrics } from '../scroll-metrics';
 import {
@@ -970,6 +975,49 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(summary.topRoutes[0]?.pageviews).toBe(2);
     expect(summary.topReferrers.some((r) => r.referrerHost === 'reddit.com')).toBe(true);
     expect(summary.topReferrers.some((r) => r.referrerHost === 'google.com')).toBe(true);
+
+    // 4. Search Intent Telemetry & Per-Game Demand Aggregation (zero pageview inflation)
+    expect(buildSearchAnalyticsPath('Wuthering Waves!', 0)).toBe('/search/missing/wuthering-waves');
+    expect(buildSearchAnalyticsPath('Arknights Endfield', 5)).toBe('/search/arknights-endfield');
+    expect(buildSearchAnalyticsPath('a', 0)).toBeNull();
+    expect(parseSearchAnalyticsPath('/search/missing/wuthering-waves')).toEqual({
+      term: 'wuthering waves',
+      missing: true,
+    });
+
+    await service.trackPageview({
+      path: '/search/missing/wuthering-waves',
+      referrerHost: 'direct',
+      visitorHash: 'visitor-alpha-hash',
+      now,
+    });
+    const afterSearchSummary = await service.getDashboardSummary(14);
+    expect(afterSearchSummary.todayPageviews).toBe(3);
+    expect(afterSearchSummary.todayVisitors).toBe(2);
+    expect(afterSearchSummary.topRoutes.some((r) => r.path.startsWith('/search/'))).toBe(false);
+    expect(afterSearchSummary.topSearches[0]?.path).toBe('/search/missing/wuthering-waves');
+
+    const leaderboard = buildGameDemandLeaderboard(afterSearchSummary.gameBreakdown, [
+      { title: 'Star Savior', href: '/starsavior' },
+      { title: 'Blue Archive', href: '/blue-archive' },
+    ]);
+    expect(leaderboard[0]?.gameSlug).toBe('starsavior');
+    expect(leaderboard[0]?.pageviews).toBe(3);
+
+    const searchSrc = fs.readFileSync(
+      path.join(process.cwd(), 'src/components/micro/GlobalOmniSearch.tsx'),
+      'utf8'
+    );
+    expect(searchSrc).toContain('buildSearchAnalyticsPath');
+    expect(searchSrc).toContain("sendGa4Event('search'");
+    expect(searchSrc).toContain("sendGa4Event('select_content'");
+
+    const adsTelemetrySrc = fs.readFileSync(
+      path.join(process.cwd(), 'src/components/micro/AnalyticsAndAds.tsx'),
+      'utf8'
+    );
+    expect(adsTelemetrySrc).toContain("sendGa4Event('page_view'");
+    expect(adsTelemetrySrc).toContain('send_page_view: false');
   });
 
   it('verifies Strategy Wiki Expansion Roadmap (5 Live: Star Savior, Endfield, Azur Promilia, Silver Palace & ANANTA, 1 Next: Honkai: Nexus Anima, zero CJK & valid icons) and home accuracy', () => {

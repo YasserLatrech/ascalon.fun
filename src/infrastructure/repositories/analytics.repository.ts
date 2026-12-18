@@ -2,10 +2,12 @@ import { sqlClient } from '../db/client';
 import type { IAnalyticsRepository } from '../../domain/repositories';
 import type {
   AnalyticsDailyPoint,
+  AnalyticsGameRank,
   AnalyticsReferrerRank,
   AnalyticsRouteRank,
   AnalyticsSummary,
 } from '../../domain/schemas';
+import { extractGameSlugFromPath } from '../../domain/analytics-demand';
 
 const AD_READINESS_DAILY_TARGET = 1_000;
 const MAX_MEMORY_DAYS = 90;
@@ -49,6 +51,11 @@ export class InMemoryAnalyticsRepository implements IAnalyticsRepository {
         referrers: new Map<string, number>(),
       };
       this.buckets.set(input.dayUtc, bucket);
+    }
+
+    if (input.path.startsWith('/search/')) {
+      bucket.routes.set(input.path, (bucket.routes.get(input.path) ?? 0) + 1);
+      return { ok: true, countedUnique: false };
     }
 
     bucket.pageviews += 1;
@@ -101,10 +108,28 @@ export class InMemoryAnalyticsRepository implements IAnalyticsRepository {
     const pagesPerVisitorToday =
       todayVisitors > 0 ? Number((todayPageviews / todayVisitors).toFixed(2)) : 0;
 
+    const gameCounts = new Map<string, number>();
+    for (const [rPath, count] of routeTotals.entries()) {
+      if (rPath.startsWith('/search/')) continue;
+      const slug = extractGameSlugFromPath(rPath);
+      gameCounts.set(slug, (gameCounts.get(slug) ?? 0) + count);
+    }
+
     const topRoutes: AnalyticsRouteRank[] = Array.from(routeTotals.entries())
+      .filter(([path]) => !path.startsWith('/search/'))
       .map(([path, pageviews]) => ({ path, pageviews }))
       .sort((a, b) => b.pageviews - a.pageviews)
-      .slice(0, 15);
+      .slice(0, 20);
+
+    const topSearches: AnalyticsRouteRank[] = Array.from(routeTotals.entries())
+      .filter(([path]) => path.startsWith('/search/'))
+      .map(([path, pageviews]) => ({ path, pageviews }))
+      .sort((a, b) => b.pageviews - a.pageviews)
+      .slice(0, 25);
+
+    const gameBreakdown: AnalyticsGameRank[] = Array.from(gameCounts.entries())
+      .map(([gameSlug, pageviews]) => ({ gameSlug, pageviews }))
+      .sort((a, b) => b.pageviews - a.pageviews);
 
     const topReferrers: AnalyticsReferrerRank[] = Array.from(referrerTotals.entries())
       .map(([referrerHost, visits]) => ({ referrerHost, visits }))
@@ -129,6 +154,8 @@ export class InMemoryAnalyticsRepository implements IAnalyticsRepository {
       dailySeries,
       topRoutes,
       topReferrers,
+      topSearches,
+      gameBreakdown,
     };
   }
 
@@ -153,6 +180,11 @@ interface ReferrerRow {
   visits: number;
 }
 
+interface GameRow {
+  game_slug: string;
+  pageviews: number;
+}
+
 interface SummaryCacheEntry {
   summary: AnalyticsSummary;
   expiresAt: number;
@@ -174,6 +206,17 @@ export class NeonAnalyticsRepository implements IAnalyticsRepository {
   }): Promise<{ ok: boolean; countedUnique: boolean }> {
     try {
       await this.ensureTables();
+
+      // Search demand telemetry records into analytics_daily_routes without inflating pageviews/visitors.
+      if (input.path.startsWith('/search/')) {
+        await sqlClient`
+          INSERT INTO analytics_daily_routes (day_utc, route_path, pageviews)
+          VALUES (${input.dayUtc}, ${input.path}, 1)
+          ON CONFLICT (day_utc, route_path) DO UPDATE SET
+            pageviews = analytics_daily_routes.pageviews + 1
+        `;
+        return { ok: true, countedUnique: false };
+      }
 
       // Single atomic PostgreSQL CTE cuts Neon HTTP round-trips by 66% (3 queries -> 1)
       const rows = (await sqlClient`
@@ -221,7 +264,7 @@ export class NeonAnalyticsRepository implements IAnalyticsRepository {
       const startDay = dateRange[0] ?? new Date().toISOString().slice(0, 10);
       const todayUtc = dateRange[dateRange.length - 1] ?? startDay;
 
-      const [dailyRowsRaw, routeRowsRaw, refRowsRaw] = await Promise.all([
+      const [dailyRowsRaw, routeRowsRaw, searchRowsRaw, gameRowsRaw, refRowsRaw] = await Promise.all([
         sqlClient`
           SELECT day_utc, pageviews::int AS pageviews, unique_visitors::int AS unique_visitors
           FROM analytics_daily_totals
@@ -232,9 +275,29 @@ export class NeonAnalyticsRepository implements IAnalyticsRepository {
           SELECT route_path, SUM(pageviews)::int AS pageviews
           FROM analytics_daily_routes
           WHERE day_utc >= ${startDay}
+            AND route_path NOT LIKE '/search/%'
           GROUP BY route_path
           ORDER BY pageviews DESC
-          LIMIT 15
+          LIMIT 20
+        `,
+        sqlClient`
+          SELECT route_path, SUM(pageviews)::int AS pageviews
+          FROM analytics_daily_routes
+          WHERE day_utc >= ${startDay}
+            AND route_path LIKE '/search/%'
+          GROUP BY route_path
+          ORDER BY pageviews DESC
+          LIMIT 25
+        `,
+        sqlClient`
+          SELECT split_part(ltrim(route_path, '/'), '/', 1) AS game_slug,
+                 SUM(pageviews)::int AS pageviews
+          FROM analytics_daily_routes
+          WHERE day_utc >= ${startDay}
+            AND route_path NOT LIKE '/search/%'
+          GROUP BY 1
+          ORDER BY pageviews DESC
+          LIMIT 32
         `,
         sqlClient`
           SELECT referrer_host, COUNT(*)::int AS visits
@@ -277,6 +340,16 @@ export class NeonAnalyticsRepository implements IAnalyticsRepository {
         pageviews: Number(r.pageviews) || 0,
       }));
 
+      const topSearches: AnalyticsRouteRank[] = (searchRowsRaw as RouteRow[]).map((r) => ({
+        path: r.route_path,
+        pageviews: Number(r.pageviews) || 0,
+      }));
+
+      const gameBreakdown: AnalyticsGameRank[] = (gameRowsRaw as GameRow[]).map((r) => ({
+        gameSlug: r.game_slug ?? '',
+        pageviews: Number(r.pageviews) || 0,
+      }));
+
       const topReferrers: AnalyticsReferrerRank[] = (refRowsRaw as ReferrerRow[]).map((r) => ({
         referrerHost: r.referrer_host,
         visits: Number(r.visits) || 0,
@@ -300,6 +373,8 @@ export class NeonAnalyticsRepository implements IAnalyticsRepository {
         dailySeries,
         topRoutes,
         topReferrers,
+        topSearches,
+        gameBreakdown,
       };
 
       if (this.summaryCache.size >= MAX_SUMMARY_CACHE_ENTRIES && !this.summaryCache.has(days)) {
