@@ -34,10 +34,10 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 const GROUPS: ReadonlyArray<VisualBoardGroup> = [
-  { id: 'T0', label: 'SS', badgeClass: 'bg-amber-400 text-slate-950' },
-  { id: 'T0.5', label: 'S', badgeClass: 'bg-sky-400 text-slate-950' },
-  { id: 'T1', label: 'A', badgeClass: 'bg-slate-400 text-slate-950' },
-  { id: 'TBA', label: 'Upcoming', badgeClass: 'bg-slate-600 text-white' },
+  { id: 'T0', label: 'SS' },
+  { id: 'T0.5', label: 'S' },
+  { id: 'T1', label: 'A' },
+  { id: 'TBA', label: 'TBA' },
 ];
 
 const ATTRIBUTE_TAG_STYLE: Record<string, string> = {

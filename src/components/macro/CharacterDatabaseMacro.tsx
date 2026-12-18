@@ -6,9 +6,9 @@ import type { GameWikiDataset } from '@/domain/schemas';
 import {
   AppMediaH2,
   AppMediaH3,
-  AppMediaTierBadge,
   AppMediaIconCell,
 } from '@/components/micro/AppMediaHeadings';
+import { TierRankBadge } from '@/components/micro/TierRankBadge';
 import { AppMediaStrategyFooter } from '@/components/medium/AppMediaStrategyBlocks';
 import { STAR_SAVIOR_CHARACTERS_FAQS } from '@/application/seo.service';
 import { FaqAccordion } from '@/components/micro/FaqAccordion';
@@ -242,7 +242,7 @@ export function CharacterDatabaseMacro({ dataset }: { dataset: GameWikiDataset }
                         {c.name}
                       </div>
                       <div className="flex flex-wrap items-center gap-1">
-                        <AppMediaTierBadge tier={c.staticData?.appMediaTier || c.overallTier} size="sm" />
+                        <TierRankBadge tier={c.staticData?.appMediaTier || c.overallTier} size="sm" />
                         <span className="rounded-[2px] border border-[#eab308]/60 bg-[#eab308]/15 px-1 py-0.2 text-[10px] font-black text-[#fde047]">
                           {c.rarity}
                         </span>

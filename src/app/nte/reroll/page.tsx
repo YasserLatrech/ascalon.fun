@@ -21,6 +21,7 @@ import {
   NTE_REROLL_ENTRIES,
   NTE_WEAPONS,
 } from '@/di/container';
+import { buildStandardTierGroups } from '@/domain/tier-ranks';
 
 export const revalidate = 300;
 
@@ -35,11 +36,7 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: ['NTE reroll tier list', 'NTE best starting character', 'Akane Rin reroll'],
 });
 
-const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = [
-  { id: 'SS', label: 'SS', badgeClass: 'bg-rose-500 text-white' },
-  { id: 'S', label: 'S', badgeClass: 'bg-amber-400 text-slate-950' },
-  { id: 'A', label: 'A', badgeClass: 'bg-sky-400 text-slate-950' },
-];
+const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = buildStandardTierGroups(['SS', 'S', 'A']);
 
 export default function NteRerollPage() {
   const charMap = new Map(NTE_CHARACTERS.map((ch) => [ch.slug, ch]));

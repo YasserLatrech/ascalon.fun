@@ -11,10 +11,11 @@ import {
   AppMediaH2,
   AppMediaH3,
   AppMediaEyecatchBanner,
-  AppMediaRankIcon,
   AppMediaIconCell,
   AppMediaGraphicButtonGrid,
 } from '../micro/AppMediaHeadings';
+import { TierRankBadge } from '../micro/TierRankBadge';
+import { getTierRowTintClass } from '../../domain/tier-ranks';
 import {
   CharacterTierMakerTool,
   ArcanaTierMakerTool,
@@ -153,8 +154,8 @@ export function StarSaviorGuideMacro({
                     .filter((u): u is CharacterEntity => Boolean(u));
                   return (
                     <tr key={group.tier} className="border-b border-[#243049] last:border-b-0">
-                      <td className="w-16 sm:w-[86px] border-r border-[#243049] bg-[#151f34] p-1.5 sm:p-2.5 text-center align-middle">
-                        <AppMediaRankIcon tier={group.tier} size="md" subLabel={group.subLabel} />
+                      <td className={`w-16 sm:w-[86px] border-r border-[#243049] p-1.5 sm:p-2.5 text-center align-middle ${getTierRowTintClass(group.tier)}`}>
+                        <TierRankBadge tier={group.tier} size="md" subLabel={group.subLabel} />
                       </td>
                       <td className="p-2 sm:p-3 align-top">
                         <div className="flex flex-wrap gap-2.5">
@@ -195,8 +196,8 @@ export function StarSaviorGuideMacro({
                     .filter((u): u is CharacterEntity => Boolean(u));
                   return (
                     <tr key={group.tier} className="border-b border-[#243049] last:border-b-0">
-                      <td className="w-16 sm:w-[86px] border-r border-[#243049] bg-[#151f34] p-1.5 sm:p-2.5 text-center align-middle">
-                        <AppMediaRankIcon tier={group.tier} size="md" subLabel={group.subLabel} />
+                      <td className={`w-16 sm:w-[86px] border-r border-[#243049] p-1.5 sm:p-2.5 text-center align-middle ${getTierRowTintClass(group.tier)}`}>
+                        <TierRankBadge tier={group.tier} size="md" subLabel={group.subLabel} />
                       </td>
                       <td className="p-2 sm:p-3 align-top">
                         <div className="flex flex-wrap gap-3">
@@ -237,8 +238,8 @@ export function StarSaviorGuideMacro({
                     .filter((a): a is ArcanaEntity => Boolean(a));
                   return (
                     <tr key={group.tier} className="border-b border-[#243049] last:border-b-0">
-                      <td className="w-16 sm:w-[86px] border-r border-[#243049] bg-[#151f34] p-1.5 sm:p-2.5 text-center align-middle">
-                        <AppMediaRankIcon tier={group.tier} size="md" subLabel={group.subLabel} />
+                      <td className={`w-16 sm:w-[86px] border-r border-[#243049] p-1.5 sm:p-2.5 text-center align-middle ${getTierRowTintClass(group.tier)}`}>
+                        <TierRankBadge tier={group.tier} size="md" subLabel={group.subLabel} />
                       </td>
                       <td className="p-2 sm:p-3 align-top">
                         <div className="flex flex-wrap gap-3">

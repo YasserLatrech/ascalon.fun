@@ -190,6 +190,11 @@ import {
 import { buildCuratedStrategyWikiRoadmap } from '../wiki-roadmap';
 import { computeScrollMetrics } from '../scroll-metrics';
 import {
+  buildStandardTierGroups,
+  getTierRankSpec,
+  isTierRankSymbol,
+} from '../tier-ranks';
+import {
   toTierListClientDataset,
   toArcanaClientDataset,
   toCharacterDbClientDataset,
@@ -2430,5 +2435,38 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     for (const policyPage of ['src/app/about/page.tsx', 'src/app/privacy/page.tsx', 'src/app/terms/page.tsx']) {
       expect(fs.existsSync(path.join(rootDir, policyPage)), `Missing policy page ${policyPage}`).toBe(true);
     }
+
+    // Verify unified modernized TierRankBadge micro-component across all wikis (zero legacy duplicates)
+    expect(isTierRankSymbol('SSS')).toBe(true);
+    expect(isTierRankSymbol('SS+')).toBe(true);
+    expect(isTierRankSymbol('SS')).toBe(true);
+    expect(isTierRankSymbol('S')).toBe(true);
+    expect(isTierRankSymbol('A')).toBe(true);
+    expect(isTierRankSymbol('T0')).toBe(true);
+    expect(isTierRankSymbol('Striker')).toBe(false);
+    expect(getTierRankSpec('SS').canonical).toBe('SS');
+    expect(getTierRankSpec('T0').canonical).toBe('SSS');
+    expect(getTierRankSpec('T0.5').canonical).toBe('S');
+    expect(buildStandardTierGroups(['SS', 'S', 'A'])).toEqual([
+      { id: 'SS', label: 'SS' },
+      { id: 'S', label: 'S' },
+      { id: 'A', label: 'A' },
+    ]);
+
+    const badgeSrc = fs.readFileSync(
+      path.join(rootDir, 'src/components/micro/TierRankBadge.tsx'),
+      'utf8'
+    );
+    expect(badgeSrc).toContain('export function TierRankBadge');
+
+    const headingsSrc = fs.readFileSync(
+      path.join(rootDir, 'src/components/micro/AppMediaHeadings.tsx'),
+      'utf8'
+    );
+    expect(headingsSrc).not.toContain('rarity_');
+    expect(headingsSrc).not.toContain('AppMediaRankIcon');
+    expect(headingsSrc).not.toContain('TIER_COLOR_STYLES');
+    expect(tierBoardSrc).toContain('<TierRankBadge');
+    expect(tierBoardSrc).not.toContain('SPECIAL_RANK_STYLES');
   });
 });

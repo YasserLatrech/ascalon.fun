@@ -15,6 +15,7 @@ import { JsonLd } from '@/components/micro/JsonLd';
 import { NteShell } from '@/components/NteShell';
 import { NTE_CHARACTERS, NTE_GAME } from '@/di/container';
 import type { NteElement } from '@/domain/nte';
+import { buildStandardTierGroups } from '@/domain/tier-ranks';
 
 export const revalidate = 300;
 
@@ -29,12 +30,12 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: ['NTE tier list', 'Neverness to Everness best characters', 'Akane Rin', 'Lacrimosa'],
 });
 
-const TIER_GROUPS: ReadonlyArray<VisualBoardGroup> = [
-  { id: 'SS', label: 'SS', badgeClass: 'bg-rose-500 text-white' },
-  { id: 'S', label: 'S', badgeClass: 'bg-amber-400 text-slate-950' },
-  { id: 'A', label: 'A', badgeClass: 'bg-emerald-400 text-slate-950' },
-  { id: 'B', label: 'B', badgeClass: 'bg-sky-400 text-slate-950' },
-];
+const TIER_GROUPS: ReadonlyArray<VisualBoardGroup> = buildStandardTierGroups([
+  'SS',
+  'S',
+  'A',
+  'B',
+]);
 
 const ELEMENT_BADGES: Record<NteElement, string> = {
   Phase: 'bg-sky-500/20 text-sky-300 border border-sky-400/40',

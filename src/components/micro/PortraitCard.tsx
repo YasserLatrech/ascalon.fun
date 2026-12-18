@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { TierRankBadge } from '@/components/micro/TierRankBadge';
 
 export interface PortraitCardProps {
   readonly name: string;
@@ -53,10 +54,8 @@ export function PortraitCard({
             </div>
           )}
           {tier && (
-            <span
-              className={`pointer-events-none absolute top-0.5 left-0.5 rounded bg-[#06090f]/90 px-1 text-[9px] font-black leading-tight ${tierClass}`}
-            >
-              {tier}
+            <span className="pointer-events-none absolute top-0.5 left-0.5">
+              <TierRankBadge tier={tier} size="xs" />
             </span>
           )}
         </div>

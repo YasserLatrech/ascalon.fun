@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import { AppMediaH2, AppMediaRankIcon } from '@/components/micro/AppMediaHeadings';
+import { AppMediaH2 } from '@/components/micro/AppMediaHeadings';
+import { TierRankBadge } from '@/components/micro/TierRankBadge';
 
 export interface AppMediaVisualMenuItem {
   readonly href: string;
@@ -109,8 +110,8 @@ export function AppMediaVisualItemStrip({
                   decoding="async"
                 />
                 {item.rank && (
-                  <div className="pointer-events-none absolute top-0 left-0 rounded-br bg-[#06090f]/90 px-0.5">
-                    <AppMediaRankIcon tier={item.rank} size="sm" />
+                  <div className="pointer-events-none absolute top-0.5 left-0.5">
+                    <TierRankBadge tier={item.rank} size="xs" />
                   </div>
                 )}
               </div>

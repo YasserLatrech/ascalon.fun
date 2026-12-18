@@ -6,10 +6,10 @@ import {
   AppMediaH3,
   AppMediaH4,
   AppMediaEyecatchBanner,
-  AppMediaRankIcon,
   AppMediaIconCell,
-  TIER_COLOR_STYLES,
 } from '@/components/micro/AppMediaHeadings';
+import { TierRankBadge } from '@/components/micro/TierRankBadge';
+import { getTierRowTintClass } from '@/domain/tier-ranks';
 import { AppMediaTocBox, AppMediaCommunityPoll } from '@/components/medium/AppMediaTocAndWidgets';
 import {
   AppMediaDetailedCharEvalTable,
@@ -147,11 +147,10 @@ export function RerollTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
             <tbody>
               {(['SS', 'S', 'A', 'B', 'C'] as const).map((tierKey, idx) => {
                 const list = charByRerollTier(tierKey);
-                const tStyle = TIER_COLOR_STYLES[tierKey];
                 return (
                   <tr key={tierKey} className="border-b last:border-b-0 border-[#1e293b]">
-                    <td className={`w-28 p-3 text-center align-middle border-r border-[#243049] ${tStyle.bg}/20`}>
-                      <AppMediaRankIcon tier={tierKey} size="md" subLabel={`Tier ${idx + 1}`} />
+                    <td className={`w-28 p-3 text-center align-middle border-r border-[#243049] ${getTierRowTintClass(tierKey)}`}>
+                      <TierRankBadge tier={tierKey} size="md" subLabel={`Tier ${idx + 1}`} />
                     </td>
                     <td className="p-3">
                       <div className="flex flex-wrap gap-2.5">
@@ -181,25 +180,25 @@ export function RerollTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
           <table className="w-full border-collapse text-left text-[13.5px]">
             <tbody className="divide-y divide-[#1e293b]">
               <tr>
-                <td className="w-24 p-2.5 text-center border-r border-[#1e293b]"><AppMediaRankIcon tier="SS" size="sm" /></td>
+                <td className="w-24 p-2.5 text-center border-r border-[#1e293b]"><TierRankBadge tier="SS" size="sm" /></td>
                 <td className="p-2.5">• Finish rerolling immediately once pulled</td>
               </tr>
               <tr>
-                <td className="p-2.5 text-center border-r border-[#1e293b]"><AppMediaRankIcon tier="S" size="sm" /></td>
+                <td className="p-2.5 text-center border-r border-[#1e293b]"><TierRankBadge tier="S" size="sm" /></td>
                 <td className="p-2.5">
                   <div>• Safe to finish if pulled alongside multiple SSRs</div>
                   <div className="pl-3 text-[12.5px] text-[#c8d4e6]">↳ Prioritize SS-Rank characters whenever possible</div>
                 </td>
               </tr>
               <tr>
-                <td className="p-2.5 text-center border-r border-[#1e293b]"><AppMediaRankIcon tier="A" size="sm" /></td>
+                <td className="p-2.5 text-center border-r border-[#1e293b]"><TierRankBadge tier="A" size="sm" /></td>
                 <td className="p-2.5">
                   <div>• Great secondary pull alongside an SS-Rank unit</div>
                   <div className="pl-3 text-[12.5px] text-[#c8d4e6]">↳ Keep rerolling if you only pulled an A-Rank unit alone</div>
                 </td>
               </tr>
               <tr>
-                <td className="p-2.5 text-center border-r border-[#1e293b]"><AppMediaRankIcon tier="B" size="sm" /></td>
+                <td className="p-2.5 text-center border-r border-[#1e293b]"><TierRankBadge tier="B" size="sm" /></td>
                 <td className="p-2.5">
                   <div>• Situational strength (e.g., strong in PvP but slower in early PvE) — continue rerolling</div>
                 </td>
@@ -266,11 +265,10 @@ export function RerollTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
             <tbody>
               {(['SS', 'S', 'A', 'B', 'C'] as const).map((tierKey, idx) => {
                 const list = arcanaByTier(tierKey);
-                const tStyle = TIER_COLOR_STYLES[tierKey];
                 return (
                   <tr key={tierKey} className="border-b last:border-b-0 border-[#1e293b]">
-                    <td className={`w-28 p-3 text-center align-middle border-r border-[#243049] ${tStyle.bg}/20`}>
-                      <AppMediaRankIcon tier={tierKey} size="md" subLabel={`Tier ${idx + 1}`} />
+                    <td className={`w-28 p-3 text-center align-middle border-r border-[#243049] ${getTierRowTintClass(tierKey)}`}>
+                      <TierRankBadge tier={tierKey} size="md" subLabel={`Tier ${idx + 1}`} />
                     </td>
                     <td className="p-3">
                       <div className="flex flex-wrap gap-2.5">

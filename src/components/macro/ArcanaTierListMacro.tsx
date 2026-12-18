@@ -8,11 +8,10 @@ import {
   AppMediaH3,
   AppMediaH4,
   AppMediaEyecatchBanner,
-  AppMediaRankIcon,
-  AppMediaTierBadge,
   AppMediaIconCell,
-  TIER_COLOR_STYLES,
 } from '@/components/micro/AppMediaHeadings';
+import { TierRankBadge } from '@/components/micro/TierRankBadge';
+import { getTierRowTintClass } from '@/domain/tier-ranks';
 import { AppMediaTocBox } from '@/components/medium/AppMediaTocAndWidgets';
 import {
   AppMediaDetailedArcanaEvalTable,
@@ -186,11 +185,10 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
                   const rowCards = ssrArcana.filter(
                     (a) => (a.staticData?.appMediaTier || a.tier) === tierKey
                   );
-                  const tStyle = TIER_COLOR_STYLES[tierKey];
                   return (
                     <tr key={tierKey} className="border-b last:border-b-0 border-[#1e293b]">
-                      <td className={`w-20 p-2 text-center align-middle border-r border-[#232e47] ${tStyle.bg}/20`}>
-                        <AppMediaRankIcon tier={tierKey} size="sm" subLabel={`Tier ${idx + 1}`} />
+                      <td className={`w-20 p-2 text-center align-middle border-r border-[#232e47] ${getTierRowTintClass(tierKey)}`}>
+                        <TierRankBadge tier={tierKey} size="sm" subLabel={`Tier ${idx + 1}`} />
                       </td>
                       <td className="p-2.5">
                         {rowCards.length === 0 ? (
@@ -234,11 +232,10 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
               <tbody className="divide-y divide-[#1e293b]">
                 {(['SS', 'S', 'A', 'B', 'C'] as const).map((tierKey, idx) => {
                   const rowCards = ssrArcana.filter((a) => (a.staticData?.appMediaTier || a.tier) === tierKey);
-                  const tStyle = TIER_COLOR_STYLES[tierKey];
                   return (
                     <tr key={tierKey} className="hover:bg-[#111827]/60">
-                      <td className={`p-2 text-center align-middle border-r border-[#232e47] ${tStyle.bg}/20`}>
-                        <AppMediaRankIcon tier={tierKey} size="md" subLabel={`Tier ${idx + 1}`} />
+                      <td className={`p-2 text-center align-middle border-r border-[#232e47] ${getTierRowTintClass(tierKey)}`}>
+                        <TierRankBadge tier={tierKey} size="md" subLabel={`Tier ${idx + 1}`} />
                       </td>
                       {TAG_COLUMNS.map((tag) => {
                         const cellCards = rowCards.filter((a) => (a.staticData?.statTag || 'Power') === tag);
@@ -403,7 +400,7 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
                   />
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center gap-1">
-                      <AppMediaTierBadge tier={a.staticData?.appMediaTier || a.tier} />
+                      <TierRankBadge tier={a.staticData?.appMediaTier || a.tier} size="sm" />
                       <span className="rounded-[2px] bg-[#eab308]/15 border border-[#eab308]/50 px-1 py-0.2 text-[10.5px] font-black text-[#fbbf24]">
                         {a.rarity}
                       </span>

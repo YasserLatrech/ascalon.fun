@@ -5,6 +5,7 @@ import { MobileWikiDrawer, type DrawerUnitSummary } from './micro/MobileWikiDraw
 import { AdsterraSlot } from './micro/AnalyticsAndAds';
 import { AscalonMark } from './micro/AscalonMark';
 import { RightSidebarArticleTabs } from './micro/RightSidebarArticleTabs';
+import { TierRankBadge } from './micro/TierRankBadge';
 import { HomeHeader } from './medium/home/HomeHeader';
 import {
   ALL_LIVE_WIKI_ICONS,
@@ -297,9 +298,10 @@ export function WikiShell({
                   <span className="min-w-0 flex-1 truncate text-[12px] font-bold text-[#60a5fa] group-hover:text-[#93c5fd] group-hover:underline">
                     {unit.name}
                   </span>
-                  <span className="shrink-0 rounded-[2px] border border-rose-500/40 bg-rose-500/15 px-1 py-0.2 text-[10px] font-black text-rose-300">
-                    {unit.staticData?.appMediaTier || unit.overallTier}
-                  </span>
+                  <TierRankBadge
+                    tier={unit.staticData?.appMediaTier || unit.overallTier}
+                    size="xs"
+                  />
                 </Link>
               ))}
             </div>

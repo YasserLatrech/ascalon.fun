@@ -2,15 +2,17 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { AppMediaH2, AppMediaRankIcon } from '@/components/micro/AppMediaHeadings';
+import { AppMediaH2 } from '@/components/micro/AppMediaHeadings';
 import { FaqAccordion, type FaqEntry } from '@/components/micro/FaqAccordion';
 import { FilterBar, type FilterOption } from '@/components/micro/FilterBar';
 import { PortraitCard } from '@/components/micro/PortraitCard';
+import { TierRankBadge } from '@/components/micro/TierRankBadge';
+import { getTierRowTintClass, isTierRankSymbol } from '@/domain/tier-ranks';
 
 export interface VisualBoardGroup {
   readonly id: string;
   readonly label: string;
-  readonly badgeClass: string;
+  readonly badgeClass?: string;
   readonly accentBorderClass?: string;
 }
 
@@ -43,34 +45,28 @@ interface VisualTierBoardProps {
   readonly faqs?: ReadonlyArray<FaqEntry>;
 }
 
-const STANDARD_RANK_TIERS = new Set(['SSS', 'SS', 'S', 'A', 'B', 'C']);
+function RankColumnCell({
+  label,
+  badgeClass,
+}: {
+  readonly label: string;
+  readonly badgeClass?: string;
+}) {
+  if (isTierRankSymbol(label)) {
+    return <TierRankBadge tier={label} size="md" />;
+  }
 
-const SPECIAL_RANK_STYLES: Record<string, string> = {
-  T0: 'bg-gradient-to-b from-[#dc2626] to-[#991b1b] border-[#f87171] text-white',
-  'SS+': 'bg-gradient-to-b from-[#dc2626] to-[#b91c1c] border-[#fbbf24] text-[#fef08a]',
-  'T0.5': 'bg-gradient-to-b from-[#0284c7] to-[#1d4ed8] border-[#7dd3fc] text-white',
-  T1: 'bg-gradient-to-b from-[#334155] to-[#1e293b] border-[#94a3b8] text-white',
-  D: 'bg-gradient-to-b from-[#475569] to-[#1e293b] border-[#94a3b8] text-[#e2e8f0]',
-};
-
-function RankColumnCell({ label }: { readonly label: string }) {
-  const upper = label.toUpperCase();
-
-  const badgeNode = STANDARD_RANK_TIERS.has(upper) ? (
-    <AppMediaRankIcon tier={upper} size="md" />
-  ) : SPECIAL_RANK_STYLES[upper] ? (
+  return (
     <span
-      className={`inline-flex min-w-[44px] items-center justify-center rounded border px-2 py-0.5 text-[15px] font-black tracking-tight shadow-sm ${SPECIAL_RANK_STYLES[upper]}`}
+      className={`inline-flex items-center justify-center rounded-[5px] border px-2 py-0.5 text-center text-[11px] font-black uppercase tracking-wide break-words ${
+        badgeClass
+          ? `${badgeClass} border-white/15`
+          : 'border-[#334155] border-l-2 border-l-[#3b82f6] bg-[#162033] text-[#e2e8f0]'
+      }`}
     >
       {label}
     </span>
-  ) : (
-    <span className="border-l-2 border-[#3b82f6] pl-1.5 text-center text-[11px] font-black uppercase tracking-wide text-[#e2e8f0] break-words">
-      {label}
-    </span>
   );
-
-  return <div className="flex flex-col items-center gap-1">{badgeNode}</div>;
 }
 
 export function VisualTierBoard({
@@ -108,6 +104,11 @@ export function VisualTierBoard({
     });
   }, [items, selectedTag, query]);
 
+  const groupLabelMap = useMemo(
+    () => new Map(groups.map((g) => [g.id, g.label])),
+    [groups]
+  );
+
   return (
     <div className="space-y-3">
       <FilterBar
@@ -129,8 +130,10 @@ export function VisualTierBoard({
               key={group.id}
               className="grid grid-cols-[62px_minmax(0,1fr)] sm:grid-cols-[76px_minmax(0,1fr)]"
             >
-              <div className="flex items-center justify-center border-r border-[#243049] bg-[#151e2e] p-2">
-                <RankColumnCell label={group.label} />
+              <div
+                className={`flex items-center justify-center border-r border-[#243049] p-2 ${getTierRowTintClass(group.label)}`}
+              >
+                <RankColumnCell label={group.label} badgeClass={group.badgeClass} />
               </div>
 
               <div className="p-2.5">
@@ -163,35 +166,36 @@ export function VisualTierBoard({
         <section className="space-y-2.5 pt-1">
           <AppMediaH2 id="meta-evaluations">{summaryHeading}</AppMediaH2>
           <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#1e293b]">
-            {filteredItems.map((item) => (
-              <div
-                key={`eval-${item.slug}`}
-                className="grid grid-cols-1 sm:grid-cols-[175px_minmax(0,1fr)] gap-2 p-2.5 text-[12.5px]"
-              >
-                <div className="flex items-start gap-2 min-w-0">
-                  <span className="inline-block shrink-0 rounded border border-[#334155] bg-[#161f33] px-1.5 py-0.5 text-[10.5px] font-black text-[#fbbf24]">
-                    {item.group}
-                  </span>
-                  <div className="min-w-0">
-                    {item.detailHref ? (
-                      <Link
-                        prefetch={false}
-                        href={item.detailHref}
-                        className="font-extrabold text-[#60a5fa] hover:underline break-words"
-                      >
-                        {item.name}
-                      </Link>
-                    ) : (
-                      <span className="font-extrabold text-white break-words">{item.name}</span>
-                    )}
-                    <div className="text-[11px] font-semibold text-[#9fb3d1] truncate">
-                      {item.tag} · {item.shortRole}
+            {filteredItems.map((item) => {
+              const evalBadge = groupLabelMap.get(item.group) ?? item.group;
+              return (
+                <div
+                  key={`eval-${item.slug}`}
+                  className="grid grid-cols-1 sm:grid-cols-[175px_minmax(0,1fr)] gap-2 p-2.5 text-[12.5px]"
+                >
+                  <div className="flex items-start gap-2 min-w-0">
+                    <TierRankBadge tier={evalBadge} size="xs" />
+                    <div className="min-w-0">
+                      {item.detailHref ? (
+                        <Link
+                          prefetch={false}
+                          href={item.detailHref}
+                          className="font-extrabold text-[#60a5fa] hover:underline break-words"
+                        >
+                          {item.name}
+                        </Link>
+                      ) : (
+                        <span className="font-extrabold text-white break-words">{item.name}</span>
+                      )}
+                      <div className="text-[11px] font-semibold text-[#9fb3d1] truncate">
+                        {item.tag} · {item.shortRole}
+                      </div>
                     </div>
                   </div>
+                  <p className="text-[#dbe7f7] leading-relaxed min-w-0">{item.summary}</p>
                 </div>
-                <p className="text-[#dbe7f7] leading-relaxed min-w-0">{item.summary}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       )}

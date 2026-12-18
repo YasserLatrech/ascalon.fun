@@ -4,8 +4,8 @@ import { AppMediaTocBox, type TocItem } from '@/components/medium/AppMediaTocAnd
 import {
   AppMediaH2,
   AppMediaH3,
-  AppMediaRankIcon,
 } from '@/components/micro/AppMediaHeadings';
+import { TierRankBadge } from '@/components/micro/TierRankBadge';
 import { FaqAccordion, type FaqEntry } from '@/components/micro/FaqAccordion';
 import { PortraitCard } from '@/components/micro/PortraitCard';
 
@@ -309,7 +309,6 @@ export function CharacterBuildView({
           className={`overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] grid ${ratingColsClass} divide-x divide-y sm:divide-y-0 divide-[#232e47] text-center text-[12.5px]`}
         >
           {defaultRatings.map((cell) => {
-            const normTier = cell.value === 'SS+' ? 'SS' : cell.value;
             return (
               <div key={cell.label} className="flex flex-col min-w-0">
                 <div className="border-b border-[#232e47] bg-[#161f33] px-2 py-1.5 text-[11px] font-extrabold uppercase tracking-tight text-[#c8d4e6]">
@@ -317,7 +316,7 @@ export function CharacterBuildView({
                 </div>
                 <div className="flex-1 flex items-center justify-center py-2 px-2">
                   {cell.isTier ? (
-                    <AppMediaRankIcon tier={normTier} size="sm" />
+                    <TierRankBadge tier={cell.value} size="sm" />
                   ) : (
                     <span className="font-black text-[#fbbf24] text-[11.5px] leading-snug break-words">
                       {cell.value}
@@ -367,7 +366,7 @@ export function CharacterBuildView({
                   </span>
                   <div>
                     {tierRank ? (
-                      <AppMediaRankIcon tier={tierRank} size="sm" />
+                      <TierRankBadge tier={tierRank} size="sm" />
                     ) : (
                       <span className="inline-block rounded border border-amber-400/40 bg-amber-400/15 px-1.5 py-0.5 text-[10.5px] font-black text-amber-300">
                         {w.rank}

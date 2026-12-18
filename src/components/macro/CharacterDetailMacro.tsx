@@ -5,9 +5,9 @@ import {
   AppMediaH2,
   AppMediaH3,
   AppMediaH4,
-  AppMediaTierBadge,
   AppMediaIconCell,
 } from '@/components/micro/AppMediaHeadings';
+import { TierRankBadge } from '@/components/micro/TierRankBadge';
 import { CharacterSkillsSection } from '@/components/micro/CharacterSkillsSection';
 import { AppMediaTocBox } from '@/components/medium/AppMediaTocAndWidgets';
 import { AppMediaStrategyFooter } from '@/components/medium/AppMediaStrategyBlocks';
@@ -278,11 +278,11 @@ export function CharacterDetailMacro({
             {/* AppMedia Authentic Tier Ratings Grid (3x2 on mobile, 6x1 on >= sm) */}
             <div className="overflow-hidden rounded-lg border border-[#243049] bg-[#0f1626] grid grid-cols-3 sm:grid-cols-6 divide-x divide-y sm:divide-y-0 divide-[#243049] text-center text-[13.5px]">
               {[
-                { label: 'Overall', val: <AppMediaTierBadge tier={sd?.appMediaTier || character.overallTier} /> },
-                { label: 'General PvE', val: <AppMediaTierBadge tier={sd?.pveTier || sd?.appMediaTier || character.overallTier} /> },
-                { label: 'Vs. Boss', val: <AppMediaTierBadge tier={sd?.bossTier || sd?.appMediaTier || character.overallTier} /> },
-                { label: 'Gauntlet PvP', val: <AppMediaTierBadge tier={sd?.pvpTier || character.overallTier} /> },
-                { label: 'Reroll', val: <AppMediaTierBadge tier={sd?.appMediaRerollTier || character.rerollTier} /> },
+                { label: 'Overall', val: <TierRankBadge tier={sd?.appMediaTier || character.overallTier} size="sm" /> },
+                { label: 'General PvE', val: <TierRankBadge tier={sd?.pveTier || sd?.appMediaTier || character.overallTier} size="sm" /> },
+                { label: 'Vs. Boss', val: <TierRankBadge tier={sd?.bossTier || sd?.appMediaTier || character.overallTier} size="sm" /> },
+                { label: 'Gauntlet PvP', val: <TierRankBadge tier={sd?.pvpTier || character.overallTier} size="sm" /> },
+                { label: 'Reroll', val: <TierRankBadge tier={sd?.appMediaRerollTier || character.rerollTier} size="sm" /> },
                 { label: 'Dupe Priority', val: <span className="font-black text-[#fbbf24]">{sd?.dupeRating || '—'}</span> },
               ].map((cell) => (
                 <div key={cell.label} className="flex flex-col">
@@ -490,7 +490,7 @@ export function CharacterDetailMacro({
                   <span className="font-extrabold text-[13.5px] text-white group-hover:text-[#60a5fa] truncate">
                     {a.name}
                   </span>
-                  <AppMediaTierBadge tier={a.staticData?.appMediaTier || a.tier} size="sm" />
+                  <TierRankBadge tier={a.staticData?.appMediaTier || a.tier} size="sm" />
                 </div>
                 <div className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#93c5fd]">
                   {a.staticData?.statTagIconUrl && (

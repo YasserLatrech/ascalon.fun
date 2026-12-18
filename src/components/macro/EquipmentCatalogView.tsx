@@ -3,7 +3,9 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AppMediaTocBox, type TocItem } from '@/components/medium/AppMediaTocAndWidgets';
-import { AppMediaH2, AppMediaRankIcon } from '@/components/micro/AppMediaHeadings';
+import { AppMediaH2 } from '@/components/micro/AppMediaHeadings';
+import { TierRankBadge } from '@/components/micro/TierRankBadge';
+import { getTierRowTintClass } from '@/domain/tier-ranks';
 import { FilterBar, type FilterOption } from '@/components/micro/FilterBar';
 import { GameHeaderBanner, type GameHeaderBannerProps } from '@/components/micro/GameHeaderBanner';
 
@@ -212,8 +214,8 @@ export function EquipmentCatalogView({
                   key={tier}
                   className="grid grid-cols-[54px_minmax(0,1fr)] sm:grid-cols-[84px_minmax(0,1fr)]"
                 >
-                  <div className="flex items-center justify-center border-r border-[#243049] bg-[#161f33] p-2">
-                    <AppMediaRankIcon tier={tier} size="md" />
+                  <div className={`flex items-center justify-center border-r border-[#243049] p-2 ${getTierRowTintClass(tier)}`}>
+                    <TierRankBadge tier={tier} size="md" />
                   </div>
                   <div className="flex flex-wrap items-start gap-2.5 sm:gap-3 p-2.5 sm:p-3.5">
                     {tierItems.map((it) => {
@@ -294,7 +296,7 @@ export function EquipmentCatalogView({
                       decoding="async"
                     />
                     <div className="absolute -top-1.5 -left-1.5">
-                      <AppMediaRankIcon tier={it.tier} size="sm" />
+                      <TierRankBadge tier={it.tier} size="xs" />
                     </div>
                   </div>
                   <div className="min-w-0">

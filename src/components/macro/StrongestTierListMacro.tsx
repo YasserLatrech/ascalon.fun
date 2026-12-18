@@ -8,12 +8,11 @@ import {
   AppMediaH3,
   AppMediaH4,
   AppMediaEyecatchBanner,
-  AppMediaRankIcon,
-  AppMediaTierBadge,
   AppMediaTableLink,
   AppMediaIconCell,
-  TIER_COLOR_STYLES,
 } from '@/components/micro/AppMediaHeadings';
+import { TierRankBadge } from '@/components/micro/TierRankBadge';
+import { getTierRankSpec, getTierRowTintClass } from '@/domain/tier-ranks';
 import { AppMediaTocBox, AppMediaCommunityPoll } from '@/components/medium/AppMediaTocAndWidgets';
 import { AppMediaDetailedCharEvalTable, AppMediaStrategyFooter } from '@/components/medium/AppMediaStrategyBlocks';
 import { STAR_SAVIOR_TIER_LIST_FAQS } from '@/application/seo.service';
@@ -344,7 +343,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
               <tbody>
                 {tiersOrder.map((tierKey) => {
                   const rowChars = filteredCharacters.filter((c) => resolveDisplayTier(c) === tierKey);
-                  const tStyle = TIER_COLOR_STYLES[tierKey];
+                  const tSpec = getTierRankSpec(tierKey);
                   const roleShortBadge: Record<string, string> = {
                     Striker: 'STR',
                     Assassin: 'ASN',
@@ -355,9 +354,9 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
                   };
                   return (
                     <tr key={tierKey} className="border-b last:border-b-0 border-[#1e293b]">
-                      <td className={`w-16 sm:w-20 p-2 pt-3 text-center align-top border-r border-[#232e47] ${tStyle.bg}/20`}>
+                      <td className={`w-16 sm:w-20 p-2 pt-3 text-center align-top border-r border-[#232e47] ${getTierRowTintClass(tierKey)}`}>
                         <div className="sticky top-24">
-                          <AppMediaRankIcon tier={tierKey} size="sm" subLabel={tStyle.label} />
+                          <TierRankBadge tier={tierKey} size="md" subLabel={tSpec.label} />
                         </div>
                       </td>
                       <td className="p-2.5">
@@ -403,11 +402,11 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
               <tbody className="divide-y divide-[#1e293b]">
                 {tiersOrder.map((tierKey) => {
                   const rowChars = filteredCharacters.filter((c) => resolveDisplayTier(c) === tierKey);
-                  const tStyle = TIER_COLOR_STYLES[tierKey];
+                  const tSpec = getTierRankSpec(tierKey);
                   return (
                     <tr key={tierKey} className="hover:bg-[#111827]/60">
-                      <td className={`p-2 text-center align-middle border-r border-[#232e47] ${tStyle.bg}/20`}>
-                        <AppMediaRankIcon tier={tierKey} size="md" subLabel={tStyle.label} />
+                      <td className={`p-2 text-center align-middle border-r border-[#232e47] ${getTierRowTintClass(tierKey)}`}>
+                        <TierRankBadge tier={tierKey} size="md" subLabel={tSpec.label} />
                       </td>
                       {ROLE_COLUMNS.map((col) => {
                         const cellChars = rowChars.filter((c) => col.roles.includes(c.role));
@@ -459,7 +458,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
             <tbody className="divide-y divide-[#1e293b]">
               <tr>
                 <td className="p-2.5 text-center border-r border-[#1e293b]">
-                  <AppMediaRankIcon tier="SSS" size="sm" />
+                  <TierRankBadge tier="SSS" size="sm" />
                 </td>
                 <td className="p-2.5 text-[#e2e8f0] space-y-0.5">
                   <div>• Practically mandatory performance across endgame PvE content</div>
@@ -469,7 +468,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
               </tr>
               <tr>
                 <td className="p-2.5 text-center border-r border-[#1e293b]">
-                  <AppMediaRankIcon tier="SS" size="sm" />
+                  <TierRankBadge tier="SS" size="sm" />
                 </td>
                 <td className="p-2.5 text-[#e2e8f0] space-y-0.5">
                   <div>• Possesses potential on par with SSS in specific encounters</div>
@@ -479,7 +478,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
               </tr>
               <tr>
                 <td className="p-2.5 text-center border-r border-[#1e293b]">
-                  <AppMediaRankIcon tier="S" size="sm" />
+                  <TierRankBadge tier="S" size="sm" />
                 </td>
                 <td className="p-2.5 text-[#e2e8f0] space-y-0.5">
                   <div>• Very strong when stage mechanics or attribute advantages align</div>
@@ -489,7 +488,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
               </tr>
               <tr>
                 <td className="p-2.5 text-center border-r border-[#1e293b]">
-                  <AppMediaRankIcon tier="A" size="sm" />
+                  <TierRankBadge tier="A" size="sm" />
                 </td>
                 <td className="p-2.5 text-[#e2e8f0] space-y-0.5">
                   <div>• Solid average performance</div>
@@ -498,7 +497,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
               </tr>
               <tr>
                 <td className="p-2.5 text-center border-r border-[#1e293b]">
-                  <AppMediaRankIcon tier="B" size="sm" />
+                  <TierRankBadge tier="B" size="sm" />
                 </td>
                 <td className="p-2.5 text-[#e2e8f0] space-y-0.5">
                   <div>• Slightly lacking compared to top-meta options</div>
@@ -507,7 +506,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
               </tr>
               <tr>
                 <td className="p-2.5 text-center border-r border-[#1e293b]">
-                  <AppMediaRankIcon tier="C" size="sm" />
+                  <TierRankBadge tier="C" size="sm" />
                 </td>
                 <td className="p-2.5 text-[#e2e8f0] space-y-0.5">
                   <div>• Needs future balance adjustments to compete</div>
@@ -627,11 +626,11 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
                         />
                       </div>
                     </td>
-                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SSS" size="sm" /></td>
-                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" size="sm" /></td>
-                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SSS" size="sm" /></td>
-                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" size="sm" /></td>
-                    <td className="p-0.5 sm:p-2.5"><AppMediaTierBadge tier="SSS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="SSS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="SS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="SSS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="SS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5"><TierRankBadge tier="SSS" size="sm" /></td>
                   </tr>
                 )}
                 {guile && (
@@ -649,11 +648,11 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
                         />
                       </div>
                     </td>
-                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" size="sm" /></td>
-                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="S" size="sm" /></td>
-                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" size="sm" /></td>
-                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" size="sm" /></td>
-                    <td className="p-0.5 sm:p-2.5"><AppMediaTierBadge tier="SS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="SS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="S" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="SS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="SS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5"><TierRankBadge tier="SS" size="sm" /></td>
                   </tr>
                 )}
               </tbody>
@@ -698,11 +697,11 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
                       />
                     </div>
                   </td>
-                  <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" size="sm" /></td>
-                  <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="S" size="sm" /></td>
-                  <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="SS" size="sm" /></td>
-                  <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><AppMediaTierBadge tier="A" size="sm" /></td>
-                  <td className="p-0.5 sm:p-2.5"><AppMediaTierBadge tier="S" size="sm" /></td>
+                  <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="SS" size="sm" /></td>
+                  <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="S" size="sm" /></td>
+                  <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="SS" size="sm" /></td>
+                  <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="A" size="sm" /></td>
+                  <td className="p-0.5 sm:p-2.5"><TierRankBadge tier="S" size="sm" /></td>
                 </tr>
               </tbody>
             </table>
@@ -733,7 +732,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
           return (
             <div key={tKey} className="space-y-2.5">
               <AppMediaH3 id={`overview-${tKey.toLowerCase()}`}>
-                {tKey} Rank ({TIER_COLOR_STYLES[tKey]?.label}) — {group.length} Characters
+                {tKey} Rank ({getTierRankSpec(tKey).label}) — {group.length} Characters
               </AppMediaH3>
               <AppMediaDetailedCharEvalTable characters={group} />
             </div>

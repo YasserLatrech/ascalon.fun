@@ -19,6 +19,7 @@ import {
   AZUR_PROMILIA_GAME,
   AZUR_PROMILIA_REROLL_ENTRIES,
 } from '@/di/container';
+import { buildStandardTierGroups } from '@/domain/tier-ranks';
 
 export const revalidate = 300;
 
@@ -37,12 +38,7 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = [
-  { id: 'SS', label: 'SS', badgeClass: 'bg-rose-500 text-white' },
-  { id: 'S', label: 'S', badgeClass: 'bg-amber-400 text-slate-950' },
-  { id: 'A', label: 'A', badgeClass: 'bg-sky-400 text-slate-950' },
-  { id: 'B', label: 'B', badgeClass: 'bg-emerald-400 text-slate-950' },
-];
+const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = buildStandardTierGroups(['SS', 'S', 'A', 'B']);
 
 export default function AzurPromiliaRerollPage() {
   const charMap = new Map(AZUR_PROMILIA_CHARACTERS.map((c) => [c.slug, c]));

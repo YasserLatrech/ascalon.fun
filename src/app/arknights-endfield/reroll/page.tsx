@@ -20,6 +20,7 @@ import {
   ENDFIELD_REROLL_ENTRIES,
   ENDFIELD_WEAPONS,
 } from '@/di/container';
+import { buildStandardTierGroups } from '@/domain/tier-ranks';
 
 export const revalidate = 300;
 
@@ -39,11 +40,7 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = [
-  { id: 'SS', label: 'SS', badgeClass: 'bg-rose-500 text-white' },
-  { id: 'S', label: 'S', badgeClass: 'bg-amber-400 text-slate-950' },
-  { id: 'A', label: 'A', badgeClass: 'bg-sky-400 text-slate-950' },
-];
+const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = buildStandardTierGroups(['SS', 'S', 'A']);
 
 const ELEMENT_TAG_STYLE: Record<string, string> = {
   Heat: 'bg-orange-500/85 text-white border border-orange-300/40',

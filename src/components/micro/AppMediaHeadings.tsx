@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+export { TierRankBadge, type TierRankBadgeProps, type TierRankBadgeSize } from './TierRankBadge';
 
 export interface AppMediaPortalHeadingProps {
   readonly id?: string;
@@ -80,16 +81,6 @@ export function AppMediaH4({ id, children }: AppMediaH4Props) {
     </h4>
   );
 }
-
-export const TIER_COLOR_STYLES: Record<string, { bg: string; text: string; label: string }> = {
-  SSS: { bg: 'bg-gradient-to-b from-[#dc2626] to-[#991b1b] border-[#f87171]', text: 'text-white', label: 'Tier 0' },
-  SS: { bg: 'bg-[#b91c1c] border-[#ef4444]', text: 'text-white', label: 'Tier 1' },
-  S: { bg: 'bg-[#c2410c] border-[#f97316]', text: 'text-white', label: 'Tier 2' },
-  A: { bg: 'bg-[#a16207] border-[#eab308]', text: 'text-white', label: 'Tier 3' },
-  B: { bg: 'bg-[#15803d] border-[#22c55e]', text: 'text-white', label: 'Tier 4' },
-  C: { bg: 'bg-[#1d4ed8] border-[#3b82f6]', text: 'text-white', label: 'Tier 5' },
-  D: { bg: 'bg-[#334155] border-[#64748b]', text: 'text-slate-200', label: 'Tier 6' },
-};
 
 export interface AppMediaBannerH2Props {
   id?: string;
@@ -247,59 +238,6 @@ export function AppMediaGraphicButtonGrid({
         </tbody>
       </table>
     </div>
-  );
-}
-
-const VALID_RANK_ICONS = new Set(['sss', 'ss', 's', 'a', 'b', 'c']);
-
-export function AppMediaRankIcon({
-  tier,
-  size = 'md',
-  subLabel,
-}: {
-  tier: string;
-  size?: 'sm' | 'md' | 'lg';
-  subLabel?: string;
-}) {
-  const key = tier.toLowerCase();
-  if (!VALID_RANK_ICONS.has(key)) {
-    return <AppMediaTierBadge tier={tier} size={size} />;
-  }
-  const imgCls =
-    size === 'lg'
-      ? 'h-9 w-auto'
-      : size === 'sm'
-      ? 'h-5 w-auto'
-      : 'h-7 w-auto';
-
-  return (
-    <div className="inline-flex flex-col items-center justify-center gap-0.5">
-      <img
-        src={`/banners/starsavior/ranks/rarity_${key}.png`}
-        alt={`${tier} Rank`}
-        className={`${imgCls} object-contain drop-shadow`}
-        loading="lazy"
-        decoding="async"
-      />
-      {subLabel && (
-        <span className="text-[11px] font-bold text-[#c8d4e6] leading-none">{subLabel}</span>
-      )}
-    </div>
-  );
-}
-
-export function AppMediaTierBadge({ tier, size = 'md' }: { tier: string; size?: 'sm' | 'md' | 'lg' }) {
-  const style = TIER_COLOR_STYLES[tier] || TIER_COLOR_STYLES.B;
-  const sizeCls =
-    size === 'lg'
-      ? 'px-3 py-1 text-[14px]'
-      : size === 'sm'
-      ? 'px-1.5 py-0.5 text-[11.5px]'
-      : 'px-2.5 py-0.5 text-[13.5px]';
-  return (
-    <span className={`inline-flex items-center justify-center rounded border font-black tracking-wider ${style.bg} ${style.text} ${sizeCls}`}>
-      {tier}
-    </span>
   );
 }
 

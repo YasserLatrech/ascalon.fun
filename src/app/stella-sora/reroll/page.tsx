@@ -20,6 +20,7 @@ import {
   STELLA_SORA_GAME,
   STELLA_SORA_REROLL_ENTRIES,
 } from '@/di/container';
+import { buildStandardTierGroups } from '@/domain/tier-ranks';
 
 export const revalidate = 300;
 
@@ -34,11 +35,7 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: ['Stella Sora reroll', 'Stella Sora Start Dash', 'Chixia Gerie Nazuna'],
 });
 
-const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = [
-  { id: 'SS', label: 'SS', badgeClass: 'bg-rose-500 text-white' },
-  { id: 'S', label: 'S', badgeClass: 'bg-amber-400 text-slate-950' },
-  { id: 'A', label: 'A', badgeClass: 'bg-emerald-400 text-slate-950' },
-];
+const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = buildStandardTierGroups(['SS', 'S', 'A']);
 
 export default function StellaSoraRerollPage() {
   const charMap = new Map(STELLA_SORA_CHARACTERS.map((ch) => [ch.slug, ch]));

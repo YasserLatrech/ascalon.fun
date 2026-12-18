@@ -14,6 +14,7 @@ import {
   type VisualBoardItem,
 } from '@/components/macro/VisualTierBoard';
 import { ENDFIELD_GAME, ENDFIELD_OPERATORS } from '@/di/container';
+import { buildStandardTierGroups } from '@/domain/tier-ranks';
 
 export const revalidate = 300;
 
@@ -33,14 +34,14 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const GROUPS: ReadonlyArray<VisualBoardGroup> = [
-  { id: 'SSS', label: 'SSS', badgeClass: 'bg-rose-500 text-white' },
-  { id: 'SS+', label: 'SS+', badgeClass: 'bg-amber-400 text-slate-950' },
-  { id: 'SS', label: 'SS', badgeClass: 'bg-yellow-400 text-slate-950' },
-  { id: 'S', label: 'S', badgeClass: 'bg-sky-400 text-slate-950' },
-  { id: 'A', label: 'A', badgeClass: 'bg-emerald-400 text-slate-950' },
-  { id: 'B', label: 'B', badgeClass: 'bg-slate-400 text-slate-950' },
-];
+const GROUPS: ReadonlyArray<VisualBoardGroup> = buildStandardTierGroups([
+  'SSS',
+  'SS+',
+  'SS',
+  'S',
+  'A',
+  'B',
+]);
 
 const ELEMENT_TAG_STYLE: Record<string, string> = {
   Heat: 'bg-orange-500/85 text-white border border-orange-300/40',

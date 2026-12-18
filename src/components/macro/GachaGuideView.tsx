@@ -8,7 +8,8 @@ import {
   type AppMediaGachaBannerItem,
   type AppMediaTocItem,
 } from '@/components/micro/AppMediaDataTable';
-import { AppMediaH2, AppMediaRankIcon } from '@/components/micro/AppMediaHeadings';
+import { AppMediaH2 } from '@/components/micro/AppMediaHeadings';
+import { TierRankBadge } from '@/components/micro/TierRankBadge';
 import { AdSlotBox } from '@/components/micro/AdSlotBox';
 import {
   VisualTierBoard,
@@ -184,7 +185,7 @@ export function GachaGuideView({
                   </Link>
                   <div className="min-w-0 flex-1 space-y-0.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <AppMediaRankIcon tier={entry.tier} size="sm" />
+                      <TierRankBadge tier={entry.tier} size="sm" />
                       <Link
                         prefetch={false}
                         href={entry.href}

@@ -3,7 +3,8 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import type { CharacterEntity, ArcanaEntity, SeedBoardPost } from '../../domain/schemas';
-import { AppMediaRankIcon } from './AppMediaHeadings';
+import { TierRankBadge } from './TierRankBadge';
+import { getTierRowTintClass } from '@/domain/tier-ranks';
 
 export type { SeedBoardPost };
 
@@ -122,12 +123,12 @@ export function CharacterTierMakerTool({ characters }: { characters: CharacterEn
                 <tr key={tier} className="border-b border-[#243049] last:border-b-0">
                   <td
                     onClick={() => assignSelectedTo(tier)}
-                    className={`w-[82px] cursor-pointer border-r border-[#243049] bg-[#151f34] p-2 text-center align-middle transition-colors ${
+                    className={`w-[82px] cursor-pointer border-r border-[#243049] p-2 text-center align-middle transition-colors ${getTierRowTintClass(tier)} ${
                       selectedSlug ? 'hover:bg-[#1e3a8a]/50 ring-inset hover:ring-1 hover:ring-[#60a5fa]' : ''
                     }`}
                     title={selectedChar ? `Move ${selectedChar.name} to ${tier}` : `${tier} Rank`}
                   >
-                    <AppMediaRankIcon tier={tier} size="md" />
+                    <TierRankBadge tier={tier} size="md" />
                     {selectedSlug && (
                       <span className="mt-1 block text-[11px] font-bold text-[#93c5fd]">+ Place Here</span>
                     )}
@@ -327,9 +328,9 @@ export function ArcanaTierMakerTool({ arcana }: { arcana: ArcanaEntity[] }) {
                 <tr key={tier} className="border-b border-[#243049] last:border-b-0">
                   <td
                     onClick={() => assignSelectedTo(tier)}
-                    className="w-[82px] cursor-pointer border-r border-[#243049] bg-[#151f34] p-2 text-center align-middle hover:bg-[#1e3a8a]/40"
+                    className={`w-[82px] cursor-pointer border-r border-[#243049] p-2 text-center align-middle hover:bg-[#1e3a8a]/40 ${getTierRowTintClass(tier)}`}
                   >
-                    <AppMediaRankIcon tier={tier} size="md" />
+                    <TierRankBadge tier={tier} size="md" />
                   </td>
                   <td
                     onClick={() => {

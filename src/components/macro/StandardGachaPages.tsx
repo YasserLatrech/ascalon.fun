@@ -23,22 +23,10 @@ import {
 } from '@/components/macro/VisualTierBoard';
 import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
 import { JsonLd } from '@/components/micro/JsonLd';
+import { buildStandardTierGroups, getTierRankSpec } from '@/domain/tier-ranks';
 
-const TIER_GROUPS: ReadonlyArray<VisualBoardGroup> = [
-  { id: 'SSS', label: 'SSS', badgeClass: 'bg-rose-500 text-white' },
-  { id: 'SS', label: 'SS', badgeClass: 'bg-amber-400 text-slate-950' },
-  { id: 'S', label: 'S', badgeClass: 'bg-sky-400 text-slate-950' },
-  { id: 'A', label: 'A', badgeClass: 'bg-emerald-400 text-slate-950' },
-  { id: 'B', label: 'B', badgeClass: 'bg-slate-400 text-slate-950' },
-];
-
-const TIER_BADGE_CLASSES: Record<StandardTierRank, string> = {
-  SSS: 'bg-rose-500/85 text-white border border-rose-300/40',
-  SS: 'bg-amber-400/90 text-slate-950 border border-amber-200/40',
-  S: 'bg-sky-400/90 text-slate-950 border border-sky-200/40',
-  A: 'bg-emerald-400/90 text-slate-950 border border-emerald-200/40',
-  B: 'bg-slate-400/90 text-slate-950 border border-slate-200/40',
-};
+const STANDARD_TIER_ORDER: ReadonlyArray<StandardTierRank> = ['SSS', 'SS', 'S', 'A', 'B'];
+const TIER_GROUPS: ReadonlyArray<VisualBoardGroup> = buildStandardTierGroups(STANDARD_TIER_ORDER);
 
 const ELEMENT_PALETTE: ReadonlyArray<string> = [
   'bg-sky-500/20 text-sky-300 border border-sky-400/40',
@@ -224,7 +212,7 @@ export function StandardGachaCharactersPage({ dataset }: { readonly dataset: Gac
     name: u.name,
     group: u.element,
     tag: `${u.tier} Tier`,
-    tagClass: TIER_BADGE_CLASSES[u.tier],
+    tagClass: getTierRankSpec(u.tier).badgeClass,
     shortRole: u.shortRole,
     portraitUrl: u.portraitUrl,
     summary: u.summary,

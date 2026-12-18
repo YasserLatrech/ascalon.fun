@@ -15,6 +15,7 @@ import { JsonLd } from '@/components/micro/JsonLd';
 import { StellaSoraShell } from '@/components/StellaSoraShell';
 import { STELLA_SORA_CHARACTERS, STELLA_SORA_GAME } from '@/di/container';
 import type { StellaSoraElement } from '@/domain/stella-sora';
+import { buildStandardTierGroups } from '@/domain/tier-ranks';
 
 export const revalidate = 300;
 
@@ -29,14 +30,14 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: ['Stella Sora tier list', 'Firstlight Noya', 'Fuyuka', 'Chitose', 'Yostar'],
 });
 
-const TIER_GROUPS: ReadonlyArray<VisualBoardGroup> = [
-  { id: 'SS', label: 'SS', badgeClass: 'bg-rose-500 text-white' },
-  { id: 'S', label: 'S', badgeClass: 'bg-amber-400 text-slate-950' },
-  { id: 'A', label: 'A', badgeClass: 'bg-emerald-400 text-slate-950' },
-  { id: 'B', label: 'B', badgeClass: 'bg-sky-400 text-slate-950' },
-  { id: 'C', label: 'C', badgeClass: 'bg-indigo-400 text-slate-950' },
-  { id: 'D', label: 'D', badgeClass: 'bg-slate-400 text-slate-950' },
-];
+const TIER_GROUPS: ReadonlyArray<VisualBoardGroup> = buildStandardTierGroups([
+  'SS',
+  'S',
+  'A',
+  'B',
+  'C',
+  'D',
+]);
 
 const ELEMENT_BADGES: Record<StellaSoraElement, string> = {
   Light: 'bg-amber-500/20 text-amber-300 border border-amber-400/40',

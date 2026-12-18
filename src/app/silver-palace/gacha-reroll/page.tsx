@@ -19,6 +19,7 @@ import {
   SILVER_PALACE_GAME,
   SILVER_PALACE_WEAPONS,
 } from '@/di/container';
+import { buildStandardTierGroups } from '@/domain/tier-ranks';
 
 export const revalidate = 300;
 
@@ -38,12 +39,7 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = [
-  { id: 'SS', label: 'SS', badgeClass: 'bg-rose-500 text-white' },
-  { id: 'S', label: 'S', badgeClass: 'bg-amber-400 text-slate-950' },
-  { id: 'A', label: 'A', badgeClass: 'bg-sky-400 text-slate-950' },
-  { id: 'B', label: 'B', badgeClass: 'bg-slate-400 text-slate-950' },
-];
+const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = buildStandardTierGroups(['SS', 'S', 'A', 'B']);
 
 export default function SilverPalaceGachaRerollPage() {
   const rerollOrder: Record<'SS' | 'S' | 'A' | 'B', number> = { SS: 0, S: 1, A: 2, B: 3 };
