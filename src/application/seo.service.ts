@@ -12,7 +12,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ascalon.fu
 );
 
 export const SITE_NAME = 'Ascalon.fun';
-export const SITE_LASTMOD_ISO = '2026-12-17T22:00:00.000Z';
+export const SITE_LASTMOD_ISO = '2026-12-18T01:00:00.000Z';
 
 export const MIN_INDEXABLE_GUIDE_UNIQUE_WORDS = 130;
 
@@ -204,7 +204,7 @@ export const HOME_PORTAL_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: 'Which strategy wikis are live on Ascalon.fun right now?',
-    a: 'Ascalon.fun hosts 17 live English strategy wiki hubs: Star Savior (Patch v2.4, 61 Saviors, 85 Arcana), Arknights: Endfield (36 operators, AIC Factory guide), Azur Promilia (V1.0 tier list, 90/80 no-50/50 pity, Kibo & AZPR1126 code), NTE (Ver 1.4, 24 Espers & codes), Stella Sora (41 Trekkers, Star Tower Quiz & discs), Silver Palace (Dec 14 launch, 6 active codes, 20 builds & 4 meta teams), ANANTA (Jan 15 launch hub, 11 story-unlocked characters & PC specs), Blue Archive (20 SSS/SS Students, reroll & raid squads), Wizardry Variants Daphne (20 Legendary Adventurers, 6-member parties & invite codes), SD Gundam G Generation Eternal (20 UR Mobile Suits, Master League S19 squads & 500-Diamond codes), Fate/Grand Order (22 Servants & 90++ looping comps), Arknights (24 ★6 Operators & CC#5 squads), Slime: Isekai Memories (26 EX units & promo codes), Monster Strike (22 monsters, 12% Godfest rates & free Web Shop ★6 orb), Puzzle & Dragons (22 leaders/subs & 59% Super Godfest breakdown), Pixel Heroes (23 Primal/Supreme/Radiant heroes & 23 permanent gift codes), and Shironeko Project (22 NEW WORLD’S characters & Stamp Card guide).',
+    a: 'Ascalon.fun hosts 21 live English strategy wiki hubs: Star Savior (Patch v2.4, 61 Saviors, 85 Arcana), Arknights: Endfield (36 operators, AIC Factory guide), Azur Promilia (V1.0 tier list, 90/80 no-50/50 pity, Kibo & AZPR1126 code), NTE (Ver 1.4, 24 Espers & codes), Stella Sora (41 Trekkers, Star Tower Quiz & discs), Silver Palace (Dec 14 launch, 6 active codes, 20 builds & 4 meta teams), ANANTA (Jan 15 launch hub, 11 story-unlocked characters & PC specs), Blue Archive (20 SSS/SS Students, reroll & raid squads), Wizardry Variants Daphne (20 Legendary Adventurers, 6-member parties & invite codes), SD Gundam G Generation Eternal (20 UR Mobile Suits, Master League S19 squads & 500-Diamond codes), Fate/Grand Order (22 Servants & 90++ looping comps), Arknights (24 ★6 Operators & CC#5 squads), Slime: Isekai Memories (26 EX units & promo codes), Monster Strike (22 monsters, 12% Godfest rates & free Web Shop ★6 orb), Puzzle & Dragons (22 leaders/subs & 59% Super Godfest breakdown), Pixel Heroes (23 Primal/Supreme/Radiant heroes & 23 permanent gift codes), Shironeko Project (22 NEW WORLD’S characters & Stamp Card guide), Inazuma Eleven Cross (33 Characters, Adult Endou 10/10 formations & 7,000 Dia Ball codes), Shinobi NEXUS: Senran Kagura (27 swim-launch cards & +400% Break comps), Kinnikuman: Gokutag Ranbu (32 2.5th Anniv Chojin & WEB Store Present Codes), and BanG Dream! Our Notes (26 ranked cards led by 155% PERFECT+ Halloween Taki & Winter Soyo, 1-min 33-pull reroll & Ave Mujica builds).',
   },
   {
     q: 'Which strategy wiki is launching next on Ascalon.fun?',
@@ -245,6 +245,10 @@ export function buildPublisherReference(): Record<string, unknown> {
       'Puzzle & Dragons Strategy Wiki & Tier List',
       'Pixel Heroes Tier List & Codes',
       'Shironeko Project Strategy Wiki',
+      'Inazuma Eleven Cross Strategy Wiki & Tier List',
+      'Shinobi NEXUS: Senran Kagura Strategy Wiki',
+      'Kinnikuman: Gokutag Ranbu Strategy Wiki',
+      'BanG Dream! Our Notes Strategy Wiki & Tier List',
       'Gacha Game Tier Lists',
       'Upcoming Gacha Release Calendar',
     ],
@@ -475,6 +479,54 @@ export function buildHomePortalJsonLd(): Record<string, unknown> {
             position: 30,
             name: 'Shironeko Project Character Tier List (Score 10.0 Trio)',
             url: `${SITE_URL}/shironeko-project/tier-list`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 31,
+            name: 'Inazuma Eleven Cross Strategy Wiki & Half-Anniversary Guide',
+            url: `${SITE_URL}/inazuma-cross`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 32,
+            name: 'Inazuma Eleven Cross Character Tier List (Kirino / Gazel / Shuu)',
+            url: `${SITE_URL}/inazuma-cross/tier-list`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 33,
+            name: 'Shinobi NEXUS: Senran Kagura Strategy Wiki & Tier List',
+            url: `${SITE_URL}/shinovi-nexus`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 34,
+            name: 'Shinobi NEXUS Character Tier List (Kira / Sara / Kurumi)',
+            url: `${SITE_URL}/shinovi-nexus/tier-list`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 35,
+            name: 'Kinnikuman: Gokutag Ranbu 2.5th Anniversary Wiki & Present Codes',
+            url: `${SITE_URL}/kin-gtr`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 36,
+            name: 'Kinnikuman: Gokutag Ranbu Tier List (Zebra / Neptuneman / Akuma Shogun)',
+            url: `${SITE_URL}/kin-gtr/tier-list`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 37,
+            name: 'BanG Dream! Our Notes Strategy Wiki & 1-Min Reroll Guide',
+            url: `${SITE_URL}/bang-dream-on`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 38,
+            name: 'BanG Dream! Our Notes Card Tier List (155% Halloween Taki & Winter Soyo)',
+            url: `${SITE_URL}/bang-dream-on/tier-list`,
           },
         ],
       },

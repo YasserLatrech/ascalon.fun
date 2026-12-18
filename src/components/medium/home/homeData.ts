@@ -273,6 +273,58 @@ export const LIVE_WIKI_GAMES: ReadonlyArray<LiveGameCardProps> = [
       { label: 'Jewels', href: '/shironeko-project/codes' },
     ],
   },
+  {
+    title: 'Inazuma Eleven Cross',
+    href: '/inazuma-cross',
+    bannerUrl: '/banners/menu/inazuma-cross/tier-list.webp',
+    objectPosition: 'object-center',
+    iconUrl: '/banners/games/inazuma-cross-icon.webp',
+    links: [
+      { label: 'Tier List', href: '/inazuma-cross/tier-list' },
+      { label: 'Reroll', href: '/inazuma-cross/reroll' },
+      { label: 'Teams', href: '/inazuma-cross/teams' },
+      { label: 'Codes', href: '/inazuma-cross/codes' },
+    ],
+  },
+  {
+    title: 'Shinobi NEXUS',
+    href: '/shinovi-nexus',
+    bannerUrl: '/banners/menu/shinovi-nexus/tier-list.webp',
+    objectPosition: 'object-center',
+    iconUrl: '/banners/games/shinovi-nexus-icon.webp',
+    links: [
+      { label: 'Tier List', href: '/shinovi-nexus/tier-list' },
+      { label: 'Reroll', href: '/shinovi-nexus/reroll' },
+      { label: 'Teams', href: '/shinovi-nexus/teams' },
+      { label: 'Gifts', href: '/shinovi-nexus/codes' },
+    ],
+  },
+  {
+    title: 'Kinnikuman: Tag Brawl',
+    href: '/kin-gtr',
+    bannerUrl: '/banners/menu/kin-gtr/tier-list.webp',
+    objectPosition: 'object-center',
+    iconUrl: '/banners/games/kin-gtr-icon.webp',
+    links: [
+      { label: 'Tier List', href: '/kin-gtr/tier-list' },
+      { label: 'Reroll', href: '/kin-gtr/reroll' },
+      { label: 'Teams', href: '/kin-gtr/teams' },
+      { label: 'Codes', href: '/kin-gtr/codes' },
+    ],
+  },
+  {
+    title: 'BanG Dream! Our Notes',
+    href: '/bang-dream-on',
+    bannerUrl: '/banners/menu/bang-dream-on/tier-list.webp',
+    objectPosition: 'object-center',
+    iconUrl: '/banners/games/bang-dream-on-icon.webp',
+    links: [
+      { label: 'Tier List', href: '/bang-dream-on/tier-list' },
+      { label: 'Reroll', href: '/bang-dream-on/reroll' },
+      { label: 'Teams', href: '/bang-dream-on/teams' },
+      { label: 'Codes', href: '/bang-dream-on/codes' },
+    ],
+  },
 ];
 
 export const FEATURED_TOP_5_CAROUSEL_GAMES: ReadonlyArray<LiveGameCardProps> =

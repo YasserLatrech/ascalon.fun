@@ -137,6 +137,10 @@ import { MONSTER_STRIKE_DATASET } from '../infrastructure/db/monster-strike-data
 import { PUZZLE_AND_DRAGONS_DATASET } from '../infrastructure/db/puzzle-and-dragons-data';
 import { PIXEL_HEROES_DATASET } from '../infrastructure/db/pixel-heroes-data';
 import { SHIRONEKO_PROJECT_DATASET } from '../infrastructure/db/shironeko-project-data';
+import { INAZUMA_CROSS_DATASET } from '../infrastructure/db/inazuma-cross-data';
+import { SHINOVI_NEXUS_DATASET } from '../infrastructure/db/shinovi-nexus-data';
+import { KIN_GTR_DATASET } from '../infrastructure/db/kin-gtr-data';
+import { BANG_DREAM_ON_DATASET } from '../infrastructure/db/bang-dream-on-data';
 import type { GachaWikiDataset } from '../domain/gacha-wiki';
 
 export const STANDARD_GACHA_WIKIS: ReadonlyArray<GachaWikiDataset> = [
@@ -150,6 +154,10 @@ export const STANDARD_GACHA_WIKIS: ReadonlyArray<GachaWikiDataset> = [
   PUZZLE_AND_DRAGONS_DATASET,
   PIXEL_HEROES_DATASET,
   SHIRONEKO_PROJECT_DATASET,
+  INAZUMA_CROSS_DATASET,
+  SHINOVI_NEXUS_DATASET,
+  KIN_GTR_DATASET,
+  BANG_DREAM_ON_DATASET,
 ];
 
 const wikiRepository = new NeonWikiRepository();
@@ -205,6 +213,7 @@ export function buildSearchItemsFromDataset(dataset: GameWikiDataset): GlobalSea
 
 export {
   ARKNIGHTS_DATASET,
+  BANG_DREAM_ON_DATASET,
   BLUE_ARCHIVE_DATASET,
   FATE_GRAND_ORDER_DATASET,
   G_GENERATION_ETERNAL_DATASET,
@@ -212,6 +221,9 @@ export {
   PIXEL_HEROES_DATASET,
   PUZZLE_AND_DRAGONS_DATASET,
   SHIRONEKO_PROJECT_DATASET,
+  INAZUMA_CROSS_DATASET,
+  SHINOVI_NEXUS_DATASET,
+  KIN_GTR_DATASET,
   SLIME_ISEKAI_MEMORIES_DATASET,
   WIZARDRY_DAPHNE_DATASET,
   ANANTA_CHARACTERS,
