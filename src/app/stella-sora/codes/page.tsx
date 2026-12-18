@@ -48,8 +48,8 @@ export default function StellaSoraCodesPage() {
         <RedeemCodesView
           banner={{
             variant: 'subpage',
-            aspect: 'video',
-            bannerUrl: STELLA_SORA_GAME.bannerUrl,
+            aspect: 'wide',
+            bannerUrl: '/banners/games/stella-sora-wiki-hero.webp',
             bannerAlt: 'Stella Sora Serial Codes',
             title: 'Stella Sora Serial Codes & Redemption Guide',
             objectPositionClass: 'object-center',

@@ -58,8 +58,8 @@ export default function AnantaGuidesPage() {
         <div className="space-y-3">
           <GameHeaderBanner
             variant="subpage"
-            aspect="video"
-            bannerUrl={ANANTA_GAME.bannerUrl}
+            aspect="wide"
+            bannerUrl="/banners/games/ananta-wiki-hero.webp"
             bannerAlt="ANANTA Launch Guides"
             eyebrow="Jan 15 Launch"
             eyebrowClass="text-sky-300"
@@ -121,7 +121,7 @@ export default function AnantaGuidesPage() {
               style={{ color: '#020617' }}
               className="rounded-lg bg-sky-400 px-3 py-1.5 text-xs font-black hover:bg-sky-300"
             >
-              Open PC Specs →
+              Open PC Specs â†’
             </Link>
           </section>
         </div>

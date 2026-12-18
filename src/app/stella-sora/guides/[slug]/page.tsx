@@ -10,7 +10,6 @@ import { WikiGuideArticleView } from '@/components/macro/WikiGuideArticleView';
 import { JsonLd } from '@/components/micro/JsonLd';
 import { StellaSoraShell } from '@/components/StellaSoraShell';
 import {
-  STELLA_SORA_GAME,
   STELLA_SORA_GUIDE_ARTICLES,
   getStellaSoraGuideArticle,
 } from '@/di/container';
@@ -22,7 +21,7 @@ const GUIDE_CFG: GuidePageConfig = {
   wikiTitle: 'Stella Sora Wiki',
   hubPath: '/stella-sora',
   guidesPath: '/stella-sora/guides',
-  fallbackBannerUrl: STELLA_SORA_GAME.bannerUrl,
+  fallbackBannerUrl: '/banners/games/stella-sora-wiki-hero.webp',
 };
 
 export function generateStaticParams() {

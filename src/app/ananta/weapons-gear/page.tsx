@@ -20,7 +20,7 @@ import {
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'ANANTA Signature Kits, Traversal Weapons & Loadout Sets — Wiki Guide',
+  title: 'ANANTA Signature Kits, Traversal Weapons & Loadout Sets â€” Wiki Guide',
   description:
     'Complete ANANTA (Project Mugen) operative signature kits, morphing vehicles, ACD / Chongxiao district combat loadouts & traversal modules ahead of Jan 15 launch.',
   path: '/ananta/weapons-gear',
@@ -65,7 +65,7 @@ export default function AnantaWeaponsGearPage() {
           banner={{
             variant: 'subpage',
             aspect: 'wide',
-            bannerUrl: ANANTA_GAME.bannerUrl,
+            bannerUrl: '/banners/games/ananta-wiki-hero.webp',
             bannerAlt: 'ANANTA Signature Kits and Loadouts',
             title: 'ANANTA Signature Kits & Loadout Modules',
             objectPositionClass: 'object-center',
@@ -73,7 +73,7 @@ export default function AnantaWeaponsGearPage() {
           tocTitle="ANANTA Gear & Loadouts Contents"
           showTierBoard={false}
           catalogHref="/ananta/characters"
-          catalogLabel="Operative Builds →"
+          catalogLabel="Operative Builds â†’"
           detailsId="signature-kits"
           detailsTitle="Operative Signature Weapons & Traversal Kits"
           itemColumnLabel="Signature Kit"

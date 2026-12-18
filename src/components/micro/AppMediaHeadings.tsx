@@ -138,7 +138,7 @@ export function AppMediaEyecatchBanner({ src, alt }: AppMediaEyecatchBannerProps
         alt={alt}
         width={740}
         height={388}
-        className="w-full h-auto block object-cover"
+        className="w-full max-h-[388px] h-auto block object-cover"
         loading="lazy"
         decoding="async"
       />

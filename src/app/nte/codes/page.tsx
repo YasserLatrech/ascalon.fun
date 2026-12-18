@@ -12,7 +12,7 @@ import { NTE_CODES, NTE_GAME } from '@/di/container';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'NTE Redeem Codes (Ver 1.4 Live) — Active Square Stone Gifts',
+  title: 'NTE Redeem Codes (Ver 1.4 Live) â€” Active Square Stone Gifts',
   description:
     'All active NTE (Neverness to Everness) serial codes, exact Square Stone rewards, and step-by-step in-game redemption instructions.',
   path: '/nte/codes',
@@ -51,8 +51,8 @@ export default function NteCodesPage() {
         <RedeemCodesView
           banner={{
             variant: 'subpage',
-            aspect: 'video',
-            bannerUrl: NTE_GAME.bannerUrl,
+            aspect: 'wide',
+            bannerUrl: '/banners/games/nte-wiki-hero.webp',
             bannerAlt: 'NTE Redeem Codes',
             title: 'NTE Redeem Codes & Serial Rewards',
             objectPositionClass: 'object-center',

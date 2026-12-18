@@ -19,7 +19,7 @@ import type { StellaSoraElement } from '@/domain/stella-sora';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Stella Sora Tier List — All 41 Trekkers Ranked SS to D',
+  title: 'Stella Sora Tier List â€” All 41 Trekkers Ranked SS to D',
   description:
     'Stella Sora Main Trekker Tier List across all 41 Trekkers: SS (Firstlight Noya, Fuyuka), S (Chitose, Shia, Nazuna, Nazuka, Sparkla, Chaton, Karin, Allie), A, B, C, and D.',
   path: '/stella-sora/tier-list',
@@ -60,7 +60,7 @@ export default function StellaSoraTierListPage() {
     detailHref: `/stella-sora/characters/${ch.slug}`,
     meta: [
       { label: 'Tier', value: `${ch.tier} Tier` },
-      { label: 'Rarity', value: ch.rarity ?? '5★' },
+      { label: 'Rarity', value: ch.rarity ?? '5â˜…' },
       { label: 'Element', value: ch.element },
       { label: 'Role', value: ch.role },
       { label: 'Range', value: ch.attackType },
@@ -73,7 +73,7 @@ export default function StellaSoraTierListPage() {
     hubPath: '/stella-sora',
     path: '/stella-sora/tier-list',
     breadcrumbLabel: 'Tier List',
-    headline: 'Stella Sora Live Trekker Tier List — 41 Units',
+    headline: 'Stella Sora Live Trekker Tier List â€” 41 Units',
     description:
       'Stella Sora Main Trekker Tier List across all 41 Trekkers: SS (Firstlight Noya, Fuyuka), S (Chitose, Shia, Nazuna, Nazuka, Sparkla, Chaton, Karin, Allie), A, B, C, and D.',
     imageUrl: STELLA_SORA_GAME.bannerUrl,
@@ -91,11 +91,11 @@ export default function StellaSoraTierListPage() {
         <div className="space-y-3">
           <GameHeaderBanner
             variant="subpage"
-            aspect="video"
-            bannerUrl={STELLA_SORA_GAME.bannerUrl}
+            aspect="wide"
+            bannerUrl="/banners/games/stella-sora-wiki-hero.webp"
             bannerAlt="Stella Sora Tier List"
             title="Stella Sora Trekker Tier List"
-            metaNote="41 Trekkers (25 5★ + 16 4★) ranked by Star Tower & boss clear efficiency. Tap any portrait to zoom."
+            metaNote="41 Trekkers (25 5â˜… + 16 4â˜…) ranked by Star Tower & boss clear efficiency. Tap any portrait to zoom."
             objectPositionClass="object-center"
           />
 

@@ -56,8 +56,8 @@ export default function AnantaCodesPage() {
         <RedeemCodesView
           banner={{
             variant: 'subpage',
-            aspect: 'video',
-            bannerUrl: ANANTA_GAME.bannerUrl,
+            aspect: 'wide',
+            bannerUrl: '/banners/games/ananta-wiki-hero.webp',
             bannerAlt: 'ANANTA Launch Rewards and Codes',
             title: 'ANANTA Launch Rewards & Codes',
             objectPositionClass: 'object-[55%_22%]',

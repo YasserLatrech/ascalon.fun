@@ -21,7 +21,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
   title: `Stella Sora Trekkers Directory (All ${STELLA_SORA_CHARACTERS.length} Units)`,
-  description: `Complete Stella Sora roster of all ${STELLA_SORA_CHARACTERS.length} playable Trekkers (25 5★ + 16 4★) organized by Element (Light, Fire, Water, Earth, Wind, Dark), Roles, and Builds.`,
+  description: `Complete Stella Sora roster of all ${STELLA_SORA_CHARACTERS.length} playable Trekkers (25 5â˜… + 16 4â˜…) organized by Element (Light, Fire, Water, Earth, Wind, Dark), Roles, and Builds.`,
   path: '/stella-sora/characters',
   ogImage: STELLA_SORA_GAME.bannerUrl,
   ogImageAlt: 'Stella Sora Trekkers Directory',
@@ -39,20 +39,20 @@ const ELEMENT_GROUPS: ReadonlyArray<VisualBoardGroup> = [
 ];
 
 const RARITY_BADGES: Record<string, string> = {
-  '5★': 'bg-amber-400/90 text-slate-950 border border-amber-200/40',
-  '4★': 'bg-violet-500/85 text-white border border-violet-300/40',
+  '5â˜…': 'bg-amber-400/90 text-slate-950 border border-amber-200/40',
+  '4â˜…': 'bg-violet-500/85 text-white border border-violet-300/40',
 };
 
 export default function StellaSoraCharactersPage() {
   const items: ReadonlyArray<VisualBoardItem> = STELLA_SORA_CHARACTERS.map((ch) => {
-    const rarity = ch.rarity ?? '5★';
+    const rarity = ch.rarity ?? '5â˜…';
     return {
       slug: ch.slug,
       name: ch.name,
       group: ch.element,
       tag: rarity,
       tagClass: RARITY_BADGES[rarity],
-      shortRole: `${ch.tier} · ${ch.role} · ${ch.attackType}`,
+      shortRole: `${ch.tier} Â· ${ch.role} Â· ${ch.attackType}`,
       portraitUrl: ch.portraitUrl,
       summary: ch.summary,
       detailHref: `/stella-sora/characters/${ch.slug}`,
@@ -92,11 +92,11 @@ export default function StellaSoraCharactersPage() {
         <div className="space-y-3">
           <GameHeaderBanner
             variant="subpage"
-            aspect="video"
-            bannerUrl={STELLA_SORA_GAME.bannerUrl}
+            aspect="wide"
+            bannerUrl="/banners/games/stella-sora-wiki-hero.webp"
             bannerAlt="Stella Sora Trekkers Directory"
             title={`Stella Sora All ${STELLA_SORA_CHARACTERS.length} Trekkers`}
-            metaNote="All 25 5★ and 16 4★ playable Trekkers grouped by Element. Filter by rarity or search builds."
+            metaNote="All 25 5â˜… and 16 4â˜… playable Trekkers grouped by Element. Filter by rarity or search builds."
             objectPositionClass="object-center"
           />
 

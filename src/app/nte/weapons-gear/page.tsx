@@ -15,7 +15,7 @@ import { NTE_CHARACTERS, NTE_GAME, NTE_GEAR_SETS, NTE_WEAPONS } from '@/di/conta
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'NTE Best Weapons (Arc Discs) & Drive Blocks — Ver 1.4 Build Guide',
+  title: 'NTE Best Weapons (Arc Discs) & Drive Blocks â€” Ver 1.4 Build Guide',
   description:
     'Neverness to Everness (NTE) Ver 1.4 Arc Disc weapon tier list (SS/S/A) and Drive Core / Block gear sets with real in-game icons.',
   path: '/nte/weapons-gear',
@@ -54,17 +54,17 @@ export default function NteWeaponsGearPage() {
         <EquipmentCatalogView
           banner={{
             variant: 'subpage',
-            aspect: 'video',
-            bannerUrl: NTE_GAME.bannerUrl,
+            aspect: 'wide',
+            bannerUrl: '/banners/games/nte-wiki-hero.webp',
             bannerAlt: 'NTE Arc Discs and Gear Guide',
             title: 'NTE Arc Discs & Drive Block Guide',
             objectPositionClass: 'object-center',
           }}
           tocTitle="NTE Arc Discs & Gear Contents"
           tierBoardId="arc-discs-board"
-          tierBoardTitle="Arc Disc Tier Ranking Board (SS – A)"
+          tierBoardTitle="Arc Disc Tier Ranking Board (SS â€“ A)"
           catalogHref="/nte/tier-list"
-          catalogLabel="Esper Builds →"
+          catalogLabel="Esper Builds â†’"
           detailsId="arc-discs"
           detailsTitle="Arc Disc Evaluations & Best Espers"
           itemColumnLabel="Arc Disc"
@@ -102,7 +102,7 @@ export default function NteWeaponsGearPage() {
             imageUrl: gear.imageUrl,
             bonus: gear.bonus,
             users: gear.recommendedFor,
-            priorityStats: `${gear.mainStats} · ${gear.substats}`,
+            priorityStats: `${gear.mainStats} Â· ${gear.substats}`,
           }))}
         />
       </NteShell>

@@ -10,7 +10,6 @@ import { AzurPromiliaShell } from '@/components/AzurPromiliaShell';
 import { WikiGuideArticleView } from '@/components/macro/WikiGuideArticleView';
 import { JsonLd } from '@/components/micro/JsonLd';
 import {
-  AZUR_PROMILIA_GAME,
   AZUR_PROMILIA_GUIDE_ARTICLES,
   getAzurPromiliaGuideArticle,
 } from '@/di/container';
@@ -22,7 +21,7 @@ const GUIDE_CFG: GuidePageConfig = {
   wikiTitle: 'Azur Promilia Wiki',
   hubPath: '/azur-promilia',
   guidesPath: '/azur-promilia/guides',
-  fallbackBannerUrl: AZUR_PROMILIA_GAME.bannerUrl,
+  fallbackBannerUrl: '/banners/games/azur-promilia-wiki-hero.webp',
 };
 
 export function generateStaticParams() {

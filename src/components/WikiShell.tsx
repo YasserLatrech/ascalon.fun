@@ -105,11 +105,11 @@ export function WikiShell({
       {/* AppMedia Content Frame Header: Clean Sharp Banner on Hub OR Compact Bar on Subpages + Edge-to-Edge Tabs */}
       <div className="mx-auto w-full max-w-[1150px] px-2 sm:px-0">
         {isPortal ? (
-          <div className="relative w-full overflow-hidden rounded-none border-x border-[#232e47] bg-[#0b101b]">
+          <div className="relative aspect-[1150/307] w-full overflow-hidden rounded-none border-x border-[#232e47] bg-[#0b101b]">
             <img
               src={starMeta.bannerUrl}
               alt={`${game.name} Wiki`}
-              className="block w-full h-auto"
+              className={`block h-full w-full object-cover ${starMeta.bannerObjectPosition ?? 'object-center'}`}
               loading="eager"
               decoding="sync"
             />

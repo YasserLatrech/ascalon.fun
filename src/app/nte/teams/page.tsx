@@ -15,7 +15,7 @@ import { NTE_CHARACTERS, NTE_GAME, NTE_TEAMS } from '@/di/container';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'NTE Best Party Formations — 5 Meta Esper Link Squads',
+  title: 'NTE Best Party Formations â€” 5 Meta Esper Link Squads',
   description:
     'Top Ver 1.4 party compositions for Neverness to Everness (NTE): Linko Mudburn Core, Zankou Iroi Mudburn, Iroi Surge Charge, Akane Rin Phase Hypercarry & Dark Break.',
   path: '/nte/teams',
@@ -54,8 +54,8 @@ export default function NteTeamsPage() {
         <TeamFormationsView
           banner={{
             variant: 'subpage',
-            aspect: 'video',
-            bannerUrl: NTE_GAME.bannerUrl,
+            aspect: 'wide',
+            bannerUrl: '/banners/games/nte-wiki-hero.webp',
             bannerAlt: 'NTE Best Party Formations',
             title: 'NTE Best 4-Esper Party Formations',
             objectPositionClass: 'object-center',

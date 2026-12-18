@@ -66,7 +66,7 @@ export default function AzurPromiliaGachaKiboPage() {
           eyebrow={`[Azur Promilia] ${AZUR_PROMILIA_GACHA_SPECS.systemName} System`}
           title="No-50/50 Observations Gacha, Pity Ceilings & Kibo Capture"
           updatedAt={AZUR_PROMILIA_GAME.updatedAt}
-          eyecatchUrl={AZUR_PROMILIA_GAME.bannerUrl}
+          eyecatchUrl="/banners/games/azur-promilia-wiki-hero.webp"
           eyecatchAlt="Azur Promilia Gacha and Kibo Guide"
           eyecatchObjectPosition="object-[35%_center]"
           intro="Complete guide to Azur Promilia's zero-50/50 Observations gacha banners, 50/200-pull Order selector milestones, Anima weapon pools, and 100% open-world Kibo companion catching."
@@ -76,8 +76,8 @@ export default function AzurPromiliaGachaKiboPage() {
               title: "Destiny Observation (Light's Memory)",
               href: '/azur-promilia/reroll',
               bannerUrl: '/banners/gacha/azur-promilia/peach-blossom-pact.webp',
-              rating: '★★★★★ Priority Pull',
-              badge: '90 Pity · Zero 50/50',
+              rating: 'â˜…â˜…â˜…â˜…â˜… Priority Pull',
+              badge: '90 Pity Â· Zero 50/50',
               period: 'V1.0 Featured Limited Rotation',
               featuredName: 'Tushan Xiaoyu (SS Wind/Light Assault)',
               featuredHref: '/azur-promilia/characters/tushan-xiaoyu',
@@ -89,8 +89,8 @@ export default function AzurPromiliaGachaKiboPage() {
               title: "Bond Observation (Dream's Memory)",
               href: '/azur-promilia/anima-kibo',
               bannerUrl: '/banners/gacha/azur-promilia/dreams-memory-anima.webp',
-              rating: '★★★★☆ Anima Spirits',
-              badge: '80 Pity · No 50/50',
+              rating: 'â˜…â˜…â˜…â˜…â˜† Anima Spirits',
+              badge: '80 Pity Â· No 50/50',
               period: 'Ongoing Limited Anima Banner',
               featuredName: sigAnima?.name || 'Secret Ritual Under the Moon',
               featuredHref: '/azur-promilia/anima-kibo',
@@ -102,10 +102,10 @@ export default function AzurPromiliaGachaKiboPage() {
               title: "Order Observation (Star's Memory)",
               href: '/azur-promilia/selectors',
               bannerUrl: '/banners/gacha/azur-promilia/order-observation.webp',
-              rating: '★★★☆☆ Selector Milestones',
+              rating: 'â˜…â˜…â˜…â˜†â˜† Selector Milestones',
               badge: '50 & 200 Pull Pick',
               period: 'Permanent Standard & Beginner Banner',
-              featuredName: '5★ Selector (Rubina / Shalle / Luruka / Morwyn)',
+              featuredName: '5â˜… Selector (Rubina / Shalle / Luruka / Morwyn)',
               featuredHref: '/azur-promilia/selectors',
               featuredIconUrl: rubina?.portraitUrl,
               note: AZUR_PROMILIA_GACHA_SPECS.standardBanner,
@@ -115,11 +115,11 @@ export default function AzurPromiliaGachaKiboPage() {
           recommendPoints={[
             {
               highlight: 'Zero 50/50 Coin-Flip:',
-              text: 'Your first 5★ on limited Destiny Observation banners is 100% guaranteed to be the featured character.',
+              text: 'Your first 5â˜… on limited Destiny Observation banners is 100% guaranteed to be the featured character.',
             },
             {
               highlight: 'Beginner Discount + Selector:',
-              text: 'Clear Beginner discount pulls (30 pulls for 24 tickets) and unlock Standard 5★ selector rewards at 50 & 200 pulls.',
+              text: 'Clear Beginner discount pulls (30 pulls for 24 tickets) and unlock Standard 5â˜… selector rewards at 50 & 200 pulls.',
             },
             {
               highlight: 'Zero Gacha for Kibo:',
@@ -128,7 +128,7 @@ export default function AzurPromiliaGachaKiboPage() {
           ]}
           pityHeaders={['Observation Banner', 'Hard Pity', '50/50 Rule', 'Highlights']}
           pityRows={[
-            ['Destiny (Character)', '90 Pulls', 'No 50/50 (Guaranteed Featured)', '~0.8% base 5★ rate'],
+            ['Destiny (Character)', '90 Pulls', 'No 50/50 (Guaranteed Featured)', '~0.8% base 5â˜… rate'],
             ['Bond (Anima)', '80 Pulls', 'No 50/50 (Guaranteed Featured)', 'Focused limited Anima equipment'],
             ['Order (Standard)', 'Selector @ 50 & 200', 'Permanent Standard Pool', 'Beginner 30-pull discount for 24 tickets'],
           ]}

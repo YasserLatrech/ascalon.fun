@@ -203,20 +203,6 @@ const PRIORITY_ROADMAP_BLUEPRINTS: ReadonlyArray<RoadmapBlueprint> = [
       'Demon Pirates On Stage! wiki covering top EX Battle & Protector units (Blood Luminous, Labyrinth Veldora, Pirate Carrera, Azure Rain), 5-min rerolls, 1+5 Soul Orb squads & active promo codes.',
   },
   {
-    id: 'monster-strike',
-    title: 'Monster Strike',
-    titleJa: 'モンスターストライク',
-    iconUrl: '/banners/games/monster-strike-icon.webp',
-    platform: 'Mobile App',
-    href: '/monster-strike',
-    isInternal: true,
-    wikiStatus: 'live',
-    launchWindow: 'LIVE NOW',
-    publisher: 'MIXI',
-    roadmapReason:
-      'Dual-axis Low/Mid vs. High-Difficulty SSS–B monster tier list (Rinne, Carmilla, Eris, Masamune, Neo), 12.0% ★5–6 Godfest rates, Web Shop Free ★6 Guaranteed Gacha & top Regular units.',
-  },
-  {
     id: 'puzzle-and-dragons',
     title: 'Puzzle & Dragons',
     titleJa: 'パズル＆ドラゴンズ',
@@ -243,62 +229,6 @@ const PRIORITY_ROADMAP_BLUEPRINTS: ReadonlyArray<RoadmapBlueprint> = [
     publisher: 'EFUN / HaoPlay',
     roadmapReason:
       'Primal, Supreme & Radiant SSS–A tier rankings (Seki, Cain & Luna, Wendy, Manti, Theodore, Natsu, Lucy), Sun/Moon Stargazing odds, 6 Formations & all 23 permanent Gift Codes.',
-  },
-  {
-    id: 'shironeko-project',
-    title: 'Shironeko Project',
-    titleJa: '白猫プロジェクト',
-    iconUrl: '/banners/games/shironeko-project-icon.webp',
-    platform: 'Mobile App',
-    href: '/shironeko-project',
-    isInternal: true,
-    wikiStatus: 'live',
-    launchWindow: 'LIVE NOW',
-    publisher: 'COLOPL',
-    roadmapReason:
-      'Top SSS–S NEW WORLD’S tier rankings (Ruushe, Vio, Rouge, Christmas 2026 Sierra/Nagi/Exelia, Overlord & Hololive collabs), Signature weapon pairings & 10+1 Stamp Card odds.',
-  },
-  {
-    id: 'inazuma-cross',
-    title: 'Inazuma Eleven Cross',
-    titleJa: 'イナズマイレブンクロス',
-    iconUrl: '/banners/games/inazuma-cross-icon.webp',
-    platform: 'Mobile App',
-    href: '/inazuma-cross',
-    isInternal: true,
-    wikiStatus: 'live',
-    launchWindow: 'LIVE NOW',
-    publisher: 'LEVEL5 / Aiming',
-    roadmapReason:
-      'Half-Anniversary SSS–S tier list (Kirino, Kino Aki, Gazel, Shuu, Haru, Hakuryuu), 10/10 Adult Endou & Sasanami formations, unlimited Story 2-1 redraws & 7,000 Dia Ball serial codes.',
-  },
-  {
-    id: 'shinovi-nexus',
-    title: 'Shinobi NEXUS: Senran Kagura',
-    titleJa: 'シノビNEXUS',
-    iconUrl: '/banners/games/shinovi-nexus-icon.webp',
-    platform: 'Mobile / DMM PC',
-    href: '/shinovi-nexus',
-    isInternal: true,
-    wikiStatus: 'live',
-    launchWindow: 'LIVE NOW',
-    publisher: 'Marvelous / HPG',
-    roadmapReason:
-      'All 27 ranked launch & China Dress cards (Kira, Sara, Kurumi, Benihime), +400% Guard-Break meta teams, 2-min Mobile Reroll + Infinite Tutorial Redraw & 3,000+ free Shinobi Souls.',
-  },
-  {
-    id: 'kin-gtr',
-    title: 'Kinnikuman: Gokutag Ranbu',
-    titleJa: 'キン肉マン 極・タッグ乱舞',
-    iconUrl: '/banners/games/kin-gtr-icon.webp',
-    platform: 'Mobile App',
-    href: '/kin-gtr',
-    isInternal: true,
-    wikiStatus: 'live',
-    launchWindow: 'LIVE NOW',
-    publisher: 'COPRO',
-    roadmapReason:
-      '2.5th Anniversary SSS–SS Chojin & Support tier lists (Zebra, Neptuneman, Akuma Shogun, The Man), Fated/Perfect/Devil 6-unit tag teams, 60-pull tutorial redraw & active Present Codes.',
   },
   {
     id: 'bang-dream-on',
@@ -475,6 +405,17 @@ function matchUpcomingMetadata(
  * - Next queued wiki (`wikiStatus: 'next'`): Azur Promilia
  * - Remaining items showcase high-traffic future wikis & tracked catalog titles cleanly (`wikiStatus: 'planned'`)
  */
+const JP_ONLY_EXCLUDED_TITLES = new Set([
+  'monster strike',
+  'shironeko project',
+  'shironeko tennis',
+  'inazuma eleven cross',
+  'shinobi nexus',
+  'shinobi nexus -senran kagura-',
+  'kinnikuman: gokokuji',
+  'kinnikuman: gokutag ranbu',
+]);
+
 export function buildCuratedStrategyWikiRoadmap(
   rawWikis: ReadonlyArray<HomeStrategyWiki>,
   upcomingGames: ReadonlyArray<HomeUpcomingGame>
@@ -515,7 +456,7 @@ export function buildCuratedStrategyWikiRoadmap(
 
   for (const w of rawWikis) {
     const key = w.title.toLowerCase();
-    if (seenTitles.has(key)) continue;
+    if (seenTitles.has(key) || JP_ONLY_EXCLUDED_TITLES.has(key)) continue;
     seenTitles.add(key);
 
     const upMatch = matchUpcomingMetadata(w.title, upcomingGames);

@@ -90,8 +90,8 @@ export default function AnantaCharactersPage() {
         <div className="space-y-3">
           <GameHeaderBanner
             variant="subpage"
-            aspect="video"
-            bannerUrl={ANANTA_GAME.bannerUrl}
+            aspect="wide"
+            bannerUrl="/banners/games/ananta-wiki-hero.webp"
             bannerAlt="ANANTA Characters"
             title="ANANTA Characters & Factions"
             badge={`${ANANTA_CHARACTERS.length} Story-Unlocked Units`}

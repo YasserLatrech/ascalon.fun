@@ -21,7 +21,7 @@ import {
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Azur Promilia Endgame, Homestead & Kibo Breeding Guides — V1.0',
+  title: 'Azur Promilia Endgame, Homestead & Kibo Breeding Guides â€” V1.0',
   description:
     'Complete Azur Promilia V1.0 progression guide: Star Break / Resonance reactions, Homestead Kibo Shiny breeding & Boss / Tower clears.',
   path: '/azur-promilia/guides',
@@ -64,7 +64,7 @@ export default function AzurPromiliaGuidesPage() {
           <GameHeaderBanner
             variant="subpage"
             aspect="wide"
-            bannerUrl={AZUR_PROMILIA_GAME.bannerUrl}
+            bannerUrl="/banners/games/azur-promilia-wiki-hero.webp"
             bannerAlt="Azur Promilia Endgame and Content Guides"
             eyebrow="V1.0"
             eyebrowClass="text-emerald-300"
@@ -126,7 +126,7 @@ export default function AzurPromiliaGuidesPage() {
             <div>
               <h2 className="text-sm font-black text-white">Check No-50/50 Gacha Pity &amp; Selectors</h2>
               <p className="text-xs text-[#cbd5e1]">
-                Review 90/80 pity thresholds and standard 5★ exchange priorities before investing launch pulls.
+                Review 90/80 pity thresholds and standard 5â˜… exchange priorities before investing launch pulls.
               </p>
             </div>
             <Link
@@ -134,7 +134,7 @@ export default function AzurPromiliaGuidesPage() {
               href="/azur-promilia/gacha-kibo"
               className="rounded-lg bg-emerald-400 px-3 py-1.5 text-xs font-black text-slate-950 hover:bg-emerald-300"
             >
-              Open Gacha &amp; Pity Guide →
+              Open Gacha &amp; Pity Guide â†’
             </Link>
           </section>
         </div>

@@ -60,6 +60,7 @@ export function GachaGuideView({
   updatedAt,
   eyecatchUrl,
   eyecatchAlt,
+  eyecatchObjectPosition,
   intro,
   gachaBanners,
   recommendTitle,
@@ -101,11 +102,11 @@ export function GachaGuideView({
           </div>
         </div>
 
-        <div className="w-full overflow-hidden rounded-md border border-[#243049] bg-[#080b12]">
+        <div className="aspect-[1150/307] w-full overflow-hidden rounded-md border border-[#243049] bg-[#080b12]">
           <img
             src={eyecatchUrl}
             alt={eyecatchAlt}
-            className="block w-full h-auto"
+            className={`block h-full w-full object-cover ${eyecatchObjectPosition ?? 'object-center'}`}
             loading="eager"
             decoding="sync"
           />

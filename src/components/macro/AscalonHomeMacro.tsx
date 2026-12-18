@@ -20,7 +20,7 @@ export function AscalonHomeMacro({ portalData }: { portalData: HomePortalData })
             Ascalon.fun — Gacha &amp; Strategy Wiki Portal
           </h1>
           <span className="text-[11px] font-semibold text-[#9fb3d1]">
-            21 Live Strategy Wikis · Tier Lists, Release Calendar &amp; Promo Codes
+            16 Live English Strategy Wikis · Tier Lists, Release Calendar &amp; Promo Codes
           </span>
         </div>
 

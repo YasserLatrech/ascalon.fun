@@ -110,12 +110,6 @@ export const ALL_LIVE_WIKI_ICONS: ReadonlyArray<{
     iconUrl: '/banners/games/slime-isekai-memories-icon.webp',
   },
   {
-    slug: 'monster-strike',
-    name: 'Monst',
-    href: '/monster-strike',
-    iconUrl: '/banners/games/monster-strike-icon.webp',
-  },
-  {
     slug: 'puzzle-and-dragons',
     name: 'P&D',
     href: '/puzzle-and-dragons',
@@ -128,10 +122,10 @@ export const ALL_LIVE_WIKI_ICONS: ReadonlyArray<{
     iconUrl: '/banners/games/pixel-heroes-icon.webp',
   },
   {
-    slug: 'shironeko-project',
-    name: 'Shironeko',
-    href: '/shironeko-project',
-    iconUrl: '/banners/games/shironeko-project-icon.webp',
+    slug: 'bang-dream-on',
+    name: 'Our Notes',
+    href: '/bang-dream-on',
+    iconUrl: '/banners/games/bang-dream-on-icon.webp',
   },
 ];
 
@@ -497,8 +491,8 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
     ],
   },
   ananta: {
-    bannerUrl: '/banners/games/ananta-official-en.webp',
-    bannerObjectPosition: 'object-[55%_25%]',
+    bannerUrl: '/banners/games/ananta-wiki-hero.webp',
+    bannerObjectPosition: 'object-center',
     featuredCharacters: [
       { name: 'The Captain', href: '/ananta/characters/the-captain', portraitUrl: '/banners/portraits/ananta/the-captain.webp' },
       { name: 'Taffy', href: '/ananta/characters/taffy', portraitUrl: '/banners/portraits/ananta/taffy.webp' },
@@ -925,56 +919,6 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
       },
     ],
   },
-  'monster-strike': {
-    bannerUrl: '/banners/games/monster-strike-hero.webp',
-    bannerObjectPosition: 'object-center',
-    featuredCharacters: [
-      { name: 'Rinne', href: '/monster-strike/characters/rinne', portraitUrl: '/banners/portraits/monster-strike/rinne.webp' },
-      { name: 'Carmilla', href: '/monster-strike/characters/carmilla', portraitUrl: '/banners/portraits/monster-strike/carmilla.webp' },
-      { name: 'Eris', href: '/monster-strike/characters/eris', portraitUrl: '/banners/portraits/monster-strike/eris.webp' },
-      { name: 'Masamune', href: '/monster-strike/characters/masamune', portraitUrl: '/banners/portraits/monster-strike/masamune.webp' },
-      { name: 'Neo', href: '/monster-strike/characters/neo', portraitUrl: '/banners/portraits/monster-strike/neo.webp' },
-    ],
-    featuredEquipment: [
-      { label: 'Rinne Omni Speed Fleet', href: '/monster-strike/teams#ms-all-content-rinne' },
-      { label: 'Dawnbreak & Stellar Tomb Core', href: '/monster-strike/teams#ms-endgame-dawnbreak' },
-      { label: 'Neo Reflection Ring Squad', href: '/monster-strike/teams#ms-neo-synergy-water' },
-    ],
-    quickGuides: [
-      { label: 'Dual-Axis Monster Tier List', href: '/monster-strike/tier-list' },
-      { label: 'Super Beast Godfest & Reroll', href: '/monster-strike/reroll' },
-      { label: 'Web Shop Free ★6 Gacha', href: '/monster-strike/codes' },
-    ],
-    popularArticles: [
-      {
-        title: 'Strongest Monster Tier List (Rinne #1)',
-        href: '/monster-strike/tier-list',
-        thumbUrl: '/banners/menu/monster-strike/tier-list.webp',
-      },
-      {
-        title: 'Super Beast & Fierce Beast Godfest Rates',
-        href: '/monster-strike/reroll',
-        thumbUrl: '/banners/menu/monster-strike/reroll.webp',
-      },
-      {
-        title: 'Dawnbreak & Omni Fleet Builds',
-        href: '/monster-strike/teams',
-        thumbUrl: '/banners/menu/monster-strike/teams.webp',
-      },
-    ],
-    latestUpdates: [
-      {
-        title: 'Top 22 Monsters & Regulars Catalog',
-        href: '/monster-strike/characters',
-        thumbUrl: '/banners/menu/monster-strike/characters.webp',
-      },
-      {
-        title: 'Web Shop Free ★6 Orb Guide',
-        href: '/monster-strike/codes',
-        thumbUrl: '/banners/menu/monster-strike/codes.webp',
-      },
-    ],
-  },
   'puzzle-and-dragons': {
     bannerUrl: '/banners/games/puzzle-and-dragons-hero.webp',
     bannerObjectPosition: 'object-center',
@@ -1072,206 +1016,6 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
         title: '23 Permanent Gift Codes (vip3000)',
         href: '/pixel-heroes/codes',
         thumbUrl: '/banners/menu/pixel-heroes/codes.webp',
-      },
-    ],
-  },
-  'shironeko-project': {
-    bannerUrl: '/banners/games/shironeko-project-hero.webp',
-    bannerObjectPosition: 'object-center',
-    featuredCharacters: [
-      { name: 'Ruushe', href: '/shironeko-project/characters/ruushe', portraitUrl: '/banners/portraits/shironeko-project/ruushe.webp' },
-      { name: 'Vio', href: '/shironeko-project/characters/vio', portraitUrl: '/banners/portraits/shironeko-project/vio.webp' },
-      { name: 'Rouge', href: '/shironeko-project/characters/rouge', portraitUrl: '/banners/portraits/shironeko-project/rouge.webp' },
-      { name: 'Sierra (Xmas)', href: '/shironeko-project/characters/sierra-xmas2026', portraitUrl: '/banners/portraits/shironeko-project/sierra-xmas2026.webp' },
-      { name: 'Ainz Ooal Gown', href: '/shironeko-project/characters/ainz', portraitUrl: '/banners/portraits/shironeko-project/ainz.webp' },
-    ],
-    featuredEquipment: [
-      { label: 'Dec 2026 Score 10.0 Apex Trio', href: '/shironeko-project/teams#sn-grand-apex-core' },
-      { label: 'Christmas 2026 Tri-Weapon', href: '/shironeko-project/teams#sn-xmas-2026-squad' },
-      { label: 'Overlord Nazarick Squad', href: '/shironeko-project/teams#sn-overlord-collab-nazarick' },
-    ],
-    quickGuides: [
-      { label: 'SSS Character Tier List', href: '/shironeko-project/tier-list' },
-      { label: '10+1 Stamp Card & Rerolls', href: '/shironeko-project/reroll' },
-      { label: 'Rune Memory Jewel Farming', href: '/shironeko-project/codes' },
-    ],
-    popularArticles: [
-      {
-        title: 'Character Tier List (Score 10.0 Trio)',
-        href: '/shironeko-project/tier-list',
-        thumbUrl: '/banners/menu/shironeko-project/tier-list.webp',
-      },
-      {
-        title: 'Xmas 2026 Stamp Card & Rerolls',
-        href: '/shironeko-project/reroll',
-        thumbUrl: '/banners/menu/shironeko-project/reroll.webp',
-      },
-      {
-        title: 'Best Signature Weapons & Builds',
-        href: '/shironeko-project/teams',
-        thumbUrl: '/banners/menu/shironeko-project/teams.webp',
-      },
-    ],
-    latestUpdates: [
-      {
-        title: 'Top 22 NEW WORLD’S Roster',
-        href: '/shironeko-project/characters',
-        thumbUrl: '/banners/menu/shironeko-project/characters.webp',
-      },
-      {
-        title: 'Rune Memory & 4-for-1 Weapon Trade',
-        href: '/shironeko-project/codes',
-        thumbUrl: '/banners/menu/shironeko-project/codes.webp',
-      },
-    ],
-  },
-  'inazuma-cross': {
-    bannerUrl: '/banners/games/inazuma-cross-hero.webp',
-    bannerObjectPosition: 'object-center',
-    featuredCharacters: [
-      { name: 'Shuu (Tezcat)', href: '/inazuma-cross/characters/shuu', portraitUrl: '/banners/portraits/inazuma-cross/shuu.webp' },
-      { name: 'Kirino Ranmaru', href: '/inazuma-cross/characters/kirino-ranmaru', portraitUrl: '/banners/portraits/inazuma-cross/kirino-ranmaru.webp' },
-      { name: 'Kino Aki', href: '/inazuma-cross/characters/kino-aki', portraitUrl: '/banners/portraits/inazuma-cross/kino-aki.webp' },
-      { name: 'Gazel', href: '/inazuma-cross/characters/gazel', portraitUrl: '/banners/portraits/inazuma-cross/gazel.webp' },
-      { name: 'Hakuryuu', href: '/inazuma-cross/characters/hakuryuu', portraitUrl: '/banners/portraits/inazuma-cross/hakuryuu.webp' },
-    ],
-    featuredEquipment: [
-      { label: 'Adult Endou Counter (Shuu + Hakuryuu)', href: '/inazuma-cross/teams#inazuma-adult-endou-go1' },
-      { label: 'Sasanami 2-Top (Sakurazaki + Haru)', href: '/inazuma-cross/teams#inazuma-sasanami-two-top' },
-      { label: 'Kira Hitomiko Wind/Wood (Gazel + Nero)', href: '/inazuma-cross/teams#inazuma-kira-hitomiko-gazel' },
-    ],
-    quickGuides: [
-      { label: 'Half-Anni SSS–S Tier List', href: '/inazuma-cross/tier-list' },
-      { label: 'Story 2-1 Unlimited Redraw Guide', href: '/inazuma-cross/reroll' },
-      { label: 'Active 7,000 Dia Ball Codes', href: '/inazuma-cross/codes' },
-    ],
-    popularArticles: [
-      {
-        title: 'Character Tier List (Kirino / Kino Aki / Shuu)',
-        href: '/inazuma-cross/tier-list',
-        thumbUrl: '/banners/menu/inazuma-cross/tier-list.webp',
-      },
-      {
-        title: 'Half-Anni Reroll & 3-BT Awakening Guide',
-        href: '/inazuma-cross/reroll',
-        thumbUrl: '/banners/menu/inazuma-cross/reroll.webp',
-      },
-      {
-        title: 'Best 10/10 Meta Formations',
-        href: '/inazuma-cross/teams',
-        thumbUrl: '/banners/menu/inazuma-cross/teams.webp',
-      },
-    ],
-    latestUpdates: [
-      {
-        title: 'Top 33 SSS–S Roster & Hiden-sho',
-        href: '/inazuma-cross/characters',
-        thumbUrl: '/banners/menu/inazuma-cross/characters.webp',
-      },
-      {
-        title: 'HALFMAJIDEKANSHA + VRX2026 Codes',
-        href: '/inazuma-cross/codes',
-        thumbUrl: '/banners/menu/inazuma-cross/codes.webp',
-      },
-    ],
-  },
-  'shinovi-nexus': {
-    bannerUrl: '/banners/games/shinovi-nexus-hero.webp',
-    bannerObjectPosition: 'object-center',
-    featuredCharacters: [
-      { name: 'Benihime (Swimsuit)', href: '/shinovi-nexus/characters/benihime-swimsuit', portraitUrl: '/banners/portraits/shinovi-nexus/benihime-swimsuit.webp' },
-      { name: 'Kira (China Dress)', href: '/shinovi-nexus/characters/kirameki-china', portraitUrl: '/banners/portraits/shinovi-nexus/kirameki-china.webp' },
-      { name: 'Kurumi (Swimsuit)', href: '/shinovi-nexus/characters/kurumi-swimsuit', portraitUrl: '/banners/portraits/shinovi-nexus/kurumi-swimsuit.webp' },
-      { name: 'Sara (Swimsuit)', href: '/shinovi-nexus/characters/sara-swimsuit', portraitUrl: '/banners/portraits/shinovi-nexus/sara-swimsuit.webp' },
-      { name: 'Touka (Swimsuit)', href: '/shinovi-nexus/characters/touka-swimsuit', portraitUrl: '/banners/portraits/shinovi-nexus/touka-swimsuit.webp' },
-    ],
-    featuredEquipment: [
-      { label: 'Yin Slash Core (Benihime + Touka)', href: '/shinovi-nexus/teams#shinovi-yin-slash-phys' },
-      { label: 'Ken Rip Core (Kurumi + Aizen)', href: '/shinovi-nexus/teams#shinovi-ken-rip-phys' },
-      { label: 'Sen Pierce Core (Kira China)', href: '/shinovi-nexus/teams#shinovi-sen-pierce-phys' },
-    ],
-    quickGuides: [
-      { label: '27-Card Launch Tier List', href: '/shinovi-nexus/tier-list' },
-      { label: '2-Min Reroll & 200-Pt Spark', href: '/shinovi-nexus/reroll' },
-      { label: '3,000+ Free Souls & Redraw Info', href: '/shinovi-nexus/codes' },
-    ],
-    popularArticles: [
-      {
-        title: 'Card Tier List (Kira China / Benihime)',
-        href: '/shinovi-nexus/tier-list',
-        thumbUrl: '/banners/menu/shinovi-nexus/tier-list.webp',
-      },
-      {
-        title: '2-Min Mobile Reroll & Spark Guide',
-        href: '/shinovi-nexus/reroll',
-        thumbUrl: '/banners/menu/shinovi-nexus/reroll.webp',
-      },
-      {
-        title: 'Best +400% Guard-Break Teams',
-        href: '/shinovi-nexus/teams',
-        thumbUrl: '/banners/menu/shinovi-nexus/teams.webp',
-      },
-    ],
-    latestUpdates: [
-      {
-        title: 'All 27 Ranked SSR–R Launch Cards',
-        href: '/shinovi-nexus/characters',
-        thumbUrl: '/banners/menu/shinovi-nexus/characters.webp',
-      },
-      {
-        title: '3,000 Launch Souls & Gifts Check',
-        href: '/shinovi-nexus/codes',
-        thumbUrl: '/banners/menu/shinovi-nexus/codes.webp',
-      },
-    ],
-  },
-  'kin-gtr': {
-    bannerUrl: '/banners/games/kin-gtr-hero.webp',
-    bannerObjectPosition: 'object-center',
-    featuredCharacters: [
-      { name: 'Kinnikuman Zebra', href: '/kin-gtr/characters/kinnikuman-zebra', portraitUrl: '/banners/portraits/kin-gtr/kinnikuman-zebra.webp' },
-      { name: 'Neptuneman (Revival)', href: '/kin-gtr/characters/neptuneman', portraitUrl: '/banners/portraits/kin-gtr/neptuneman.webp' },
-      { name: 'Akuma Shogun', href: '/kin-gtr/characters/akuma-shogun', portraitUrl: '/banners/portraits/kin-gtr/akuma-shogun.webp' },
-      { name: 'The Man', href: '/kin-gtr/characters/the-man', portraitUrl: '/banners/portraits/kin-gtr/the-man.webp' },
-      { name: 'Super Phoenix', href: '/kin-gtr/characters/super-phoenix', portraitUrl: '/banners/portraits/kin-gtr/super-phoenix.webp' },
-    ],
-    featuredEquipment: [
-      { label: 'Fated Princes (Zebra / Phoenix)', href: '/kin-gtr/teams#kin-fated-princes-unity' },
-      { label: 'Perfect 6/6 (Neptuneman / The Man)', href: '/kin-gtr/teams#kin-perfect-chojin-66' },
-      { label: 'Devil Dominion (Shogun + Silverman)', href: '/kin-gtr/teams#kin-devil-chojin-66' },
-    ],
-    quickGuides: [
-      { label: '2.5th Anniv SSS–SS Tier List', href: '/kin-gtr/tier-list' },
-      { label: '40–60 Pull Tutorial Redraw Guide', href: '/kin-gtr/reroll' },
-      { label: 'WEB Store Present Codes', href: '/kin-gtr/codes' },
-    ],
-    popularArticles: [
-      {
-        title: 'Chojin Tier List (Zebra / Neptuneman)',
-        href: '/kin-gtr/tier-list',
-        thumbUrl: '/banners/menu/kin-gtr/tier-list.webp',
-      },
-      {
-        title: 'Fast Tutorial Redraw & Potential Guide',
-        href: '/kin-gtr/reroll',
-        thumbUrl: '/banners/menu/kin-gtr/reroll.webp',
-      },
-      {
-        title: 'Best 6-Member Faction Tag Teams',
-        href: '/kin-gtr/teams',
-        thumbUrl: '/banners/menu/kin-gtr/teams.webp',
-      },
-    ],
-    latestUpdates: [
-      {
-        title: 'All 32 Ranked Chojin & Supports',
-        href: '/kin-gtr/characters',
-        thumbUrl: '/banners/menu/kin-gtr/characters.webp',
-      },
-      {
-        title: '2.5th Anniv 2,500 Gems & Present Codes',
-        href: '/kin-gtr/codes',
-        thumbUrl: '/banners/menu/kin-gtr/codes.webp',
       },
     ],
   },

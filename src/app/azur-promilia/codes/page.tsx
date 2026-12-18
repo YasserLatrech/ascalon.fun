@@ -51,7 +51,7 @@ export default function AzurPromiliaCodesPage() {
           banner={{
             variant: 'subpage',
             aspect: 'wide',
-            bannerUrl: AZUR_PROMILIA_GAME.bannerUrl,
+            bannerUrl: '/banners/games/azur-promilia-wiki-hero.webp',
             bannerAlt: 'Azur Promilia Redeem Codes',
             title: 'Azur Promilia Active Redeem Codes',
             objectPositionClass: 'object-[48%_18%]',
@@ -73,7 +73,7 @@ export default function AzurPromiliaCodesPage() {
             {
               title: 'Pre-Registration Launch Mail Bonus',
               paragraph:
-                'Open your Mailbox icon from the main Menu after unlocking Exploration: all V1.0 accounts receive Innocent Traces (Observation pulls), upgrade materials, and free 4★ Anise directly via Mail.',
+                'Open your Mailbox icon from the main Menu after unlocking Exploration: all V1.0 accounts receive Innocent Traces (Observation pulls), upgrade materials, and free 4â˜… Anise directly via Mail.',
             },
           ]}
         />

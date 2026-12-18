@@ -9,7 +9,7 @@ import {
 import { WikiGuideArticleView } from '@/components/macro/WikiGuideArticleView';
 import { JsonLd } from '@/components/micro/JsonLd';
 import { NteShell } from '@/components/NteShell';
-import { NTE_GAME, NTE_GUIDE_ARTICLES, getNteGuideArticle } from '@/di/container';
+import { NTE_GUIDE_ARTICLES, getNteGuideArticle } from '@/di/container';
 
 export const revalidate = 300;
 
@@ -18,7 +18,7 @@ const GUIDE_CFG: GuidePageConfig = {
   wikiTitle: 'NTE Wiki',
   hubPath: '/nte',
   guidesPath: '/nte/guides',
-  fallbackBannerUrl: NTE_GAME.bannerUrl,
+  fallbackBannerUrl: '/banners/games/nte-wiki-hero.webp',
 };
 
 export function generateStaticParams() {

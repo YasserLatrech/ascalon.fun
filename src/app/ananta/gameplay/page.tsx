@@ -54,8 +54,8 @@ export default function AnantaGameplayPage() {
         <div className="space-y-3">
           <GameHeaderBanner
             variant="subpage"
-            aspect="video"
-            bannerUrl={ANANTA_GAME.bannerUrl}
+            aspect="wide"
+            bannerUrl="/banners/games/ananta-wiki-hero.webp"
             bannerAlt="ANANTA Gameplay"
             eyebrow="No-Gacha Action RPG"
             eyebrowClass="text-sky-300"
@@ -71,7 +71,7 @@ export default function AnantaGameplayPage() {
                 className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-1.5"
               >
                 <div className="text-[10px] font-black uppercase text-sky-300">
-                  0{idx + 1} · Core System
+                  0{idx + 1} Â· Core System
                 </div>
                 <h2 className="text-sm font-black text-white">{sys.title}</h2>
                 <p className="text-xs text-[#cbd5e1] leading-relaxed">{sys.summary}</p>

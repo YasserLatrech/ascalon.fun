@@ -17,7 +17,7 @@ import { NTE_CONTENT_GUIDES, NTE_GACHA_BANNERS, NTE_GAME, NTE_GUIDE_ARTICLES } f
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'NTE Endgame, Gacha Banners & Progression Guides — Ver 1.4',
+  title: 'NTE Endgame, Gacha Banners & Progression Guides â€” Ver 1.4',
   description:
     'Complete Neverness to Everness (NTE) progression hub: Ver 1.4 Banner Pull Priority, Off-Orbit Dusk Ring Lv.65 clears, Esper Link reactions & Hethereau dailies.',
   path: '/nte/guides',
@@ -54,8 +54,8 @@ export default function NteGuidesPage() {
         <div className="space-y-4">
           <GameHeaderBanner
             variant="subpage"
-            aspect="video"
-            bannerUrl={NTE_GAME.bannerUrl}
+            aspect="wide"
+            bannerUrl="/banners/games/nte-wiki-hero.webp"
             bannerAlt="NTE Endgame & Content Guides"
             title="NTE Ver 1.4 Endgame & Progression Guides"
             metaNote="Gacha banner pull verdicts, Off-Orbit Dusk Ring clears & Esper Link mastery."
@@ -90,7 +90,7 @@ export default function NteGuidesPage() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
               <h2 className="text-sm sm:text-base font-black text-white">Current Gacha Banner Pull Priority</h2>
               <Link prefetch={false} href="/nte/reroll" className="text-xs font-bold text-purple-300 hover:underline">
-                View Reroll Priority →
+                View Reroll Priority â†’
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -104,7 +104,7 @@ export default function NteGuidesPage() {
                     <span className="text-[11px] font-bold text-amber-300">{banner.priority}</span>
                   </div>
                   <div className="text-xs font-semibold text-purple-300">
-                    {banner.featured} · <span className="text-[#9fb3d1]">{banner.window}</span>
+                    {banner.featured} Â· <span className="text-[#9fb3d1]">{banner.window}</span>
                   </div>
                   <p className="text-xs leading-relaxed text-[#cbd5e1]">{banner.summary}</p>
                 </article>

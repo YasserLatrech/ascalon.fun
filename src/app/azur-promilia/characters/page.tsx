@@ -57,7 +57,7 @@ export default function AzurPromiliaCharactersPage() {
     group: char.role,
     tag: char.element,
     tagClass: ELEMENT_TAG_STYLE[char.element],
-    shortRole: `${char.tier} · ${char.shortRole}`,
+    shortRole: `${char.tier} Â· ${char.shortRole}`,
     portraitUrl: char.portraitUrl,
     summary: char.summary,
     detailHref: `/azur-promilia/characters/${char.slug}`,
@@ -94,8 +94,8 @@ export default function AzurPromiliaCharactersPage() {
         <div className="space-y-3">
           <GameHeaderBanner
             variant="subpage"
-            aspect="video"
-            bannerUrl={AZUR_PROMILIA_GAME.bannerUrl}
+            aspect="wide"
+            bannerUrl="/banners/games/azur-promilia-wiki-hero.webp"
             bannerAlt="Azur Promilia Characters"
             title={`Azur Promilia V1.0 Characters (${AZUR_PROMILIA_CHARACTERS.length} Units)`}
             metaNote="Grouped by Combat Role with elemental tags. Tap any portrait to inspect builds and Sigils."

@@ -63,8 +63,8 @@ export default function StellaSoraGuidesPage() {
         <div className="space-y-4">
           <GameHeaderBanner
             variant="subpage"
-            aspect="video"
-            bannerUrl={STELLA_SORA_GAME.bannerUrl}
+            aspect="wide"
+            bannerUrl="/banners/games/stella-sora-wiki-hero.webp"
             bannerAlt="Stella Sora Star Tower Guides"
             title="Stella Sora Star Tower Quiz & Progression Guides"
             metaNote="Verified Star Tower quiz answer key, Tower Research tree priority & endgame farming."

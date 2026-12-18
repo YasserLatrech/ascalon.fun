@@ -64,11 +64,11 @@ export function GameWikiShell({
       {/* AppMedia Content Frame Header: Clean Sharp Hero on Hub OR Compact Bar on Sub-Articles + Full-Width Equal Tab Bar */}
       <div className="mx-auto w-full max-w-[1150px] px-2 sm:px-0">
         {isHub ? (
-          <div className="relative w-full overflow-hidden rounded-none border-x border-[#232e47] bg-[#0b101b]">
+          <div className="relative aspect-[1150/307] w-full overflow-hidden rounded-none border-x border-[#232e47] bg-[#0b101b]">
             <img
               src={meta.bannerUrl}
               alt={gameTitle}
-              className="block w-full h-auto"
+              className={`block h-full w-full object-cover ${meta.bannerObjectPosition ?? 'object-center'}`}
               loading="eager"
               decoding="sync"
             />

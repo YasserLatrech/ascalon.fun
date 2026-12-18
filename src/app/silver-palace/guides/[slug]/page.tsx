@@ -10,7 +10,6 @@ import { WikiGuideArticleView } from '@/components/macro/WikiGuideArticleView';
 import { JsonLd } from '@/components/micro/JsonLd';
 import { SilverPalaceShell } from '@/components/SilverPalaceShell';
 import {
-  SILVER_PALACE_GAME,
   SILVER_PALACE_GUIDE_ARTICLES,
   getSilverPalaceGuideArticle,
 } from '@/di/container';
@@ -22,7 +21,7 @@ const GUIDE_CFG: GuidePageConfig = {
   wikiTitle: 'Silver Palace Wiki',
   hubPath: '/silver-palace',
   guidesPath: '/silver-palace/guides',
-  fallbackBannerUrl: SILVER_PALACE_GAME.bannerUrl,
+  fallbackBannerUrl: '/banners/games/silver-palace-wiki-hero.webp',
 };
 
 export function generateStaticParams() {

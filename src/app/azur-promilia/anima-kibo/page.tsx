@@ -20,7 +20,7 @@ import {
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Azur Promilia Best Anima Weapons, Equipment & Kibo Tier Guide — V1.0',
+  title: 'Azur Promilia Best Anima Weapons, Equipment & Kibo Tier Guide â€” V1.0',
   description:
     'Azur Promilia Anima weapon tier list (SS, S, A), real in-game Accessories/Rings, Sigil sets, and Kibo companion guide.',
   path: '/azur-promilia/anima-kibo',
@@ -63,16 +63,16 @@ export default function AzurPromiliaAnimaKiboPage() {
           banner={{
             variant: 'subpage',
             aspect: 'wide',
-            bannerUrl: AZUR_PROMILIA_GAME.bannerUrl,
+            bannerUrl: '/banners/games/azur-promilia-wiki-hero.webp',
             bannerAlt: 'Azur Promilia Anima and Kibo Guide',
             title: 'Best Anima Weapons, Equipment & Kibo Guide',
             objectPositionClass: 'object-[48%_18%]',
           }}
           tocTitle="Azur Promilia Equipment & Kibo Contents"
           tierBoardId="anima-board"
-          tierBoardTitle="Anima Tier Ranking Board (SS – A)"
+          tierBoardTitle="Anima Tier Ranking Board (SS â€“ A)"
           catalogHref="/azur-promilia/selectors"
-          catalogLabel="5★ Selector Guide →"
+          catalogLabel="5â˜… Selector Guide â†’"
           detailsId="anima-tier-list"
           detailsTitle="Anima Stats & Best Characters"
           itemColumnLabel="Anima"

@@ -19,7 +19,7 @@ import {
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Azur Promilia 5★ Character & Anima Selector Priority Guide',
+  title: 'Azur Promilia 5â˜… Character & Anima Selector Priority Guide',
   description:
     'Who to pick with your Azur Promilia 5-Star Character & 5-Star Anima Selectors: Morwyn, Rubina, Shalle, Metsa & Luruka pairings plus Peipei skip warning.',
   path: '/azur-promilia/selectors',
@@ -55,7 +55,7 @@ export default function AzurPromiliaSelectorsPage() {
       buildBreadcrumbNode([
         { name: 'Ascalon.fun', path: '/' },
         { name: 'Azur Promilia Wiki', path: '/azur-promilia' },
-        { name: '5★ Selectors', path: '/azur-promilia/selectors' },
+        { name: '5â˜… Selectors', path: '/azur-promilia/selectors' },
       ]),
     ],
   };
@@ -63,16 +63,16 @@ export default function AzurPromiliaSelectorsPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <AzurPromiliaShell activeNav="selectors" breadcrumbLabel="5★ Selectors">
+      <AzurPromiliaShell activeNav="selectors" breadcrumbLabel="5â˜… Selectors">
         <div className="space-y-3">
           <GameHeaderBanner
             variant="subpage"
             aspect="wide"
-            bannerUrl={AZUR_PROMILIA_GAME.bannerUrl}
+            bannerUrl="/banners/games/azur-promilia-wiki-hero.webp"
             bannerAlt="Azur Promilia 5-Star Selectors"
             eyebrow="V1.0 Exchange"
             eyebrowClass="text-emerald-300"
-            title="5★ Character & Anima Selector Guide"
+            title="5â˜… Character & Anima Selector Guide"
             badge="Order Observation Milestones"
             badgeClass="bg-emerald-400 text-slate-950"
             objectPositionClass="object-[48%_18%]"
@@ -81,16 +81,16 @@ export default function AzurPromiliaSelectorsPage() {
           <section className="rounded-xl border border-emerald-500/35 bg-[#111726] p-3.5 space-y-2">
             <h2 className="text-sm font-black text-white">Selector Rules (Character &amp; Anima)</h2>
             <ul className="space-y-1 text-xs text-[#cbd5e1] leading-relaxed">
-              <li>• <strong className="text-emerald-300">Pulled Tushan Xiaoyu?</strong> Pick <strong className="text-white">Metsa</strong> for Wind support or a 2nd elemental carry (<strong className="text-white">Morwyn</strong>, <strong className="text-white">Rubina</strong>, or <strong className="text-white">Shalle</strong>).</li>
-              <li>• <strong className="text-white">Missing a 5★ Carry?</strong> Match partners: Morwyn + Metsa, Rubina + Luruka, Shalle + Abby/Luruka, Casbel + Lan Xiangzi.</li>
-              <li>• <strong className="text-amber-300">Save / Avoid Warning:</strong> Skip <strong className="text-white">Peipei</strong>, and hold your selector if saving for upcoming <strong className="text-white">Minamoto Chiyo</strong> or checking Anima pairing with your main attacker first.</li>
+              <li>â€¢ <strong className="text-emerald-300">Pulled Tushan Xiaoyu?</strong> Pick <strong className="text-white">Metsa</strong> for Wind support or a 2nd elemental carry (<strong className="text-white">Morwyn</strong>, <strong className="text-white">Rubina</strong>, or <strong className="text-white">Shalle</strong>).</li>
+              <li>â€¢ <strong className="text-white">Missing a 5â˜… Carry?</strong> Match partners: Morwyn + Metsa, Rubina + Luruka, Shalle + Abby/Luruka, Casbel + Lan Xiangzi.</li>
+              <li>â€¢ <strong className="text-amber-300">Save / Avoid Warning:</strong> Skip <strong className="text-white">Peipei</strong>, and hold your selector if saving for upcoming <strong className="text-white">Minamoto Chiyo</strong> or checking Anima pairing with your main attacker first.</li>
             </ul>
           </section>
 
           <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-sm font-black text-white">
-                Standard 5★ Exchange Priority ({AZUR_PROMILIA_SELECTORS.length} Characters)
+                Standard 5â˜… Exchange Priority ({AZUR_PROMILIA_SELECTORS.length} Characters)
               </h2>
               <span className="text-[11px] font-semibold text-[#9fb3d1]">{AZUR_PROMILIA_GAME.updatedAt}</span>
             </div>

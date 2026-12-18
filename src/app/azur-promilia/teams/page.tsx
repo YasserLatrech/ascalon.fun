@@ -60,7 +60,7 @@ export default function AzurPromiliaTeamsPage() {
           banner={{
             variant: 'subpage',
             aspect: 'wide',
-            bannerUrl: AZUR_PROMILIA_GAME.bannerUrl,
+            bannerUrl: '/banners/games/azur-promilia-wiki-hero.webp',
             bannerAlt: 'Azur Promilia Best Teams',
             title: 'Best 3-Unit Teams & Kibo Pairs',
             objectPositionClass: 'object-[48%_18%]',

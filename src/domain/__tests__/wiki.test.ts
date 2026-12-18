@@ -49,13 +49,8 @@ import { G_GENERATION_ETERNAL_DATASET } from '../../infrastructure/db/g-generati
 import { FATE_GRAND_ORDER_DATASET } from '../../infrastructure/db/fate-grand-order-data';
 import { ARKNIGHTS_DATASET } from '../../infrastructure/db/arknights-data';
 import { SLIME_ISEKAI_MEMORIES_DATASET } from '../../infrastructure/db/slime-isekai-memories-data';
-import { MONSTER_STRIKE_DATASET } from '../../infrastructure/db/monster-strike-data';
 import { PUZZLE_AND_DRAGONS_DATASET } from '../../infrastructure/db/puzzle-and-dragons-data';
 import { PIXEL_HEROES_DATASET } from '../../infrastructure/db/pixel-heroes-data';
-import { SHIRONEKO_PROJECT_DATASET } from '../../infrastructure/db/shironeko-project-data';
-import { INAZUMA_CROSS_DATASET } from '../../infrastructure/db/inazuma-cross-data';
-import { SHINOVI_NEXUS_DATASET } from '../../infrastructure/db/shinovi-nexus-data';
-import { KIN_GTR_DATASET } from '../../infrastructure/db/kin-gtr-data';
 import { BANG_DREAM_ON_DATASET } from '../../infrastructure/db/bang-dream-on-data';
 import {
   buildStandardWikiCodesJsonLd,
@@ -991,7 +986,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     const nextItems = roadmap.filter((w) => w.wikiStatus === 'next');
     const plannedItems = roadmap.filter((w) => w.wikiStatus === 'planned');
 
-    expect(liveItems).toHaveLength(21);
+    expect(liveItems).toHaveLength(16);
     expect(liveItems[0]?.title).toBe('Star Savior');
     expect(liveItems[0]?.isInternal).toBe(true);
     expect(liveItems[0]?.href).toBe('/starsavior');
@@ -1031,30 +1026,15 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(liveItems[12]?.title).toBe('Slime: Isekai Memories');
     expect(liveItems[12]?.isInternal).toBe(true);
     expect(liveItems[12]?.href).toBe('/slime-isekai-memories');
-    expect(liveItems[13]?.title).toBe('Monster Strike');
+    expect(liveItems[13]?.title).toBe('Puzzle & Dragons');
     expect(liveItems[13]?.isInternal).toBe(true);
-    expect(liveItems[13]?.href).toBe('/monster-strike');
-    expect(liveItems[14]?.title).toBe('Puzzle & Dragons');
+    expect(liveItems[13]?.href).toBe('/puzzle-and-dragons');
+    expect(liveItems[14]?.title).toBe('Pixel Heroes');
     expect(liveItems[14]?.isInternal).toBe(true);
-    expect(liveItems[14]?.href).toBe('/puzzle-and-dragons');
-    expect(liveItems[15]?.title).toBe('Pixel Heroes');
+    expect(liveItems[14]?.href).toBe('/pixel-heroes');
+    expect(liveItems[15]?.title).toBe('BanG Dream! Our Notes');
     expect(liveItems[15]?.isInternal).toBe(true);
-    expect(liveItems[15]?.href).toBe('/pixel-heroes');
-    expect(liveItems[16]?.title).toBe('Shironeko Project');
-    expect(liveItems[16]?.isInternal).toBe(true);
-    expect(liveItems[16]?.href).toBe('/shironeko-project');
-    expect(liveItems[17]?.title).toBe('Inazuma Eleven Cross');
-    expect(liveItems[17]?.isInternal).toBe(true);
-    expect(liveItems[17]?.href).toBe('/inazuma-cross');
-    expect(liveItems[18]?.title).toBe('Shinobi NEXUS: Senran Kagura');
-    expect(liveItems[18]?.isInternal).toBe(true);
-    expect(liveItems[18]?.href).toBe('/shinovi-nexus');
-    expect(liveItems[19]?.title).toBe('Kinnikuman: Gokutag Ranbu');
-    expect(liveItems[19]?.isInternal).toBe(true);
-    expect(liveItems[19]?.href).toBe('/kin-gtr');
-    expect(liveItems[20]?.title).toBe('BanG Dream! Our Notes');
-    expect(liveItems[20]?.isInternal).toBe(true);
-    expect(liveItems[20]?.href).toBe('/bang-dream-on');
+    expect(liveItems[15]?.href).toBe('/bang-dream-on');
     expect(SILVER_PALACE_CHARACTERS).toHaveLength(19);
     expect(ANANTA_CHARACTERS).toHaveLength(11);
     expect(AZUR_PROMILIA_CHARACTERS).toHaveLength(22);
@@ -1537,13 +1517,8 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(homeSrc).toContain('/fate-grand-order');
     expect(homeSrc).toContain('/arknights');
     expect(homeSrc).toContain('/slime-isekai-memories');
-    expect(homeSrc).toContain('/monster-strike');
     expect(homeSrc).toContain('/puzzle-and-dragons');
     expect(homeSrc).toContain('/pixel-heroes');
-    expect(homeSrc).toContain('/shironeko-project');
-    expect(homeSrc).toContain('/inazuma-cross');
-    expect(homeSrc).toContain('/shinovi-nexus');
-    expect(homeSrc).toContain('/kin-gtr');
     expect(homeSrc).toContain('/bang-dream-on');
     expect(homeSrc).not.toContain('HOME_FOOTER_COLUMNS');
 
@@ -1769,7 +1744,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       STAR_SAVIOR_CHARACTERS_SEED.map((c) => c.slug),
       indexable.map((g) => g.slug)
     );
-    expect(sitemapEntries.length).toBe(244);
+    expect(sitemapEntries.length).toBe(214);
 
     const fullSitemapEntries = buildStarSaviorSitemapEntries(
       STAR_SAVIOR_CHARACTERS_SEED.map((c) => c.slug),
@@ -1789,18 +1764,13 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
           FATE_GRAND_ORDER_DATASET,
           ARKNIGHTS_DATASET,
           SLIME_ISEKAI_MEMORIES_DATASET,
-          MONSTER_STRIKE_DATASET,
           PUZZLE_AND_DRAGONS_DATASET,
           PIXEL_HEROES_DATASET,
-          SHIRONEKO_PROJECT_DATASET,
-          INAZUMA_CROSS_DATASET,
-          SHINOVI_NEXUS_DATASET,
-          KIN_GTR_DATASET,
           BANG_DREAM_ON_DATASET,
         ].flatMap((w) => w.units.map((u) => `/${w.game.slug}/characters/${u.slug}`)),
       }
     );
-    expect(fullSitemapEntries.length).toBe(736);
+    expect(fullSitemapEntries.length).toBe(570);
     const fullSitemapXml = renderSitemapXml(fullSitemapEntries);
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/blue-archive/tier-list</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/wizardry-daphne/tier-list</loc>');
@@ -1808,13 +1778,8 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/fate-grand-order/tier-list</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/arknights/tier-list</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/slime-isekai-memories/tier-list</loc>');
-    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/monster-strike/tier-list</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/puzzle-and-dragons/tier-list</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/pixel-heroes/tier-list</loc>');
-    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/shironeko-project/tier-list</loc>');
-    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/inazuma-cross/tier-list</loc>');
-    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/shinovi-nexus/tier-list</loc>');
-    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/kin-gtr/tier-list</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/bang-dream-on/tier-list</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/blue-archive/characters/dress-hina</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/wizardry-daphne/characters/alice</loc>');
@@ -1822,13 +1787,8 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/fate-grand-order/characters/u-olga-marie</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/arknights/characters/kaltsit-esperanta</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/slime-isekai-memories/characters/blood-luminous</loc>');
-    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/monster-strike/characters/rinne</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/puzzle-and-dragons/characters/magnard</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/pixel-heroes/characters/seki</loc>');
-    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/shironeko-project/characters/ruushe</loc>');
-    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/inazuma-cross/characters/kirino-ranmaru</loc>');
-    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/shinovi-nexus/characters/kirameki-china</loc>');
-    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/kin-gtr/characters/kinnikuman-zebra</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/bang-dream-on/characters/taki-magic</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/nte/characters</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/arknights-endfield/operators</loc>');
@@ -1894,7 +1854,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/teams</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/codes</loc>');
     expect(xml).toContain('<lastmod>2026-12-18</lastmod>');
-    expect([...xml.matchAll(/<loc>/g)].length).toBe(244);
+    expect([...xml.matchAll(/<loc>/g)].length).toBe(214);
 
     const escapedXml = renderSitemapXml([
       { loc: 'https://ascalon.fun/a&b?x=1', lastmod: '2026-11-19' },
@@ -2324,13 +2284,8 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       FATE_GRAND_ORDER_DATASET,
       ARKNIGHTS_DATASET,
       SLIME_ISEKAI_MEMORIES_DATASET,
-      MONSTER_STRIKE_DATASET,
       PUZZLE_AND_DRAGONS_DATASET,
       PIXEL_HEROES_DATASET,
-      SHIRONEKO_PROJECT_DATASET,
-      INAZUMA_CROSS_DATASET,
-      SHINOVI_NEXUS_DATASET,
-      KIN_GTR_DATASET,
       BANG_DREAM_ON_DATASET,
     ];
     const rivalRe = /\b(appmedia|game8|famitsu|dengeki)\b/i;

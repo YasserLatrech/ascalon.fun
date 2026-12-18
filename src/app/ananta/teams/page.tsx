@@ -54,8 +54,8 @@ export default function AnantaTeamsPage() {
         <TeamFormationsView
           banner={{
             variant: 'subpage',
-            aspect: 'video',
-            bannerUrl: ANANTA_GAME.bannerUrl,
+            aspect: 'wide',
+            bannerUrl: '/banners/games/ananta-wiki-hero.webp',
             bannerAlt: 'ANANTA Best Squads',
             title: 'ANANTA Best 4-Character Squads',
             objectPositionClass: 'object-[55%_22%]',

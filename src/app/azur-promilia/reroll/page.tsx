@@ -60,7 +60,7 @@ export default function AzurPromiliaRerollPage() {
       name: ch.name,
       group: entry.tier,
       tag: ch.element,
-      shortRole: `${ch.tier} Meta · ${ch.role}`,
+      shortRole: `${ch.tier} Meta Â· ${ch.role}`,
       portraitUrl: ch.portraitUrl,
       summary: `${entry.note} ${ch.summary}`,
       detailHref: `/azur-promilia/characters/${ch.slug}`,
@@ -69,7 +69,7 @@ export default function AzurPromiliaRerollPage() {
       slug: ch.slug,
       name: ch.name,
       tier: entry.tier,
-      role: `${ch.tier} Meta · ${ch.element} ${ch.role}`,
+      role: `${ch.tier} Meta Â· ${ch.element} ${ch.role}`,
       portraitUrl: ch.portraitUrl,
       href: `/azur-promilia/characters/${ch.slug}`,
       note: entry.note,
@@ -98,33 +98,33 @@ export default function AzurPromiliaRerollPage() {
       <JsonLd data={jsonLd} />
       <AzurPromiliaShell activeNav="reroll" breadcrumbLabel="Reroll Guide">
         <GachaGuideView
-          eyebrow="Azur Promilia · V1.0"
+          eyebrow="Azur Promilia Â· V1.0"
           title="Azur Promilia Reroll Tier List & Best Starting Banner"
           updatedAt={AZUR_PROMILIA_GAME.updatedAt}
-          eyecatchUrl={AZUR_PROMILIA_GAME.bannerUrl}
+          eyecatchUrl="/banners/games/azur-promilia-wiki-hero.webp"
           eyecatchAlt="Azur Promilia Reroll Tier List"
           eyecatchObjectPosition="object-[35%_center]"
-          intro="Complete V1.0 reroll priority and starting banner guide for Azur Promilia: target Tushan Xiaoyu on Peach Blossom Pact (90-pull No-50/50 guarantee), pair Maple for Wind/SP resonance, and pick optimal Standard 5★ selector units."
+          intro="Complete V1.0 reroll priority and starting banner guide for Azur Promilia: target Tushan Xiaoyu on Peach Blossom Pact (90-pull No-50/50 guarantee), pair Maple for Wind/SP resonance, and pick optimal Standard 5â˜… selector units."
           gachaBanners={[
             {
               id: 'peach-blossom-pact',
               title: 'Peach Blossom Pact (Limited Banner)',
               href: '/azur-promilia/characters/tushan-xiaoyu',
               bannerUrl: '/banners/gacha/azur-promilia/peach-blossom-pact.webp',
-              rating: '★★★★★ #1 Reroll Banner',
-              badge: '90 Pity · Zero 50/50',
+              rating: 'â˜…â˜…â˜…â˜…â˜… #1 Reroll Banner',
+              badge: '90 Pity Â· Zero 50/50',
               period: 'V1.0 Launch Featured Window',
               featuredName: 'Tushan Xiaoyu (SS Wind/Light Assault)',
               featuredHref: '/azur-promilia/characters/tushan-xiaoyu',
               featuredIconUrl: tushan?.portraitUrl,
-              note: 'Spend Limited Destiny Observations here first for guaranteed featured 5★ Tushan Xiaoyu.',
+              note: 'Spend Limited Destiny Observations here first for guaranteed featured 5â˜… Tushan Xiaoyu.',
             },
             {
               id: 'maple-wind-partner',
               title: 'Wind Resonance Rate-Up Partner',
               href: '/azur-promilia/characters/maple',
               bannerUrl: '/banners/gacha/azur-promilia/maple-wind-partner.webp',
-              rating: '★★★★☆ Duo Synergy',
+              rating: 'â˜…â˜…â˜…â˜…â˜† Duo Synergy',
               badge: 'SP & Wind Support',
               period: 'V1.0 Companion Setup',
               featuredName: 'Maple (Wind / Fire Support)',
@@ -150,8 +150,8 @@ export default function AzurPromiliaRerollPage() {
           ]}
           pityHeaders={['Banner', 'Hard Pity', 'Rule', 'Selector Milestone']}
           pityRows={[
-            ['Peach Blossom Pact (Destiny)', '90 Pulls', 'No 50/50 · Guaranteed Tushan Xiaoyu', 'First 5★ guaranteed featured'],
-            ['Order Observation (Standard)', 'Standard Pool', 'Beginner 30 pulls for 24 tickets', 'Free 5★ Selector at 50 & 200 pulls'],
+            ['Peach Blossom Pact (Destiny)', '90 Pulls', 'No 50/50 Â· Guaranteed Tushan Xiaoyu', 'First 5â˜… guaranteed featured'],
+            ['Order Observation (Standard)', 'Standard Pool', 'Beginner 30 pulls for 24 tickets', 'Free 5â˜… Selector at 50 & 200 pulls'],
           ]}
           rerollTitle="V1.0 Reroll Tier List & Target Verdicts"
           rerollGroups={REROLL_GROUPS}

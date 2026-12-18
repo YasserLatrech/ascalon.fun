@@ -80,11 +80,11 @@ export function GameHeaderBanner({
       <h1 className="text-[20px] sm:text-[21px] font-black leading-snug tracking-tight text-white">
         {title}
       </h1>
-      <div className="w-full overflow-hidden rounded-[2px] border border-[#232e47] bg-[#0b0f19]">
+      <div className="aspect-[1150/307] w-full overflow-hidden rounded-[2px] border border-[#232e47] bg-[#0b0f19]">
         <img
           src={bannerUrl}
           alt={bannerAlt}
-          className="block w-full h-auto"
+          className={`block h-full w-full object-cover ${objectPositionClass === 'object-[50%_20%]' ? 'object-center' : objectPositionClass}`}
           loading="eager"
           decoding="async"
         />

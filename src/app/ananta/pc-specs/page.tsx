@@ -54,8 +54,8 @@ export default function AnantaPcSpecsPage() {
         <div className="space-y-3">
           <GameHeaderBanner
             variant="subpage"
-            aspect="video"
-            bannerUrl={ANANTA_GAME.bannerUrl}
+            aspect="wide"
+            bannerUrl="/banners/games/ananta-wiki-hero.webp"
             bannerAlt="ANANTA PC Requirements"
             eyebrow="System Specs"
             eyebrowClass="text-sky-300"
@@ -99,7 +99,7 @@ export default function AnantaPcSpecsPage() {
               ANANTA requires 40 GB of available solid-state storage alongside 16 GB of system
               memory and DirectX 12 graphics hardware (GTX 1060 6GB baseline or equivalent). Because
               traversal across Nova City and Chongxiao relies on continuous open-city asset
-              streaming—including swinging, wall-running, and rapid vehicle transitions—installing
+              streamingâ€”including swinging, wall-running, and rapid vehicle transitionsâ€”installing
               onto an NVMe or SATA SSD instead of a mechanical hard drive prevents texture pop-in
               and loading stutters during combat swaps.
             </p>
