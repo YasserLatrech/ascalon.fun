@@ -11,7 +11,9 @@ import { EquipmentCatalogView } from '@/components/macro/EquipmentCatalogView';
 import { JsonLd } from '@/components/micro/JsonLd';
 import { SilverPalaceShell } from '@/components/SilverPalaceShell';
 import {
+  SILVER_PALACE_CATALYSTS,
   SILVER_PALACE_CHARACTERS,
+  SILVER_PALACE_EPIPHANIES,
   SILVER_PALACE_GAME,
   SILVER_PALACE_GEAR_SETS,
   SILVER_PALACE_WEAPONS,
@@ -20,18 +22,19 @@ import {
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Silver Palace Best Motives (Weapons) & Reactor Gear Sets — Launch Guide',
+  title: 'Silver Palace Best Motives, Implements, Epiphanies & Catalysts',
   description:
-    'Silver Palace Motive tier list (SS/S/A), official stats & passives, fixed-stat 4pc Reactor Gear Sets & best character pairings.',
+    'Complete Silver Palace English equipment database: all 54 Motives (5★ & 4★), 16 fixed-stat 4pc Implement Sets (64 pieces), 29 5★ Epiphanies, and 17 Reactor Catalysts.',
   path: '/silver-palace/weapons-gear',
   ogImage: SILVER_PALACE_GAME.bannerUrl,
-  ogImageAlt: 'Silver Palace Motives and Reactor Gear Guide',
+  ogImageAlt: 'Silver Palace Motives, Implements, Epiphanies and Catalysts Guide',
   type: 'article',
   keywords: [
     'Silver Palace best Motives',
-    'Silver Palace weapons',
-    'Silver Palace gear sets',
-    'Mystery of Flame in Stone',
+    'Silver Palace Implements gear sets',
+    'Silver Palace Epiphanies Catalysts',
+    'The Burning Stone Mystery',
+    'Embers and Flame',
   ],
 });
 
@@ -66,28 +69,28 @@ export default function SilverPalaceWeaponsGearPage() {
             variant: 'subpage',
             aspect: 'wide',
             bannerUrl: '/banners/games/silver-palace-wiki-hero.webp',
-            bannerAlt: 'Silver Palace Motives and Reactor Gear',
-            title: 'Silver Palace Best Motives & Gear Sets',
+            bannerAlt: 'Silver Palace Motives, Implements, Epiphanies & Catalysts',
+            title: 'Silver Palace Motives, Implements, Epiphanies & Catalysts',
             objectPositionClass: 'object-[50%_20%]',
           }}
-          tocTitle="Silver Palace Motives & Gear Directory"
+          tocTitle="Silver Palace Equipment Directory"
           tierBoardId="motives-board"
-          tierBoardTitle="Motive Tier Ranking Board (SS – A)"
+          tierBoardTitle="Motive Tier Ranking Board (SS – A · 54 5★ & 4★ Weapons)"
           catalogHref="/silver-palace/characters"
           catalogLabel="Character Builds →"
           detailsId="motives-details"
-          detailsTitle="Motive Stats, Passives & Compatible Characters"
+          detailsTitle="Motive Stats, Passives & Identity Requirements"
           itemColumnLabel="Motive"
-          statsColumnLabel="Lv.Max Stats"
+          statsColumnLabel="Lv.80 Stats & Passive"
           usersColumnLabel="Best Users"
-          summaryColumnLabel="Passive Effect & Notes"
+          summaryColumnLabel="Passive Effect (T1→T5)"
           items={SILVER_PALACE_WEAPONS.map((wp) => ({
             slug: wp.slug,
             name: wp.name,
             tier: wp.tier,
             imageUrl: wp.imageUrl,
-            imageAspect: 'card',
-            category: wp.identity,
+            imageAspect: 'portrait',
+            category: `${wp.identity} · ${wp.rarity}`,
             stats: wp.mainStats,
             summary: wp.summary,
             users: wp.bestUsers
@@ -100,20 +103,44 @@ export default function SilverPalaceWeaponsGearPage() {
                 href: `/silver-palace/characters/${ch.slug}`,
               })),
           }))}
-          gearSectionId="reactor-gear-sets"
-          gearSectionTitle="4-Piece Reactor Gear Sets (Fixed Per-Rarity Stats)"
-          gearNotice="Gear spans 4 slots (Head, Necklace, Sub-Weapon, Accessory) with deterministic fixed stats per rarity—farm Gold-rarity 4pc sets at your highest unlocked boss difficulty instead of chasing random substats."
-          gearColumnLabel="Reactor Gear Set"
-          gearBonusLabel="4-Piece Set Bonus & Focus"
+          gearSectionId="implement-gear-sets"
+          gearSectionTitle="4-Piece Implement Gear Sets (All 16 Official Sets · Fixed Stats)"
+          gearNotice="Implements span 4 slots (Head, Neck, Secondary Weapon, Accessory) with NO 2-piece set bonus—always equip a matching 4-piece set. Stats per rarity are fixed (zero RNG substats), and Refine 0→5 doubles every piece’s second stat line. Fixed piece stats shown below at Orange Lv.70 (Refine 0)."
+          gearColumnLabel="Implement Set"
+          gearBonusLabel="4-Piece Bonus & Pieces"
           gearUsersLabel="Best Characters"
-          gearPriorityLabel="Farming Priority"
+          gearPriorityLabel="Lv.70 Fixed Piece Stats"
           gearSets={SILVER_PALACE_GEAR_SETS.map((gear) => ({
             id: gear.id,
             name: gear.name,
+            subtitle: gear.pieces,
+            imageUrl: gear.imageUrl,
+            pieceItems: gear.pieceItems,
             bonus: gear.focus,
             users: gear.bestUsers,
             priorityStats: gear.priorityStats,
           }))}
+          epiphaniesId="epiphanies-catalog"
+          epiphaniesTitle="All 29 5★ Epiphanies (Narrative Relics & Addendums)"
+          epiphaniesNotice="Epiphanies occupy each character’s 5th equipment slot. Every Epiphany has a fixed Main Stat, 3 fixed Substats, a named passive effect, and up to 4 rollable Addendums."
+          epiphanies={SILVER_PALACE_EPIPHANIES.map((ep) => ({
+            slug: ep.slug,
+            name: ep.name,
+            tier: ep.tier,
+            level: ep.level,
+            mainStat: ep.mainStat,
+            substats: ep.substats,
+            effectName: ep.effectName,
+            effect: ep.effect,
+            imageUrl: ep.imageUrl,
+            bestUsersText: ep.bestUsers
+              .map((slug) => charMap.get(slug)?.name || slug)
+              .join(', '),
+          }))}
+          catalystsId="catalysts-catalog"
+          catalystsTitle="All 17 Reactor Catalysts (Tactical Assault Sockets)"
+          catalystsNotice="Characters share a single team Power budget (3 → 7 → 14 by Crisis Level) across 3 Reactor sockets per unit (Socket 1 = 1 Power, Socket 2 = 2 Power, Socket 3 = 4 Power). Slotted Catalysts activate automatically on Tactical Assault swaps."
+          catalysts={SILVER_PALACE_CATALYSTS}
         />
       </SilverPalaceShell>
     </>

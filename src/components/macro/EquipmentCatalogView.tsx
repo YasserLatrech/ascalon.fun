@@ -21,7 +21,7 @@ export interface EquipmentCatalogItem {
   readonly name: string;
   readonly tier: 'SS' | 'S' | 'A';
   readonly imageUrl: string;
-  readonly imageAspect?: 'square' | 'card';
+  readonly imageAspect?: 'square' | 'card' | 'portrait';
   readonly category: string;
   readonly stats: string;
   readonly usersText?: string;
@@ -29,14 +29,45 @@ export interface EquipmentCatalogItem {
   readonly summary: string;
 }
 
+export interface GearPiecePreview {
+  readonly slot: string;
+  readonly name: string;
+  readonly stat: string;
+  readonly imageUrl: string;
+}
+
 export interface GearSetCatalogEntry {
   readonly id: string;
   readonly name: string;
   readonly subtitle?: string;
   readonly imageUrl?: string;
+  readonly pieceItems?: ReadonlyArray<GearPiecePreview>;
   readonly bonus: string;
   readonly users: string;
   readonly priorityStats: string;
+}
+
+export interface EpiphanyCatalogEntry {
+  readonly slug: string;
+  readonly name: string;
+  readonly tier: 'SS' | 'S' | 'A';
+  readonly level: string;
+  readonly mainStat: string;
+  readonly substats: string;
+  readonly effectName: string;
+  readonly effect: string;
+  readonly imageUrl: string;
+  readonly bestUsersText: string;
+}
+
+export interface CatalystCatalogEntry {
+  readonly slug: string;
+  readonly name: string;
+  readonly element: string;
+  readonly timing: string;
+  readonly effect: string;
+  readonly imageUrl: string;
+  readonly bestUsers: string;
 }
 
 export interface CompanionGuideEntry {
@@ -72,6 +103,14 @@ export interface EquipmentCatalogViewProps {
   readonly gearUsersLabel: string;
   readonly gearPriorityLabel: string;
   readonly gearSets: ReadonlyArray<GearSetCatalogEntry>;
+  readonly epiphaniesId?: string;
+  readonly epiphaniesTitle?: string;
+  readonly epiphaniesNotice?: string;
+  readonly epiphanies?: ReadonlyArray<EpiphanyCatalogEntry>;
+  readonly catalystsId?: string;
+  readonly catalystsTitle?: string;
+  readonly catalystsNotice?: string;
+  readonly catalysts?: ReadonlyArray<CatalystCatalogEntry>;
   readonly companionsId?: string;
   readonly companionsTitle?: string;
   readonly companions?: ReadonlyArray<CompanionGuideEntry>;
@@ -108,6 +147,14 @@ export function EquipmentCatalogView({
   gearUsersLabel,
   gearPriorityLabel,
   gearSets,
+  epiphaniesId = 'epiphanies-catalog',
+  epiphaniesTitle,
+  epiphaniesNotice,
+  epiphanies,
+  catalystsId = 'catalysts-catalog',
+  catalystsTitle,
+  catalystsNotice,
+  catalysts,
   companionsId = 'companions-guide',
   companionsTitle,
   companions,
@@ -164,6 +211,12 @@ export function EquipmentCatalogView({
     ...(showTierBoard && tierBoardTitle ? [{ id: tierBoardId, label: tierBoardTitle }] : []),
     { id: detailsId, label: detailsTitle },
     { id: gearSectionId, label: gearSectionTitle },
+    ...(epiphanies && epiphanies.length > 0 && epiphaniesTitle
+      ? [{ id: epiphaniesId, label: epiphaniesTitle }]
+      : []),
+    ...(catalysts && catalysts.length > 0 && catalystsTitle
+      ? [{ id: catalystsId, label: catalystsTitle }]
+      : []),
     ...(companions && companions.length > 0 && companionsTitle
       ? [{ id: companionsId, label: companionsTitle }]
       : []),
@@ -220,27 +273,32 @@ export function EquipmentCatalogView({
                   <div className="flex flex-wrap items-start gap-2.5 sm:gap-3 p-2.5 sm:p-3.5">
                     {tierItems.map((it) => {
                       const isCard = it.imageAspect === 'card';
+                      const isPortrait = it.imageAspect === 'portrait';
                       return (
                         <a
                           key={it.slug}
                           href={`#${it.slug}`}
                           title={it.name}
                           className={`group flex flex-col items-center text-center transition-transform hover:-translate-y-0.5 ${
-                            isCard ? 'w-28 sm:w-32' : 'w-[72px]'
+                            isCard ? 'w-28 sm:w-32' : isPortrait ? 'w-16 sm:w-[74px]' : 'w-[72px]'
                           }`}
                         >
                           <div
                             className={`overflow-hidden rounded-lg border-2 ${getTierBorderClass(
                               it.tier,
                             )} bg-[#090d16] shadow-sm ${
-                              isCard ? 'w-full aspect-video' : 'h-16 w-16 p-0.5'
+                              isCard ? 'w-full aspect-video' : isPortrait ? 'w-full aspect-[3/4]' : 'h-16 w-16 p-0.5'
                             }`}
                           >
                             <img
                               src={it.imageUrl}
                               alt={it.name}
                               className={`h-full w-full ${
-                                isCard ? 'object-cover' : 'object-contain'
+                                isCard
+                                  ? 'object-cover'
+                                  : isPortrait
+                                  ? 'object-cover object-[50%_18%]'
+                                  : 'object-contain'
                               }`}
                               loading="lazy"
                               decoding="async"
@@ -278,6 +336,7 @@ export function EquipmentCatalogView({
 
           {filteredItems.map((it) => {
             const isCard = it.imageAspect === 'card';
+            const isPortrait = it.imageAspect === 'portrait';
             return (
               <article
                 key={it.slug}
@@ -290,7 +349,11 @@ export function EquipmentCatalogView({
                       src={it.imageUrl}
                       alt={it.name}
                       className={`${
-                        isCard ? 'h-12 w-20 object-cover' : 'h-[50px] w-[50px] object-contain p-0.5'
+                        isCard
+                          ? 'h-12 w-20 object-cover'
+                          : isPortrait
+                          ? 'h-16 w-12 object-cover object-[50%_18%]'
+                          : 'h-[50px] w-[50px] object-contain p-0.5'
                       } rounded border border-[#334155] bg-[#080b12]`}
                       loading="lazy"
                       decoding="async"
@@ -380,8 +443,32 @@ export function EquipmentCatalogView({
                   )}
                 </div>
               </div>
-              <div className="p-2.5 space-y-1 min-w-0">
+              <div className="p-2.5 space-y-1.5 min-w-0">
                 <p className="text-[13px] leading-[1.55] text-[#e2e8f0]">{gear.bonus}</p>
+                {gear.pieceItems && gear.pieceItems.length > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
+                    {gear.pieceItems.map((pc) => (
+                      <div
+                        key={`${gear.id}-${pc.slot}`}
+                        className="flex items-center gap-2 rounded border border-[#1e293b] bg-[#090d16] p-1.5"
+                      >
+                        <img
+                          src={pc.imageUrl}
+                          alt={pc.name}
+                          className="h-9 w-9 rounded border border-[#334155] bg-[#05080f] p-0.5 object-contain shrink-0"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <div className="min-w-0 text-[11px]">
+                          <div className="font-extrabold text-white truncate">{pc.name}</div>
+                          <div className="text-[#93c5fd] font-semibold">
+                            {pc.slot} · <span className="text-[#fbbf24]">{pc.stat}</span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 <div className="text-[12px] font-semibold text-[#93c5fd]">
                   <span className="text-[#9fb3d1]">{gearUsersLabel}: </span>
                   {gear.users}
@@ -395,6 +482,97 @@ export function EquipmentCatalogView({
           ))}
         </div>
       </section>
+
+      {epiphanies && epiphanies.length > 0 && epiphaniesTitle && (
+        <section className="space-y-3">
+          <AppMediaH2 id={epiphaniesId}>{epiphaniesTitle}</AppMediaH2>
+          {epiphaniesNotice && (
+            <div className="rounded-none border border-[#232e47] bg-[#0e1422] p-3 text-[13px] text-[#dbe7f7] leading-[1.55]">
+              {epiphaniesNotice}
+            </div>
+          )}
+          <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#1e293b]">
+            <div className="hidden sm:grid sm:grid-cols-[190px_minmax(0,1fr)] bg-[#151e2e] border-b border-[#243049] text-[12px] font-extrabold text-[#dbeafe]">
+              <div className="px-3 py-2 border-r border-[#243049]">Epiphany (5★ Relic)</div>
+              <div className="px-3 py-2">Fixed Stats &amp; Epiphany Effect</div>
+            </div>
+            {epiphanies.map((ep) => (
+              <article
+                key={ep.slug}
+                id={`epiphany-${ep.slug}`}
+                className="scroll-mt-24 grid grid-cols-1 sm:grid-cols-[190px_minmax(0,1fr)] divide-y sm:divide-y-0 sm:divide-x divide-[#1e293b]"
+              >
+                <div className="flex sm:flex-col sm:items-center sm:text-center gap-2.5 p-2.5 sm:justify-center">
+                  <div className="relative shrink-0">
+                    <img
+                      src={ep.imageUrl}
+                      alt={ep.name}
+                      className="h-14 w-14 rounded border border-[#334155] bg-[#080b12] p-0.5 object-contain"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="absolute -top-1.5 -left-1.5">
+                      <TierRankBadge tier={ep.tier} size="xs" />
+                    </div>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[12.5px] font-extrabold text-[#60a5fa] leading-snug">{ep.name}</div>
+                    <div className="text-[10.5px] font-bold text-[#fbbf24]">{ep.level} · {ep.effectName}</div>
+                  </div>
+                </div>
+                <div className="p-2.5 space-y-1 min-w-0">
+                  <div className="text-[12px] font-bold text-[#93c5fd]">
+                    Main: {ep.mainStat} · <span className="text-[#cbd5e1]">{ep.substats}</span>
+                  </div>
+                  <p className="text-[13px] leading-[1.55] text-[#e2e8f0]">{ep.effect}</p>
+                  <div className="text-[12px] font-semibold text-[#fbbf24]">
+                    <span className="text-[#9fb3d1]">Recommended Users: </span>
+                    {ep.bestUsersText}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {catalysts && catalysts.length > 0 && catalystsTitle && (
+        <section className="space-y-3">
+          <AppMediaH2 id={catalystsId}>{catalystsTitle}</AppMediaH2>
+          {catalystsNotice && (
+            <div className="rounded-none border border-[#232e47] bg-[#0e1422] p-3 text-[13px] text-[#dbe7f7] leading-[1.55]">
+              {catalystsNotice}
+            </div>
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {catalysts.map((cat) => (
+              <article
+                key={cat.slug}
+                id={`catalyst-${cat.slug}`}
+                className="scroll-mt-24 flex items-start gap-2.5 rounded-none border border-[#232e47] bg-[#0e1422] p-2.5"
+              >
+                <img
+                  src={cat.imageUrl}
+                  alt={cat.name}
+                  className="h-11 w-11 rounded-full border border-[#334155] bg-[#080b12] p-0.5 object-contain shrink-0"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <div className="flex flex-wrap items-center justify-between gap-1">
+                    <h3 className="text-[13px] font-extrabold text-white">{cat.name}</h3>
+                    <span className="text-[10.5px] font-bold text-[#fbbf24]">
+                      {cat.element} · {cat.timing}
+                    </span>
+                  </div>
+                  <p className="text-[12.5px] leading-relaxed text-[#e2e8f0]">{cat.effect}</p>
+                  <div className="text-[11px] font-semibold text-[#93c5fd]">{cat.bestUsers}</div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {companions && companions.length > 0 && companionsTitle && (
         <section className="space-y-3">

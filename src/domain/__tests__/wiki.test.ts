@@ -67,8 +67,10 @@ import {
 import { WIKI_SIDEBAR_METADATA } from '../../components/medium/wikiSidebarData';
 import { SILVER_PALACE_CHARACTERS } from '../../infrastructure/db/silver-palace-data';
 import {
+  SILVER_PALACE_CATALYSTS,
   SILVER_PALACE_CODES,
   SILVER_PALACE_CONTENT_GUIDES,
+  SILVER_PALACE_EPIPHANIES,
   SILVER_PALACE_GEAR_SETS,
   SILVER_PALACE_TEAMS,
   SILVER_PALACE_WEAPONS,
@@ -1088,7 +1090,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(liveItems[15]?.title).toBe('BanG Dream! Our Notes');
     expect(liveItems[15]?.isInternal).toBe(true);
     expect(liveItems[15]?.href).toBe('/bang-dream-on');
-    expect(SILVER_PALACE_CHARACTERS).toHaveLength(19);
+    expect(SILVER_PALACE_CHARACTERS).toHaveLength(20);
     expect(ANANTA_CHARACTERS).toHaveLength(11);
     expect(AZUR_PROMILIA_CHARACTERS).toHaveLength(22);
     expect(ENDFIELD_OPERATORS).toHaveLength(36);
@@ -1364,9 +1366,12 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     for (const cg of AZUR_PROMILIA_CONTENT_GUIDES) expect(cjkRe.test(`${cg.title} ${cg.summary} ${cg.bullets.join(' ')}`)).toBe(false);
     expect(AZUR_PROMILIA_CODES.some((c) => c.code === 'AZPR1126' && c.status === 'Active')).toBe(true);
 
-    // Silver Palace Dec 14-15 Launch Coverage (19 Characters, 8 Motives, 4 Teams, 5 Active + 1 Expired Codes, 5 Guides)
-    expect(SILVER_PALACE_CHARACTERS.length).toBe(19);
-    expect(SILVER_PALACE_WEAPONS.length).toBe(8);
+    // Silver Palace Global Launch Coverage (20 Characters, 54 Motives, 16 Implements, 29 Epiphanies, 17 Catalysts)
+    expect(SILVER_PALACE_CHARACTERS.length).toBe(20);
+    expect(SILVER_PALACE_WEAPONS.length).toBe(54);
+    expect(SILVER_PALACE_GEAR_SETS.length).toBe(16);
+    expect(SILVER_PALACE_EPIPHANIES.length).toBe(29);
+    expect(SILVER_PALACE_CATALYSTS.length).toBe(17);
     const spSlugs = new Set(SILVER_PALACE_CHARACTERS.map((ch) => ch.slug));
     expect(SILVER_PALACE_CODES.filter((c) => c.status === 'Active').length).toBe(5);
     expect(SILVER_PALACE_CODES.some((c) => c.code === 'SILVERPALACE1214')).toBe(true);
@@ -1382,6 +1387,11 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       expect(b).toBeTruthy();
       expect(b!.bestWeapons.length).toBeGreaterThanOrEqual(1);
       expect(b!.gearSets.length).toBeGreaterThanOrEqual(1);
+      expect(b!.epiphanies?.length).toBeGreaterThanOrEqual(1);
+      expect(b!.catalysts?.length).toBe(3);
+      expect(b!.skillKits?.length).toBe(5);
+      expect(b!.dupePriority.length).toBe(6);
+      expect(b!.materials?.skillItems.length).toBeGreaterThanOrEqual(2);
       expect(cjkRe.test(`${b!.overview} ${b!.rotationSteps.join(' ')}`)).toBe(false);
     }
     for (const cg of SILVER_PALACE_CONTENT_GUIDES) expect(cjkRe.test(`${cg.title} ${cg.summary} ${cg.bullets.join(' ')}`)).toBe(false);
@@ -1823,7 +1833,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
         ].flatMap((w) => w.units.map((u) => `/${w.game.slug}/characters/${u.slug}`)),
       }
     );
-    expect(fullSitemapEntries.length).toBe(570);
+    expect(fullSitemapEntries.length).toBe(571);
     const fullSitemapXml = renderSitemapXml(fullSitemapEntries);
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/blue-archive/tier-list</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/wizardry-daphne/tier-list</loc>');
@@ -1858,6 +1868,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/arknights-endfield/operators/mimino</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/azur-promilia/characters/tushan-xiaoyu</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/silver-palace/characters/cinderella</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/silver-palace/characters/red-rose</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/silver-palace/characters/tinsley</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/silver-palace/weapons-gear</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/ananta/characters/taffy</loc>');
@@ -1997,7 +2008,16 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     }
     for (const g of SILVER_PALACE_GEAR_SETS) {
       if (g.imageUrl) assertAsset(g.imageUrl, `Silver Palace gear ${g.id}`);
+      for (const pc of g.pieceItems ?? []) assertAsset(pc.imageUrl, `Silver Palace piece ${g.id}:${pc.name}`);
       expect(CJK_REGEX.test(`${g.name} ${g.focus} ${g.priorityStats}`)).toBe(false);
+    }
+    for (const ep of SILVER_PALACE_EPIPHANIES) {
+      assertAsset(ep.imageUrl, `Silver Palace epiphany ${ep.slug}`);
+      expect(CJK_REGEX.test(`${ep.name} ${ep.effect}`)).toBe(false);
+    }
+    for (const cat of SILVER_PALACE_CATALYSTS) {
+      assertAsset(cat.imageUrl, `Silver Palace catalyst ${cat.slug}`);
+      expect(CJK_REGEX.test(`${cat.name} ${cat.effect}`)).toBe(false);
     }
     for (const ch of SILVER_PALACE_CHARACTERS) {
       assertAsset(ch.attributeIconUrl, `SP attribute icon ${ch.slug}`);
@@ -2008,6 +2028,10 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       for (const gs of b.gearSets) {
         if (gs.imageUrl) assertAsset(gs.imageUrl, `SP build gear ${ch.slug}:${gs.name}`);
       }
+      for (const ep of b.epiphanies ?? []) assertAsset(ep.imageUrl, `SP build epiphany ${ch.slug}:${ep.name}`);
+      for (const cat of b.catalysts ?? []) assertAsset(cat.imageUrl, `SP build catalyst ${ch.slug}:${cat.name}`);
+      for (const m of b.materials?.ascensionItems ?? []) assertAsset(m.imageUrl, `SP asc mat ${ch.slug}:${m.name}`);
+      for (const m of b.materials?.skillItems ?? []) assertAsset(m.imageUrl, `SP skill mat ${ch.slug}:${m.name}`);
       for (const sl of b.mainStatsBySlot ?? []) {
         if (sl.iconUrl) assertAsset(sl.iconUrl, `SP build slot ${ch.slug}:${sl.slot}`);
       }

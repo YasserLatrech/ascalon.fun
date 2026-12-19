@@ -64,7 +64,7 @@ export interface AppMediaVisualItemCard {
   readonly name: string;
   readonly imageUrl: string;
   readonly rank?: string;
-  readonly aspect?: 'square' | 'card';
+  readonly aspect?: 'square' | 'card' | 'portrait';
 }
 
 export function AppMediaVisualItemStrip({
@@ -97,6 +97,8 @@ export function AppMediaVisualItemStrip({
                 className={`relative overflow-hidden rounded-lg border border-[#334155] bg-[#080b12] group-hover:border-[#60a5fa] ${
                   item.aspect === 'card'
                     ? 'h-[46px] w-[76px]'
+                    : item.aspect === 'portrait'
+                    ? 'h-16 w-12'
                     : 'h-[50px] w-[50px] p-0.5'
                 }`}
               >
@@ -104,7 +106,11 @@ export function AppMediaVisualItemStrip({
                   src={item.imageUrl}
                   alt={item.name}
                   className={`h-full w-full ${
-                    item.aspect === 'card' ? 'object-cover' : 'object-contain'
+                    item.aspect === 'card'
+                      ? 'object-cover'
+                      : item.aspect === 'portrait'
+                      ? 'object-cover object-[50%_18%]'
+                      : 'object-contain'
                   }`}
                   loading="lazy"
                   decoding="async"

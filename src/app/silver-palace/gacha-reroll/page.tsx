@@ -118,13 +118,13 @@ export default function SilverPalaceGachaRerollPage() {
             {
               id: 'sp-monologues',
               title: 'Her Heart, The Furnace Core (Limited Motive)',
-              href: '/silver-palace/weapons-gear#mystery-of-flame-in-stone',
+              href: '/silver-palace/weapons-gear#the-burning-stone-mystery',
               bannerUrl: '/banners/gacha/silver-palace/furnace-core-motive.webp',
               rating: '★★★★☆ After Unit',
               badge: '80 Pity Motive',
               period: 'Dec 14, 2026 – Jan 4, 2027',
-              featuredName: 'Mystery of Flame in Stone (5★)',
-              featuredHref: '/silver-palace/weapons-gear#mystery-of-flame-in-stone',
+              featuredName: 'The Burning Stone Mystery (5★)',
+              featuredHref: '/silver-palace/weapons-gear#the-burning-stone-mystery',
               featuredIconUrl: SILVER_PALACE_WEAPONS[0]?.imageUrl,
               note: 'Cinderella signature 5★ Outlaw Motive boosting CRIT Rate and Ignis DMG. Roll only after securing Cinderella.',
             },
@@ -167,7 +167,7 @@ export default function SilverPalaceGachaRerollPage() {
             },
             {
               highlight: '80-Pull Motive Ceiling:',
-              text: 'Wait until you unlock Cinderella or another T0 carry before rolling Monologues for Mystery of Flame in Stone.',
+              text: 'Wait until you unlock Cinderella or another T0 carry before rolling Monologues for The Burning Stone Mystery.',
             },
             {
               highlight: 'Preserve Reactor Crystals:',

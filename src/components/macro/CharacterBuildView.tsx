@@ -15,7 +15,7 @@ export interface BuildWeaponRecommendation {
   readonly stats: string;
   readonly reason: string;
   readonly imageUrl?: string;
-  readonly imageAspect?: 'square' | 'card';
+  readonly imageAspect?: 'square' | 'card' | 'portrait';
   readonly rarity?: string;
   readonly href?: string;
 }
@@ -26,9 +26,64 @@ export interface BuildGearRecommendation {
   readonly priorityStats: string;
   readonly note: string;
   readonly imageUrl?: string;
-  readonly imageAspect?: 'square' | 'card';
+  readonly imageAspect?: 'square' | 'card' | 'portrait';
   readonly rarity?: string;
   readonly href?: string;
+}
+
+export interface BuildEpiphanyItem {
+  readonly name: string;
+  readonly rank: string;
+  readonly level: string;
+  readonly mainStat: string;
+  readonly substats: string;
+  readonly effect: string;
+  readonly addendumPriority?: string;
+  readonly imageUrl: string;
+  readonly rarity?: string;
+  readonly href?: string;
+}
+
+export interface BuildCatalystItem {
+  readonly socket: string;
+  readonly powerCost: string;
+  readonly name: string;
+  readonly element: string;
+  readonly timing: string;
+  readonly effect: string;
+  readonly imageUrl: string;
+}
+
+export interface BuildSkillKitEntry {
+  readonly slot: string;
+  readonly name: string;
+  readonly resourceNote?: string;
+  readonly description: string;
+  readonly methodNodes: ReadonlyArray<string>;
+}
+
+export interface BuildMaterialsSummary {
+  readonly totalOunce: string;
+  readonly ascensionItems: ReadonlyArray<{
+    readonly name: string;
+    readonly qty: string;
+    readonly tierBreakdown?: string;
+    readonly imageUrl: string;
+  }>;
+  readonly skillItems: ReadonlyArray<{
+    readonly name: string;
+    readonly qty: string;
+    readonly imageUrl: string;
+  }>;
+}
+
+export interface BuildTeamReplacement {
+  readonly slug: string;
+  readonly name: string;
+  readonly attribute: string;
+  readonly portraitUrl: string;
+  readonly note: string;
+  readonly href: string;
 }
 
 export interface BuildSkillPriorityItem {
@@ -94,10 +149,20 @@ export interface CharacterBuildViewProps {
   readonly weaponsCatalogLabel?: string;
   readonly gearTitle: string;
   readonly gearSets: ReadonlyArray<BuildGearRecommendation>;
+  readonly epiphaniesTitle?: string;
+  readonly epiphanies?: ReadonlyArray<BuildEpiphanyItem>;
+  readonly catalystsTitle?: string;
+  readonly catalysts?: ReadonlyArray<BuildCatalystItem>;
+  readonly catalystNote?: string;
   readonly mainStatsBySlot?: ReadonlyArray<BuildSlotStatItem>;
   readonly substatPriority?: string;
+  readonly skillKitsTitle?: string;
+  readonly skillKits?: ReadonlyArray<BuildSkillKitEntry>;
   readonly skillPriority: ReadonlyArray<BuildSkillPriorityItem>;
   readonly dupePriority: ReadonlyArray<BuildDupePriorityItem>;
+  readonly materialsTitle?: string;
+  readonly materials?: BuildMaterialsSummary;
+  readonly teamReplacements?: ReadonlyArray<BuildTeamReplacement>;
   readonly rotationSteps: ReadonlyArray<string>;
   readonly recommendedTeams: ReadonlyArray<BuildRecommendedTeam>;
   readonly faqItems?: ReadonlyArray<FaqEntry>;
@@ -122,7 +187,7 @@ function extractTierRank(rankStr: string): string | null {
 
 function getImpactBadgeClass(impact: string): string {
   const lower = impact.toLowerCase();
-  if (lower.includes('spike') || lower.includes('high') || lower.includes('core')) {
+  if (lower.includes('spike') || lower.includes('high') || lower.includes('core') || lower.includes('best')) {
     return 'bg-rose-500/20 text-rose-300 border-rose-500/40';
   }
   if (lower.includes('endgame') || lower.includes('luxury')) {
@@ -150,10 +215,20 @@ export function CharacterBuildView({
   weaponsCatalogLabel,
   gearTitle,
   gearSets,
+  epiphaniesTitle,
+  epiphanies,
+  catalystsTitle,
+  catalysts,
+  catalystNote,
   mainStatsBySlot,
   substatPriority,
+  skillKitsTitle,
+  skillKits,
   skillPriority,
   dupePriority,
+  materialsTitle,
+  materials,
+  teamReplacements,
   rotationSteps,
   recommendedTeams,
   faqItems,
@@ -162,6 +237,10 @@ export function CharacterBuildView({
 }: CharacterBuildViewProps) {
   const heroArt = fullArtUrl || portraitUrl;
   const hasSlotTable = (mainStatsBySlot && mainStatsBySlot.length > 0) || Boolean(substatPriority);
+  const hasEpiphanies = Boolean(epiphanies && epiphanies.length > 0);
+  const hasCatalysts = Boolean(catalysts && catalysts.length > 0);
+  const hasSkillKits = Boolean(skillKits && skillKits.length > 0);
+  const hasMaterials = Boolean(materials && (materials.ascensionItems.length > 0 || materials.skillItems.length > 0));
 
   const tocItems: TocItem[] = [
     { id: 'evaluation', label: `${name} Evaluation & Basic Info` },
@@ -170,13 +249,25 @@ export function CharacterBuildView({
       id: 'gear-sets',
       label: `${name}'s ${gearTitle}`,
       subItems: hasSlotTable
-        ? [{ id: 'main-stats', label: 'Recommended Main Stats & Substat Priority' }]
+        ? [{ id: 'main-stats', label: 'Recommended Main Stats & Slot Priority' }]
         : undefined,
     },
+    ...(hasEpiphanies
+      ? [{ id: 'epiphany-build', label: `${name}'s ${epiphaniesTitle || 'Recommended Epiphany'}` }]
+      : []),
+    ...(hasCatalysts
+      ? [{ id: 'catalyst-reactor', label: `${name}'s ${catalystsTitle || 'Reactor Catalysts'}` }]
+      : []),
     ...(recommendedTeams.length > 0
       ? [{ id: 'recommended-teams', label: `${name}'s Recommended Party Formations` }]
       : []),
-    { id: 'skills-dupes', label: 'Skill Priority & Dupe Breakpoints' },
+    ...(hasSkillKits
+      ? [{ id: 'skill-kit', label: `${name}'s ${skillKitsTitle || 'Full Skill Kit & Method Upgrades'}` }]
+      : []),
+    { id: 'skills-dupes', label: 'Skill Priority & Psyche Breakpoints' },
+    ...(hasMaterials
+      ? [{ id: 'upgrade-materials', label: `${name}'s ${materialsTitle || 'Ascension & Skill Materials'}` }]
+      : []),
     { id: 'combat-rotation', label: `${name}'s Combat Rotation & Usage` },
     ...(fullArtUrl ? [{ id: 'illustrations', label: `${name} Standing Artwork` }] : []),
     { id: 'faq', label: `${name} Build FAQ` },
@@ -345,7 +436,9 @@ export function CharacterBuildView({
           {weapons.map((w) => {
             const tierRank = extractTierRank(w.rank);
             const imgCls =
-              w.imageAspect === 'card'
+              w.imageAspect === 'portrait'
+                ? 'h-16 w-11 object-cover object-[50%_20%] rounded bg-[#090d16]'
+                : w.imageAspect === 'card'
                 ? 'h-11 w-[72px] object-cover rounded'
                 : 'h-12 w-12 object-contain rounded bg-[#090d16] p-0.5';
 
@@ -500,6 +593,107 @@ export function CharacterBuildView({
         )}
       </section>
 
+      {hasEpiphanies && epiphanies && (
+        <section className="space-y-3">
+          <AppMediaH2 id="epiphany-build">{`${name}'s ${epiphaniesTitle || 'Recommended Epiphany'}`}</AppMediaH2>
+          <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#232e47]">
+            <div className="hidden sm:grid sm:grid-cols-[200px_minmax(0,1fr)] border-b border-[#232e47] bg-[#161f33] text-[12px] font-extrabold text-[#c8d4e6]">
+              <div className="px-3 py-2 border-r border-[#232e47]">Epiphany (5★ Relic)</div>
+              <div className="px-3 py-2">Fixed Stats &amp; Effect</div>
+            </div>
+            {epiphanies.map((ep) => {
+              const epRank = extractTierRank(ep.rank);
+              const media = (
+                <div className="flex items-center gap-2.5">
+                  <img
+                    src={ep.imageUrl}
+                    alt={ep.name}
+                    className={`h-14 w-14 rounded border-2 ${getRarityBorderClass(ep.rarity || 'SS')} bg-[#090d16] p-0.5 object-contain shrink-0`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="min-w-0 space-y-1">
+                    <span className="block font-extrabold text-[13px] leading-snug text-[#60a5fa] group-hover:underline">
+                      {ep.name}
+                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {epRank ? <TierRankBadge tier={epRank} size="xs" /> : null}
+                      <span className="text-[10.5px] font-bold text-[#fbbf24]">{ep.level}</span>
+                    </div>
+                  </div>
+                </div>
+              );
+              return (
+                <div key={ep.name} className="grid grid-cols-1 sm:grid-cols-[200px_minmax(0,1fr)]">
+                  <div className="p-2.5 sm:border-r sm:border-[#243049] border-b sm:border-b-0 border-[#1e293b]">
+                    {ep.href ? (
+                      <Link prefetch={false} href={ep.href} className="group block">
+                        {media}
+                      </Link>
+                    ) : (
+                      media
+                    )}
+                  </div>
+                  <div className="p-2.5 space-y-1 min-w-0 text-[12.5px]">
+                    <div className="font-bold text-[#93c5fd]">
+                      Main: {ep.mainStat} <span className="text-[#94a3b8] font-normal">· {ep.substats}</span>
+                    </div>
+                    <p className="text-[#e2e8f0] leading-relaxed">{ep.effect}</p>
+                    {ep.addendumPriority && (
+                      <div className="text-[11.5px] font-semibold text-[#fbbf24]">
+                        Addenda: {ep.addendumPriority}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {hasCatalysts && catalysts && (
+        <section className="space-y-3">
+          <AppMediaH2 id="catalyst-reactor">{`${name}'s ${catalystsTitle || 'Recommended Reactor Catalysts'}`}</AppMediaH2>
+          {catalystNote && (
+            <div className="rounded-none border border-[#232e47] bg-[#0e1422] p-3 text-[12.5px] text-[#dbe7f7] leading-relaxed">
+              {catalystNote}
+            </div>
+          )}
+          <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#232e47]">
+            <div className="hidden sm:grid sm:grid-cols-[180px_minmax(0,1fr)] border-b border-[#232e47] bg-[#161f33] text-[12px] font-extrabold text-[#c8d4e6]">
+              <div className="px-3 py-2 border-r border-[#232e47]">Reactor Socket</div>
+              <div className="px-3 py-2">Catalyst &amp; Tactical Assault Trigger</div>
+            </div>
+            {catalysts.map((cat) => (
+              <div key={`${cat.socket}-${cat.name}`} className="grid grid-cols-1 sm:grid-cols-[180px_minmax(0,1fr)]">
+                <div className="p-2.5 sm:border-r sm:border-[#243049] border-b sm:border-b-0 border-[#1e293b] flex items-center gap-2.5">
+                  <img
+                    src={cat.imageUrl}
+                    alt={cat.name}
+                    className="h-10 w-10 rounded-full border border-[#334155] bg-[#090d16] p-0.5 object-contain shrink-0"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="min-w-0">
+                    <div className="font-extrabold text-[13px] text-white leading-snug">{cat.name}</div>
+                    <div className="text-[11px] font-bold text-[#fbbf24]">
+                      {cat.socket} · {cat.powerCost}
+                    </div>
+                  </div>
+                </div>
+                <div className="p-2.5 space-y-0.5 text-[12.5px]">
+                  <div className="font-bold text-[#93c5fd]">
+                    {cat.element} · Trigger: {cat.timing}
+                  </div>
+                  <p className="text-[#e2e8f0] leading-relaxed">{cat.effect}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* 4. H2: Recommended Party Formations (AppMedia Lineup Grid) */}
       {recommendedTeams.length > 0 && (
         <section className="space-y-3">
@@ -536,6 +730,78 @@ export function CharacterBuildView({
                 <p className="border-t border-[#1e293b] pt-2 text-[12.5px] leading-relaxed text-[#dbe7f7]">
                   • {team.summary}
                 </p>
+              </div>
+            ))}
+
+            {teamReplacements && teamReplacements.length > 0 && (
+              <div className="rounded-none border border-[#232e47] bg-[#0e1422] p-3 space-y-2">
+                <div className="border-b border-[#1e293b] pb-1.5 text-[12.5px] font-extrabold text-[#93c5fd]">
+                  Replacement Candidates (Substitute Options)
+                </div>
+                <div className="divide-y divide-[#1e293b]">
+                  {teamReplacements.map((rep) => (
+                    <div key={rep.slug} className="flex items-start gap-2.5 py-2 first:pt-1 last:pb-0">
+                      <Link prefetch={false} href={rep.href} className="shrink-0">
+                        <img
+                          src={rep.portraitUrl}
+                          alt={rep.name}
+                          className="h-12 w-12 rounded border border-[#334155] bg-[#080b12] object-cover object-top"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </Link>
+                      <div className="min-w-0 flex-1 text-[12.5px]">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Link prefetch={false} href={rep.href} className="font-extrabold text-[#60a5fa] hover:underline">
+                            {rep.name}
+                          </Link>
+                          <span className="text-[11px] font-bold text-[#fbbf24]">{rep.attribute}</span>
+                        </div>
+                        <p className="text-[#dbe7f7] leading-relaxed">{rep.note}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {hasSkillKits && skillKits && (
+        <section className="space-y-3">
+          <AppMediaH2 id="skill-kit">{`${name}'s ${skillKitsTitle || 'Full Skill Kit & Method Upgrades'}`}</AppMediaH2>
+          <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#232e47]">
+            <div className="hidden sm:grid sm:grid-cols-[175px_minmax(0,1fr)] border-b border-[#232e47] bg-[#161f33] text-[12px] font-extrabold text-[#c8d4e6]">
+              <div className="px-3 py-2 border-r border-[#232e47]">Skill</div>
+              <div className="px-3 py-2">Effects, Multipliers &amp; Method Nodes</div>
+            </div>
+            {skillKits.map((sk) => (
+              <div key={`${sk.slot}-${sk.name}`} className="grid grid-cols-1 sm:grid-cols-[175px_minmax(0,1fr)]">
+                <div className="p-2.5 sm:border-r sm:border-[#243049] border-b sm:border-b-0 border-[#1e293b] bg-[#111827]/60 space-y-1">
+                  <div className="inline-block rounded-[2px] border border-[#334155] bg-[#161f33] px-1.5 py-0.5 text-[10.5px] font-black text-[#93c5fd]">
+                    {sk.slot}
+                  </div>
+                  <div className="text-[13px] font-extrabold text-white leading-snug">{sk.name}</div>
+                  {sk.resourceNote && (
+                    <div className="text-[11px] font-bold text-[#fbbf24] leading-snug">{sk.resourceNote}</div>
+                  )}
+                </div>
+                <div className="p-2.5 space-y-1.5 text-[12.5px]">
+                  <p className="text-[#e2e8f0] leading-relaxed">{sk.description}</p>
+                  {sk.methodNodes.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-0.5">
+                      {sk.methodNodes.map((node) => (
+                        <span
+                          key={node}
+                          className="rounded border border-[#243049] bg-[#131b2e] px-1.5 py-0.5 text-[11px] font-semibold text-emerald-300"
+                        >
+                          {node}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             ))}
           </div>
@@ -602,6 +868,77 @@ export function CharacterBuildView({
           </div>
         </div>
       </section>
+
+      {hasMaterials && materials && (
+        <section className="space-y-3">
+          <AppMediaH2 id="upgrade-materials">{`${name}'s ${materialsTitle || 'Ascension & Method Upgrade Materials'}`}</AppMediaH2>
+          <div className="rounded-none border border-[#232e47] bg-[#0e1422] p-3 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2 text-[12.5px]">
+              <span className="font-extrabold text-[#93c5fd]">Full Ascension + Method Upgrade Total</span>
+              <span className="font-black text-[#fbbf24]">{materials.totalOunce}</span>
+            </div>
+
+            {materials.ascensionItems.length > 0 && (
+              <div className="space-y-1.5">
+                <div className="text-[11.5px] font-extrabold uppercase tracking-wide text-[#9fb3d1]">
+                  Potential Break (Lv.1 → Lv.80 Ascension)
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {materials.ascensionItems.map((mat) => (
+                    <div
+                      key={mat.name}
+                      className="flex items-center gap-2.5 rounded border border-[#243049] bg-[#111827] p-2"
+                    >
+                      <img
+                        src={mat.imageUrl}
+                        alt={mat.name}
+                        className="h-9 w-9 rounded border border-[#334155] bg-[#080b12] p-0.5 object-contain shrink-0"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="min-w-0 flex-1 text-[12px]">
+                        <div className="font-extrabold text-white leading-tight truncate">{mat.name}</div>
+                        <div className="font-bold text-[#fbbf24]">{mat.qty}</div>
+                        {mat.tierBreakdown && (
+                          <div className="text-[10.5px] text-[#94a3b8] leading-tight">{mat.tierBreakdown}</div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {materials.skillItems.length > 0 && (
+              <div className="space-y-1.5 pt-1">
+                <div className="text-[11.5px] font-extrabold uppercase tracking-wide text-[#9fb3d1]">
+                  Methods (Skill &amp; Talent Upgrades)
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {materials.skillItems.map((mat) => (
+                    <div
+                      key={mat.name}
+                      className="flex items-center gap-2.5 rounded border border-[#243049] bg-[#111827] p-2"
+                    >
+                      <img
+                        src={mat.imageUrl}
+                        alt={mat.name}
+                        className="h-9 w-9 rounded border border-[#334155] bg-[#080b12] p-0.5 object-contain shrink-0"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="min-w-0 flex-1 text-[12px]">
+                        <div className="font-extrabold text-white leading-tight truncate">{mat.name}</div>
+                        <div className="font-bold text-emerald-300">{mat.qty}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* 6. H2: Combat Rotation & How to Use */}
       <section className="space-y-3">

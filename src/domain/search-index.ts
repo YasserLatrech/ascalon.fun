@@ -134,12 +134,12 @@ export function buildGlobalSearchIndex(
     {
       id: 'hub:silver-palace-gear',
       category: 'Guide',
-      title: 'Silver Palace Best Motives (Weapons) & Reactor Gear Sets',
-      subtitle: 'Mystery of Flame in Stone, Immortal Chainsword & 4pc Gold Drop Sets',
+      title: 'Silver Palace Best Motives (54), Implements (16 Sets) & Epiphanies',
+      subtitle: 'The Burning Stone Mystery, Embers and Flame, 29 Epiphanies & 17 Catalysts',
       badge: 'SILVER PALACE',
       href: '/silver-palace/weapons-gear',
       iconUrl: spIconUrl,
-      keywords: 'silver palace motives weapons gear sets mystery of flame in stone chainsword',
+      keywords: 'silver palace motives implements epiphanies catalysts the burning stone mystery embers and flame',
     },
     {
       id: 'hub:silver-palace-gacha',

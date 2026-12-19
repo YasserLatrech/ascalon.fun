@@ -46,7 +46,7 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title: truncateMetaTitle(`${ch.name} Best Build, Motives & Teams — Silver Palace`, 60),
-    description: `Complete ${ch.name} (${displayTier} ${ch.attribute} ${ch.role}) Silver Palace build guide: best Motives, Reactor gear sets, skill priority & teams.`,
+    description: `Complete ${ch.name} (${displayTier} ${ch.attribute} ${ch.combatStyle ?? ch.role}) Silver Palace build guide: best Motives, 4pc Implements, 5★ Epiphany, Catalysts, Psyches I–VI & full Method kit.`,
     path: `/silver-palace/characters/${ch.slug}`,
     ogImage: ch.fullArtUrl ?? ch.portraitUrl,
     ogImageAlt: `${ch.name} Silver Palace Build Guide`,
@@ -99,15 +99,15 @@ export default async function SilverPalaceCharacterDetailPage({
     listLabel: 'Characters',
     path: `/silver-palace/characters/${ch.slug}`,
     name: ch.name,
-    headline: `${ch.name} Best Build, Motives & Teams — Silver Palace`,
-    description: `Complete ${ch.name} (${displayTier} ${ch.attribute} ${ch.role}) Silver Palace build guide: best Motives, Reactor gear sets, skill priority & teams.`,
+    headline: `${ch.name} Best Build, Motives, Implements & Skills — Silver Palace`,
+    description: `Complete ${ch.name} (${displayTier} ${ch.attribute} ${ch.combatStyle ?? ch.role}) Silver Palace build guide: best Motives, 4pc Implements, 5★ Epiphany, Reactor Catalysts, Psyches I–VI & Method kits.`,
     imageUrl: ch.fullArtUrl ?? ch.portraitUrl ?? '/banners/games/silver-palace-wiki-hero.webp',
     tier: displayTier,
     rarity: ch.faction,
     element: ch.attribute,
-    role: ch.role,
+    role: ch.combatStyle ?? ch.role,
     bestGearNote: build.bestWeapons[0]
-      ? `Top recommended Motive is ${build.bestWeapons[0].name} paired with ${build.gearSets[0]?.name ?? 'role-matched Reactor sets'}.`
+      ? `Top recommended Motive is ${build.bestWeapons[0].name} paired with 4pc ${build.gearSets[0]?.name ?? 'Implements'} and ${build.epiphanies?.[0]?.name ?? 'matched Epiphany'}.`
       : undefined,
   });
 
@@ -118,7 +118,7 @@ export default async function SilverPalaceCharacterDetailPage({
         <CharacterBuildView
           name={ch.name}
           tier={displayTier}
-          subtitle={`${ch.rarity ? `${ch.rarity} ` : ''}${ch.attribute} · ${ch.role} · ${ch.faction}`}
+          subtitle={`${ch.rarity ? `${ch.rarity} ` : ''}${ch.attribute} · ${ch.combatStyle ?? ch.role} · ${ch.faction}`}
           portraitUrl={ch.portraitUrl || '/banners/home/icons/portal_icon_087.webp'}
           fullArtUrl={ch.fullArtUrl}
           accentHex="#fbbf24"
@@ -128,12 +128,15 @@ export default async function SilverPalaceCharacterDetailPage({
             { label: 'Tier Rating', value: displayTier },
             ...(ch.rarity ? [{ label: 'Rarity', value: ch.rarity }] : []),
             { label: 'Reactor', value: ch.attribute, iconUrl: ch.attributeIconUrl },
-            { label: 'Combat Style', value: ch.role, iconUrl: ch.styleIconUrl },
+            { label: 'Combat Style', value: ch.combatStyle ?? ch.role, iconUrl: ch.styleIconUrl },
             ...(ch.identity
               ? [{ label: 'Identity', value: ch.identity, iconUrl: ch.identityIconUrl }]
               : []),
-            { label: 'Faction', value: ch.faction },
-            ...(ch.maxStats ? [{ label: 'Lv.Max Stats', value: ch.maxStats }] : []),
+            { label: 'Affiliation', value: ch.faction },
+            ...(ch.title ? [{ label: 'Title', value: ch.title }] : []),
+            ...(ch.weaponType ? [{ label: 'Armament', value: ch.weaponType }] : []),
+            ...(ch.resourceMechanic ? [{ label: 'Resource', value: ch.resourceMechanic }] : []),
+            ...(ch.maxStats ? [{ label: 'Lv.80 Base Stats', value: ch.maxStats }] : []),
             ...(ch.obtainMethod ? [{ label: 'Obtain Method', value: ch.obtainMethod }] : []),
             ...(ch.voiceActor ? [{ label: 'Voice Actor', value: ch.voiceActor }] : []),
           ]}
@@ -143,13 +146,23 @@ export default async function SilverPalaceCharacterDetailPage({
           weaponsTitle="Best Motive Weapons"
           weapons={build.bestWeapons}
           weaponsCatalogHref="/silver-palace/weapons-gear"
-          weaponsCatalogLabel="All Motives & Gear Sets →"
-          gearTitle="Optimal Reactor Gear & Fixed-Stat Slots"
+          weaponsCatalogLabel="All 54 Motives, 16 Implements & 29 Epiphanies →"
+          gearTitle="Optimal 4-Piece Implement Sets"
           gearSets={build.gearSets}
+          epiphaniesTitle="Recommended Epiphany (5★ Relic)"
+          epiphanies={build.epiphanies}
+          catalystsTitle="Recommended Reactor Catalysts"
+          catalysts={build.catalysts}
+          catalystNote={build.catalystNote}
           mainStatsBySlot={build.mainStatsBySlot}
           substatPriority={build.substatPriority}
+          skillKitsTitle="Full Skill Kit & Method Upgrades"
+          skillKits={build.skillKits}
           skillPriority={build.skillPriority}
           dupePriority={build.dupePriority}
+          materialsTitle="Potential Break & Method Materials"
+          materials={build.materials}
+          teamReplacements={build.teamReplacements}
           rotationSteps={build.rotationSteps}
           recommendedTeams={teamsToShow.map((team) => ({
             id: team.id,

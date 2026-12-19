@@ -213,10 +213,10 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
       { name: 'Rex', href: '/silver-palace/characters/rex', portraitUrl: '/banners/portraits/silver-palace/rex.webp' },
     ],
     featuredEquipment: [
-      { label: 'Mystery of Flame in Stone', href: '/silver-palace/weapons-gear#mystery-of-flame-in-stone' },
-      { label: 'Mystery of Chivalry', href: '/silver-palace/weapons-gear#mystery-of-chivalry' },
-      { label: 'Mystery of Daydream', href: '/silver-palace/weapons-gear#mystery-of-daydream' },
-      { label: 'Mystery of Order & Punishment', href: '/silver-palace/weapons-gear#mystery-of-order-and-punishment' },
+      { label: 'The Burning Stone Mystery', href: '/silver-palace/weapons-gear#the-burning-stone-mystery' },
+      { label: 'The Unrecognised Gear Mystery', href: '/silver-palace/weapons-gear#the-unrecognised-gear-mystery' },
+      { label: 'The Daydream Mystery', href: '/silver-palace/weapons-gear#the-daydream-mystery' },
+      { label: 'The Ordinance Mystery', href: '/silver-palace/weapons-gear#the-ordinance-mystery' },
     ],
     quickGuides: [
       { label: '100-Pull No-50/50 Pity Rules', href: '/silver-palace/gacha-reroll#pity-rates' },
@@ -236,7 +236,7 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
         thumbUrl: '/banners/menu/silver-palace/gacha-reroll.webp',
       },
       {
-        title: 'Signature 5★ Motives & Armor Sets Catalog',
+        title: 'Signature 5★ Motives, Implements & Epiphanies',
         href: '/silver-palace/weapons-gear',
         thumbUrl: '/banners/menu/silver-palace/weapons-gear.webp',
       },
@@ -268,8 +268,8 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
         thumbUrl: '/banners/games/silver-palace-hero-detective.jpg',
       },
       {
-        title: 'Fixed Gold Reactor Gear Slots Explained',
-        href: '/silver-palace/guides#motive-weapons-substats',
+        title: 'Fixed Lv.70 Implement Gear Slots Explained',
+        href: '/silver-palace/guides#implements-epiphanies-catalysts',
         thumbUrl: '/banners/menu/silver-palace/weapons-gear.webp',
       },
     ],
