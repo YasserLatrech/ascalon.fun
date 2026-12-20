@@ -15,7 +15,8 @@ export const SILVER_PALACE_WEAPONS: ReadonlyArray<SilverPalaceWeaponEntry> = [
     identity: 'Outlaw',
     passiveName: 'Burning Stone',
     mainStats: 'Lv.80: HP 5,250 · ATK 525 · Passive: CRIT Rate +24%→48%',
-    imageUrl: '/banners/equipment/silver-palace/motives/the-burning-stone-mystery.webp',
+    imageUrl: '/banners/equipment/silver-palace/mystery-of-flame-in-stone.webp',
+    imageAspect: 'card',
     bestUsers: ['cinderella', 'bentham', 'skink'],
     summary:
       'Outlaw 5★ limited signature Motive (Cinderella): CRIT Rate +24% (R5: +48%). Basic Attack hits grant +2.4%→4.8% Ignis DMG (6s, max 10 stacks); Ultimate grants 10 stacks immediately. At 10 stacks, gain +33.6%→67.2% CRIT DMG.',
@@ -28,7 +29,8 @@ export const SILVER_PALACE_WEAPONS: ReadonlyArray<SilverPalaceWeaponEntry> = [
     identity: 'Hero',
     passiveName: 'Doppelganger',
     mainStats: 'Lv.80: HP 4,988 · ATK 551 · Passive: ATK +16%→32%',
-    imageUrl: '/banners/equipment/silver-palace/motives/the-doppelganger-mystery.webp',
+    imageUrl: '/banners/equipment/silver-palace/mystery-of-the-doppelganger.webp',
+    imageAspect: 'card',
     bestUsers: ['the-detective', 'rex', 'alf'],
     summary:
       'Hero 5★ signature Motive (The Detective): ATK +16%→32%. Tactical Assault grants +10%→20% Gravitas DMG (16s), and Skill casts stack +5%→10% DMG (8s, up to 4 stacks). Highest ATK stat-stick among all launch Motives.',
@@ -41,7 +43,8 @@ export const SILVER_PALACE_WEAPONS: ReadonlyArray<SilverPalaceWeaponEntry> = [
     identity: 'Hero',
     passiveName: 'Ordinance',
     mainStats: 'Lv.80: HP 5,250 · ATK 525 · Passive: Resonance CRIT +24%→48%',
-    imageUrl: '/banners/equipment/silver-palace/motives/the-ordinance-mystery.webp',
+    imageUrl: '/banners/equipment/silver-palace/mystery-of-order-and-punishment.webp',
+    imageAspect: 'card',
     bestUsers: ['rex', 'the-detective', 'alf'],
     summary:
       'Hero 5★ signature Motive (Rex): Resonance CRIT +24%→48%. Tactical Assault adds +24%→48% Resonance CRIT Multiplier (18s), plus another +48%→96% Resonance CRIT Multiplier while active on the battlefield.',
@@ -54,7 +57,8 @@ export const SILVER_PALACE_WEAPONS: ReadonlyArray<SilverPalaceWeaponEntry> = [
     identity: 'Guardian',
     passiveName: 'Unrecognised Gear',
     mainStats: 'Lv.80: HP 5,250 · ATK 525 · Passive: Break DMG +20%→40%',
-    imageUrl: '/banners/equipment/silver-palace/motives/the-unrecognised-gear-mystery.webp',
+    imageUrl: '/banners/equipment/silver-palace/mystery-of-hidden-gears.webp',
+    imageAspect: 'card',
     bestUsers: ['tinsley', 'lorin', 'gratia'],
     summary:
       'Guardian 5★ signature Motive (Tinsley): Break DMG +20%→40%. Charged Attack hits add +10%→20% Break DMG (20s), and Skill hits stack +3%→6% Alba DMG (5s, max 9 stacks). Best offensive Break Motive in the game.',
@@ -67,7 +71,8 @@ export const SILVER_PALACE_WEAPONS: ReadonlyArray<SilverPalaceWeaponEntry> = [
     identity: 'Guardian',
     passiveName: 'Chivalry',
     mainStats: 'Lv.80: HP 5,512 · ATK 525 · Passive: Max HP +16%→32%',
-    imageUrl: '/banners/equipment/silver-palace/motives/the-chivalry-mystery.webp',
+    imageUrl: '/banners/equipment/silver-palace/mystery-of-chivalry.webp',
+    imageAspect: 'card',
     bestUsers: ['gratia', 'feys', 'firtho', 'susan'],
     summary:
       'Guardian 5★ signature Motive (Gratia): Max HP +16%→32%. Granting a shield boosts whole team ATK by +5%→10% and Ultimate Charge Efficiency by +5%→10% for 50s—highest base HP Motive for shielders.',
@@ -80,7 +85,8 @@ export const SILVER_PALACE_WEAPONS: ReadonlyArray<SilverPalaceWeaponEntry> = [
     identity: 'Witness',
     passiveName: 'Daydreaming',
     mainStats: 'Lv.80: HP 5,250 · ATK 525 · Passive: Ult Charge Efficiency +30%→60%',
-    imageUrl: '/banners/equipment/silver-palace/motives/the-daydream-mystery.webp',
+    imageUrl: '/banners/equipment/silver-palace/mystery-of-daydream.webp',
+    imageAspect: 'card',
     bestUsers: ['cynthia-ii', 'grimm', 'argos'],
     summary:
       'Witness 5★ signature Motive (Cynthia II, claimable free via 14-Day Reprise Login): Ultimate Charge Efficiency +30%→60%. Tactical Assault boosts holder ATK +10%→20% (16s) and Ultimate buffs entire squad ATK +10%→20% for 50s.',
@@ -106,7 +112,8 @@ export const SILVER_PALACE_WEAPONS: ReadonlyArray<SilverPalaceWeaponEntry> = [
     identity: 'Victim',
     passiveName: 'Love and Death',
     mainStats: 'Lv.80: HP 5,250 · ATK 525 · Passive: Ult Charge Efficiency +30%→60%',
-    imageUrl: '/banners/equipment/silver-palace/motives/the-love-and-death-mystery.webp',
+    imageUrl: '/banners/equipment/silver-palace/mystery-of-love-and-death.webp',
+    imageAspect: 'card',
     bestUsers: ['morgane', 'cordelia'],
     summary:
       'Victim 5★ signature Motive (Morgane): Ultimate Charge Efficiency +30%→60%. Tactical Assault grants +10%→20% Ferrugo DMG (16s), and Skill hits stack +2%→4% Team ATK (50s, max 5 stacks for +20% Team ATK).',
@@ -199,7 +206,8 @@ export const SILVER_PALACE_WEAPONS: ReadonlyArray<SilverPalaceWeaponEntry> = [
     identity: 'Guardian',
     passiveName: 'Heartbeat',
     mainStats: 'Lv.80: HP 3,675 · ATK 368 · Passive: Max HP +14%→28%',
-    imageUrl: '/banners/equipment/silver-palace/motives/the-heart-rate-mystery.webp',
+    imageUrl: '/banners/equipment/silver-palace/mystery-of-the-heart-rate.webp',
+    imageAspect: 'card',
     bestUsers: ['firtho', 'gratia', 'feys'],
     summary:
       'Guardian 4★ signature Motive (Firtho): Max HP +14%→28%. Healing teammates grants up to 3 stacks of +1%→2% Team ATK and +1.6%→3.2% Team Ultimate Charge Efficiency for 50s.',
@@ -212,7 +220,8 @@ export const SILVER_PALACE_WEAPONS: ReadonlyArray<SilverPalaceWeaponEntry> = [
     identity: 'Outlaw',
     passiveName: 'Office',
     mainStats: 'Lv.80: HP 3,675 · ATK 368 · Passive: ATK +14%→28%',
-    imageUrl: '/banners/equipment/silver-palace/motives/the-office-mystery.webp',
+    imageUrl: '/banners/equipment/silver-palace/mystery-of-the-office.webp',
+    imageAspect: 'card',
     bestUsers: ['bentham', 'cinderella'],
     summary:
       'Outlaw 4★ signature Motive (Bentham): ATK +14%→28%. Skill activations stack +6%→12% Glacies DMG (10s, max 3 stacks). Top 4★ Glacies weapon for Bentham.',
@@ -342,7 +351,8 @@ export const SILVER_PALACE_WEAPONS: ReadonlyArray<SilverPalaceWeaponEntry> = [
     identity: 'Witness',
     passiveName: 'Duplicity',
     mainStats: 'Lv.80: HP 3,675 · ATK 368 · Passive: Ult Charge Efficiency +21%→42%',
-    imageUrl: '/banners/equipment/silver-palace/motives/the-duplicity-mystery.webp',
+    imageUrl: '/banners/equipment/silver-palace/mystery-of-false-heart.webp',
+    imageAspect: 'card',
     bestUsers: ['cynthia-ii', 'argos', 'grimm'],
     summary:
       'Witness 4★ Motive: Ultimate Charge Efficiency +21%→42%. Ultimate DMG stacks +3%→6% Team ATK (50s, max 2 stacks). Solid Witness budget pick before The Daydream Mystery.',

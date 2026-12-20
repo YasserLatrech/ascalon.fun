@@ -280,14 +280,14 @@ export function EquipmentCatalogView({
                           href={`#${it.slug}`}
                           title={it.name}
                           className={`group flex flex-col items-center text-center transition-transform hover:-translate-y-0.5 ${
-                            isCard ? 'w-28 sm:w-32' : isPortrait ? 'w-[54px] sm:w-[60px]' : 'w-[72px]'
+                            isCard ? 'w-[144px] sm:w-[152px]' : isPortrait ? 'w-[100px] sm:w-[112px]' : 'w-[72px]'
                           }`}
                         >
                           <div
                             className={`overflow-hidden rounded-lg border-2 ${getTierBorderClass(
                               it.tier,
                             )} bg-[#090d16] shadow-sm ${
-                              isCard ? 'w-full aspect-video' : isPortrait ? 'w-full aspect-[10/21] p-0.5' : 'h-16 w-16 p-0.5'
+                              isCard ? 'w-full aspect-[2/1]' : isPortrait ? 'w-full aspect-[4/5]' : 'h-16 w-16 p-0.5'
                             }`}
                           >
                             <img
@@ -295,7 +295,9 @@ export function EquipmentCatalogView({
                               alt={it.name}
                               className={`h-full w-full ${
                                 isCard
-                                  ? 'object-cover'
+                                  ? 'object-cover object-center'
+                                  : isPortrait
+                                  ? 'object-cover object-[50%_18%]'
                                   : 'object-contain'
                               }`}
                               loading="eager"
@@ -327,8 +329,8 @@ export function EquipmentCatalogView({
         <AppMediaH2 id={detailsId}>{detailsTitle}</AppMediaH2>
 
         <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#1e293b]">
-          <div className="hidden sm:grid sm:grid-cols-[190px_minmax(0,1fr)] bg-[#151e2e] border-b border-[#243049] text-[12px] font-extrabold text-[#dbeafe]">
-            <div className="px-3 py-2 border-r border-[#243049]">{itemColumnLabel}</div>
+          <div className="hidden sm:grid sm:grid-cols-[200px_minmax(0,1fr)] bg-[#151e2e] border-b border-[#243049] text-[12px] font-extrabold text-[#dbeafe]">
+            <div className="px-3 py-2 border-r border-[#243049] text-center">{itemColumnLabel}</div>
             <div className="px-3 py-2">{summaryColumnLabel} &amp; {statsColumnLabel}</div>
           </div>
 
@@ -339,7 +341,7 @@ export function EquipmentCatalogView({
               <article
                 key={it.slug}
                 id={it.slug}
-                className="scroll-mt-24 grid grid-cols-1 sm:grid-cols-[190px_minmax(0,1fr)] divide-y sm:divide-y-0 sm:divide-x divide-[#1e293b] hover:bg-[#141d31]/50 transition-colors"
+                className="scroll-mt-24 grid grid-cols-1 sm:grid-cols-[200px_minmax(0,1fr)] divide-y sm:divide-y-0 sm:divide-x divide-[#1e293b] hover:bg-[#141d31]/50 transition-colors"
               >
                 <div className="flex sm:flex-col sm:items-center sm:text-center gap-2.5 p-2.5 sm:justify-center">
                   <div className="relative shrink-0">
@@ -348,10 +350,10 @@ export function EquipmentCatalogView({
                       alt={it.name}
                       className={`${
                         isCard
-                          ? 'h-12 w-20 object-cover'
+                          ? 'h-[75px] w-[150px] object-cover object-center'
                           : isPortrait
-                          ? 'h-[84px] w-[40px] object-contain p-0.5'
-                          : 'h-[50px] w-[50px] object-contain p-0.5'
+                          ? 'h-[140px] w-[112px] object-cover object-[50%_18%]'
+                          : 'h-[56px] w-[56px] object-contain p-0.5'
                       } rounded border border-[#334155] bg-[#080b12]`}
                       loading="eager"
                       decoding="async"
@@ -429,7 +431,7 @@ export function EquipmentCatalogView({
                   <img
                     src={gear.imageUrl}
                     alt={gear.name}
-                    className="h-[50px] w-[50px] rounded border border-[#334155] bg-[#080b12] p-0.5 object-contain shrink-0"
+                    className="h-[60px] w-[60px] rounded border border-[#334155] bg-[#080b12] p-0.5 object-contain shrink-0"
                     loading="eager"
                     decoding="async"
                   />
@@ -453,7 +455,7 @@ export function EquipmentCatalogView({
                         <img
                           src={pc.imageUrl}
                           alt={pc.name}
-                          className="h-9 w-9 rounded border border-[#334155] bg-[#05080f] p-0.5 object-contain shrink-0"
+                          className="h-11 w-11 rounded border border-[#334155] bg-[#05080f] p-0.5 object-contain shrink-0"
                           loading="eager"
                           decoding="async"
                         />
@@ -505,7 +507,7 @@ export function EquipmentCatalogView({
                     <img
                       src={ep.imageUrl}
                       alt={ep.name}
-                      className="h-14 w-14 rounded border border-[#334155] bg-[#080b12] p-0.5 object-contain"
+                      className="h-[80px] w-[80px] rounded border border-[#334155] bg-[#080b12] p-0.5 object-contain"
                       loading="eager"
                       decoding="async"
                     />

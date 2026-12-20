@@ -428,22 +428,23 @@ export function CharacterBuildView({
         <AppMediaH2 id="weapons-build">{`${name}'s ${weaponsTitle}`}</AppMediaH2>
 
         <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#232e47]">
-          <div className="hidden sm:grid sm:grid-cols-[200px_minmax(0,1fr)] border-b border-[#232e47] bg-[#161f33] text-[12px] font-extrabold text-[#c8d4e6]">
-            <div className="px-3 py-2 border-r border-[#232e47]">Weapon / Equipment</div>
+          <div className="hidden sm:grid sm:grid-cols-[205px_minmax(0,1fr)] border-b border-[#232e47] bg-[#161f33] text-[12px] font-extrabold text-[#c8d4e6]">
+            <div className="px-3 py-2 border-r border-[#232e47] text-center">Weapon / Equipment</div>
             <div className="px-3 py-2">Stats &amp; Evaluation</div>
           </div>
 
           {weapons.map((w) => {
             const tierRank = extractTierRank(w.rank);
+            const isCard = w.imageAspect === 'card';
             const imgCls =
               w.imageAspect === 'portrait'
-                ? 'h-[84px] w-[40px] object-contain rounded bg-[#090d16] p-0.5'
-                : w.imageAspect === 'card'
-                ? 'h-11 w-[72px] object-cover rounded'
-                : 'h-12 w-12 object-contain rounded bg-[#090d16] p-0.5';
+                ? 'w-[116px] h-[145px] object-cover object-[50%_18%] rounded bg-[#090d16]'
+                : isCard
+                ? 'w-[156px] h-[78px] object-cover object-center rounded bg-[#090d16]'
+                : 'h-16 w-16 object-contain rounded bg-[#090d16] p-0.5';
 
             const itemMedia = (
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-col items-center text-center gap-1.5">
                 {w.imageUrl && (
                   <img
                     src={w.imageUrl}
@@ -457,7 +458,7 @@ export function CharacterBuildView({
                   <span className="block font-extrabold text-[13px] leading-snug text-[#60a5fa] group-hover:underline">
                     {w.name}
                   </span>
-                  <div>
+                  <div className="flex justify-center">
                     {tierRank ? (
                       <TierRankBadge tier={tierRank} size="sm" />
                     ) : (
@@ -473,9 +474,9 @@ export function CharacterBuildView({
             return (
               <div
                 key={w.name}
-                className="grid grid-cols-1 sm:grid-cols-[200px_minmax(0,1fr)] hover:bg-[#141d31]/50 transition-colors"
+                className="grid grid-cols-1 sm:grid-cols-[205px_minmax(0,1fr)] hover:bg-[#141d31]/50 transition-colors"
               >
-                <div className="p-2.5 sm:border-r sm:border-[#243049] border-b sm:border-b-0 border-[#1e293b]">
+                <div className="p-2.5 sm:border-r sm:border-[#243049] border-b sm:border-b-0 border-[#1e293b] flex items-center justify-center">
                   {w.href ? (
                     <Link prefetch={false} href={w.href} className="group block">
                       {itemMedia}
@@ -523,7 +524,7 @@ export function CharacterBuildView({
                     <img
                       src={g.imageUrl}
                       alt={g.name}
-                      className={`h-14 w-14 rounded border-2 ${getRarityBorderClass(
+                      className={`h-16 w-16 rounded border-2 ${getRarityBorderClass(
                         g.rarity,
                       )} bg-[#090d16] p-0.5 object-contain shrink-0`}
                       loading="eager"
@@ -565,7 +566,7 @@ export function CharacterBuildView({
                             <img
                               src={row.iconUrl}
                               alt={row.slot}
-                              className="h-8 w-8 rounded border border-[#334155] bg-[#090d16] object-contain shrink-0"
+                              className="h-12 w-12 rounded border border-[#334155] bg-[#090d16] object-contain shrink-0"
                               loading="eager"
                               decoding="async"
                             />
@@ -597,18 +598,18 @@ export function CharacterBuildView({
         <section className="space-y-3">
           <AppMediaH2 id="epiphany-build">{`${name}'s ${epiphaniesTitle || 'Recommended Epiphany'}`}</AppMediaH2>
           <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#232e47]">
-            <div className="hidden sm:grid sm:grid-cols-[200px_minmax(0,1fr)] border-b border-[#232e47] bg-[#161f33] text-[12px] font-extrabold text-[#c8d4e6]">
-              <div className="px-3 py-2 border-r border-[#232e47]">Epiphany (5★ Relic)</div>
+            <div className="hidden sm:grid sm:grid-cols-[205px_minmax(0,1fr)] border-b border-[#232e47] bg-[#161f33] text-[12px] font-extrabold text-[#c8d4e6]">
+              <div className="px-3 py-2 border-r border-[#232e47] text-center">Epiphany (5★ Relic)</div>
               <div className="px-3 py-2">Fixed Stats &amp; Effect</div>
             </div>
             {epiphanies.map((ep) => {
               const epRank = extractTierRank(ep.rank);
               const media = (
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-col items-center text-center gap-1.5">
                   <img
                     src={ep.imageUrl}
                     alt={ep.name}
-                    className={`h-14 w-14 rounded border-2 ${getRarityBorderClass(ep.rarity || 'SS')} bg-[#090d16] p-0.5 object-contain shrink-0`}
+                    className={`h-[88px] w-[88px] rounded border-2 ${getRarityBorderClass(ep.rarity || 'SS')} bg-[#090d16] p-0.5 object-contain shrink-0`}
                     loading="eager"
                     decoding="async"
                   />
@@ -616,7 +617,7 @@ export function CharacterBuildView({
                     <span className="block font-extrabold text-[13px] leading-snug text-[#60a5fa] group-hover:underline">
                       {ep.name}
                     </span>
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex flex-wrap items-center justify-center gap-1.5">
                       {epRank ? <TierRankBadge tier={epRank} size="xs" /> : null}
                       <span className="text-[10.5px] font-bold text-[#fbbf24]">{ep.level}</span>
                     </div>
@@ -624,8 +625,8 @@ export function CharacterBuildView({
                 </div>
               );
               return (
-                <div key={ep.name} className="grid grid-cols-1 sm:grid-cols-[200px_minmax(0,1fr)]">
-                  <div className="p-2.5 sm:border-r sm:border-[#243049] border-b sm:border-b-0 border-[#1e293b]">
+                <div key={ep.name} className="grid grid-cols-1 sm:grid-cols-[205px_minmax(0,1fr)]">
+                  <div className="p-2.5 sm:border-r sm:border-[#243049] border-b sm:border-b-0 border-[#1e293b] flex items-center justify-center">
                     {ep.href ? (
                       <Link prefetch={false} href={ep.href} className="group block">
                         {media}
@@ -671,7 +672,7 @@ export function CharacterBuildView({
                   <img
                     src={cat.imageUrl}
                     alt={cat.name}
-                    className="h-10 w-10 rounded-full border border-[#334155] bg-[#090d16] p-0.5 object-contain shrink-0"
+                    className="h-12 w-12 rounded-full border border-[#334155] bg-[#090d16] p-0.5 object-contain shrink-0"
                     loading="eager"
                     decoding="async"
                   />
@@ -892,7 +893,7 @@ export function CharacterBuildView({
                       <img
                         src={mat.imageUrl}
                         alt={mat.name}
-                        className="h-9 w-9 rounded border border-[#334155] bg-[#080b12] p-0.5 object-contain shrink-0"
+                        className="h-11 w-11 rounded border border-[#334155] bg-[#080b12] p-0.5 object-contain shrink-0"
                         loading="eager"
                         decoding="async"
                       />
@@ -923,7 +924,7 @@ export function CharacterBuildView({
                       <img
                         src={mat.imageUrl}
                         alt={mat.name}
-                        className="h-9 w-9 rounded border border-[#334155] bg-[#080b12] p-0.5 object-contain shrink-0"
+                        className="h-11 w-11 rounded border border-[#334155] bg-[#080b12] p-0.5 object-contain shrink-0"
                         loading="eager"
                         decoding="async"
                       />
@@ -959,11 +960,11 @@ export function CharacterBuildView({
         <section className="space-y-3">
           <AppMediaH2 id="illustrations">{`${name} Standing Artwork & Icon`}</AppMediaH2>
           <div className="flex flex-col sm:flex-row items-center gap-4 rounded-none border border-[#232e47] bg-[#0e1422] p-3.5">
-            <div className="w-full max-w-[340px] overflow-hidden rounded-[2px] border border-[#232e47] bg-[#080b12] p-1.5 flex items-center justify-center">
+            <div className="w-full max-w-[440px] overflow-hidden rounded-[2px] border border-[#232e47] bg-[#080b12] p-1.5 flex items-center justify-center">
               <img
                 src={fullArtUrl}
                 alt={`${name} Full Standing Illustration`}
-                className="block h-auto w-auto max-w-full max-h-[560px] object-contain"
+                className="block h-auto w-auto max-w-full max-h-[640px] object-contain"
                 loading="eager"
                 decoding="async"
               />

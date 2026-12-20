@@ -239,7 +239,7 @@ function makeWeaponRef(slug: string, rank: string, reason: string) {
     rank,
     stats: w.mainStats,
     imageUrl: w.imageUrl,
-    imageAspect: 'portrait' as const,
+    imageAspect: w.imageAspect ?? ('portrait' as const),
     rarity: w.rarity === '5★' ? 'SS' : 'S',
     href: `/silver-palace/weapons-gear#${w.slug}`,
     reason,

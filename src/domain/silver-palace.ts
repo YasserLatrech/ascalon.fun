@@ -98,6 +98,7 @@ export interface SilverPalaceWeaponEntry {
   readonly passiveName?: string;
   readonly mainStats: string;
   readonly imageUrl: string;
+  readonly imageAspect?: 'card' | 'portrait';
   readonly bestUsers: ReadonlyArray<string>;
   readonly summary: string;
 }

@@ -167,8 +167,10 @@ export function AppMediaGachaTable({
                       src={banner.featuredIconUrl}
                       alt={banner.featuredName}
                       className={`${
-                        banner.featuredIconUrl.includes('/motives/')
-                          ? 'h-14 w-7 object-contain p-0.5'
+                        banner.featuredIconUrl.includes('/mystery-of-')
+                          ? 'h-12 w-24 object-cover object-center'
+                          : banner.featuredIconUrl.includes('/motives/')
+                          ? 'h-14 w-11 object-cover object-[50%_18%]'
                           : 'h-10 w-10 object-cover object-top'
                       } rounded-[2px] border border-[#334155] bg-[#080b12]`}
                       loading="eager"

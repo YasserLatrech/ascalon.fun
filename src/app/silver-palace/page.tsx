@@ -120,7 +120,7 @@ export default function SilverPalaceHubPage() {
               period: 'Dec 14, 2026 – Jan 4, 2027',
               featuredName: 'The Burning Stone Mystery (5★)',
               featuredHref: '/silver-palace/weapons-gear#the-burning-stone-mystery',
-              featuredIconUrl: '/banners/equipment/silver-palace/motives/the-burning-stone-mystery.webp',
+              featuredIconUrl: '/banners/equipment/silver-palace/mystery-of-flame-in-stone.webp',
               note: 'Signature Outlaw Motive tuned for Cinderella; 80-pull hard pity on limited 5★ Motives.',
             },
             {
@@ -163,7 +163,7 @@ export default function SilverPalaceHubPage() {
             name: wp.name,
             imageUrl: wp.imageUrl,
             rank: wp.tier,
-            aspect: 'portrait',
+            aspect: wp.imageAspect ?? 'portrait',
           }))}
           teamsTitle="Best Party Formations"
           teamsHref="/silver-palace/teams"

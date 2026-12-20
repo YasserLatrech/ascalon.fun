@@ -80,12 +80,18 @@ export function AppMediaVisualItemStrip({
   readonly moreLabel?: string;
   readonly items: ReadonlyArray<AppMediaVisualItemCard>;
 }) {
+  const hasWideCards = items.some((i) => i.aspect === 'card');
+
   return (
     <section className="space-y-3">
       <AppMediaH2 id={id}>{title}</AppMediaH2>
 
       <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422]">
-        <div className="grid grid-cols-3 sm:grid-cols-5 divide-x divide-y divide-[#232e47]">
+        <div
+          className={`grid ${
+            hasWideCards ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-3 sm:grid-cols-5'
+          } divide-x divide-y divide-[#232e47]`}
+        >
           {items.map((item) => (
             <Link
               key={item.href + item.name}
@@ -96,9 +102,9 @@ export function AppMediaVisualItemStrip({
               <div
                 className={`relative overflow-hidden rounded-lg border border-[#334155] bg-[#080b12] group-hover:border-[#60a5fa] ${
                   item.aspect === 'card'
-                    ? 'h-[46px] w-[76px]'
+                    ? 'w-full max-w-[150px] aspect-[2/1]'
                     : item.aspect === 'portrait'
-                    ? 'h-[84px] w-[40px] p-0.5'
+                    ? 'h-[112px] w-[90px]'
                     : 'h-[50px] w-[50px] p-0.5'
                 }`}
               >
@@ -107,7 +113,9 @@ export function AppMediaVisualItemStrip({
                   alt={item.name}
                   className={`h-full w-full ${
                     item.aspect === 'card'
-                      ? 'object-cover'
+                      ? 'object-cover object-center'
+                      : item.aspect === 'portrait'
+                      ? 'object-cover object-[50%_18%]'
                       : 'object-contain'
                   }`}
                   loading="eager"

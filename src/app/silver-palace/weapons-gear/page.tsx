@@ -89,7 +89,7 @@ export default function SilverPalaceWeaponsGearPage() {
             name: wp.name,
             tier: wp.tier,
             imageUrl: wp.imageUrl,
-            imageAspect: 'portrait',
+            imageAspect: wp.imageAspect ?? 'portrait',
             category: `${wp.identity} · ${wp.rarity}`,
             stats: wp.mainStats,
             summary: wp.summary,
