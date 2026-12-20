@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/analytics'],
+        disallow: ['/api/', '/analytics', '/*?q='],
       },
       {
         userAgent: [
@@ -32,7 +32,7 @@ export default function robots(): MetadataRoute.Robots {
           'Amazonbot',
         ],
         allow: ['/', '/llms.txt', '/llms-full.txt', '/feed.xml'],
-        disallow: ['/api/', '/analytics'],
+        disallow: ['/api/', '/analytics', '/*?q='],
       },
     ],
     sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/sitemap-index.xml`],

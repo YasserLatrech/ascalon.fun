@@ -14,8 +14,13 @@ import {
   STELLA_SORA_CHARACTERS,
   STELLA_SORA_GUIDE_ARTICLES,
 } from './container';
-import { getIndexableStarSaviorGuides, SITE_LASTMOD_ISO } from '../application/seo.service';
-import { buildStarSaviorSitemapEntries, renderSitemapXml, type SitemapUrlEntry } from '../application/sitemap.service';
+import { getIndexableStarSaviorGuides, SITE_LASTMOD_ISO, SITE_URL } from '../application/seo.service';
+import {
+  buildStarSaviorSitemapEntries,
+  renderSitemapIndexXml,
+  renderSitemapXml,
+  type SitemapUrlEntry,
+} from '../application/sitemap.service';
 
 /** Builds all canonical indexable sitemap URL entries from live repositories. */
 export async function getAllSitemapEntries(): Promise<SitemapUrlEntry[]> {
@@ -46,10 +51,30 @@ export async function getAllSitemapEntries(): Promise<SitemapUrlEntry[]> {
   );
 }
 
-/** Builds the canonical UTF-8 XML sitemap HTTP response shared across /sitemap.xml and /sitemap-index.xml. */
+/** Builds the canonical UTF-8 XML sitemap HTTP response for /sitemap.xml. */
 export async function buildFullSitemapResponse(): Promise<Response> {
   const entries = await getAllSitemapEntries();
   const xml = renderSitemapXml(entries);
+
+  return new Response(xml, {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Last-Modified': new Date(SITE_LASTMOD_ISO).toUTCString(),
+      'Cache-Control': 'public, max-age=3600, s-maxage=3600',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
+}
+
+/** Builds a standards-compliant <sitemapindex> XML response referencing /sitemap.xml. */
+export async function buildSitemapIndexResponse(): Promise<Response> {
+  const xml = renderSitemapIndexXml([
+    {
+      loc: `${SITE_URL}/sitemap.xml`,
+      lastmod: SITE_LASTMOD_ISO.slice(0, 10),
+    },
+  ]);
 
   return new Response(xml, {
     status: 200,

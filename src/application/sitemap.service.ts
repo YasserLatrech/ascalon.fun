@@ -212,6 +212,16 @@ export function renderSitemapXml(entries: readonly SitemapUrlEntry[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`;
 }
 
+/** Renders an RFC-compliant Sitemaps 0.9 XML sitemapindex referencing child XML sitemaps. */
+export function renderSitemapIndexXml(sitemaps: readonly SitemapUrlEntry[]): string {
+  const rows = sitemaps.map(
+    (entry) =>
+      `  <sitemap>\n    <loc>${escapeSitemapXml(entry.loc)}</loc>\n    <lastmod>${escapeSitemapXml(entry.lastmod)}</lastmod>\n  </sitemap>`
+  );
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</sitemapindex>\n`;
+}
+
 /** Renders a valid RSS 2.0 UTF-8 feed for Google FeedFetcher, Bing, Discover & AI crawlers. */
 export function renderRssFeedXml(
   items: readonly RssFeedItem[],

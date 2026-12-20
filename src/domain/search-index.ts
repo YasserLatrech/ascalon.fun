@@ -164,12 +164,12 @@ export function buildGlobalSearchIndex(
     {
       id: 'hub:silver-palace-codes',
       category: 'Guide',
-      title: 'Silver Palace Redeem Codes (6 Active Launch Gifts)',
-      subtitle: 'SILVERPALACE1214 (1,600 Reactor Crystals), SP777, SP888, SP1214 & SILVERGIFT',
+      title: 'Silver Palace Redeem Codes (7 Active Launch Gifts)',
+      subtitle: 'SILVERPALACE1214 (1,600 Reactor Crystals), JPOOH, SP777, SP888, SP1214, SILVERGIFT & SILVERPALACESPB',
       badge: 'SILVER PALACE',
       href: '/silver-palace/codes',
       iconUrl: spIconUrl,
-      keywords: 'silver palace codes silverpalace1214 sp777 sp888 sp1214 silvergift redeem',
+      keywords: 'silver palace codes silverpalace1214 jpooh sp777 sp888 sp1214 silvergift silverpalacespb redeem',
     },
     {
       id: 'hub:silver-palace-teams',

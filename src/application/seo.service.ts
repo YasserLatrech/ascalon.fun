@@ -12,7 +12,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ascalon.fu
 );
 
 export const SITE_NAME = 'Ascalon.fun';
-export const SITE_LASTMOD_ISO = '2026-12-18T01:00:00.000Z';
+export const SITE_LASTMOD_ISO = '2026-12-20T18:00:00.000Z';
 
 export const MIN_INDEXABLE_GUIDE_UNIQUE_WORDS = 130;
 
@@ -571,7 +571,7 @@ export function buildFaqNode(
 export const STAR_SAVIOR_TIER_LIST_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   {
     q: 'Who are the strongest SSS Tier characters in Star Savior (Patch v2.4)?',
-    a: 'The top 6 SSS Tier (Tier 0) Saviors in Star Savior Patch v2.4 are Witch of Favoritism, Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, and Smile: Sunshine Cat, dominating PvE campaign, Cube Palace bosses, and high-tier team compositions.',
+    a: 'The top 7 SSS Tier (Tier 0) Saviors in Star Savior Patch v2.4 are Witch of Favoritism, Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, Smile: Sunshine Cat, and Carnelia: Nightfall’s Eve (provisional SSS), dominating PvE campaign, Cube Palace bosses, and high-tier team compositions.',
   },
   {
     q: 'How often is the Star Savior Tier List updated on Ascalon.fun?',

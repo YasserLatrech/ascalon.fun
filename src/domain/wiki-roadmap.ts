@@ -102,7 +102,7 @@ const PRIORITY_ROADMAP_BLUEPRINTS: ReadonlyArray<RoadmapBlueprint> = [
     launchWindow: 'LIVE NOW',
     publisher: 'Elementa / Silver Studio',
     roadmapReason:
-      'Active Dec 14, 2026 global launch wiki across PC, PS5, iOS & Android: 6 active redeem codes (SILVERPALACE1214), 20 character build guides, 4 meta teams, Revelations 100-pull pity & combat mechanics.',
+      'Active Dec 14, 2026 global launch wiki across PC, PS5, iOS & Android: 7 active redeem codes (SILVERPALACE1214, JPOOH), 20 character build guides, 4 meta teams, Revelations 100-pull pity & combat mechanics.',
   },
   {
     id: 'ananta',

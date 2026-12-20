@@ -77,11 +77,11 @@ const LATEST_UPDATE_TABS = [
   },
   {
     key: 'dress-lacy',
-    tabLabel: 'Dress Lacy (Until Dec 18)',
-    title: 'Limited Sun Assassin Dress Lacy Pickup Live (~Dec 18, 04:00 JST)!',
-    badge: 'LIVE · LIMITED',
+    tabLabel: 'Dress Lacy (Ended Dec 18)',
+    title: 'Limited Sun Assassin Dress Lacy Pickup (Concluded Dec 18, 04:00 JST)',
+    badge: 'CONCLUDED',
     description:
-      'Limited Sun Assassin Dress Lacy (★★★★☆ · 2.0% rate!) is live until Dec 18, 04:00 JST! Strong offensive assassin for Cosmic/Sun squads alongside upcoming Limited Moon Striker Dress Carnelia.',
+      'Limited Sun Assassin Dress Lacy (Lacy: Butterfly Dream) concluded on Dec 18, 04:00 JST! Review her SSS endgame builds alongside currently live Moon Striker Dress Carnelia.',
     links: [
       { label: 'Dress Lacy & Dress Carnelia Release & Pull Prep', href: '/starsavior/guides/dress-lacy-release-build' },
       { label: 'Active Gacha Priority Comparison', href: '/starsavior/guides/which-gacha-to-pull' },
@@ -93,7 +93,7 @@ const LATEST_UPDATE_TABS = [
     title: 'Bunny Claire & "The Great and Amazing Bunny Girl" Live (~Dec 24 JST)!',
     badge: 'LIVE · GACHA',
     description:
-      'Bunny Claire Pickup Banner and Power SSR Arcana rerun run through Dec 24 JST! Check full priority comparison against Limited Dress Lacy (~Dec 18) and Dec 17 Dress Carnelia before spending Starlight Gems.',
+      'Bunny Claire Pickup Banner and Power SSR Arcana rerun run through Dec 24 JST! Check full priority comparison against active Moon Striker Dress Carnelia before spending Starlight Gems.',
     links: [
       { label: 'Active Gacha Priority Comparison (Save or Pull?)', href: '/starsavior/guides/which-gacha-to-pull' },
       { label: 'Strongest Character Ranking', href: '/starsavior/tier-list' },
@@ -101,14 +101,14 @@ const LATEST_UPDATE_TABS = [
   },
   {
     key: 'dress-carnelia',
-    tabLabel: 'Dec 17: Dress Carnelia',
-    title: 'Upcoming Dec 17 Limited: Moon Striker Dress Carnelia & New Year Prep!',
-    badge: 'UPCOMING · DEC 17',
+    tabLabel: 'Live: Dress Carnelia (SSS)',
+    title: 'Live Now: Moon Striker Dress Carnelia Pickup & Waltz of Dawn Event!',
+    badge: 'LIVE · NEW SSS',
     description:
-      'Limited Moon Striker Dress Carnelia launches Dec 17 alongside holiday event campaigns! Review her kit role and check whether to secure Dress Lacy before Dec 18 or save mileage for Carnelia.',
+      'Moon Striker Dress Carnelia (Carnelia: Nightfall’s Eve) is live alongside the Waltz of Dawn holiday event and earned provisional SSS ranking for her 190% Ultimate cooldown-reset burst!',
     links: [
+      { label: 'Carnelia: Nightfall’s Eve Full Build & Skills', href: '/starsavior/characters/dress-carnelia' },
       { label: 'Dress Lacy & Dress Carnelia Build & Pull Prep', href: '/starsavior/guides/dress-lacy-release-build' },
-      { label: 'Gacha Rates & Mileage Carryover Guide', href: '/starsavior/guides/gacha-rates' },
     ],
   },
   {

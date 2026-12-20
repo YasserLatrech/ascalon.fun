@@ -28,7 +28,7 @@ export const SILVER_PALACE_GAME = {
   platforms: ['PC (Official Client & Epic Games Store)', 'PlayStation 5', 'iOS', 'Android'],
   iconUrl: '/banners/home/icons/portal_icon_087.webp',
   bannerUrl: '/banners/games/silver-palace-hero-detective.jpg',
-  updatedAt: 'Dec 19, 2026',
+  updatedAt: 'Dec 20, 2026',
   statusLabel: 'Global Launch Live · Dec 14, 2026',
 } as const;
 
@@ -622,7 +622,7 @@ export const SILVER_PALACE_FAQS: ReadonlyArray<SilverPalaceFaqItem> = [
   },
   {
     q: 'What are the active Silver Palace redeem codes right now?',
-    a: 'Six launch codes are active: SILVERPALACE1214 (1,600 Reactor Crystals + 30,000 Ounce + gear/mats until Dec 22, 2026), SP777, SP888, SP1214, SILVERGIFT, and SILVERPALACESPB.',
+    a: 'Seven launch codes are active: SILVERPALACE1214 (1,600 Reactor Crystals + 30,000 Ounce + gear/mats until Dec 21, 2026 23:59 JST), JPOOH, SP777, SP888, SP1214, SILVERGIFT, and SILVERPALACESPB.',
   },
   {
     q: 'Should I reroll in Silver Palace and who is the top target?',

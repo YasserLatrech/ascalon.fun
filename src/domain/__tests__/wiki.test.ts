@@ -159,6 +159,7 @@ import {
 import {
   buildStarSaviorSitemapEntries,
   renderRssFeedXml,
+  renderSitemapIndexXml,
   renderSitemapXml,
 } from '../../application/sitemap.service';
 import {
@@ -1373,8 +1374,9 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(SILVER_PALACE_EPIPHANIES.length).toBe(29);
     expect(SILVER_PALACE_CATALYSTS.length).toBe(17);
     const spSlugs = new Set(SILVER_PALACE_CHARACTERS.map((ch) => ch.slug));
-    expect(SILVER_PALACE_CODES.filter((c) => c.status === 'Active').length).toBe(5);
+    expect(SILVER_PALACE_CODES.filter((c) => c.status === 'Active').length).toBe(7);
     expect(SILVER_PALACE_CODES.some((c) => c.code === 'SILVERPALACE1214')).toBe(true);
+    expect(SILVER_PALACE_CODES.some((c) => c.code === 'JPOOH' && c.status === 'Active')).toBe(true);
     for (const team of SILVER_PALACE_TEAMS) {
       expect(team.memberSlugs.length).toBe(4);
       for (const s of team.memberSlugs) expect(spSlugs.has(s)).toBe(true);
@@ -1706,6 +1708,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(robotsSrc).not.toContain('host:');
     expect(robotsSrc).toContain('/sitemap.xml');
     expect(robotsSrc).toContain('/sitemap-index.xml');
+    expect(robotsSrc).toContain('/*?q=');
     expect(robotsSrc).toContain('Google-InspectionTool');
 
     const standardShellSrc = fs.readFileSync(path.join(rootDir, 'src/components/StandardWikiShell.tsx'), 'utf8');
@@ -1756,7 +1759,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       const t = ch.staticData?.appMediaTier ?? ch.overallTier;
       ssCounts[t] = (ssCounts[t] ?? 0) + 1;
     }
-    expect(ssCounts).toEqual({ SSS: 6, SS: 16, S: 16, A: 14, B: 6, C: 3 });
+    expect(ssCounts).toEqual({ SSS: 7, SS: 15, S: 16, A: 14, B: 6, C: 3 });
     expect(STAR_SAVIOR_BANNERS_SEED.some((b) => b.slug === 'bunny-scarlet-pickup-gacha')).toBe(
       true
     );
@@ -1921,8 +1924,15 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/reroll</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/teams</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/codes</loc>');
-    expect(xml).toContain('<lastmod>2026-12-18</lastmod>');
+    expect(xml).toContain('<lastmod>2026-12-20</lastmod>');
     expect([...xml.matchAll(/<loc>/g)].length).toBe(214);
+
+    const sitemapIdxXml = renderSitemapIndexXml([
+      { loc: 'https://ascalon.fun/sitemap.xml', lastmod: '2026-12-20' },
+    ]);
+    expect(sitemapIdxXml).toContain('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+    expect(sitemapIdxXml).toContain('<loc>https://ascalon.fun/sitemap.xml</loc>');
+    expect(sitemapIdxXml).not.toContain('<urlset');
 
     const escapedXml = renderSitemapXml([
       { loc: 'https://ascalon.fun/a&b?x=1', lastmod: '2026-11-19' },

@@ -28,7 +28,7 @@ export async function GET(): Promise<Response> {
       title: 'Star Savior Tier List (Dec 2026 · v2.4) — All 61 Saviors Ranked',
       link: `${SITE_URL}/starsavior/tier-list`,
       description:
-        'Patch v2.4 PvE and Boss Tier List ranking all 61 SSR & SR Saviors across SSS–C tiers (SSS Tier 0: Witch of Favoritism, Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, Smile: Sunshine Cat).',
+        'Patch v2.4 PvE and Boss Tier List ranking all 61 SSR & SR Saviors across SSS–C tiers (SSS Tier 0: Witch of Favoritism, Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, Smile: Sunshine Cat, and Carnelia: Nightfall’s Eve).',
       category: 'Tier List',
     },
     {

@@ -46403,10 +46403,10 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "classIconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/t-1533-20251112031704.webp",
       "illustUrl": "https://appmedia.jp/wp-content/uploads/2026/11/225535_3afp1.webp",
       "arkPointUrl": "https://appmedia.jp/wp-content/uploads/2026/11/223600_r31kj.webp",
-      "pvpTier": "A",
+      "pvpTier": "S",
       "pveTier": "SS",
-      "bossTier": "SS",
-      "appMediaTier": "SS",
+      "bossTier": "SSS",
+      "appMediaTier": "SSS",
       "appMediaRerollTier": "S",
       "evalBullets": [
         "Launches Dec 17 (New Year Week 3) as a non-limited Moon Striker slated to enter Standard/Guidestones around Feb",
