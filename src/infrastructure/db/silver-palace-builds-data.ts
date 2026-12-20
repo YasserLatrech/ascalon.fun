@@ -116,6 +116,39 @@ export const SILVER_PALACE_TEAMS: ReadonlyArray<SilverPalaceTeamComp> = [
     rotationSummary:
       'Stack Inebriated (+10–20% Glacies DMG taken) with Argos, strip Toughness with Tinsley, shield with Gratia, and weave Bentham’s Spot Check & Unflinching Order into Glacies Resonance procs.',
   },
+  {
+    id: 'radiatio-detective-break',
+    name: 'Radiatio Detective Dual-Sustain Break Squad',
+    attributeFocus: 'Radiatio',
+    badge: 'Radiatio Clear (S)',
+    memberSlugs: ['the-detective', 'captain-kaboom', 'skink', 'firtho'],
+    substituteSlug: 'tinsley',
+    substituteNote: 'Swap Tinsley over Captain Kaboom when facing heavy multi-phase Toughness gauges.',
+    rotationSummary:
+      'Maintain Firtho’s Serum Effect (+12% Team ATK +30% Energy), strip Toughness with Captain Kaboom’s Calliper Charges, stack Skink’s From the Abyss (+15% Radiatio DMG) + Shadow Gaze (+8% DMG), and execute on The Detective.',
+  },
+  {
+    id: 'fulmen-rex-triple-support',
+    name: 'Fulmen Rex & Double-Support Execution Core',
+    attributeFocus: 'Fulmen',
+    badge: 'Fulmen Core (S)',
+    memberSlugs: ['rex', 'lorin', 'grimm', 'gucia'],
+    substituteSlug: 'tinsley',
+    substituteNote: 'Upgrade Lorin to Tinsley or Gucia to Morgane / Cynthia II as your 5★ roster expands.',
+    rotationSummary:
+      'Build Scoop & Relentless Tail (+10–20% Fulmen DMG taken) with Grimm and +10% Alba/Resonance Utility on Gucia, crack boss bars with Lorin’s Silverfist Wallop, then unleash Rex’s Nunchucks Law.',
+  },
+  {
+    id: 'ignis-alf-budget-core',
+    name: 'Ignis Starter Tutorial Squad (Alf Carry)',
+    attributeFocus: 'Ignis',
+    badge: 'Day-1 F2P (A)',
+    memberSlugs: ['alf', 'cordelia', 'cynthia-ii', 'morgane'],
+    substituteSlug: 'cinderella',
+    substituteNote: 'Swap Cinderella directly into Alf’s hypercarry slot once you pull her limited banner.',
+    rotationSummary:
+      'Trigger Morgane’s Torment Resonance CRIT (+18%) and Cynthia II’s Sweetness Overload (+15% DMG taken), break with free Cordelia, then slide-shot Alf’s Zeroth Shell into Artless Strike.',
+  },
 ];
 
 export const SILVER_PALACE_CONTENT_GUIDES: ReadonlyArray<SilverPalaceContentGuide> = [
@@ -272,44 +305,56 @@ function makeCatalystBuild(slugs: [string, string, string]) {
   });
 }
 
+type MaterialTierItem = {
+  readonly name: string;
+  readonly qty: string;
+  readonly tierBreakdown: string;
+  readonly slug: string;
+};
+
+type MaterialTierLine = readonly [
+  MaterialTierItem,
+  MaterialTierItem,
+  MaterialTierItem,
+  MaterialTierItem,
+];
+
 function makeMaterials(
   ch: SilverPalaceCharacter,
   spec: {
-    commonMat?: { name: string; slug: string };
-    tieredLine?: ReadonlyArray<{ name: string; slug: string; counts: string }>;
+    commonMat: { name: string; slug: string };
+    tieredLine: MaterialTierLine;
     bossMat?: { name: string; slug: string } | null;
-    includeAscension?: boolean;
   },
 ) {
   const conc = ATTR_CONCENTRATE[ch.attribute];
   const idInfo = ID_MAT_PREFIX[ch.identity || 'Hero'];
   const skillItems = [
-    { name: `${idInfo.label} Instinct / Insight`, qty: '35× 2★ + 32× 3★ (Methods)', imageUrl: MAT(`${idInfo.prefix}-instinct`) },
-    { name: `${idInfo.label} Gauntlet / Legacy`, qty: '32× 4★ + 52× 5★ (Methods)', imageUrl: MAT(`${idInfo.prefix}-legacy`) },
+    { name: 'Ounce (Methods Currency)', qty: '1,204,750 Ounce', imageUrl: MAT('ounce') },
+    { name: `${idInfo.label} Instinct (2★)`, qty: '35× (Skills Lv.2–3 + Passive)', imageUrl: MAT(`${idInfo.prefix}-instinct`) },
+    { name: `${idInfo.label} Insight (3★)`, qty: '32× (8 per Active Skill)', imageUrl: MAT(`${idInfo.prefix}-insight`) },
+    { name: `${idInfo.label} Gauntlet (4★)`, qty: '32× (8 per Active Skill)', imageUrl: MAT(`${idInfo.prefix}-challenge`) },
+    { name: `${idInfo.label} Legacy (5★)`, qty: '52× (13 per Active Skill)', imageUrl: MAT(`${idInfo.prefix}-legacy`) },
     ...(spec.bossMat
-      ? [{ name: spec.bossMat.name, qty: '36× Boss Material', imageUrl: MAT(spec.bossMat.slug) }]
+      ? [{ name: `${spec.bossMat.name} (Boss)`, qty: '36× (9 per Active Skill)', imageUrl: MAT(spec.bossMat.slug) }]
       : []),
-    { name: 'Twin Argent Strands', qty: '4× High-Tier Methods', imageUrl: MAT('twin-argent-strands') },
+    { name: 'Twin Argent Strands (5★)', qty: '4× (1 per Active Skill Lv.10)', imageUrl: MAT('twin-argent-strands') },
   ];
 
-  if (!spec.includeAscension || !spec.commonMat || !spec.tieredLine) {
-    return {
-      totalOunce: 'Methods Total: 1,204,750 Ounce · Ascension + Method Ounce varies on 4★ breaks',
-      ascensionItems: [
-        { name: conc.name, qty: '47× Potential Break', tierBreakdown: 'Lv.20–Lv.70: 1 / 2 / 4 / 8 / 12 / 20', imageUrl: MAT(conc.slug) },
-        { name: 'Ounce (Currency)', qty: '354,000 Ascension', tierBreakdown: '6k / 18k / 30k / 60k / 96k / 144k', imageUrl: MAT('ounce') },
-      ],
-      skillItems,
-    };
-  }
-
   return {
-    totalOunce: '1,558,750 Ounce Total (354,000 Potential Break + 1,204,750 Methods)',
+    totalOunce: spec.bossMat
+      ? '1,558,750 Ounce Total (354,000 Potential Break + 1,204,750 Methods · 360 Items)'
+      : '1,558,750 Ounce Total (354,000 Potential Break + 1,204,750 Methods · 324 Items, No Boss Mat)',
     ascensionItems: [
+      { name: 'Ounce (Potential Break)', qty: '354,000 Ounce', tierBreakdown: 'Lv.20–70: 6k / 18k / 30k / 60k / 96k / 144k', imageUrl: MAT('ounce') },
       { name: conc.name, qty: '47× Total', tierBreakdown: 'Lv.20–70: 1 / 2 / 4 / 8 / 12 / 20', imageUrl: MAT(conc.slug) },
       { name: spec.commonMat.name, qty: '93× Total', tierBreakdown: 'Lv.20–70: 3 / 5 / 10 / 15 / 25 / 35', imageUrl: MAT(spec.commonMat.slug) },
-      { name: spec.tieredLine[0].name, qty: '3× + 8× Lower Tiers', tierBreakdown: 'Crude/Old 3× · Intact/Normal 8×', imageUrl: MAT(spec.tieredLine[0].slug) },
-      { name: spec.tieredLine[1].name, qty: '13× + 5× Upper Tiers', tierBreakdown: 'Rare/Special 13× · Top Tier 5×', imageUrl: MAT(spec.tieredLine[1].slug) },
+      ...spec.tieredLine.map((tierMat) => ({
+        name: tierMat.name,
+        qty: tierMat.qty,
+        tierBreakdown: tierMat.tierBreakdown,
+        imageUrl: MAT(tierMat.slug),
+      })),
     ],
     skillItems,
   };
@@ -332,21 +377,35 @@ function makeReplacements(items: ReadonlyArray<{ slug: string; note: string }>) 
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
 }
 
-const CLAW_LINE = [
-  { name: 'Crude & Intact Metal-Blooded Claw', slug: 'crude-metal-blooded-claw', counts: '3× Crude + 8× Intact' },
-  { name: 'Rare & Heirloom Metal-Blooded Claw', slug: 'heirloom-metal-blooded-claw', counts: '13× Rare + 5× Heirloom' },
+const CLAW_LINE: MaterialTierLine = [
+  { name: 'Crude Metal-Blooded Claw (2★)', qty: '3× Total', tierBreakdown: 'Break 1 (Lv.20): 3×', slug: 'crude-metal-blooded-claw' },
+  { name: 'Intact Metal-Blooded Claw (3★)', qty: '8× Total', tierBreakdown: 'Break 2 (Lv.30): 3× · Break 3 (Lv.40): 5×', slug: 'intact-metal-blooded-claw' },
+  { name: 'Rare Metal-Blooded Claw (4★)', qty: '13× Total', tierBreakdown: 'Break 4 (Lv.50): 5× · Break 5 (Lv.60): 8×', slug: 'rare-metal-blooded-claw' },
+  { name: 'Heirloom Metal-Blooded Claw (5★)', qty: '5× Total', tierBreakdown: 'Break 6 (Lv.70): 5×', slug: 'heirloom-metal-blooded-claw' },
 ];
-const CHAIN_LINE = [
-  { name: 'Old & Mass-Produced Chains', slug: 'old-chains', counts: '3× Old + 8× Mass-Produced' },
-  { name: 'Newly-Forged & Artificed Chains', slug: 'artificed-chains', counts: '13× Newly-Forged + 5× Artificed' },
+const CHAIN_LINE: MaterialTierLine = [
+  { name: 'Old Chains (2★)', qty: '3× Total', tierBreakdown: 'Break 1 (Lv.20): 3×', slug: 'old-chains' },
+  { name: 'Mass-Produced Chains (3★)', qty: '8× Total', tierBreakdown: 'Break 2 (Lv.30): 3× · Break 3 (Lv.40): 5×', slug: 'mass-produced-chains' },
+  { name: 'Newly-Forged Chains (4★)', qty: '13× Total', tierBreakdown: 'Break 4 (Lv.50): 5× · Break 5 (Lv.60): 8×', slug: 'artificed-chains-c542e200f4' },
+  { name: 'Artificed Chains (5★)', qty: '5× Total', tierBreakdown: 'Break 6 (Lv.70): 5×', slug: 'artificed-chains' },
 ];
-const RECEIVER_LINE = [
-  { name: 'Broken & Intact Signal Receiver', slug: 'broken-signal-receiver', counts: '3× Broken + 8× Intact' },
-  { name: 'Special & Customised Signal Receiver', slug: 'customised-signal-receiver', counts: '13× Special + 5× Customised' },
+const RECEIVER_LINE: MaterialTierLine = [
+  { name: 'Broken Signal Receiver (2★)', qty: '3× Total', tierBreakdown: 'Break 1 (Lv.20): 3×', slug: 'broken-signal-receiver' },
+  { name: 'Intact Signal Receiver (3★)', qty: '8× Total', tierBreakdown: 'Break 2 (Lv.30): 3× · Break 3 (Lv.40): 5×', slug: 'intact-signal-receiver' },
+  { name: 'Special Signal Receiver (4★)', qty: '13× Total', tierBreakdown: 'Break 4 (Lv.50): 5× · Break 5 (Lv.60): 8×', slug: 'special-signal-receiver' },
+  { name: 'Customised Signal Receiver (5★)', qty: '5× Total', tierBreakdown: 'Break 6 (Lv.70): 5×', slug: 'customised-signal-receiver' },
 ];
-const MAID_TAG_LINE = [
-  { name: 'Intern & Official Maid Name Tag', slug: 'intern-maid-nameplate', counts: '3× Intern + 8× Official' },
-  { name: 'Advanced & Royal Maid Name Tag', slug: 'royal-maid-nameplate', counts: '13× Advanced + 5× Royal' },
+const MAID_TAG_LINE: MaterialTierLine = [
+  { name: 'Intern Maid Name Tag (2★)', qty: '3× Total', tierBreakdown: 'Break 1 (Lv.20): 3×', slug: 'intern-maid-nameplate' },
+  { name: 'Official Maid Name Tag (3★)', qty: '8× Total', tierBreakdown: 'Break 2 (Lv.30): 3× · Break 3 (Lv.40): 5×', slug: 'official-maid-nameplate' },
+  { name: 'Advanced Maid Name Tag (4★)', qty: '13× Total', tierBreakdown: 'Break 4 (Lv.50): 5× · Break 5 (Lv.60): 8×', slug: 'royal-maid-nameplate-db6dfb333c' },
+  { name: 'Royal Maid Name Tag (5★)', qty: '5× Total', tierBreakdown: 'Break 6 (Lv.70): 5×', slug: 'royal-maid-nameplate' },
+];
+const POWER_CORE_LINE: MaterialTierLine = [
+  { name: 'Damaged Power Core (2★)', qty: '3× Total', tierBreakdown: 'Break 1 (Lv.20): 3×', slug: 'damaged-power-core' },
+  { name: 'Short-Circuited Power Core (3★)', qty: '8× Total', tierBreakdown: 'Break 2 (Lv.30): 3× · Break 3 (Lv.40): 5×', slug: 'short-circuited-power-core' },
+  { name: 'Complete Power Core (4★)', qty: '13× Total', tierBreakdown: 'Break 4 (Lv.50): 5× · Break 5 (Lv.60): 8×', slug: 'complete-power-core' },
+  { name: 'Custom Power Core (5★)', qty: '5× Total', tierBreakdown: 'Break 6 (Lv.70): 5×', slug: 'custom-power-core' },
 ];
 const BOSS_CHAINSWORD = { name: 'Everburning Chainsword', slug: 'everburning-chain-sword' };
 const BOSS_EMBRYO = { name: 'Embryo in a Bottle', slug: 'embryo-in-a-bottle' };
@@ -423,7 +482,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · Desperate Will', impact: 'High', summary: 'Entering Quenched increases entire team’s Ignis DMG by +15% for 50s.' },
       { level: 'Psyche VI · Forged in Tears and Flame', impact: 'Endgame', summary: 'Enhanced Charged Attack restores +9 Ult Energy; attacks ignore 55% DEF in Quenched with stronger grouping.' },
     ],
-    materialsSpec: { includeAscension: true, commonMat: { name: 'Golden Bough Mistletoe', slug: 'gold-mistletoe' }, tieredLine: CLAW_LINE, bossMat: BOSS_CHAINSWORD },
+    materialsSpec: { commonMat: { name: 'Golden Bough Mistletoe', slug: 'gold-mistletoe' }, tieredLine: CLAW_LINE, bossMat: BOSS_CHAINSWORD },
     teamReplacements: [
       { slug: 'red-rose', note: 'Premium Ignis upgrade over Cynthia II in boss sprints (+20% Team DMG & +40–60% Team CRIT DMG).' },
       { slug: 'firtho', note: 'Accessible Ch.2-3 healer replacement for Gratia in high-damage endgame domains.' },
@@ -484,7 +543,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · Under Your Guidance', impact: 'Best Value', summary: '+25% Ultimate Charge Efficiency; casting Ultimate grants entire squad +20% ATK for 50s.' },
       { level: 'Psyche VI · Throneside Honour', impact: 'Endgame', summary: 'Flowing Shield +20% DMG; hitting enemies with it lifts Ultimate DMG by +24% for 10s.' },
     ],
-    materialsSpec: { includeAscension: true, commonMat: { name: 'Ephemeral Electrified Core', slug: 'quick-electrified-core' }, tieredLine: CHAIN_LINE, bossMat: BOSS_CHAINSWORD },
+    materialsSpec: { commonMat: { name: 'Ephemeral Electrified Core', slug: 'quick-electrified-core' }, tieredLine: CHAIN_LINE, bossMat: BOSS_CHAINSWORD },
     teamReplacements: [
       { slug: 'firtho', note: 'Swaps cleanly for sustained healing in corrosive / DoT pressure stages.' },
     ],
@@ -544,7 +603,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · A Voyage Inward', impact: 'High', summary: 'Multi-Alloy Heavy Shot grants entire team +15% Alba DMG for 50s.' },
       { level: 'Psyche VI · Glimmer Within', impact: 'Best Value', summary: 'Charged Signature Move hit grants +25% DMG (20s); Ultimate Final DMG +20%.' },
     ],
-    materialsSpec: { includeAscension: true, commonMat: { name: 'Recyclable Whitesand', slug: 'recyclable-whitesand' }, tieredLine: RECEIVER_LINE, bossMat: BOSS_CHAINSWORD },
+    materialsSpec: { commonMat: { name: 'Recyclable Whitesand', slug: 'recyclable-whitesand' }, tieredLine: RECEIVER_LINE, bossMat: BOSS_CHAINSWORD },
     teamReplacements: [
       { slug: 'lorin', note: 'Free Story Ch.1-1 Fulmen Breaker option on Rex squads.' },
       { slug: 'cordelia', note: 'Free Pre-Reg Ignis Breaker option on Cinderella hypercarry squads.' },
@@ -605,7 +664,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · Death’s Malediction', impact: 'Best Value', summary: 'Casting Skill grants entire squad +18% CRIT Rate for 50s.' },
       { level: 'Psyche VI · A Blooming Finale', impact: 'Endgame', summary: 'All Red Rose attacks ignore 40% DEF; Ultimate amplifies team Ignis DMG +18% for 50s.' },
     ],
-    materialsSpec: { includeAscension: true, commonMat: { name: 'Can Conch', slug: 'can-conch' }, tieredLine: MAID_TAG_LINE, bossMat: BOSS_EMBRYO },
+    materialsSpec: { commonMat: { name: 'Can Conch', slug: 'can-conch' }, tieredLine: MAID_TAG_LINE, bossMat: BOSS_EMBRYO },
     teamReplacements: [
       { slug: 'cynthia-ii', note: 'Run Red Rose alongside Cynthia II for double-support hypercarry Cinderella records when skipping sustain.' },
     ],
@@ -665,7 +724,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · True Reflections', impact: 'High', summary: 'Tactical Assault grants entire squad +15% ATK for 50s.' },
       { level: 'Psyche VI · Thought and Memory', impact: 'Best Value', summary: 'First enemy hit by Hold Skill takes +50% Final DMG.' },
     ],
-    materialsSpec: { includeAscension: true, commonMat: { name: 'Golden Bough Mistletoe', slug: 'gold-mistletoe' }, tieredLine: CLAW_LINE, bossMat: BOSS_CHAINSWORD },
+    materialsSpec: { commonMat: { name: 'Golden Bough Mistletoe', slug: 'gold-mistletoe' }, tieredLine: CLAW_LINE, bossMat: BOSS_CHAINSWORD },
     teamReplacements: [
       { slug: 'gratia', note: 'Strongest survival swap over Feys while adding +45% opening Ult Charge.' },
       { slug: 'cynthia-ii', note: 'Free Day-3 buffer pushing Detective Hold Skill numbers higher.' },
@@ -726,7 +785,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · Moon Freed From Mortal Dust', impact: 'High', summary: 'Boosted Leaping Strike raises all teammates’ DMG by +15% for 50s.' },
       { level: 'Psyche VI · Moonbound Howl', impact: 'Endgame', summary: '4th BA takes 50% less DMG with hyper-armor; extra hit + stronger pull vs Sweetness Overload targets.' },
     ],
-    materialsSpec: { includeAscension: true, commonMat: { name: 'Can Conch', slug: 'can-conch' }, tieredLine: MAID_TAG_LINE, bossMat: BOSS_EMBRYO },
+    materialsSpec: { commonMat: { name: 'Can Conch', slug: 'can-conch' }, tieredLine: MAID_TAG_LINE, bossMat: BOSS_EMBRYO },
     teamReplacements: [
       { slug: 'firtho', note: 'Run Cynthia II + Gratia/Firtho on every Cinderella & Rex core.' },
     ],
@@ -786,7 +845,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · Model Enforcer', impact: 'High', summary: 'Nunchucks Law grants entire squad +18% Resonance CRIT for 60s.' },
       { level: 'Psyche VI · Evil Eradicator', impact: 'Endgame', summary: '+15% Resonance RES Penetration; Nunchucks Law drops an extra 201.4% ATK lightning bolt.' },
     ],
-    materialsSpec: { includeAscension: true, commonMat: { name: 'Golden Bough Mistletoe', slug: 'gold-mistletoe' }, tieredLine: CLAW_LINE, bossMat: BOSS_CHAINSWORD },
+    materialsSpec: { commonMat: { name: 'Golden Bough Mistletoe', slug: 'gold-mistletoe' }, tieredLine: CLAW_LINE, bossMat: BOSS_CHAINSWORD },
     teamReplacements: [
       { slug: 'tinsley', note: 'BiS 5★ upgrade over Lorin when enemy Toughness gauges demand rapid breaks.' },
       { slug: 'cynthia-ii', note: 'Sub in Cynthia II or Gratia for smoother utility when Rex handles solo Fulmen carries.' },
@@ -847,7 +906,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · From Darkness and Depths', impact: 'High', summary: 'Any Charged Attack grants entire team +36% Resonance CRIT Multiplier (50s).' },
       { level: 'Psyche VI · Entwined by Life and Death', impact: 'High', summary: '+47% Ultimate Final DMG.' },
     ],
-    materialsSpec: { includeAscension: true, commonMat: { name: 'Can Conch', slug: 'can-conch' }, tieredLine: MAID_TAG_LINE, bossMat: null },
+    materialsSpec: { commonMat: { name: 'Can Conch', slug: 'can-conch' }, tieredLine: MAID_TAG_LINE, bossMat: null },
     teamReplacements: [
       { slug: 'gratia', note: 'Swap Gratia in alongside Rex + Morgane + Lorin when needing shields.' },
     ],
@@ -907,7 +966,11 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · Detective and Doctor', impact: 'Best Value', summary: 'Ultimate grants entire squad +10% Radiatio DMG for 50s.' },
       { level: 'Psyche VI · Shared Days', impact: 'High', summary: '+26% Hold Skill DMG; +25% next Ult DMG per enemy hit (max 75%).' },
     ],
-    materialsSpec: { includeAscension: true, commonMat: { name: 'Ephemeral Electrified Core', slug: 'quick-electrified-core' }, tieredLine: CHAIN_LINE, bossMat: BOSS_CHAINSWORD },
+    materialsSpec: { commonMat: { name: 'Ephemeral Electrified Core', slug: 'quick-electrified-core' }, tieredLine: CHAIN_LINE, bossMat: BOSS_CHAINSWORD },
+    teamReplacements: [
+      { slug: 'gratia', note: 'BiS 5★ shield & +45% Team Energy alternative when shield mitigation beats healing.' },
+      { slug: 'feys', note: 'Gravitas shield-focused sustain alternative in Detective comps.' },
+    ],
     rotationSteps: [
       'Swap Firtho in before incoming boss telegraphs and Hold Second Heart (free 8-stack negate if struck) to buff +12% Team ATK + heal.',
       'Weave quick Amputation Saws when energy is low (+4 Reactor Energy/hit), then cast Visage of Death.',
@@ -964,7 +1027,11 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · Root Cause of the Fault', impact: 'Best Value', summary: 'Ultimate grants entire squad +10% Radiatio DMG for 50s.' },
       { level: 'Psyche VI · Home Is Where the Kaboom Is', impact: 'Best Value', summary: 'Charged Attacks ignore 16% DEF; Charge Lv.3 Faulty Part Removal refunds 30 Pressure.' },
     ],
-    materialsSpec: { includeAscension: false, bossMat: BOSS_CHAINSWORD },
+    materialsSpec: { commonMat: { name: 'Recyclable Whitesand', slug: 'recyclable-whitesand' }, tieredLine: CHAIN_LINE, bossMat: BOSS_EMBRYO },
+    teamReplacements: [
+      { slug: 'cordelia', note: 'Free Ignis Skill Breaker pairing cleanly in Cinderella Ignis comps.' },
+      { slug: 'tinsley', note: 'Premium 5★ Alba Breaker substitute with stronger RES penetration.' },
+    ],
     rotationSteps: [
       'Enter on Tactical Assault (Maintenance Support, +60 Pressure) -> immediately Charge Lv.3 Rotary Cleanse into Faulty Part Removal.',
       'Press Skill Captain’s Ambush to refill Pressure -> repeat Charge Lv.3 or cast Explosive Bear to shatter boss Toughness.',
@@ -1020,7 +1087,11 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · Leader of Idiots', impact: 'High', summary: 'Tactical Assault grants entire squad +15% Ignis DMG for 50s.' },
       { level: 'Psyche VI · Beyond Campus Walls', impact: 'High', summary: '+50% Ultimate Final DMG.' },
     ],
-    materialsSpec: { includeAscension: true, commonMat: { name: 'Recyclable Whitesand', slug: 'recyclable-whitesand' }, tieredLine: RECEIVER_LINE, bossMat: null },
+    materialsSpec: { commonMat: { name: 'Recyclable Whitesand', slug: 'recyclable-whitesand' }, tieredLine: RECEIVER_LINE, bossMat: null },
+    teamReplacements: [
+      { slug: 'tinsley', note: 'Premium 5★ upgrade when breaking non-Ignis endgame bosses.' },
+      { slug: 'captain-kaboom', note: 'Strong Radiatio Skill Breaker substitute with Pressure Charged bursts.' },
+    ],
     rotationSteps: [
       'Swap Cordelia on Tactical Assault -> rev Lesson Served briefly (or cast Operation Mischief) to exceed 80 Chainsaw Speed.',
       'Hold Basic Attack for Stage-2 Charged Chainsaw saw-blades to crack boss Toughness (restoring +20 Reactor Energy).',
@@ -1076,7 +1147,11 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · A Story Truly Yours', impact: 'Best Value', summary: 'Ultimate buffs entire squad’s Ignis DMG +15% for 40–50s.' },
       { level: 'Psyche VI · Sacrificial Sincerity', impact: 'High', summary: '+11% unconditional Final DMG.' },
     ],
-    materialsSpec: { includeAscension: true, commonMat: { name: 'Ephemeral Electrified Core', slug: 'quick-electrified-core' }, tieredLine: CLAW_LINE, bossMat: BOSS_CHAINSWORD },
+    materialsSpec: { commonMat: { name: 'Ephemeral Electrified Core', slug: 'quick-electrified-core' }, tieredLine: CLAW_LINE, bossMat: BOSS_CHAINSWORD },
+    teamReplacements: [
+      { slug: 'cinderella', note: 'Flagship T0 limited Ignis hypercarry upgrade over Alf.' },
+      { slug: 'cordelia', note: 'Primary free Ignis Breaker partner feeding Alf or Cinderella squads.' },
+    ],
     rotationSteps: [
       'Swap Alf in on Tactical Assault (+6 Reserve Ammo) -> immediately fire Zeroth Shell Slide Shots.',
       'Cast Flare of Enlightenment (+6 Special Ammo) -> Hold BA for Artless Strike.',
@@ -1131,7 +1206,11 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · Old Reserves', impact: 'Best Value', summary: 'Ultimate boosts team Glacies DMG by +15% for 50s.' },
       { level: 'Psyche VI · All-Seeing Eye', impact: 'Medium', summary: '+10% personal Final DMG while Tipsy.' },
     ],
-    materialsSpec: { includeAscension: false },
+    materialsSpec: { commonMat: { name: 'Can Conch', slug: 'can-conch' }, tieredLine: POWER_CORE_LINE, bossMat: BOSS_EMBRYO },
+    teamReplacements: [
+      { slug: 'cynthia-ii', note: 'Universal free Day-3 5★ Witness support upgrade when Argos’s Glacies shred isn’t required.' },
+      { slug: 'gratia', note: 'Core 5★ shield + Energy sustain partner completing Bentham Freeze teams.' },
+    ],
     rotationSteps: [
       'Enter via Tactical Assault (Screwdriver) -> cast The Eye of Argos (+6 Bubbles + Tipsy 10s + +8% Team DMG).',
       'Press Skill Celebratory Champagne immediately to apply 50s Inebriation, then swap into Bentham.',
@@ -1140,7 +1219,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
 
   lorin: {
     overview:
-      'Chief Inspector Lorin (River Constabulary) is the free Story Ch. 1-1 4★ Fulmen Resonance Breaker featuring Street Smarts & Combat Instinct gauges to stagger bosses beside Rex.',
+      'Lorin (River Constabulary) is the free Story Ch. 1-1 4★ Fulmen Resonance Breaker featuring Street Smarts & Combat Instinct gauges to stagger bosses beside Rex.',
     ratings: [
       { label: 'Overall Tier', value: 'S', isTier: true },
       { label: 'Rex Partner', value: 'SS', isTier: true },
@@ -1187,7 +1266,11 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · Fist of the Rising Dawn', impact: 'Best Value', summary: 'Ultimate grants entire squad +10% Fulmen DMG for 50s.' },
       { level: 'Psyche VI · Sound Sleeper', impact: 'Best Value', summary: '+15% Ultimate Charge Efficiency and +145% Ultimate DMG.' },
     ],
-    materialsSpec: { includeAscension: true, commonMat: { name: 'Recyclable Whitesand', slug: 'recyclable-whitesand' }, tieredLine: RECEIVER_LINE, bossMat: BOSS_CHAINSWORD },
+    materialsSpec: { commonMat: { name: 'Recyclable Whitesand', slug: 'recyclable-whitesand' }, tieredLine: RECEIVER_LINE, bossMat: BOSS_CHAINSWORD },
+    teamReplacements: [
+      { slug: 'tinsley', note: 'BiS 5★ Alba Breaker upgrade if you pull Tinsley for Rex or Bentham squads.' },
+      { slug: 'captain-kaboom', note: 'Alternate 4★ Breaker for Detective / Radiatio boss encounters.' },
+    ],
     rotationSteps: [
       'Swap Lorin on Tactical Assault (Conflict Interception) -> instant Press Skill into Sway or Non-Lethal Current for 2 Combat Instinct.',
       'Hold Skill for Silverfist Wallop to stagger the boss, then Tactical-Swap immediately into Rex.',
@@ -1243,7 +1326,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · The Invisible Hand', impact: 'Best Value', summary: 'Triggering Resonance grants entire squad +15% Glacies DMG for 50s.' },
       { level: 'Psyche VI · Aloof Balance', impact: 'Medium', summary: '+10% Final DMG on Ultimate & Charged Signature Move.' },
     ],
-    materialsSpec: { includeAscension: false, bossMat: BOSS_CHAINSWORD },
+    materialsSpec: { commonMat: { name: 'Ephemeral Electrified Core', slug: 'quick-electrified-core' }, tieredLine: CLAW_LINE, bossMat: BOSS_CHAINSWORD },
     teamReplacements: [
       { slug: 'cynthia-ii', note: 'Free Day-3 buffer swapping smoothly alongside Bentham & Gratia.' },
     ],
@@ -1301,7 +1384,11 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · The Singing Bone', impact: 'Best Value', summary: 'Ultimate grants entire squad +10% Fulmen DMG for 50s.' },
       { level: 'Psyche VI · True Accounts', impact: 'High', summary: '+100% Ultimate DMG; BA deals +50% DMG vs Relentless Tail targets.' },
     ],
-    materialsSpec: { includeAscension: false },
+    materialsSpec: { commonMat: { name: 'Can Conch', slug: 'can-conch' }, tieredLine: MAID_TAG_LINE, bossMat: BOSS_EMBRYO },
+    teamReplacements: [
+      { slug: 'morgane', note: 'Swap Morgane for extra Resonance CRIT in Rex + Tinsley squads.' },
+      { slug: 'cynthia-ii', note: 'Universal Alba buffer pairing alongside Grimm or covering his slot cleanly.' },
+    ],
     rotationSteps: [
       'Swap Grimm on Undercover Inquiry (+60 Scoop) -> tap Skill twice to apply Relentless Tail (50s).',
       'Cast Airborne Scoop Ultimate -> immediately swap into Rex cleanly.',
@@ -1324,7 +1411,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
     weapons: [
       makeWeaponRef('the-ivory-tower-mystery', 'S (Signature 4★)', '4★ Saviour signature: +21%→42% Ult Charge; TA/Skill grants Concentration (+3%→6%×2 Team ATK, 50s).'),
       makeWeaponRef('the-snow-white-mystery', 'S (Alt 5★)', '5★ Saviour upgrade (+21%→42% Ult Charge & +8%→16% Team ATK on Ult).'),
-      makeWeaponRef('the-fine-stitches-mystery', 'A (Support 4★)', 'Universal Savior energy option if Ivory Tower is unpulled.'),
+      makeWeaponRef('the-fine-stitches-mystery', 'A (Support 4★)', 'Universal Saviour energy option if Ivory Tower is unpulled.'),
     ],
     primarySetId: 'born-with-a-silver-spoon',
     altSetId: 'seance-whispers',
@@ -1356,7 +1443,11 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · Leaving the Ivory Tower', impact: 'Best Value', summary: 'Ultimate raises entire team’s ATK by +10% for 50s.' },
       { level: 'Psyche VI · To Life Unknown', impact: 'Medium', summary: 'Skills & Ultimate ignore 18% enemy Alba RES.' },
     ],
-    materialsSpec: { includeAscension: false },
+    materialsSpec: { commonMat: { name: 'Can Conch', slug: 'can-conch' }, tieredLine: POWER_CORE_LINE, bossMat: BOSS_EMBRYO },
+    teamReplacements: [
+      { slug: 'morgane', note: '5★ Resonance Support upgrade offering +18% Team Resonance CRIT & off-field DMG.' },
+      { slug: 'cynthia-ii', note: 'Free Day-3 5★ Universal Support alternative on Rex & Alf teams.' },
+    ],
     rotationSteps: [
       'Swap Gucia via Interdisciplinary -> press Metaphysical Inquiry (+10% Alba DMG taken, Concentration stack).',
       'Cast Unknown Species Detected (+8% Team DMG, Silver Spoon ATK) and swap into Main DPS.',
@@ -1411,7 +1502,11 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · Leader’s Ballad', impact: 'Best Value', summary: 'Hidden-Pattern Missive grants entire team +15% Gravitas DMG for 50s.' },
       { level: 'Psyche VI · Winged Bringer of Fortune', impact: 'Medium', summary: '+15% ATK for 16s after Hidden-Pattern Missive.' },
     ],
-    materialsSpec: { includeAscension: false },
+    materialsSpec: { commonMat: { name: 'Ephemeral Electrified Core', slug: 'quick-electrified-core' }, tieredLine: CHAIN_LINE, bossMat: BOSS_CHAINSWORD },
+    teamReplacements: [
+      { slug: 'red-rose', note: 'High-impact 5★ buffer option alongside Detective or Cinderella comps.' },
+      { slug: 'cynthia-ii', note: 'Core free Day-3 support pairing next to Susan on Detective teams.' },
+    ],
     rotationSteps: [
       'Swap Susan in via Urgent Delivery (+8% Team DMG, pull) -> tap/Hold Receipt Confirmed -> fire Charged Silver Letter (if P1 for -10% Gravitas RES).',
       'Cast Final Delivery (+15% Team Gravitas DMG) and swap immediately into The Detective.',
@@ -1466,7 +1561,11 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · Dulled Edge', impact: 'Best Value', summary: 'Ultimate grants entire squad +10% Gravitas DMG for 50s.' },
       { level: 'Psyche VI · Impregnable Harbour', impact: 'High', summary: '+200% Ultimate DMG; Parry Counter restores +60 Languor.' },
     ],
-    materialsSpec: { includeAscension: false },
+    materialsSpec: { commonMat: { name: 'Ephemeral Electrified Core', slug: 'quick-electrified-core' }, tieredLine: CHAIN_LINE, bossMat: BOSS_CHAINSWORD },
+    teamReplacements: [
+      { slug: 'gratia', note: 'Premier 5★ shield & +45% Energy upgrade directly over Feys.' },
+      { slug: 'firtho', note: 'Free Story Ch. 2-3 Radiatio healer alternative with +12% Team ATK Serum stacks.' },
+    ],
     rotationSteps: [
       'Swap Feys via Temporary Effort (+120 Languor) -> use Sub-Maximum Effort cleanly for Stress Relief (+50s squad shield & +8% Team ATK).',
       'Swap directly into The Detective or Main Striker while Retainer’s Code adds +10.5% Ult Charge & +7% ATK.',
@@ -1522,7 +1621,11 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       { level: 'Psyche V · The Call of Home', impact: 'High', summary: 'Ultimate lowers enemy Radiatio RES by 15%.' },
       { level: 'Psyche VI · Golden Wish', impact: 'High', summary: 'Gaining Throwing Knives stacks Envenom (+1% DMG for 16s, max 12).' },
     ],
-    materialsSpec: { includeAscension: false },
+    materialsSpec: { commonMat: { name: 'Can Conch', slug: 'can-conch' }, tieredLine: MAID_TAG_LINE, bossMat: BOSS_CHAINSWORD },
+    teamReplacements: [
+      { slug: 'firtho', note: 'Mandatory free Radiatio sustain healer anchor beside Skink & Captain Kaboom.' },
+      { slug: 'cynthia-ii', note: 'Generalist 5★ buffer alternative if running mixed-attribute squads.' },
+    ],
     rotationSteps: [
       'Swap Skink in on Erasure -> build 6 Throwing Knives -> Hold Chilling Malice (Shadow Gaze +8% Team DMG).',
       'Cast From the Abyss (+15% Radiatio DMG + The Scaled Sojourner +12%) and swap to Captain Kaboom.',

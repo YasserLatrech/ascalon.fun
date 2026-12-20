@@ -34,12 +34,12 @@ export function PortraitCard({
   tier,
   tierClass = 'text-amber-300',
   fallbackGradient = 'from-slate-800 via-slate-900 to-slate-950',
-  eager = false,
+  eager = true,
 }: PortraitCardProps) {
   if (size === 'appmedia') {
     const compactInner = (
       <div className="group flex flex-col items-center text-center gap-1">
-        <div className="relative h-[60px] w-[60px] overflow-hidden rounded-md border border-[#334155] bg-[#080b12] group-hover:border-[#60a5fa] transition-colors">
+        <div className="relative h-[70px] w-[70px] overflow-hidden rounded-md border border-[#334155] bg-[#080b12] group-hover:border-[#60a5fa] transition-colors">
           {imageUrl ? (
             <img
               src={imageUrl}
@@ -59,7 +59,7 @@ export function PortraitCard({
             </span>
           )}
         </div>
-        <span className="w-full max-w-[70px] truncate text-[11px] font-bold leading-tight text-[#e2e8f0] group-hover:text-[#60a5fa] group-hover:underline">
+        <span className="w-full max-w-[74px] truncate text-[11px] font-bold leading-tight text-[#e2e8f0] group-hover:text-[#60a5fa] group-hover:underline">
           {name}
         </span>
       </div>

@@ -166,8 +166,12 @@ export function AppMediaGachaTable({
                     <img
                       src={banner.featuredIconUrl}
                       alt={banner.featuredName}
-                      className="h-10 w-10 rounded-[2px] border border-[#334155] bg-[#080b12] object-cover object-top"
-                      loading="lazy"
+                      className={`${
+                        banner.featuredIconUrl.includes('/motives/')
+                          ? 'h-14 w-7 object-contain p-0.5'
+                          : 'h-10 w-10 object-cover object-top'
+                      } rounded-[2px] border border-[#334155] bg-[#080b12]`}
+                      loading="eager"
                       decoding="async"
                     />
                   </Link>

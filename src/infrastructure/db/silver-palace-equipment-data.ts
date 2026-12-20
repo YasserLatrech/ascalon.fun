@@ -918,7 +918,7 @@ export const SILVER_PALACE_GEAR_SETS: ReadonlyArray<SilverPalaceGearSetEntry> = 
     pieces: '4-Piece Set (No 2pc · Skill-Spam Breaker)',
     imageUrl: IMP('age-of-technology'),
     focus: '4pc Bonus: Casting a Skill grants 1 stack of Lightning (+12% Break DMG for 20s, max 2 stacks = +24% Break DMG).',
-    bestUsers: 'Chief Inspector Lorin (BiS)',
+    bestUsers: 'Lorin (BiS)',
     priorityStats: 'Fixed Orange Lv.70: Head HP 1,764/ATK 162 · Neck ATK 325/ATK 15% · Sec. Weapon HP 1,764/Break DMG 15% · Accessory DEF 248/Res CRIT Mult 24%',
     pieceItems: [
       { slot: 'Head', name: 'Age of Technology', stat: 'HP 1,764 · ATK 162 (Ref5: 324)', imageUrl: IMP('age-of-technology') },

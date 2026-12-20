@@ -280,14 +280,14 @@ export function EquipmentCatalogView({
                           href={`#${it.slug}`}
                           title={it.name}
                           className={`group flex flex-col items-center text-center transition-transform hover:-translate-y-0.5 ${
-                            isCard ? 'w-28 sm:w-32' : isPortrait ? 'w-16 sm:w-[74px]' : 'w-[72px]'
+                            isCard ? 'w-28 sm:w-32' : isPortrait ? 'w-[54px] sm:w-[60px]' : 'w-[72px]'
                           }`}
                         >
                           <div
                             className={`overflow-hidden rounded-lg border-2 ${getTierBorderClass(
                               it.tier,
                             )} bg-[#090d16] shadow-sm ${
-                              isCard ? 'w-full aspect-video' : isPortrait ? 'w-full aspect-[3/4]' : 'h-16 w-16 p-0.5'
+                              isCard ? 'w-full aspect-video' : isPortrait ? 'w-full aspect-[10/21] p-0.5' : 'h-16 w-16 p-0.5'
                             }`}
                           >
                             <img
@@ -296,11 +296,9 @@ export function EquipmentCatalogView({
                               className={`h-full w-full ${
                                 isCard
                                   ? 'object-cover'
-                                  : isPortrait
-                                  ? 'object-cover object-[50%_18%]'
                                   : 'object-contain'
                               }`}
-                              loading="lazy"
+                              loading="eager"
                               decoding="async"
                             />
                           </div>
@@ -352,10 +350,10 @@ export function EquipmentCatalogView({
                         isCard
                           ? 'h-12 w-20 object-cover'
                           : isPortrait
-                          ? 'h-16 w-12 object-cover object-[50%_18%]'
+                          ? 'h-[84px] w-[40px] object-contain p-0.5'
                           : 'h-[50px] w-[50px] object-contain p-0.5'
                       } rounded border border-[#334155] bg-[#080b12]`}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                     />
                     <div className="absolute -top-1.5 -left-1.5">
@@ -432,7 +430,7 @@ export function EquipmentCatalogView({
                     src={gear.imageUrl}
                     alt={gear.name}
                     className="h-[50px] w-[50px] rounded border border-[#334155] bg-[#080b12] p-0.5 object-contain shrink-0"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                 )}
@@ -456,7 +454,7 @@ export function EquipmentCatalogView({
                           src={pc.imageUrl}
                           alt={pc.name}
                           className="h-9 w-9 rounded border border-[#334155] bg-[#05080f] p-0.5 object-contain shrink-0"
-                          loading="lazy"
+                          loading="eager"
                           decoding="async"
                         />
                         <div className="min-w-0 text-[11px]">
@@ -508,7 +506,7 @@ export function EquipmentCatalogView({
                       src={ep.imageUrl}
                       alt={ep.name}
                       className="h-14 w-14 rounded border border-[#334155] bg-[#080b12] p-0.5 object-contain"
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                     />
                     <div className="absolute -top-1.5 -left-1.5">
@@ -555,7 +553,7 @@ export function EquipmentCatalogView({
                   src={cat.imageUrl}
                   alt={cat.name}
                   className="h-11 w-11 rounded-full border border-[#334155] bg-[#080b12] p-0.5 object-contain shrink-0"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                 />
                 <div className="min-w-0 flex-1 space-y-0.5">

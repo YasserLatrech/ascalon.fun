@@ -334,7 +334,7 @@ export function CharacterBuildView({
               <img
                 src={heroArt}
                 alt={name}
-                className="block h-auto w-full max-h-[300px] object-contain"
+                className="block h-auto w-auto max-w-full max-h-[300px] object-contain"
                 loading="eager"
                 decoding="async"
               />
@@ -365,9 +365,9 @@ export function CharacterBuildView({
                       <img
                         src={spec.iconUrl}
                         alt=""
-                        width={22}
-                        height={22}
-                        className="h-[22px] w-[22px] shrink-0 object-contain"
+                        width={30}
+                        height={30}
+                        className="h-[30px] w-[30px] shrink-0 object-contain"
                         loading="eager"
                         decoding="async"
                       />
@@ -437,7 +437,7 @@ export function CharacterBuildView({
             const tierRank = extractTierRank(w.rank);
             const imgCls =
               w.imageAspect === 'portrait'
-                ? 'h-16 w-11 object-cover object-[50%_20%] rounded bg-[#090d16]'
+                ? 'h-[84px] w-[40px] object-contain rounded bg-[#090d16] p-0.5'
                 : w.imageAspect === 'card'
                 ? 'h-11 w-[72px] object-cover rounded'
                 : 'h-12 w-12 object-contain rounded bg-[#090d16] p-0.5';
@@ -449,7 +449,7 @@ export function CharacterBuildView({
                     src={w.imageUrl}
                     alt={w.name}
                     className={`${imgCls} border-2 ${getRarityBorderClass(w.rarity)} shrink-0 shadow-sm`}
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                 )}
@@ -526,7 +526,7 @@ export function CharacterBuildView({
                       className={`h-14 w-14 rounded border-2 ${getRarityBorderClass(
                         g.rarity,
                       )} bg-[#090d16] p-0.5 object-contain shrink-0`}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                     />
                   )}
@@ -566,7 +566,7 @@ export function CharacterBuildView({
                               src={row.iconUrl}
                               alt={row.slot}
                               className="h-8 w-8 rounded border border-[#334155] bg-[#090d16] object-contain shrink-0"
-                              loading="lazy"
+                              loading="eager"
                               decoding="async"
                             />
                           )}
@@ -609,7 +609,7 @@ export function CharacterBuildView({
                     src={ep.imageUrl}
                     alt={ep.name}
                     className={`h-14 w-14 rounded border-2 ${getRarityBorderClass(ep.rarity || 'SS')} bg-[#090d16] p-0.5 object-contain shrink-0`}
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                   <div className="min-w-0 space-y-1">
@@ -672,7 +672,7 @@ export function CharacterBuildView({
                     src={cat.imageUrl}
                     alt={cat.name}
                     className="h-10 w-10 rounded-full border border-[#334155] bg-[#090d16] p-0.5 object-contain shrink-0"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                   <div className="min-w-0">
@@ -745,8 +745,8 @@ export function CharacterBuildView({
                         <img
                           src={rep.portraitUrl}
                           alt={rep.name}
-                          className="h-12 w-12 rounded border border-[#334155] bg-[#080b12] object-cover object-top"
-                          loading="lazy"
+                          className="h-[60px] w-[60px] rounded border border-[#334155] bg-[#080b12] object-cover object-top"
+                          loading="eager"
                           decoding="async"
                         />
                       </Link>
@@ -893,7 +893,7 @@ export function CharacterBuildView({
                         src={mat.imageUrl}
                         alt={mat.name}
                         className="h-9 w-9 rounded border border-[#334155] bg-[#080b12] p-0.5 object-contain shrink-0"
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                       />
                       <div className="min-w-0 flex-1 text-[12px]">
@@ -924,7 +924,7 @@ export function CharacterBuildView({
                         src={mat.imageUrl}
                         alt={mat.name}
                         className="h-9 w-9 rounded border border-[#334155] bg-[#080b12] p-0.5 object-contain shrink-0"
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                       />
                       <div className="min-w-0 flex-1 text-[12px]">
@@ -959,23 +959,23 @@ export function CharacterBuildView({
         <section className="space-y-3">
           <AppMediaH2 id="illustrations">{`${name} Standing Artwork & Icon`}</AppMediaH2>
           <div className="flex flex-col sm:flex-row items-center gap-4 rounded-none border border-[#232e47] bg-[#0e1422] p-3.5">
-            <div className="w-full max-w-[320px] overflow-hidden rounded-[2px] border border-[#232e47] bg-[#080b12] p-1.5 flex items-center justify-center">
+            <div className="w-full max-w-[340px] overflow-hidden rounded-[2px] border border-[#232e47] bg-[#080b12] p-1.5 flex items-center justify-center">
               <img
                 src={fullArtUrl}
                 alt={`${name} Full Standing Illustration`}
-                className="block h-auto w-full max-h-[420px] object-contain"
-                loading="lazy"
+                className="block h-auto w-auto max-w-full max-h-[560px] object-contain"
+                loading="eager"
                 decoding="async"
               />
             </div>
             <div className="flex flex-col items-center sm:items-start gap-2.5 text-xs text-[#cbd5e1]">
               <div className="flex items-center gap-2.5">
-                <div className="h-[60px] w-[60px] shrink-0 overflow-hidden rounded-md border border-[#334155] bg-[#080b12]">
+                <div className="h-[70px] w-[70px] shrink-0 overflow-hidden rounded-md border border-[#334155] bg-[#080b12]">
                   <img
                     src={portraitUrl}
                     alt={`${name} Icon`}
-                    className="h-full w-full object-cover"
-                    loading="lazy"
+                    className="h-full w-full object-cover object-top"
+                    loading="eager"
                     decoding="async"
                   />
                 </div>

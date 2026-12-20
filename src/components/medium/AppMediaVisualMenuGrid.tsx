@@ -98,7 +98,7 @@ export function AppMediaVisualItemStrip({
                   item.aspect === 'card'
                     ? 'h-[46px] w-[76px]'
                     : item.aspect === 'portrait'
-                    ? 'h-16 w-12'
+                    ? 'h-[84px] w-[40px] p-0.5'
                     : 'h-[50px] w-[50px] p-0.5'
                 }`}
               >
@@ -108,11 +108,9 @@ export function AppMediaVisualItemStrip({
                   className={`h-full w-full ${
                     item.aspect === 'card'
                       ? 'object-cover'
-                      : item.aspect === 'portrait'
-                      ? 'object-cover object-[50%_18%]'
                       : 'object-contain'
                   }`}
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                 />
                 {item.rank && (

@@ -1383,15 +1383,19 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     }
     for (const ch of SILVER_PALACE_CHARACTERS) {
       expect(cjkRe.test(`${ch.name} ${ch.faction} ${ch.summary}`)).toBe(false);
+      expect(ch.maxStats).toContain('HP ');
+      expect(ch.maxStats).toContain('ATK ');
       const b = getSilverPalaceCharacterBuild(ch.slug);
       expect(b).toBeTruthy();
-      expect(b!.bestWeapons.length).toBeGreaterThanOrEqual(1);
+      expect(b!.bestWeapons.length).toBeGreaterThanOrEqual(3);
       expect(b!.gearSets.length).toBeGreaterThanOrEqual(1);
-      expect(b!.epiphanies?.length).toBeGreaterThanOrEqual(1);
+      expect(b!.epiphanies?.length).toBeGreaterThanOrEqual(2);
       expect(b!.catalysts?.length).toBe(3);
       expect(b!.skillKits?.length).toBe(5);
       expect(b!.dupePriority.length).toBe(6);
-      expect(b!.materials?.skillItems.length).toBeGreaterThanOrEqual(2);
+      expect(b!.materials?.ascensionItems.length).toBe(7);
+      expect(b!.materials?.skillItems.length).toBeGreaterThanOrEqual(6);
+      expect(b!.teamReplacements?.length).toBeGreaterThanOrEqual(1);
       expect(cjkRe.test(`${b!.overview} ${b!.rotationSteps.join(' ')}`)).toBe(false);
     }
     for (const cg of SILVER_PALACE_CONTENT_GUIDES) expect(cjkRe.test(`${cg.title} ${cg.summary} ${cg.bullets.join(' ')}`)).toBe(false);
