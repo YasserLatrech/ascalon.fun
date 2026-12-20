@@ -591,7 +591,7 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
       },
       {
         title: 'Rescue Journey Hard Mode Mechanics Guide',
-        href: '/starsavior/guides/rescue-journey-guide',
+        href: '/starsavior/guides/rescue-journey-hard',
         thumbUrl: '/banners/starsavior/eyecatch/gameinfo_02.webp',
       },
     ],

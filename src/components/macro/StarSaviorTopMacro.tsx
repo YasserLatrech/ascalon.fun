@@ -41,6 +41,14 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
   const ssrArcana = arcana.filter((a) => a.rarity === 'SSR');
   const srArcana = arcana.filter((a) => a.rarity === 'SR');
   const rArcana = arcana.filter((a) => a.rarity === 'R');
+  const featuredMetaChars = ssrChars.filter((c) => {
+    const t = c.staticData?.appMediaTier || c.overallTier;
+    return t === 'SSS' || t === 'SS';
+  });
+  const featuredMetaArcana = ssrArcana.filter((a) => {
+    const t = a.staticData?.appMediaTier || a.tier;
+    return t === 'SSS' || t === 'SS';
+  });
 
   const witchOfFavoritism = characters.find((c) => c.slug === 'witch-of-favoritism');
   const guile = characters.find((c) => c.slug === 'guile');
@@ -255,19 +263,19 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
         <AppMediaGraphicButtonGrid
           items={[
             {
-              href: '/starsavior/guides/character-tier-maker',
-              label: 'Character Tier Maker',
-              bannerSrc: '/banners/starsavior/buttons/btn_011.webp',
-            },
-            {
-              href: '/starsavior/guides/arcana-tier-maker',
-              label: 'Arcana Tier Maker',
-              bannerSrc: '/banners/starsavior/buttons/btn_012.webp',
-            },
-            {
               href: '/starsavior/guides/event-choice-checker',
               label: 'Journey Event Choice Checker',
               bannerSrc: '/banners/starsavior/buttons/btn_013.webp',
+            },
+            {
+              href: '/starsavior/tier-list',
+              label: 'Character Tier Ranking',
+              bannerSrc: '/banners/starsavior/buttons/btn_011.webp',
+            },
+            {
+              href: '/starsavior/arcana',
+              label: 'Arcana Card Ranking',
+              bannerSrc: '/banners/starsavior/buttons/btn_012.webp',
             },
           ]}
         />
@@ -546,7 +554,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
             <div className="p-3.5 space-y-3 md:border-r md:border-[#28354e]">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
                 <Link prefetch={false}
-                  href="/starsavior/guides/frey-noble-princess-gacha"
+                  href="/starsavior/guides/which-gacha-to-pull"
                   className="text-[14px] font-extrabold text-[#60a5fa] hover:underline"
                 >
                   Frey: Noble Princess Gacha
@@ -776,9 +784,9 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           </summary>
           <div className="border-t border-[#243049] p-3 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#28354e] bg-[#0f1626] p-2.5">
-              <Link prefetch={false} href="/starsavior/guides/valentine-event" className="text-[13.5px] font-bold text-[#60a5fa] hover:underline">
-                Valentine Revival Event Archive Guide
-              </Link>
+              <span className="text-[13.5px] font-bold text-[#dbeafe]">
+                Valentine Revival Event (Ended Archive)
+              </span>
               <span className="text-[12px] text-slate-300">Concluded 2026/11/13 03:59 JST</span>
             </div>
             <div className="overflow-x-auto rounded border border-[#28354e] bg-[#0f1626]">
@@ -851,11 +859,6 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               bannerSrc: '/banners/starsavior/buttons/btn_031.webp',
             },
             {
-              href: '/starsavior/guides/rescue-journey-guide',
-              label: 'How to Progress Rescue Journey',
-              bannerSrc: '/banners/starsavior/buttons/btn_032.webp',
-            },
-            {
               href: '/starsavior/guides/rescue-journey-tips',
               label: 'When You Cannot Clear',
               bannerSrc: '/banners/starsavior/buttons/btn_033.webp',
@@ -868,7 +871,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
       </section>
 
       {/* =====================================================================
-       * SECTION 7: OPERATIONS WALKTHROUGH (h2_034_operations.webp + btn_035..037)
+       * SECTION 7: OPERATIONS WALKTHROUGH (Consolidated Operations Hub)
        * ===================================================================== */}
       <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 space-y-3.5">
         <AppMediaBannerH2
@@ -882,18 +885,18 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
         <AppMediaGraphicButtonGrid
           items={[
             {
-              href: '/starsavior/guides/operation-1-5',
-              label: 'Operation 1-5 Guide',
+              href: '/starsavior/guides/operations-summary',
+              label: 'Operations Progression & Unlocks',
               bannerSrc: '/banners/starsavior/buttons/btn_035.webp',
             },
             {
-              href: '/starsavior/guides/operation-2-12',
-              label: 'Operation 2-12 Guide',
+              href: '/starsavior/guides/break-skills',
+              label: 'Boss Toughness & Break Skills',
               bannerSrc: '/banners/starsavior/buttons/btn_036.webp',
             },
             {
-              href: '/starsavior/guides/operation-3-15',
-              label: 'Operation 3-15 Guide',
+              href: '/starsavior/guides/flashpoint',
+              label: 'Flashpoint Combat Stages',
               bannerSrc: '/banners/starsavior/buttons/btn_037.webp',
             },
           ]}
@@ -907,7 +910,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
       </section>
 
       {/* =====================================================================
-       * SECTION 8: CUBE PALACE (h2_038_cube-palace.webp + btn_039..046)
+       * SECTION 8: CUBE PALACE (Consolidated Bosses & Cheat Codes)
        * ===================================================================== */}
       <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 space-y-3.5">
         <AppMediaBannerH2
@@ -918,60 +921,23 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           Star Savior Cube Palace Strategy
         </AppMediaBannerH2>
 
-        <AppMediaGraphicButtonGrid
-          items={[
-            {
-              href: '/starsavior/guides/cube-step-1',
-              label: 'Interface',
-              bannerSrc: '/banners/starsavior/buttons/btn_039.webp',
-            },
-            {
-              href: '/starsavior/guides/cube-step-2',
-              label: 'Kernel',
-              bannerSrc: '/banners/starsavior/buttons/btn_040.webp',
-            },
-            {
-              href: '/starsavior/guides/cube-step-3',
-              label: 'Assembler',
-              bannerSrc: '/banners/starsavior/buttons/btn_041.webp',
-            },
-            {
-              href: '/starsavior/guides/cube-step-4',
-              label: 'Firmware',
-              bannerSrc: '/banners/starsavior/buttons/btn_042.webp',
-            },
-            {
-              href: '/starsavior/guides/cube-step-5',
-              label: 'Mechanics',
-              bannerSrc: '/banners/starsavior/buttons/btn_043.webp',
-            },
-            {
-              href: '/starsavior/guides/cube-extra-6',
-              label: 'Linker',
-              bannerSrc: '/banners/starsavior/buttons/btn_044.webp',
-            },
-            {
-              href: '/starsavior/guides/cube-extra-7',
-              label: 'Bootloader',
-              bannerSrc: '/banners/starsavior/buttons/btn_045.webp',
-            },
-            {
-              href: '/starsavior/guides/cube-extra-8',
-              label: 'Register',
-              bannerSrc: '/banners/starsavior/buttons/btn_046.webp',
-            },
-          ]}
-          footerLinks={[
-            {
-              href: '/starsavior/guides/cube-palace',
-              label: 'Cube Palace Strategy Summary & Cheat Codes List',
-            },
-          ]}
-        />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded border border-[#28354e] bg-[#0f1626] p-3.5">
+          <div className="space-y-1 text-[13px] text-[#cbd5e1]">
+            <div className="font-extrabold text-white">Complete Cube Palace Route &amp; Protocol Codes (Steps 1–5 + Extra 6–8)</div>
+            <p className="text-[12.5px] text-[#9fb3d1]">Includes Interface, Kernel, Assembler, Firmware, Mechanics, Linker, Bootloader &amp; Register boss clears.</p>
+          </div>
+          <Link
+            prefetch={false}
+            href="/starsavior/guides/cube-palace"
+            className="shrink-0 rounded bg-[#2563eb] hover:bg-[#1d4ed8] px-3.5 py-2 text-[12.5px] font-extrabold text-white text-center transition-colors"
+          >
+            Open Cube Palace Guide →
+          </Link>
+        </div>
       </section>
 
       {/* =====================================================================
-       * SECTION 9: RECOMMENDED STRATEGY GUIDES (h2_047_strategy-guides.webp + btn_048..061)
+       * SECTION 9: RECOMMENDED STRATEGY GUIDES
        * ===================================================================== */}
       <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 space-y-3.5">
         <AppMediaBannerH2
@@ -990,8 +956,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               bannerSrc: '/banners/starsavior/buttons/btn_048.webp',
             },
             {
-              href: '/starsavior/guides/arcana-deck-guide',
-              label: 'Arcana Deck Building',
+              href: '/starsavior/guides/blessing-farming',
+              label: 'Blessing Farming & Stat Decks',
               bannerSrc: '/banners/starsavior/buttons/btn_049.webp',
             },
             {
@@ -1020,8 +986,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               bannerSrc: '/banners/starsavior/buttons/btn_054.webp',
             },
             {
-              href: '/starsavior/guides/interstellar-corridor',
-              label: 'Interstellar Corridor Summary',
+              href: '/starsavior/guides/sr-characters',
+              label: 'Recommended SR Characters',
               bannerSrc: '/banners/starsavior/buttons/btn_055.webp',
             },
             {
@@ -1040,8 +1006,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               bannerSrc: '/banners/starsavior/buttons/btn_058.webp',
             },
             {
-              href: '/starsavior/guides/paid-packs',
-              label: 'Recommended Paid Packs',
+              href: '/starsavior/guides/gacha-rates',
+              label: 'Gacha Rates & 200 Mileage',
               bannerSrc: '/banners/starsavior/buttons/btn_059.webp',
             },
             {
@@ -1118,23 +1084,18 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           Star Savior Beginner & Early-Game Strategy
         </AppMediaBannerH2>
 
-        <AppMediaH3>Must-Read for Beginners!</AppMediaH3>
+        <AppMediaH3>Core Progression &amp; Combat Mechanics</AppMediaH3>
         <AppMediaGraphicButtonGrid
           items={[
             {
-              href: '/starsavior/guides/beginner-progression',
-              label: 'Early-Game Progression',
-              bannerSrc: '/banners/starsavior/buttons/btn_070.webp',
-            },
-            {
-              href: '/starsavior/guides/how-to-reroll',
-              label: 'How to Reroll',
+              href: '/starsavior/reroll',
+              label: '10-Min Fast Reroll Guide',
               bannerSrc: '/banners/starsavior/buttons/btn_071.webp',
             },
             {
-              href: '/starsavior/guides/daily-routine',
-              label: 'Daily To-Do Checklist',
-              bannerSrc: '/banners/starsavior/buttons/btn_072.webp',
+              href: '/starsavior/guides/rescue-journey-hard',
+              label: 'Rescue Journey Hard Guide',
+              bannerSrc: '/banners/starsavior/buttons/btn_032.webp',
             },
             {
               href: '/starsavior/guides/rescue-journey-tips',
@@ -1142,115 +1103,39 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               bannerSrc: '/banners/starsavior/buttons/btn_033.webp',
             },
             {
-              href: '/starsavior/guides/equipment-guide',
-              label: 'Recommended Equipment',
-              bannerSrc: '/banners/starsavior/buttons/btn_073.webp',
-            },
-            {
-              href: '/starsavior/guides/shop-priority',
-              label: 'Recommended Shop Items',
-              bannerSrc: '/banners/starsavior/buttons/btn_074.webp',
-            },
-            {
-              href: '/starsavior/guides/rescue-journey-guide',
-              label: 'Rescue Journey',
-              bannerSrc: '/banners/starsavior/buttons/btn_032.webp',
-            },
-            {
-              href: '/starsavior/guides/upgrade-systems',
-              label: 'Upgrade Systems',
-              bannerSrc: '/banners/starsavior/buttons/btn_075.webp',
-            },
-          ]}
-        />
-
-        <AppMediaH3>Beginner System Explanations</AppMediaH3>
-        <AppMediaGraphicButtonGrid
-          items={[
-            {
-              href: '/starsavior/guides/battle-system',
-              label: 'Battle System Explained',
+              href: '/starsavior/guides/cross-attack',
+              label: 'Cross Attack Synergy Guide',
               bannerSrc: '/banners/starsavior/buttons/btn_076.webp',
             },
             {
-              href: '/starsavior/guides/attribute-matchups',
-              label: 'Attribute Matchups Summary',
+              href: '/starsavior/guides/revenge-attack',
+              label: 'Revenge Attack Mechanics',
               bannerSrc: '/banners/starsavior/buttons/btn_077.webp',
             },
             {
-              href: '/starsavior/guides/cosmic-attributes',
-              label: 'What Are Cosmic Attributes?',
+              href: '/starsavior/guides/armor-break',
+              label: 'Armor Break & Toughness',
               bannerSrc: '/banners/starsavior/buttons/btn_078.webp',
             },
             {
-              href: '/starsavior/guides/character-stats',
-              label: 'Character Stats Summary',
+              href: '/starsavior/guides/evade',
+              label: 'Evade & Dodge Tanking',
               bannerSrc: '/banners/starsavior/buttons/btn_079.webp',
             },
             {
-              href: '/starsavior/guides/stellar-archive',
-              label: 'Stellar Archive',
+              href: '/starsavior/guides/defend-forward',
+              label: 'Frontline Defend & Guard',
               bannerSrc: '/banners/starsavior/buttons/btn_080.webp',
             },
             {
-              href: '/starsavior/guides/daily-reset',
-              label: 'Daily Reset Time',
+              href: '/starsavior/guides/hp-recovery',
+              label: 'HP Recovery & Sustain Tips',
               bannerSrc: '/banners/starsavior/buttons/btn_081.webp',
             },
             {
-              href: '/starsavior/guides/willpower',
-              label: 'How to Use Willpower',
+              href: '/starsavior/guides/sr-arcana',
+              label: 'Best Budget SR Arcana',
               bannerSrc: '/banners/starsavior/buttons/btn_082.webp',
-            },
-            {
-              href: '/starsavior/guides/sweep-overlap',
-              label: 'Sweep & Overlap Battles',
-              bannerSrc: '/banners/starsavior/buttons/btn_083.webp',
-            },
-            {
-              href: '/starsavior/guides/noa-support-funds',
-              label: 'NOA Support Funds Guide',
-              bannerSrc: '/banners/starsavior/buttons/btn_084.webp',
-            },
-            {
-              href: '/starsavior/guides/rescue-hq',
-              label: 'Rescue HQ Facilities',
-              bannerSrc: '/banners/starsavior/buttons/btn_085.webp',
-            },
-            {
-              href: '/starsavior/guides/profile-settings',
-              label: 'Profile Settings',
-              bannerSrc: '/banners/starsavior/buttons/btn_086.webp',
-            },
-            {
-              href: '/starsavior/guides/lobby-settings',
-              label: 'Lobby Screen Settings',
-              bannerSrc: '/banners/starsavior/buttons/btn_087.webp',
-            },
-            {
-              href: '/starsavior/guides/birthday-settings',
-              label: 'How to Set Birthday',
-              bannerSrc: '/banners/starsavior/buttons/btn_088.webp',
-            },
-            {
-              href: '/starsavior/guides/friends-guide',
-              label: 'How to Add Friends',
-              bannerSrc: '/banners/starsavior/buttons/btn_089.webp',
-            },
-            {
-              href: '/starsavior/guides/guild-guide',
-              label: 'Guild Guide & Rewards',
-              bannerSrc: '/banners/starsavior/buttons/btn_090.webp',
-            },
-            {
-              href: '/starsavior/guides/steam-pc',
-              label: 'How to Play on PC (Steam)',
-              bannerSrc: '/banners/starsavior/buttons/btn_091.webp',
-            },
-            {
-              href: '/starsavior/guides/account-linking',
-              label: 'How to Link Account',
-              bannerSrc: '/banners/starsavior/buttons/btn_092.webp',
             },
           ]}
         />
@@ -1351,9 +1236,9 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           </table>
         </div>
 
-        <AppMediaH3>SSR ({ssrChars.length})</AppMediaH3>
+        <AppMediaH3>Featured Top Meta Saviors (SSS &amp; SS — {featuredMetaChars.length})</AppMediaH3>
         <div className="flex flex-wrap gap-2.5 pt-1">
-          {ssrChars.map((c) => (
+          {featuredMetaChars.map((c) => (
             <AppMediaIconCell
               key={c.slug}
               href={`/starsavior/characters/${c.slug}`}
@@ -1367,20 +1252,14 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           ))}
         </div>
 
-        <AppMediaH3>SR ({srChars.length})</AppMediaH3>
-        <div className="flex flex-wrap gap-2.5 pt-1">
-          {srChars.map((c) => (
-            <AppMediaIconCell
-              key={c.slug}
-              href={`/starsavior/characters/${c.slug}`}
-              name={c.name}
-              imageUrl={c.imageUrl}
-              rarity="SR"
-              topLeftIconUrl={c.staticData?.attributeIconUrl}
-              topRightIconUrl={c.staticData?.classIconUrl}
-              size="md"
-            />
-          ))}
+        <div className="pt-1">
+          <Link
+            prefetch={false}
+            href="/starsavior/characters"
+            className="inline-flex items-center gap-2 rounded bg-[#2563eb] hover:bg-[#1d4ed8] px-4 py-2 text-[13px] font-extrabold text-white transition-colors"
+          >
+            Browse Full {characters.length} Characters Directory ({ssrChars.length} SSR · {srChars.length} SR) →
+          </Link>
         </div>
       </section>
 
@@ -1443,9 +1322,9 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           </table>
         </div>
 
-        <AppMediaH3>SSR ({ssrArcana.length})</AppMediaH3>
+        <AppMediaH3>Featured Meta SSR Arcana (SSS &amp; SS — {featuredMetaArcana.length})</AppMediaH3>
         <div className="flex flex-wrap gap-2.5 pt-1">
-          {ssrArcana.map((a) => (
+          {featuredMetaArcana.map((a) => (
             <AppMediaIconCell
               key={a.slug}
               href={`/starsavior/arcana#${a.slug}`}
@@ -1459,36 +1338,14 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           ))}
         </div>
 
-        <AppMediaH3>SR ({srArcana.length})</AppMediaH3>
-        <div className="flex flex-wrap gap-2.5 pt-1">
-          {srArcana.map((a) => (
-            <AppMediaIconCell
-              key={a.slug}
-              href={`/starsavior/arcana#${a.slug}`}
-              name={a.name}
-              imageUrl={a.imageUrl}
-              rarity="SR"
-              topLeftIconUrl={a.staticData?.statTagIconUrl}
-              badgeText={a.staticData?.statTag}
-              size="md"
-            />
-          ))}
-        </div>
-
-        <AppMediaH3>R ({rArcana.length})</AppMediaH3>
-        <div className="flex flex-wrap gap-2.5 pt-1">
-          {rArcana.map((a) => (
-            <AppMediaIconCell
-              key={a.slug}
-              href={`/starsavior/arcana#${a.slug}`}
-              name={a.name}
-              imageUrl={a.imageUrl}
-              rarity="R"
-              topLeftIconUrl={a.staticData?.statTagIconUrl}
-              badgeText={a.staticData?.statTag}
-              size="sm"
-            />
-          ))}
+        <div className="pt-1">
+          <Link
+            prefetch={false}
+            href="/starsavior/arcana"
+            className="inline-flex items-center gap-2 rounded bg-[#2563eb] hover:bg-[#1d4ed8] px-4 py-2 text-[13px] font-extrabold text-white transition-colors"
+          >
+            Browse Complete {arcana.length} Arcana Encyclopedia ({ssrArcana.length} SSR · {srArcana.length} SR · {rArcana.length} R) →
+          </Link>
         </div>
       </section>
 
@@ -1524,8 +1381,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               bannerSrc: '/banners/starsavior/buttons/btn_109.webp',
             },
             {
-              href: '/starsavior/guides/ark-point-list',
-              label: 'Ark Point List',
+              href: '/starsavior/tier-list',
+              label: 'Character Tier List',
               bannerSrc: '/banners/starsavior/buttons/btn_110.webp',
             },
             {
@@ -1539,8 +1396,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               bannerSrc: '/banners/starsavior/buttons/btn_112.webp',
             },
             {
-              href: '/starsavior/guides/skins-list',
-              label: 'Skins List',
+              href: '/starsavior/reroll',
+              label: 'Reroll Tier List',
               bannerSrc: '/banners/starsavior/buttons/btn_113.webp',
             },
           ]}

@@ -72,7 +72,7 @@ const LATEST_UPDATE_TABS = [
       'Active: 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniversary Special Coins, valid until Jan 13, 2027 04:00 JST) — redeem via Account Settings → Coupon Entry.',
     links: [
       { label: 'Active Coupon Code & Redeem Guide', href: '/starsavior/guides/promo-codes' },
-      { label: 'How to Reroll Fast Guide', href: '/starsavior/guides/how-to-reroll' },
+      { label: '10-Min Fast Reroll Guide & Tier List', href: '/starsavior/reroll' },
     ],
   },
   {

@@ -237,26 +237,26 @@ export function AppMediaStrategyFooter({
           <AppMediaTableLink href="/starsavior/guides/pvp-tier-list" label="PvP Gauntlet Strongest Tier List" badge="PVP" />
         </div>
 
-        <AppMediaH3>Beginner Must-Reads!</AppMediaH3>
+        <AppMediaH3>Core Progression &amp; Rescue Journey!</AppMediaH3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <AppMediaTableLink href="/starsavior/reroll" label="Reroll Tier List & Stopping Line" />
-          <AppMediaTableLink href="/starsavior/guides/how-to-reroll" label="How to Reroll Step-by-Step" />
-          <AppMediaTableLink href="/starsavior/guides/beginner-progression" label="Beginner Early-Game Progression Guide" />
-          <AppMediaTableLink href="/starsavior/guides/daily-routine" label="Daily Checklist & Reset Routine" />
-          <AppMediaTableLink href="/starsavior/guides/rescue-journey-guide" label="Rescue Journey Normal & Hard Strategy" />
-          <AppMediaTableLink href="/starsavior/guides/upgrade-systems" label="Character Training & Upgrade Priority" />
+          <AppMediaTableLink href="/starsavior/guides/which-gacha-to-pull" label="Active Gacha Priority & Pull Roadmap" />
+          <AppMediaTableLink href="/starsavior/guides/operations-summary" label="Operations Walkthrough & Feature Unlocks" />
+          <AppMediaTableLink href="/starsavior/guides/rescue-journey-normal" label="Rescue Journey Normal Clear Strategy" />
+          <AppMediaTableLink href="/starsavior/guides/rescue-journey-hard" label="Rescue Journey Hard Mode Potentials Guide" />
+          <AppMediaTableLink href="/starsavior/guides/shared-events" label="Rescue Journey Shared Events & Rewards" />
+          <AppMediaTableLink href="/starsavior/guides/blessing-farming" label="Blessing Farming & Stat Deck Optimization" />
           <AppMediaTableLink href="/starsavior/guides/party-formations" label="Best Party Formations & Synergies" />
-          <AppMediaTableLink href="/starsavior/guides/arcana-deck-guide" label="Best Arcana Deck Building Guide" />
         </div>
 
-        <AppMediaH3>Useful Mechanics & System Guides</AppMediaH3>
+        <AppMediaH3>Endgame Mechanics &amp; Shop Priority</AppMediaH3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <AppMediaTableLink href="/starsavior/guides/battle-system" label="Combat Tips & Turn-Based Battle System" />
-          <AppMediaTableLink href="/starsavior/guides/attribute-matchups" label="Attribute Advantage & Cosmic Type Chart" />
+          <AppMediaTableLink href="/starsavior/guides/break-skills" label="Break Skills & Action Gauge Interrupts" />
+          <AppMediaTableLink href="/starsavior/guides/flashpoint" label="Flashpoint Trials & Clear Tips" />
           <AppMediaTableLink href="/starsavior/guides/gacha-rates" label="Gacha Rates, Pity System & 200 Mileage" />
           <AppMediaTableLink href="/starsavior/guides/gacha-animations" label="Gacha Animations & Guaranteed SSR Tells" />
-          <AppMediaTableLink href="/starsavior/guides/willpower" label="Willpower Stamina Recovery & Usage" />
-          <AppMediaTableLink href="/starsavior/guides/noa-support-funds" label="Headquarters & NOA Support Funds Guide" />
+          <AppMediaTableLink href="/starsavior/guides/precision-crafting" label="Precision Crafting & Endgame Equipment" />
+          <AppMediaTableLink href="/starsavior/guides/apocalypse-shop" label="Apocalypse Shop & Currency Priority" />
           <AppMediaTableLink href="/starsavior/guides/promo-codes" label="Active Coupon Codes & How to Redeem" />
           <AppMediaTableLink href="/starsavior/guides/cube-palace" label="Cube Palace Bosses & Cheat Codes List" />
         </div>

@@ -1192,10 +1192,10 @@ export function CharacterDetailMacro({
           </h2>
           <Link
             prefetch={false}
-            href="/starsavior/guides/dress-lacy-release-build"
+            href="/starsavior/guides/which-gacha-to-pull"
             className="text-[12.5px] font-extrabold text-amber-300 hover:text-amber-200 hover:underline"
           >
-            Next Banner Prep: Limited Dress Lacy (Dec 3) →
+            Dress Carnelia (SSS) &amp; Active Banner Priority →
           </Link>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
@@ -1216,7 +1216,7 @@ export function CharacterDetailMacro({
 
       <FaqAccordion items={buildStarSaviorCharacterFaqs(character)} />
 
-      <AppMediaStrategyFooter characters={characters} showCharacterRoster={true} />
+      <AppMediaStrategyFooter characters={characters} showCharacterRoster={false} />
     </div>
   );
 }

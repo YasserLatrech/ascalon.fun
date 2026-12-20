@@ -194,6 +194,19 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
         heading: 'SR Character Investment & Limit Break Advice',
         paragraphs: [
           'Because free SSR attackers like Asherah and Trish are distributed early, prioritize SR Defenders (Besta, Annah) or SR Supporter (Vera) if your pulls lack frontline sustain. Once you collect Morning Star Awakening Stones from Flashpoint, Clarissa becomes your #1 Guardian Star Awakening priority.',
+          'Avoid spending scarce Observation Reports or Resonance materials leveling multiple redundant SR Attackers at once. Pick one primary Star or Moon SR gap-filler for Attribute Corridors, carry them with four well-rolled Rescue Journey Blessings, and upgrade Star Link slots cleanly through Sector progression so your entire SR backup inherits high base ATK, HP, and SPD without duplicating level-up currency.',
+        ],
+      },
+      {
+        id: 'sr-attribute-role-matrix',
+        heading: 'Where Each S-Rank & A-Rank SR Shines in Endgame',
+        paragraphs: [
+          'Even after assembling a 4-SSR main squad, Attribute Corridors (capped at 9 floors per week per element), Cube Palace gimmick stages, and early Boss Hunts reward deep single-element SR coverage:',
+        ],
+        bullets: [
+          'Star Corridor Coverage: Besta anchors frontline aggro with Max-HP barrier scaling and AoE attack debuffs, while Clarissa melts Moon-attribute bosses with Speed/Action Gauge manipulation once Awakened.',
+          'Moon Sustain & Anti-Guard Niche: Vera delivers emergency debuff cleansing and party regeneration on Moon teams lacking Carmen: Eternal Promise, while Claire bypasses Defend Forward tanks in Gauntlet PvP matchups.',
+          'Sun Burning & Stagger Utility: Annah generates high Ignition counters and sustain as a budget Sun tank, and Scarlet accelerates Burn stacks when paired alongside Cristelle.',
         ],
       },
     ],
@@ -231,6 +244,14 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
         heading: 'How to Prioritize SR Arcana Upgrades',
         paragraphs: [
           '1. Level Limit-Broken SR Arcanas first for higher level caps and Support Bonus percentages. 2. Pair Same-Character Arcanas with the matching Savior during Rescue Journey to trigger the Same-Character Stat Bonus. 3. Cover stat tags (`Power`, `Health`, `Endurance`, `Focus`, `Protect`) missing from your SSR collection.',
+          'Do not overlook SR event cards during Rescue Journey Hard Mode runs: consistent Positive Condition and Vitality events prevent wasted Rest turns, letting your carries squeeze in extra late-stage Training sessions that outweigh slightly higher base Support Bonuses on an un-uncapped 0-dupe SSR.',
+        ],
+      },
+      {
+        id: 'sr-arcana-mistakes',
+        heading: 'Common SR Arcana Deck-Building Mistakes to Avoid',
+        paragraphs: [
+          'Blending four or five unrelated stat tags dilutes Rescue Journey Training synergy and forces awkward stat distributions. Aim for focused clusters—such as Power + Health + Focus on DPS carries or Health + Endurance on frontline tanks—and recycle extra R/SR duplicates strictly into Observation Reports once core LB5 SR staples are secured.',
         ],
       },
     ],
@@ -570,6 +591,14 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
         heading: 'Focused vs Standard Observation Record Differences',
         paragraphs: [
           'Focused Observation Records (1 per Pickup pull) DO NOT expire when a banner ends — at 200 Records you can exchange directly for the active Featured SSR Savior or Featured SSR Arcana. By contrast, Standard Observation Records have NO 200-pull new-character pity; they only exchange in the Apocalypse Shop for Limit Break Bonds/Memories of already-owned units or random SSR Arcana boxes.',
+          'Because Cosmic banners (Order & Chaos attributes such as Witch of Favoritism, Guile, Amora, or Asherah: Waltz of Starlight) split pickup probability at 1.0% vs 2.0% on standard Sun/Star/Moon banners while costing the exact same 200 Focused Observation Records at pity, saving your 200-pull mileage safety net specifically for Cosmic and Limited banners gives maximum value per Starlight Gem.',
+        ],
+      },
+      {
+        id: 'gacha-f2p-budgeting',
+        heading: 'Practical Starlight Gem Saving Rules for F2P & Light Spenders',
+        paragraphs: [
+          'Always check whether an upcoming unit is truly Limited (`Lacy: Butterfly Dream`, seasonal brides/summer variants) or a non-limited pickup (`Carnelia: Nightfall’s Eve`, standard pool entries ~2 months later). Pulling a single base copy of a mandatory enabler and relying on Standard Custom Observation Wishlists or event Quasar Cores avoids stranding mileage below 200.',
         ],
       },
     ],
@@ -593,6 +622,14 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
           'Character Gacha — Purple Beam Fake-Out: A Purple beam means low SSR odds, but a rare fake-out upgrade into a gold shooting star can still occur during the sky sequence.',
           'Arcana Gacha — Gold Card Back = Guaranteed SSR: After tapping the screen, inspect the 10 card backs held by the character — every Gold card back guarantees an SSR Arcana!',
           'Arcana Gacha — Purple Card Back Fake-Out: Purple card backs indicate SR/R odds, though rare surprise SSR flips can still trigger when revealing individual cards.',
+        ],
+      },
+      {
+        id: 'animation-rules-pity',
+        heading: 'Rate Expectations & Pull Animation Myths',
+        paragraphs: [
+          'Summon animations reflect the server result that was already rolled the instant you clicked Pull—skipping the animation never changes your 4.0% SSR drop rate or 2.0% Pickup rate, nor does tapping slowly alter fake-out odds.',
+          'Remember that Cosmic (Order & Chaos) SSR Saviors carry a 1.0% featured pickup rate on Cosmic banners compared to 2.0% on standard Sun/Star/Moon pickups, even though the Gold beam and shooting-star tell behaves identically whenever an SSR appears. Check the Observation History log if you accidentally tapped past a double-SSR skip.',
         ],
       },
     ],
@@ -1209,7 +1246,15 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
           '#2 Priority — Amora (Cosmic Order Assassin): LB3 grants a massive +20% Damage Dealt multiplier across PvE and PvP.',
           'High Priority Follow-Ups: Professor M, Cristelle, Carmen: Eternal Promise, Hilde, Frey: Noble Princess, Emilly, Bunnygirl Charlotte, and Haydee (avoid spending on launch permanent units whose Bonds can be bought with Standard Observation Records).',
         ],
-        featuredCharSlugs: ['dress-asherah', 'amora', 'professor-m', 'christel', 'bride-carmen', 'hilde', 'bunny-charles', 'emily'],
+        featuredCharSlugs: ['dress-asherah', 'professor-m', 'amora', 'christel', 'bride-carmen', 'hilde', 'bunny-charles', 'emily'],
+      },
+      {
+        id: 'quasar-stopping-rules',
+        heading: 'When to Hold vs Spend Quasar Cores (LB1 & LB3 Breakpoints)',
+        paragraphs: [
+          'Never consume a Quasar Core on a permanent launch SSR whose duplicate Bonds can be rotated in the Standard Observation Record shop or pulled off-banner. Reserve Quasar Cores strictly for Cosmic (Order/Chaos) Saviors and Limited seasonal pickups where copies cost 200 Focused Observation Records.',
+          'Stop immediately once a unit hits Limit Break 3 (LB3), because LB4 onward grants only incremental Guardian Star Engraving stats while an entire new Limited or Cosmic Savior gains transformative kit functionality at LB1 or LB3 (such as Asherah: Waltz of Starlight jumping to 100% Cross Attack trigger rate).',
+        ],
       },
     ],
   },
@@ -1240,6 +1285,14 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
           'arcana-79766540',
           'arcana-79534223',
           'arcana-79855463',
+        ],
+      },
+      {
+        id: 'pulsar-breakpoint-tips',
+        heading: 'Key Arcana Level Caps & Pulsar Core Spending Rules',
+        paragraphs: [
+          'Each SSR Arcana uncap raises its level ceiling and scales both its Support Bonuses (Initial Stat Up, Class Bonus, and Training Efficiency) and Unique Potential consistency during Rescue Journey runs. Because every 5-card Training Deck feeds stats to dozens of your characters, maxing one universal Power or Endurance staple benefits your entire roster permanently.',
+          'Hold at least one spare Pulsar Core ahead of Limited and Cosmic banners so a single lucky base Arcana copy can be uncapped immediately without dipping deeper into 200-mileage Character savings. Avoid spending Pulsar Cores on niche single-class cards until your core Attackers and Speed decks hit their major level breakpoints.',
         ],
       },
     ],
@@ -1294,6 +1347,14 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
           ],
         },
       },
+      {
+        id: 'break-skill-support-plan',
+        heading: 'How to Prioritize Upgrading Break Skills Without Wasting Reports',
+        paragraphs: [
+          'Break Skill Support Plans are scarce because Observation Reports are also demanded by Remnant Cores for SR Awakening and Resonance Engraving. Unlock Star Piercer (Story 1-6) and Cube Overload (Story 3-7) immediately for progression, then focus major level upgrades only once you unlock Planetary Purification (EP5 Clear).',
+          'For multi-action Strikers and Cross-Attack teams (`Bunnygirl Charlotte`, `Asherah: Waltz of Starlight`, `Professor M`), Planetary Purification’s +1 Toughness DMG and +1 Nova Force loop accelerates Nova Burst cycles significantly faster than Singularity Observation.',
+        ],
+      },
     ],
   },
   {
@@ -1317,6 +1378,14 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
         ],
         featuredCharSlugs: ['roberta', 'clarissa'],
         featuredArcanaSlugs: ['arcana-79517744', 'arcana-79606361', 'arcana-79517771', 'arcana-79517759', 'arcana-80210542'],
+      },
+      {
+        id: 'flashpoint-team-strategy',
+        heading: 'Overcoming Flashpoint Mechanics & Fixed Lv.200 Scaling',
+        paragraphs: [
+          'Because Flashpoint ignores Combat Power deficit penalties and locks units at Lv.200 regardless of Star Link over-leveling, team composition and Break efficiency matter more than raw account level. Bring element-advantaged Striker/Assassin carries paired with a Toughness breaker (`Guile` or `Witch of Favoritism`) and an action-boosting Supporter (`Carmen: Eternal Promise` or `Amora`).',
+          'Farm daily sweeps on unlocked Morning Star Awakening and Speed Arcana stages (`A Knight’s Oath` + `Young Lady of Stranis`) first before rotating into secondary Guide Stone bosses.',
+        ],
       },
     ],
   },
@@ -1374,6 +1443,13 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
         },
         featuredCharSlugs: ['clarissa', 'scarlet', 'claire', 'anna', 'naru', 'bella', 'marcille', 'vesta'],
       },
+      {
+        id: 'awakening-material-note',
+        heading: 'Budgeting Morning Star Stones & Remnant Cores Safely',
+        paragraphs: [
+          'Always push Clarissa to full Awakening first because her upgraded [Leap] kit rivals true SSR Rangers in Moon-boss fights and Star Attribute Corridor floors. Hold spare Remnant Cores until your core SSR roster finishes critical Apocalypse Shop exchanges so SR Awakening boosts complement rather than delay your main team.',
+        ],
+      },
     ],
   },
   {
@@ -1398,6 +1474,13 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
             ['#3 Universal Ring', 'Fighting Spirit (2pc: ATK +5%, Eff RES +5%)', 'Ring — Main ATK%', 'SPD, Crit Rate, Crit DMG (+HP%). Flexible 2-piece finisher across all Attackers.'],
           ],
         },
+      },
+      {
+        id: 'crafting-fuel-tips',
+        heading: 'When to Spend Fuel & Why Main-SPD Necklaces Win',
+        paragraphs: [
+          'Never spend Precision Crafting Fuel on Tier-1 equipment or Weapons/Armors with fixed main stats. Wait until Sector 14-36 unlocks Tier-2 gear crafting, craft regular Slot rolls to build Fuel efficiently (3pt/6pt per roll), and target right-side Main-SPD Necklaces with quadruple offensive/SPD substats where natural RNG drops take weeks to roll cleanly.',
+        ],
       },
     ],
   },
@@ -1426,6 +1509,13 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
             ['Cosmo Gate / Candle Square', '#1 Precision Crafting Fuel', 'Supreme Enhancement Stones & high-tier upgrade mats'],
           ],
         },
+      },
+      {
+        id: 'apocalypse-shop-mistakes',
+        heading: 'Monthly Refresh Timing & Currencies to Never Waste',
+        paragraphs: [
+          'Track monthly reset timers on Cosmic Cubes (`Gauntlet Points`), Precision Crafting Fuel (`Cosmo Gate` / `Candle Square`), and discounted Observation Tickets so monthly caps never roll over unused. Avoid burning Standard Observation Records on Random SSR Arcana boxes until your essential core Savior dupes (`Asherah`, `Carmen`, `Frey` lineups) or staple Memories are complete.',
+        ],
       },
     ],
   },
@@ -1499,6 +1589,13 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
         ],
         featuredCharSlugs: ['dress-asherah', 'professor-m'],
       },
+      {
+        id: 'cross-attack-team-tips',
+        heading: 'How to Build Around Cross Attack Teams',
+        paragraphs: [
+          'Pair Asherah: Waltz of Starlight or Professor M with high-value Basic Skill attackers (`Bunnygirl Charlotte`, `Lacy`, `Fei`, or `Luna: Summer Starlight`) under Planetary Purification’s [Witch’s Blessing] Domain so every Basic follow-up accelerates Nova Force generation and shreds boss Toughness gauges simultaneously.',
+        ],
+      },
     ],
   },
   {
@@ -1523,6 +1620,14 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
         ],
         featuredCharSlugs: ['swimsuit-luna', 'roberta', 'emily', 'anna', 'vesta'],
       },
+      {
+        id: 'revenge-team-building',
+        heading: 'When Counter Teams Excel (vs When to Avoid Them)',
+        paragraphs: [
+          'Revenge Attack builds thrive against fast AoE bosses and aggressive cleave Gauntlet teams because every enemy AoE can proc counterattacks from multiple frontline tanks simultaneously while bypassing opposing Defend Forward guards.',
+          'Remember that Broken, Stunned, or Asleep Saviors lose counter activation completely, so pair Counter Defenders like Roberta, Emilly, or Seaside Starlight Luna with Effect Resistance substats (`Fighting Spirit` 2-piece) or cleanse support (`Carmen: Eternal Promise`) in high-pressure boss encounters.',
+        ],
+      },
     ],
   },
   {
@@ -1546,6 +1651,14 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
           '4. Additive Stacking With Hit Rate Down (80% Dodge Combo): Fei\'s innate +50% Evade stacks additively with -30% Hit Rate debuffs from Amora, Haydee, or Bell Rhys to reach 80% effective Evade!',
         ],
         featuredCharSlugs: ['fei', 'amora', 'ede', 'bell-lease', 'gwen'],
+      },
+      {
+        id: 'evade-pvp-pve-tips',
+        heading: 'Practical Dodge Tanking & Anti-Evade Counterplay',
+        paragraphs: [
+          'Because an Evaded attack forces zero Crits, zero Toughness loss, and zero incoming debuffs while cutting damage in half, Fei paired with a Hit Rate Down opener (`Amora`, `Haydee`, or `Bell Rhys`) walls high-Crit Strikers in Gauntlet PvP and survives dangerous Cube Palace nukes without a dedicated Barrier tank.',
+          'When attacking into high-Evade defenders, bring Hit Rate buffs, true fixed-damage Ultimates/Chains (`Witch of Favoritism`), or guaranteed cleanse/sustain rather than relying on fragile glass-cannon Critical hits.',
+        ],
       },
     ],
   },
@@ -1572,6 +1685,14 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
         featuredCharSlugs: ['hilde', 'emily', 'ede', 'claire'],
         featuredArcanaSlugs: ['arcana-79855463'],
       },
+      {
+        id: 'defend-forward-gear',
+        heading: 'Building a Defend Forward Tank Safely',
+        paragraphs: [
+          'Because Defend Forward absorbs full unmitigated single-target hits intended for fragile Assassins or Rangers, stack Max HP%, DEF%, Effect Resistance, and Bulwark or Vitality 4-piece gear on Hilde, Emilly, or Haydee rather than pure damage.',
+          'In PvP, assume single-target burst picks like Claire or AoE Ultimate sweepers (`Amora`, `Carmen: Eternal Promise`) will bypass interception, so anchor your team with a fast Speed Supporter or Secondary Shielder.',
+        ],
+      },
     ],
   },
   {
@@ -1590,9 +1711,17 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
           'To censor/reduce cutscenes for public play, open Settings -> Game -> "Reduce Break Armor Destruction Cutscene" and switch it ON (leaving it OFF displays the full cutscene).',
         ],
         bullets: [
-          'Currently Eligible Saviors (11 Live + 4 Upcoming): Luna, Seira, Elisa, Lydia, Lacy, Asherah: Waltz of Starlight, Rosaria, Carmen: Eternal Promise, Epindel: Blessing in Bloom, Carnelia, and Amora — plus upcoming Witch of Favoritism, Guile, Dress Lacy, and Dress Carnelia!',
+          'Live Eligible Saviors (15 Units): Luna, Seira, Elisa, Lydia, Lacy, Asherah: Waltz of Starlight, Rosaria, Carmen: Eternal Promise, Epindel: Blessing in Bloom, Carnelia, Amora, Witch of Favoritism, Guile, Lacy: Butterfly Dream (Dress Lacy), and Carnelia: Nightfall’s Eve (Dress Carnelia).',
         ],
         featuredCharSlugs: ['luna', 'seira', 'elisa', 'lydia', 'lacy', 'dress-asherah', 'rosalia', 'bride-carmen', 'bride-epindel', 'carnelia', 'amora'],
+      },
+      {
+        id: 'armor-break-combat-impact',
+        heading: 'Combat Note: Toughness Break Vulnerability',
+        paragraphs: [
+          'Remember that the Break Armor Destruction cutscene signals a true Toughness Break state on the affected Savior, meaning Toughness-gated passives—including Cross Attack, Revenge Attack counters, and Defend Forward interceptions—stay disabled until the Savior recovers from Break.',
+          'Always verify Toughness Break protection in high-end PvP and Cosmo Gate fights, since enemy Extra-Turn chainers and Break-damage Specialists (`Guile`, `Professor M`) punish unbroken carries quickly once Toughness hits zero.',
+        ],
       },
     ],
   },
@@ -1616,6 +1745,14 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
           '3. Regeneration (15% Recipient Max HP): Continuous Regeneration heals 15% of the RECIPIENT\'S Max HP at turn start; it does NOT scale with [Healing Up] buffs, though [Healing Down] debuffs still reduce it.',
         ],
         featuredCharSlugs: ['maid-ceres', 'bride-carmen', 'bunny-charles', 'roberta', 'marcille', 'bunny-scarlet'],
+      },
+      {
+        id: 'healing-raid-takeaways',
+        heading: 'Practical Sustain Takeaways for Bosses & Star Challenge',
+        paragraphs: [
+          'Whenever Star Challenge stages enforce [Constraint: Creation] to cripple traditional AoE healers (`Maid Ceres`, `Carmen: Eternal Promise`), slot self-sustaining bruisers like Bunnygirl Charlotte and Roberta alongside Barrier tanks (`Annah`, `Besta`) instead of double-healer cores.',
+          'Against healers in Gauntlet PvP or regen bosses, bring Heal Down debuffers (`Marcille`, `Bunnygirl Scarlet`) since Heal Down cuts both active heals AND Lifesteal/Regeneration evenly.',
+        ],
       },
     ],
   },

@@ -50320,7 +50320,26 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         }
       ],
       "statPriorityMeters": [],
-      "strengthsSections": [],
+      "strengthsSections": [
+        {
+          "level": "h3",
+          "title": "Debuff-Driven Jump Rotation & Nova Burst Tempo",
+          "imageUrl": "",
+          "paragraphs": [
+            "Naru functions as a budget Star-attribute Ranger built around stacking Jump and capitalizing on enemy debuffs. Open tough waves with her Ultimate, It exceeded my expectations! (CT: 5 turns), which applies 100% base-chance SPD Down (-20% Speed) and Effect RES Down (-30% Effect RES) for 2 turns while immediately banking 2 Jump stacks. Follow with her Special Skill, This is my ability (CT: 3 turns), to self-buff ATK Up (+30% Attack Power for 2 turns), hit weakened targets for +20% bonus damage, and generate additional Jump stacks based on the number of weakened enemies.",
+            "Spending Nova Burst on This is my ability adds +1 Fixed Toughness Damage and grants Naru an immediate extra turn right after the attack. Once Jump reaches the 5-stack cap, her Basic Skill Check it out here! benefits from her Unique Passive Desire for career advancement (+15% Attack Power baseline and +3% bonus damage per enemy debuff up to 5), then consumes all Jump stacks to fire a second Basic Skill activation once per turn—delivering extra Moon-attribute damage (+1% per stack up to 5) and double Toughness break pressure without spending another cooldown."
+          ]
+        },
+        {
+          "level": "h3",
+          "title": "Squad Synergy, Effect Hit Scaling & Training Priorities",
+          "imageUrl": "",
+          "paragraphs": [
+            "Because Naru carries a high 112% base Effect Hit alongside 100 Speed and 4,223 Attack Power, she reliably lands SPD Down and Effect RES Down in boss fights and pairs cleanly alongside Star-attribute allies such as Asherah, Lacy, and Annah. Her Effect RES shred sets up follow-up debuffers on turn one, while the debuff-count scaling on both her Passive and Special Skill rewards teammates who layer persistent ailments before Naru takes her boosted turn.",
+            "During Journey runs and Star Link investment, focus on Power and Focus training so she secures offense thresholds without sacrificing debuff consistency, then prioritize Attack, Critical Hit, and Speed potentials. Since each Jump stack increases damage dealt to Moon-attribute enemies directly while the 5-stack cap triggers her free extra Basic Skill activation against any target, Naru offers reliable Toughness chip in Moon-weak stages and PvE bosses as an accessible LB1 Standard-pool option."
+          ]
+        }
+      ],
       "journeyStats": {
         "power": 180,
         "vitality": 140,
