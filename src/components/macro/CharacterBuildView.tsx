@@ -297,7 +297,6 @@ export function CharacterBuildView({
       : [
           { label: 'Overall Tier', value: tier, isTier: ['SSS', 'SS+', 'SS', 'S', 'A', 'B'].includes(tier) },
           { label: 'Primary Role', value: specs[2]?.value || specs[1]?.value || 'Core', isTier: false },
-          { label: 'F2P Value', value: 'High', isTier: false },
         ];
 
   const ratingColsClass =
@@ -311,12 +310,6 @@ export function CharacterBuildView({
     <div className="space-y-5">
       {/* 0. Page H1 Article Header */}
       <section className="rounded-none border border-[#232e47] bg-[#0e1422] p-3.5 space-y-2">
-        <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-          <span className="rounded-[2px] border border-[#334155] bg-[#161f33] px-1.5 py-0.5 text-[#38bdf8]">
-            {tier} Tier Build Guide
-          </span>
-          <span className="text-[#9fb3d1]">{subtitle}</span>
-        </div>
         <h1 className="text-[19px] sm:text-[21px] font-black leading-snug tracking-tight text-white">
           {name} Best Build, Equipment &amp; Teams
         </h1>
@@ -378,11 +371,10 @@ export function CharacterBuildView({
               ))}
             </div>
 
-            {/* Evaluation Summary */}
-            <div className="rounded-none border border-[#232e47] bg-[#0e1422] p-3 space-y-1.5">
-              <p className="text-[12.5px] leading-relaxed text-[#e2e8f0]">{overview}</p>
-              {strengths && strengths.length > 0 && (
-                <ul className="pt-1 space-y-1 text-[12.5px] text-[#dbe7f7] leading-relaxed">
+            {/* Evaluation Strengths (shown only when present, avoids duplicating overview) */}
+            {strengths && strengths.length > 0 && (
+              <div className="rounded-none border border-[#232e47] bg-[#0e1422] p-3">
+                <ul className="space-y-1 text-[12.5px] text-[#dbe7f7] leading-relaxed">
                   {strengths.map((pt) => (
                     <li key={pt} className="flex items-start gap-1.5">
                       <span className="text-[#3b82f6] font-bold">•</span>
@@ -390,8 +382,8 @@ export function CharacterBuildView({
                     </li>
                   ))}
                 </ul>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
 
@@ -438,9 +430,9 @@ export function CharacterBuildView({
             const isCard = w.imageAspect === 'card';
             const imgCls =
               w.imageAspect === 'portrait'
-                ? 'w-[116px] h-[145px] object-cover object-[50%_18%] rounded bg-[#090d16]'
+                ? 'w-[116px] h-[145px] object-contain rounded bg-[#090d16]'
                 : isCard
-                ? 'w-[156px] h-[78px] object-cover object-center rounded bg-[#090d16]'
+                ? 'w-[156px] h-[78px] object-contain rounded bg-[#090d16]'
                 : 'h-16 w-16 object-contain rounded bg-[#090d16] p-0.5';
 
             const itemMedia = (

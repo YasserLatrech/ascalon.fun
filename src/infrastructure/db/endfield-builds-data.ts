@@ -169,6 +169,16 @@ export const ENDFIELD_WEAPONS: ReadonlyArray<EndfieldWeaponEntry> = [
       'Lino signature 6-star Support Polearm (ATK 500) combining Will +20 and Healing Efficiency UP with team-wide sustain and offensive utility.',
   },
   {
+    slug: 'rising-star',
+    name: 'Rising Star',
+    tier: 'A',
+    weaponType: 'Handcannon',
+    signatureFor: 'Mimino (Physical / Arts Support)',
+    imageUrl: '/banners/equipment/endfield/rising-star.webp',
+    summary:
+      '5★ Support Handcannon (Base ATK 411, Strength +20, Ultimate Gain Efficiency +6%). Triggers +14% sub-stat scaling and grants +18.2% team Physical/Arts DMG for 20s on Crush or Arts Infliction.',
+  },
+  {
     slug: 'jet-polearm',
     name: 'J.E.T.',
     tier: 'A',
@@ -291,11 +301,12 @@ export const ENDFIELD_CONTENT_GUIDES: ReadonlyArray<EndfieldContentGuide> = [
   },
   {
     id: 'ver17-gacha-planning',
-    title: 'Ver 1.7 Gacha Pity & Resource Schedule',
+    title: 'Ver 1.7 Finale & Ver 2.0 Preview (Jan 6, 2027)',
     category: 'Scout Planning',
     summary:
-      'Complete breakdown of Red Originium income, 80/120 pity carryover thresholds, and Ardelia free login claim.',
+      'Complete breakdown of Ver 1.7 finale timing (Kay-chan ending Dec 23, 2026 12:59 JST), Red Originium 80/120 pity carryover, and the Version 2.0 expansion preview.',
     bullets: [
+      'Kay-chan Ver 1.7 pickup wraps Dec 23, 2026 (12:59 JST), followed by Version 2.0 (Gypsosia / Cretaceous Frontiers & Rhodes Island expansion) launching January 6, 2027.',
       'Prioritize Su and Lino banners above weapon scouts until your core 4-Operator team is assembled.',
       'Always redeem active promotional codes ENDFIELDGIFT & ENDFIELD4PC before converting Red Originium.',
     ],

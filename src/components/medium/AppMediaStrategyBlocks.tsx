@@ -233,7 +233,7 @@ export function AppMediaStrategyFooter({
         <AppMediaH3>Rankings & Tier Lists</AppMediaH3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <AppMediaTableLink href="/starsavior/tier-list" label="Strongest Character Tier List" badge="HOT" />
-          <AppMediaTableLink href="/starsavior/arcana" label="Strongest Arcana Tier List" badge="85" />
+          <AppMediaTableLink href="/starsavior/arcana" label="Strongest Arcana Tier List" badge="87" />
           <AppMediaTableLink href="/starsavior/guides/pvp-tier-list" label="PvP Gauntlet Strongest Tier List" badge="PVP" />
         </div>
 
@@ -265,7 +265,7 @@ export function AppMediaStrategyFooter({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <AppMediaTableLink href="/starsavior/characters" label="All 61 Characters List (SSR & SR)" badge="61" />
           <AppMediaTableLink href="/starsavior/guides/character-stats-list" label="All Character Stats Comparison Table" />
-          <AppMediaTableLink href="/starsavior/arcana" label="All 85 Arcana Cards Encyclopedia (SSR/SR/R)" badge="85" />
+          <AppMediaTableLink href="/starsavior/arcana" label="All 87 Arcana Cards Encyclopedia (SSR/SR/R)" badge="87" />
           <AppMediaTableLink href="/starsavior/guides/voice-actors" label="Voice Actors (CV), Birthdays & Skins" />
         </div>
       </section>
@@ -284,7 +284,7 @@ export function AppMediaStrategyFooter({
           <div className="space-y-1">
             <div className="text-[14.5px] font-extrabold text-white">Star Savior Strategy Team</div>
             <p className="text-[13.5px] text-[#c8d4e6] leading-relaxed">
-              Dedicated Star Savior verification & meta research team covering all 61 playable Saviors, 85 Arcana cards, Rescue Journey Hard Mode potentials, Cosmo Gate boss clear lineups, and Gauntlet PvP rankings.
+              Dedicated Star Savior verification & meta research team covering all 61 playable Saviors, 87 Arcana cards, Rescue Journey Hard Mode potentials, Cosmo Gate boss clear lineups, and Gauntlet PvP rankings.
             </p>
           </div>
         </div>

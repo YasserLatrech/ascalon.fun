@@ -33,7 +33,7 @@ export function LiveGameCard({
         <img
           src={bannerUrl}
           alt={title}
-          className={`h-full w-full object-cover ${objectPosition} group-hover:scale-[1.03] transition-transform duration-300`}
+          className={`h-full w-full object-cover ${objectPosition}`}
           loading="eager"
           decoding="async"
         />

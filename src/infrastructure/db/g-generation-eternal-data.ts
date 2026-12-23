@@ -9,8 +9,8 @@ export const G_GENERATION_ETERNAL_DATASET: GachaWikiDataset = {
     publisher: 'Bandai Namco Entertainment',
     genre: ['Tactical Strategy RPG', 'Mecha Gacha RPG'],
     platforms: ['iOS', 'Android'],
-    patchLabel: 'Dec 16, 2026 · Missing Link & Master League S19',
-    updatedAt: 'Dec 16, 2026',
+    patchLabel: 'Dec 22, 2026 · Year-End Livestream & Lacus/Destiny Rerun',
+    updatedAt: 'Dec 22, 2026',
     iconUrl: '/banners/games/g-generation-eternal-icon.webp',
     bannerUrl: '/banners/games/g-generation-eternal-hero.webp',
     cardBannerUrl: '/banners/games/g-generation-eternal-hero.webp',
@@ -22,7 +22,7 @@ export const G_GENERATION_ETERNAL_DATASET: GachaWikiDataset = {
     roleLabel: 'Series',
     weaponLabel: 'Signature Trait',
     hubIntro:
-      'Complete English strategy wiki for SD Gundam G Generation Eternal (updated Dec 16, 2026). Covers the top 20 SSS and SS UR Mobile Suits led by God Gundam, Barbatos Lupus Rex, Wing Zero EW, 00 Raiser, V2 Assault-Buster, and Todesritter, active Legend/Oberon & Missing Link banners, Master League Season 19 squads, and 500-Diamond invite codes.',
+      'Complete English strategy wiki for SD Gundam G Generation Eternal (updated Dec 22, 2026). Covers the top 20 SSS and SS UR Mobile Suits led by God Gundam, Barbatos Lupus Rex, Wing Zero EW, 00 Raiser, V2 Assault-Buster, and Todesritter, Dec 22 Year-End Livestream reveals (Destiny Spec II Zeus Silhouette, G-Self Perfect Pack, Kabakali), Lacus/Destiny rerun, Master League S19, and 500-Diamond invite codes.',
     footerNote: 'SD Gundam G Generation Eternal Strategy Wiki, UR Tier List & Master League Squads.',
   },
   menuBanners: [
@@ -80,13 +80,13 @@ export const G_GENERATION_ETERNAL_DATASET: GachaWikiDataset = {
     },
     {
       id: 'ggen-master-league-19',
-      title: 'Master League Season 19 & Official Livestream Prep',
-      period: 'Livestream Dec 22 · Season 19 Starts Dec 24',
+      title: 'Year-End Livestream Reveals, Lacus/Destiny Rerun & Master League S19',
+      period: 'Livestream Dec 22 · Master League S19 Starts Dec 24',
       priority: 'A',
       bannerUrl: '/banners/gacha/g-generation-eternal/livestream.webp',
       summary:
-        'Season 19 rewards Psycommu, One-Shot Kill, Red Tag, and Indomitable tag synergies. Save Diamonds ahead of the Dec 22 official broadcast New Year reveals.',
-      featuredNames: ['Gundam F91 (T-VSBR)', 'Nightingale', 'Zeta Gundam'],
+        'Year-End Rerun features Limited UR Destiny Gundam (8,000+ POWER EX + Shinn), Astray Red Frame Kai, and Supporter Lacus — hold Diamonds until New Year Limited specs drop. Confirmed upcoming units: Limited Destiny Gundam Spec II (Zeus Silhouette), Limited G-Self (Perfect Pack), Permanent Kabakali, plus Pick & Keep Free 10-Pull Gacha.',
+      featuredNames: ['Destiny Gundam Spec II', 'G-Self (Perfect Pack)', 'Kabakali'],
     },
   ],
   rerollSummary:

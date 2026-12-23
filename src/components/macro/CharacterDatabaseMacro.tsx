@@ -55,7 +55,7 @@ export function CharacterDatabaseMacro({ dataset }: { dataset: GameWikiDataset }
           />
           <div>
             <div className="text-[12.5px] font-bold text-[#93c5fd]">
-              Updated: 2026/12/15 · {game.patchVersion} · All 61 Saviors
+              Updated: 2026/12/23 · {game.patchVersion} · All 61 Saviors
             </div>
             <h1 className="mt-0.5 text-lg sm:text-xl font-black text-white">
               Complete Character List &amp; Lv.200 Stats Database (61 Saviors)

@@ -32,7 +32,7 @@ const PRIORITY_ROADMAP_BLUEPRINTS: ReadonlyArray<RoadmapBlueprint> = [
     launchWindow: 'LIVE NOW',
     publisher: 'STUDIOBSIDE',
     roadmapReason:
-      'Flagship active wiki on Ascalon.fun: 61 Saviors, 85 Arcana cards, Tier List, Reroll Guide, promo codes, Event Checker, and verified strategy guides.',
+      'Flagship active wiki on Ascalon.fun: 61 Saviors, 87 Arcana cards, Tier List, Reroll Guide, promo codes, Event Checker, and verified strategy guides.',
   },
   {
     id: 'arknights-endfield',
@@ -60,7 +60,7 @@ const PRIORITY_ROADMAP_BLUEPRINTS: ReadonlyArray<RoadmapBlueprint> = [
     launchWindow: 'LIVE · ASIA',
     publisher: 'Manjuu / Yostar',
     roadmapReason:
-      'Active Version 1.0 hub (published Nov 26 in Asia, Global Open Beta Summer 2027): S-Tier Tushan Xiaoyu tier list, 90/80 Observations pity (no 50/50) & Kibo guide.',
+      'Active Version 1.0 hub (published Nov 26 in Asia, Global Open Beta Summer 2027): SS Minamoto Chiyo & Tushan Xiaoyu tier list, 90/80 Observations pity (no 50/50) & Kibo guide.',
   },
   {
     id: 'nte',
@@ -102,7 +102,7 @@ const PRIORITY_ROADMAP_BLUEPRINTS: ReadonlyArray<RoadmapBlueprint> = [
     launchWindow: 'LIVE NOW',
     publisher: 'Elementa / Silver Studio',
     roadmapReason:
-      'Active Dec 14, 2026 global launch wiki across PC, PS5, iOS & Android: 7 active redeem codes (SILVERPALACE1214, JPOOH), 20 character build guides, 4 meta teams, Revelations 100-pull pity & combat mechanics.',
+      'Active Dec 14, 2026 global launch wiki across PC, PS5, iOS & Android: 6 active redeem codes (JPOOH, SP777, SP888), 20 character build guides, 4 meta teams, Revelations 100-pull pity & combat mechanics.',
   },
   {
     id: 'ananta',

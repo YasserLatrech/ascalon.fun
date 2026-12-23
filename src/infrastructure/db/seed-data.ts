@@ -97,19 +97,19 @@ export const STAR_SAVIOR_GAME_SEED = {
     },
     {
       "key": "characters",
-      "title": "All 59 Characters",
+      "title": "All 61 Characters",
       "subtitle": "Stats, Skills, Dupes & Builds",
       "href": "/starsavior/characters",
       "iconUrl": "https://appmedia.jp/wp-content/themes/appmedia/lib/starsavior/img/VOYAGER_STRANIS_icon.webp",
-      "badge": "59 UNITS"
+      "badge": "61 UNITS"
     },
     {
       "key": "arcana",
-      "title": "All 85 Arcana Cards",
+      "title": "All 87 Arcana Cards",
       "subtitle": "SSR/SR/R Potentials & Training",
       "href": "/starsavior/arcana",
       "iconUrl": "https://appmedia.jp/wp-content/themes/appmedia/lib/starsavior/img/ARCANA_MAID_TWOHANDER_SSR_01_icon_arcana.webp",
-      "badge": "85 CARDS"
+      "badge": "87 CARDS"
     }
   ]
 };
@@ -2863,7 +2863,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "element": "Sun",
     "role": "Striker",
     "imageUrl": "https://appmedia.jp/wp-content/themes/appmedia/lib/starsavior/img/KINGDOM_KNIGHT_icon.webp",
-    "overallTier": "S",
+    "overallTier": "A",
     "rerollTier": "A",
     "score": "0",
     "summary": "You can give Crit Rate and attack buffs to yourself or a single ally. · Crit Rate buff is highly compatible with critical attackers\nWidely used in formations where Crit Rate is important · Unique Passive is also excellent in that you can generate firepower with Basic Skill\n└It takes a little time to generate maximum firepower · The 15% Damage Dealt buff depending on the ignition stack is also excellent.",
@@ -3026,7 +3026,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "pvpTier": "B",
       "pveTier": "S",
       "bossTier": "S",
-      "appMediaTier": "S",
+      "appMediaTier": "A",
       "appMediaRerollTier": "A",
       "evalBullets": [
         "You can give Crit Rate and attack buffs to yourself or a single ally.",
@@ -17217,7 +17217,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "element": "Star",
     "role": "Striker",
     "imageUrl": "https://appmedia.jp/wp-content/themes/appmedia/lib/starsavior/img/CONSTRUCT_GADGET_icon.webp",
-    "overallTier": "A",
+    "overallTier": "B",
     "rerollTier": "B",
     "score": "0",
     "summary": "A striker who can give a Crit Rate buff to all allies. · Owns Action Gauge increase and attack buff · Toughness Break increases jumping stack and overall Action Gauge · Increased Toughness Damage in Demolition Mode\n└The desired flow is Break → Give Jump Stack → Enter Demolition Mode, so the engagement is not very good.",
@@ -17403,7 +17403,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "pvpTier": "A",
       "pveTier": "S",
       "bossTier": "SS",
-      "appMediaTier": "A",
+      "appMediaTier": "B",
       "appMediaRerollTier": "B",
       "evalBullets": [
         "A striker who can give a Crit Rate buff to all allies.",
@@ -18294,7 +18294,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "pvpTier": "B",
       "pveTier": "B",
       "bossTier": "B",
-      "appMediaTier": "B",
+      "appMediaTier": "C",
       "appMediaRerollTier": "C",
       "evalBullets": [
         "A caster who can support the durability of allies.",
@@ -18994,7 +18994,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "element": "Sun",
     "role": "Assassin",
     "imageUrl": "https://appmedia.jp/wp-content/themes/appmedia/lib/starsavior/img/MUTANT_MASK_icon.webp",
-    "overallTier": "S",
+    "overallTier": "A",
     "rerollTier": "B",
     "score": "0",
     "summary": "Assassin who fights using hidden effects · While hiding, you won't be targeted by the enemy, so your survivability is high.\n└You can also concentrate your attacks on the defender by placing yourself in the vanguard. · Since it receives all attacks, it is powerful against opponents who only attack single targets. · Attack power debuff and Action Gauge reduction are also excellent.",
@@ -19188,7 +19188,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "pvpTier": "A",
       "pveTier": "A",
       "bossTier": "S",
-      "appMediaTier": "S",
+      "appMediaTier": "A",
       "appMediaRerollTier": "B",
       "evalBullets": [
         "Assassin who fights using hidden effects",
@@ -19894,7 +19894,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "element": "Sun",
     "role": "Ranger",
     "imageUrl": "https://appmedia.jp/wp-content/uploads/2025/11/103214_qznbh.webp",
-    "overallTier": "A",
+    "overallTier": "B",
     "rerollTier": "B",
     "score": "0",
     "summary": "Obtain various benefits depending on the number of seven balls · If you have 3 Seven Balls, your Ultimate Skill's Cooldown will be reset\n└If you are lucky, you can use your Ultimate Skill continuously · It is possible to continuously output high damage by increasing the damage dealt by passive. · It is important when to use the Ultimate Skill, so it is not suitable for automatic use.",
@@ -20080,7 +20080,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "pvpTier": "B",
       "pveTier": "B",
       "bossTier": "A",
-      "appMediaTier": "A",
+      "appMediaTier": "B",
       "appMediaRerollTier": "B",
       "evalBullets": [
         "Obtain various benefits depending on the number of seven balls",
@@ -23583,7 +23583,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "element": "Star",
     "role": "Ranger",
     "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/01/200314_a0eqx.webp",
-    "overallTier": "A",
+    "overallTier": "B",
     "rerollTier": "B",
     "score": "0",
     "summary": "An attacker who focuses on interference by reducing accuracy and removing silence enhancements. · Increases attack and increases Action Gauge when enemy or ally dies, making it strong against multiple opponents and multiple WAVEs · Silence & buff removal is useful as a PvP meta · Demonstrate high single firepower with Ultimate Skill with increased damage · Potential to win depending on luck due to decreased accuracy",
@@ -23751,7 +23751,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "pvpTier": "B",
       "pveTier": "A",
       "bossTier": "A",
-      "appMediaTier": "A",
+      "appMediaTier": "B",
       "appMediaRerollTier": "B",
       "evalBullets": [
         "An attacker who focuses on interference by reducing accuracy and removing silence enhancements.",
@@ -28269,7 +28269,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "element": "Star",
     "role": "Ranger",
     "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/03/130558_c8vsj.webp",
-    "overallTier": "A",
+    "overallTier": "B",
     "rerollTier": "B",
     "score": "0",
     "summary": "Attacker that inflicts a lot of bleeding\n└No need to add Effect Hit · Increase your own firepower with attack buffs and Crit Rate buffs · There is no support effect from allies, so expect her to play an active role as a pure attacker.",
@@ -28442,7 +28442,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "pvpTier": "A",
       "pveTier": "S",
       "bossTier": "S",
-      "appMediaTier": "A",
+      "appMediaTier": "B",
       "appMediaRerollTier": "B",
       "evalBullets": [
         "Attacker that inflicts a lot of bleeding\n└No need to add Effect Hit",
@@ -34793,7 +34793,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "element": "Sun",
     "role": "Caster",
     "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/06/151138_sphtu.webp",
-    "overallTier": "SS",
+    "overallTier": "S",
     "rerollTier": "S",
     "score": "0",
     "summary": "Super high damage buff of 150% to barrier holders\n└In addition, it can be strongly applied to barrier holders such as Action Gauge reduction · Her skill multipliers are excellent across the board and she is simply powerful as an attacker. · Grant an additional turn with Special Skill when the ignition stack is at maximum\n└The difficulty of applying the ignition stack itself is not high, but you need to wait 2 turns including the additional turn. · Nova Burst is a 20% damage increase type, so it can't make that much of a difference.",
@@ -34931,7 +34931,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "pvpTier": "SS",
       "pveTier": "SS",
       "bossTier": "SS",
-      "appMediaTier": "SS",
+      "appMediaTier": "S",
       "appMediaRerollTier": "S",
       "evalBullets": [
         "Super high damage buff of 150% to barrier holders\n└In addition, it can be strongly applied to barrier holders such as Action Gauge reduction",
@@ -45378,21 +45378,54 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       ],
       "skillLevelProgression": {
         "basic": [
-          { "level": "2", "effect": "Damage Dealt +1%" },
-          { "level": "6", "effect": "Damage Dealt +2%" },
-          { "level": "10", "effect": "Damage Dealt +3%" }
+          {
+            "level": "2",
+            "effect": "Damage Dealt +1%"
+          },
+          {
+            "level": "6",
+            "effect": "Damage Dealt +2%"
+          },
+          {
+            "level": "10",
+            "effect": "Damage Dealt +3%"
+          }
         ],
         "special": [
-          { "level": "4", "effect": "Action Gauge Gain +5%" },
-          { "level": "6", "effect": "Cooldown -1 Turn" },
-          { "level": "8", "effect": "Action Gauge Gain +5%" },
-          { "level": "10", "effect": "Damage Dealt +5%" }
+          {
+            "level": "4",
+            "effect": "Action Gauge Gain +5%"
+          },
+          {
+            "level": "6",
+            "effect": "Cooldown -1 Turn"
+          },
+          {
+            "level": "8",
+            "effect": "Action Gauge Gain +5%"
+          },
+          {
+            "level": "10",
+            "effect": "Damage Dealt +5%"
+          }
         ],
         "ultimate": [
-          { "level": "4", "effect": "Action Gauge Gain +5%" },
-          { "level": "6", "effect": "Cooldown -1 Turn" },
-          { "level": "8", "effect": "Action Gauge Gain +5%" },
-          { "level": "10", "effect": "Damage Dealt +5%" }
+          {
+            "level": "4",
+            "effect": "Action Gauge Gain +5%"
+          },
+          {
+            "level": "6",
+            "effect": "Cooldown -1 Turn"
+          },
+          {
+            "level": "8",
+            "effect": "Action Gauge Gain +5%"
+          },
+          {
+            "level": "10",
+            "effect": "Damage Dealt +5%"
+          }
         ]
       },
       "preAwakeningSkills": [],
@@ -45404,18 +45437,51 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "effect": "Max Toughness +1. Grants Shatter to self for 1 turn at battle start, and increases Afterimage Cleave Toughness Damage by +1 while in Shatter state."
       },
       "resonancePotentials": [
-        { "name": "Sense of attack", "effect": "Attack power increases by 5%." },
-        { "name": "Sense of speed", "effect": "Speed increases by 5." },
-        { "name": "Offensive prowess", "effect": "Attack power increases by 2%." }
+        {
+          "name": "Sense of attack",
+          "effect": "Attack power increases by 5%."
+        },
+        {
+          "name": "Sense of speed",
+          "effect": "Speed increases by 5."
+        },
+        {
+          "name": "Offensive prowess",
+          "effect": "Attack power increases by 2%."
+        }
       ],
       "resonanceStages": [],
       "resonanceTotalMaterials": [
-        { "name": "Ether Dust", "count": 400, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/140541_4s8yj.webp" },
-        { "name": "Shape-Memory Alloy", "count": 24, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/141907_l0qwx.webp" },
-        { "name": "Anti-Gravity Meteorite I", "count": 56, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/182111_pexf7.webp" },
-        { "name": "Dawn Light Crystal I", "count": 28, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170006_fn350.webp" },
-        { "name": "Anti-Gravity Meteorite II", "count": 28, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170038_nlcm1.webp" },
-        { "name": "Dawn Light Crystal II", "count": 14, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170022_k6t2m.webp" }
+        {
+          "name": "Ether Dust",
+          "count": 400,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/140541_4s8yj.webp"
+        },
+        {
+          "name": "Shape-Memory Alloy",
+          "count": 24,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/141907_l0qwx.webp"
+        },
+        {
+          "name": "Anti-Gravity Meteorite I",
+          "count": 56,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/182111_pexf7.webp"
+        },
+        {
+          "name": "Dawn Light Crystal I",
+          "count": 28,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170006_fn350.webp"
+        },
+        {
+          "name": "Anti-Gravity Meteorite II",
+          "count": 28,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170038_nlcm1.webp"
+        },
+        {
+          "name": "Dawn Light Crystal II",
+          "count": 14,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170022_k6t2m.webp"
+        }
       ],
       "gifts": [
         {
@@ -45623,7 +45689,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "appMediaRerollTier": "S",
       "evalBullets": [
         "Distributed FREE via 1st Anniversary Day 1 Login (first free Cosmic Savior in Star Savior history!)",
-        "Ranks #1 out of all 59 Saviors in Base ATK (4,489) while granting up to +30% permanent Break DMG to all allies",
+        "Ranks #1 out of all 61 Saviors in Base ATK (4,489) while granting up to +30% permanent Break DMG to all allies",
         "Accelerates Shatter allies (Witch of Favoritism & Tyria) with +20% Action Gauge, SPD Up, and Overture -> Rhapsody -> Finale upgrades",
         "Signature SSR Arcana Endless Dance is also free upon clearing Operation Sector 6"
       ],
@@ -45794,18 +45860,42 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       ],
       "skillLevelProgression": {
         "basic": [
-          { "level": "2", "effect": "Damage Dealt +1%" },
-          { "level": "10", "effect": "Damage Dealt +2%" }
+          {
+            "level": "2",
+            "effect": "Damage Dealt +1%"
+          },
+          {
+            "level": "10",
+            "effect": "Damage Dealt +2%"
+          }
         ],
         "special": [
-          { "level": "5", "effect": "Damage Dealt +2%" },
-          { "level": "8", "effect": "Damage Dealt +3%" },
-          { "level": "10", "effect": "Damage Dealt +5%" }
+          {
+            "level": "5",
+            "effect": "Damage Dealt +2%"
+          },
+          {
+            "level": "8",
+            "effect": "Damage Dealt +3%"
+          },
+          {
+            "level": "10",
+            "effect": "Damage Dealt +5%"
+          }
         ],
         "ultimate": [
-          { "level": "4", "effect": "Cooldown -1 Turn" },
-          { "level": "8", "effect": "Cooldown -1 Turn" },
-          { "level": "10", "effect": "Damage Dealt +5%" }
+          {
+            "level": "4",
+            "effect": "Cooldown -1 Turn"
+          },
+          {
+            "level": "8",
+            "effect": "Cooldown -1 Turn"
+          },
+          {
+            "level": "10",
+            "effect": "Damage Dealt +5%"
+          }
         ]
       },
       "preAwakeningSkills": [],
@@ -45817,18 +45907,51 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "effect": "When using Liquefaction or Imperfect Death Throes against a Toughness-Broken enemy, triggers an additional Imperfect Death Throes against that target (once per turn)."
       },
       "resonancePotentials": [
-        { "name": "Sense of attack", "effect": "Attack power increases by 5%." },
-        { "name": "Sense of destruction", "effect": "Crit DMG increases by 10%." },
-        { "name": "Offensive prowess", "effect": "Attack power increases by 2%." }
+        {
+          "name": "Sense of attack",
+          "effect": "Attack power increases by 5%."
+        },
+        {
+          "name": "Sense of destruction",
+          "effect": "Crit DMG increases by 10%."
+        },
+        {
+          "name": "Offensive prowess",
+          "effect": "Attack power increases by 2%."
+        }
       ],
       "resonanceStages": [],
       "resonanceTotalMaterials": [
-        { "name": "Ether Dust", "count": 400, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/140541_4s8yj.webp" },
-        { "name": "Shape-Memory Alloy", "count": 24, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/141907_l0qwx.webp" },
-        { "name": "Supernova Remnant I", "count": 56, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/152954_3o9p8.webp" },
-        { "name": "Hyperspace Circuit I", "count": 28, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/153116_8sdjg.webp" },
-        { "name": "Supernova Remnant II", "count": 28, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170056_pcnou.webp" },
-        { "name": "Hyperspace Circuit II", "count": 14, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170047_z6qa7.webp" }
+        {
+          "name": "Ether Dust",
+          "count": 400,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/140541_4s8yj.webp"
+        },
+        {
+          "name": "Shape-Memory Alloy",
+          "count": 24,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/141907_l0qwx.webp"
+        },
+        {
+          "name": "Supernova Remnant I",
+          "count": 56,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/152954_3o9p8.webp"
+        },
+        {
+          "name": "Hyperspace Circuit I",
+          "count": 28,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/153116_8sdjg.webp"
+        },
+        {
+          "name": "Supernova Remnant II",
+          "count": 28,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170056_pcnou.webp"
+        },
+        {
+          "name": "Hyperspace Circuit II",
+          "count": 14,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170047_z6qa7.webp"
+        }
       ],
       "gifts": [
         {
@@ -45871,23 +45994,23 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "role": "Assassin",
     "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/12/113836_blydo.webp",
     "overallTier": "SS",
-    "rerollTier": "SS",
+    "rerollTier": "S",
     "score": "0",
     "summary": "2nd Limited SSR Sun Assassin (New Year Event Week 1, Dec 3 release) · Resets Ultimate cooldown unconditionally with Special Skill Intertwined Dreams and grants an extra turn · Passive Poetica stacks up to +90% Ultimate DMG (reaching up to +145% with Pathos and signature Arcana) while Pathos makes her 2-turn DEF Down ignore Effect RES · Also heals the lowest-HP ally proportional to ATK and grants party-wide SPD Up on her Ultimate.",
     "recommendedDupes": "★★★ (LB3 Recommended)",
     "baseStats": {
       "hp": 20480,
-      "hpRank": "50/61",
+      "hpRank": "51/61",
       "hpBarPct": 80.7,
       "spd": 94,
-      "spdRank": "44/61",
+      "spdRank": "45/61",
       "spdBarPct": 81.7,
       "atk": 4336,
-      "atkRank": "9/61",
+      "atkRank": "10/61",
       "atkBarPct": 96.6,
       "def": 1594,
-      "defRank": "45/61",
-      "defBarPct": 83.0,
+      "defRank": "46/61",
+      "defBarPct": 83,
       "crit": 14,
       "critRate": "14%",
       "critDmg": "50%",
@@ -46009,11 +46132,11 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       }
     ],
     "bestArcanaSlugs": [
-      "arcana-80556268",
-      "arcana-79517741",
-      "arcana-79517744",
-      "arcana-79517750",
-      "arcana-79517759"
+      "arcana-80621320",
+      "arcana-80012824",
+      "arcana-79517783",
+      "arcana-80139832",
+      "arcana-79941760"
     ],
     "staticData": {
       "nameJp": "ドレスレイシー",
@@ -46024,9 +46147,9 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "illustUrl": "https://appmedia.jp/wp-content/uploads/2026/12/184019_x6fv5.webp",
       "arkPointUrl": "https://appmedia.jp/wp-content/uploads/2026/12/184201_l8uao.webp",
       "pvpTier": "S",
-      "pveTier": "SS",
+      "pveTier": "SSS",
       "bossTier": "SS",
-      "appMediaTier": "SS",
+      "appMediaTier": "SSS",
       "appMediaRerollTier": "SS",
       "evalBullets": [
         "Second Limited Savior with 2% pickup rate and Sun Attribute flexibility",
@@ -46201,14 +46324,26 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       ],
       "skillLevelProgression": {
         "basic": [
-          { "level": "2", "effect": "Damage Dealt +1%" }
+          {
+            "level": "2",
+            "effect": "Damage Dealt +1%"
+          }
         ],
         "special": [
-          { "level": "5", "effect": "Cooldown Reduction" }
+          {
+            "level": "5",
+            "effect": "Cooldown Reduction"
+          }
         ],
         "ultimate": [
-          { "level": "4", "effect": "Cooldown -1 Turn" },
-          { "level": "10", "effect": "Damage Dealt +5%" }
+          {
+            "level": "4",
+            "effect": "Cooldown -1 Turn"
+          },
+          {
+            "level": "10",
+            "effect": "Damage Dealt +5%"
+          }
         ]
       },
       "preAwakeningSkills": [],
@@ -46220,18 +46355,51 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "effect": "At the start of turn, grants 2 Ignition stacks to self. After using Intertwined Dreams, grants ATK Up to self for 2 turns. On enemy defeat, increases own Action Gauge by 50% and other allies' Action Gauge by 15%."
       },
       "resonancePotentials": [
-        { "name": "Sense of attack", "effect": "Attack power increases by 5%." },
-        { "name": "Sense of insight", "effect": "Crit Rate increases by 5%." },
-        { "name": "Offensive prowess", "effect": "Attack power increases by 2%." }
+        {
+          "name": "Sense of attack",
+          "effect": "Attack power increases by 5%."
+        },
+        {
+          "name": "Sense of insight",
+          "effect": "Crit Rate increases by 5%."
+        },
+        {
+          "name": "Offensive prowess",
+          "effect": "Attack power increases by 2%."
+        }
       ],
       "resonanceStages": [],
       "resonanceTotalMaterials": [
-        { "name": "Ether Dust", "count": 400, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/140541_4s8yj.webp" },
-        { "name": "Shape-Memory Alloy", "count": 24, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/141907_l0qwx.webp" },
-        { "name": "Supernova Remnant I", "count": 56, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/152954_3o9p8.webp" },
-        { "name": "Hyperspace Circuit I", "count": 28, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/153116_8sdjg.webp" },
-        { "name": "Supernova Remnant II", "count": 28, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170056_pcnou.webp" },
-        { "name": "Hyperspace Circuit II", "count": 14, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170047_z6qa7.webp" }
+        {
+          "name": "Ether Dust",
+          "count": 400,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/140541_4s8yj.webp"
+        },
+        {
+          "name": "Shape-Memory Alloy",
+          "count": 24,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/141907_l0qwx.webp"
+        },
+        {
+          "name": "Supernova Remnant I",
+          "count": 56,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/152954_3o9p8.webp"
+        },
+        {
+          "name": "Hyperspace Circuit I",
+          "count": 28,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/153116_8sdjg.webp"
+        },
+        {
+          "name": "Supernova Remnant II",
+          "count": 28,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170056_pcnou.webp"
+        },
+        {
+          "name": "Hyperspace Circuit II",
+          "count": 14,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170047_z6qa7.webp"
+        }
       ],
       "gifts": [
         {
@@ -46268,7 +46436,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "gameSlug": "starsavior",
     "slug": "dress-carnelia",
     "name": "Carnelia: Nightfall's Eve",
-    "title": "Moon Striker · Elemental Damage",
+    "title": "Moon Striker · Mental Damage",
     "rarity": "SSR",
     "element": "Moon",
     "role": "Striker",
@@ -46276,151 +46444,177 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "overallTier": "SS",
     "rerollTier": "S",
     "score": "0",
-    "summary": "SSR Moon Striker (New Year Event Week 3, Dec 17 pickup · enters Standard pool in February) · Pure Ultimate Crit DPS built around stacking 5+ Melody charges whenever allies cast attacking Ultimates (+2 per single-target Ultimate including her own, +1 per AoE Ultimate) to reset her high-damage Ultimate cooldown · Generates massive self Crit DMG multipliers—build toward 100% Crit Rate and pair alongside single-target Ultimate spammers like Lacy: Butterfly Dream.",
+    "summary": "SSR Moon Striker (Mental Damage · Non-Limited, enters Standard pool ~Feb 2027) · Top-tier theoretical Ultimate burst DPS whose Passive Fermata resets Dance With Dawn cooldown upon reaching 5 Melody stacks (+2 per single-target attacking Ultimate, +1 per AoE) · Self-provides up to +75% Crit DMG (+45% from 5 Cool stacks + 30% Nocturne) and 20% DEF Penetration via Nova Burst; pair with Lacy: Butterfly Dream and Bunnygirl Charlotte for rapid Ultimate loops.",
     "recommendedDupes": "★★☆ (LB1 Recommended)",
     "baseStats": {
-      "hp": 21100,
-      "hpRank": "34/61",
-      "hpBarPct": 83.2,
-      "spd": 102,
-      "spdRank": "20/61",
-      "spdBarPct": 88.7,
-      "atk": 4290,
-      "atkRank": "11/61",
-      "atkBarPct": 95.6,
-      "def": 1610,
-      "defRank": "40/61",
-      "defBarPct": 83.8,
-      "crit": 15,
-      "critRate": "15%",
-      "critDmg": "70%",
+      "hp": 20662,
+      "hpRank": "38/61",
+      "hpBarPct": 81.4,
+      "spd": 100,
+      "spdRank": "16/61",
+      "spdBarPct": 87.0,
+      "atk": 4395,
+      "atkRank": "6/61",
+      "atkBarPct": 97.9,
+      "def": 1600,
+      "defRank": "23/61",
+      "defBarPct": 83.3,
+      "crit": 5,
+      "critRate": "5%",
+      "critDmg": "68%",
       "effHit": "100%",
       "effRes": "0%"
     },
     "skills": [
       {
-        "name": "Nightfall Melody (Passive)",
-        "nameJp": "夜想の旋律",
+        "name": "Fermata",
+        "nameJp": "フェルマータ",
         "type": "Unique Passive",
-        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/131257_36ui7.webp",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/03/172919_cpt1s.webp",
         "target": "Passive",
         "cooldown": "",
         "toughnessDamage": "0",
         "novaForce": "0",
         "spOrEnergyCost": "Passive",
-        "multiplierSummary": "5+ Melody Stacks -> Ultimate CD Reset",
+        "multiplierSummary": "ATK +15% | Cool Crit DMG +9%/stack (max +45%) | 5 Melody -> Ult CD Reset",
         "scalingRows": [],
-        "exactDescription": "Grants self high self-Crit DMG scaling and gains Melody stacks whenever any ally (including Carnelia) casts an attacking Ultimate Skill: +2 Melody stacks for single-target Ultimates and +1 Melody stack for AoE Ultimates.\nAt 5 or more Melody stacks, consumes stacks to reset Carnelia's Ultimate Skill cooldown for back-to-back Ultimate bursts.",
+        "exactDescription": "Increases Carnelia's ATK by 15%. Starts battle with Dance With Dawn at maximum cooldown.\nWhen attacking, increases Crit DMG by 9% per Cool stack on self (up to 5 stacks for +45%).\nAfter any ally (including self) attacks with an Ultimate Skill, gains 1 unremovable Melody stack (+1 extra if single-target = +2 total). At turn start, if Melody is at 5 or more stacks, resets Dance With Dawn cooldown and consumes 5 Melody stacks.",
         "novaBurst": "",
         "tooltips": [
           {
+            "title": "Cool",
+            "detail": "Damage dealt to Sun Attribute units +1% per stack, up to 5 stacks."
+          },
+          {
             "title": "Melody",
-            "detail": "+2 stacks from single-target attacking Ultimates (including Carnelia's own), +1 stack from AoE Ultimates; 5 stacks reset Ultimate CD."
+            "detail": "Unremovable unique stack gained from ally attacking Ultimates, up to 10 stacks; consumes 5 at turn start to reset Dance With Dawn cooldown."
           }
         ]
       },
       {
-        "name": "Crimson Evening Slash",
-        "nameJp": "宵闇の一閃",
+        "name": "Messenger of the Moon",
+        "nameJp": "月の伝令",
         "type": "Basic Skill",
-        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/131305_2g18k.webp",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/03/172933_457e3.webp",
         "target": "Active Skill | Single Target",
         "cooldown": "",
         "toughnessDamage": "1",
         "novaForce": "0",
         "spOrEnergyCost": "Basic | Toughness: 1",
-        "multiplierSummary": "Damage: ATK 60%",
+        "multiplierSummary": "Damage: ATK 65%",
         "scalingRows": [
           {
             "category": "Damage",
             "items": [
               {
-                "value": "ATK 60%",
+                "value": "ATK 65%",
                 "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/03/t-14039-20260318073733.webp"
               }
             ]
           }
         ],
-        "exactDescription": "Strikes a single enemy with Moon-infused blade arcs, dealing Critical-focused Elemental damage.",
+        "exactDescription": "Sends a crow forged of magic to attack a single enemy, dealing Mental damage and granting 1 Cool stack to self.",
         "novaBurst": "When attacking, temporarily increases own Fixed Toughness Damage by 1.",
         "tooltips": []
       },
       {
-        "name": "Waltz of Dusk",
-        "nameJp": "黄昏の円舞",
+        "name": "Let's Set Out on a Journey",
+        "nameJp": "旅に立とう",
         "type": "Special Skill",
-        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/131311_n8r4b.webp",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/03/172943_9bijl.webp",
         "target": "Active Skill | Single Target",
-        "cooldown": "3 turns",
-        "toughnessDamage": "2",
+        "cooldown": "5 turns",
+        "toughnessDamage": "1",
         "novaForce": "1",
-        "spOrEnergyCost": "CT: 3 turns | Toughness: 2",
-        "multiplierSummary": "Crit DMG Self-Buff & Gauge Burst",
-        "scalingRows": [],
-        "exactDescription": "Applies self-Crit DMG amplification and strikes the target to bridge Melody charge windows between Ultimate resets.",
-        "novaBurst": "Temporarily increases own Fixed Toughness Damage by 1.",
-        "tooltips": []
-      },
-      {
-        "name": "Moonlit Requiem Encore",
-        "nameJp": "終夜のアンコール",
-        "type": "Ultimate Skill",
-        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/131322_an2py.webp",
-        "target": "Active Skill | Single Target",
-        "cooldown": "4 turns",
-        "toughnessDamage": "2",
-        "novaForce": "1",
-        "spOrEnergyCost": "CT: 4 turns | Toughness: 2",
-        "multiplierSummary": "Single-Target Crit Ultimate (+2 Melody)",
+        "spOrEnergyCost": "CT: 5 turns | Toughness: 1",
+        "multiplierSummary": "Damage: ATK 70% | +3 Melody & +30% Action Gauge",
         "scalingRows": [
           {
             "category": "Damage",
             "items": [
               {
-                "value": "ATK 110%",
+                "value": "ATK 70%",
                 "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/03/t-14039-20260318073733.webp"
               }
             ]
           }
         ],
-        "exactDescription": "Unleashes a high-multiplier single-target Elemental finisher benefiting from stacked Crit DMG and automatically fueling +2 Melody stacks toward her 5-stack Ultimate cooldown reset.",
-        "novaBurst": "Temporarily increases own Fixed Toughness Damage by 1.",
+        "exactDescription": "Attacks a single enemy with a flock of crows released alongside a greeting, dealing Mental damage. Grants 3 unremovable Melody stacks to self and increases Action Gauge by 30%.",
+        "novaBurst": "When attacking, temporarily increases own Fixed Toughness Damage by 1.",
         "tooltips": []
+      },
+      {
+        "name": "Dance With Dawn",
+        "nameJp": "暁と踊る",
+        "type": "Ultimate Skill",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/03/172950_1v03i.webp",
+        "target": "Active Skill | Single Target",
+        "cooldown": "8 turns",
+        "toughnessDamage": "2",
+        "novaForce": "1",
+        "spOrEnergyCost": "CT: 8 turns | Toughness: 2",
+        "multiplierSummary": "Damage: ATK 190% | +1 Cool & Nocturne (+30% Crit DMG)",
+        "scalingRows": [
+          {
+            "category": "Damage",
+            "items": [
+              {
+                "value": "ATK 190%",
+                "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/03/t-14039-20260318073733.webp"
+              }
+            ]
+          }
+        ],
+        "exactDescription": "Attacks a single enemy with dawn flames kindled in the lantern, dealing Mental damage. Grants 1 Cool stack and Nocturne (+30% Crit DMG, removed after attack) to self.",
+        "novaBurst": "When attacking, temporarily increases own Fixed Toughness Damage by 1 and penetrates 20% DEF.",
+        "tooltips": [
+          {
+            "title": "Nocturne",
+            "detail": "Increases Crit DMG by 30%. Removed after attacking."
+          }
+        ]
       }
     ],
     "bestArcanaSlugs": [
+      "arcana-80012824",
       "arcana-80556268",
-      "arcana-79517741",
-      "arcana-79517744",
-      "arcana-79517750",
-      "arcana-79517759"
+      "arcana-79766540",
+      "arcana-80658079",
+      "arcana-79941760"
     ],
     "staticData": {
       "nameJp": "ドレスカネリア",
       "pool": "Standard",
-      "attackType": "Elemental Damage",
+      "attackType": "Mental Damage",
       "attributeIconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/t-51987-20251113062435.webp",
       "classIconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/t-1533-20251112031704.webp",
-      "illustUrl": "https://appmedia.jp/wp-content/uploads/2026/11/225535_3afp1.webp",
-      "arkPointUrl": "https://appmedia.jp/wp-content/uploads/2026/11/223600_r31kj.webp",
+      "illustUrl": "https://appmedia.jp/wp-content/uploads/2025/03/172745_vrcf8.webp",
+      "arkPointUrl": "https://appmedia.jp/wp-content/uploads/2025/03/115008_h3m2x.webp",
       "pvpTier": "S",
       "pveTier": "SS",
       "bossTier": "SSS",
       "appMediaTier": "SSS",
       "appMediaRerollTier": "S",
       "evalBullets": [
-        "Launches Dec 17 (New Year Week 3) as a non-limited Moon Striker slated to enter Standard/Guidestones around Feb",
-        "Melody 5-stack engine resets her high-damage Ultimate CD whenever allies loop single-target attacking Ultimates (+2 stacks per single-target / +1 AoE)",
-        "Massive inherent Crit DMG scaling rewards reaching 100% Crit Rate alongside Lacy: Butterfly Dream",
-        "Confirmed to feature an exclusive Break Armor Destruction cutscene"
+        "Top-tier theoretical Ultimate burst DPS capable of chaining high-damage resets when paired with single-target Ultimate spammers",
+        "Ultimate frequency scales directly off ally Ultimate casts (+2 Melody per single-target Ultimate, +1 per AoE) — shines most in dedicated Ultimate-loop squads",
+        "Self-provides up to +75% Crit DMG (45% from 5 Cool stacks + 30% Nocturne) and 20% DEF Penetration via Nova Burst, making ATK buffs from allies like Bunnygirl Charlotte highly efficient",
+        "Single-hit burst is massive though overall hit count is modest; non-limited unit expected to enter Standard/Custom pools around Feb 2027"
       ],
-      "partyTitle": "Single-Target Ultimate Loop Formation",
+      "partyTitle": "Ultimate Spam Formation",
       "recommendedParty": [
         {
-          "slug": "dress-carnelia",
-          "name": "Carnelia: Nightfall's Eve",
-          "nameJp": "ドレスカネリア",
-          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/225351_fs9ng.webp",
+          "slug": "dress-lacy",
+          "name": "Lacy: Butterfly Dream",
+          "nameJp": "ドレスレイシー",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/12/113836_blydo.webp",
+          "position": "BACK"
+        },
+        {
+          "slug": "bunny-charles",
+          "name": "Bunnygirl Charlotte",
+          "nameJp": "バニーシャルル",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/03/182954_1clb6.webp",
           "position": "FRONT"
         },
         {
@@ -46431,27 +46625,22 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
           "position": "FRONT"
         },
         {
-          "slug": "dress-lacy",
-          "name": "Lacy: Butterfly Dream",
-          "nameJp": "ドレスレイシー",
-          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/12/113836_blydo.webp",
-          "position": "BACK"
-        },
-        {
-          "slug": "bride-carmen",
-          "name": "Carmen: Eternal Promise",
-          "nameJp": "花嫁カルメン",
-          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/05/121623_3y1g7.webp",
+          "slug": "dress-carnelia",
+          "name": "Carnelia: Nightfall's Eve",
+          "nameJp": "ドレスカネリア",
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/225351_fs9ng.webp",
           "position": "BACK"
         }
       ],
       "partyNotes": [
-        "Pairs directly with high-frequency single-target Ultimate attackers such as Lacy: Butterfly Dream (+2 Melody per cast) to loop back-to-back Ultimates."
+        "Lacy: Butterfly Dream and Carnelia: Nightfall's Eve directly fuel each other's Ultimate reset loops, while Bunnygirl Charlotte supplies the ATK buff Carnelia lacks and adds rapid Ultimate procs.",
+        "Maid Ceres handles party-wide healing alongside Lacy's single-target sustain; if Lacy's sustain alone is enough, swap Maid Ceres for Emilly for even faster Ultimate looping."
       ],
       "arcanaDeckTitle": "Moon Striker 100% Crit Rate Deck",
       "journeyTrainingPoints": [
-        "Hit 100% Crit Rate first using Insight Set and Power/Focus blessings so self-buffed Crit DMG converts reliably on every reset Ultimate.",
-        "Non-limited banner (enters Standard pool in Feb); prioritize Lacy: Butterfly Dream first if low on pulls."
+        "Prioritize Power training above all else; Focus training is unnecessary because she has zero debuffs (only tap Focus when chasing Potential Points).",
+        "Choose Power and Health for your two Rescue Journey Blessings — Endurance rises naturally through training.",
+        "Pick Crit Rate potentials first, followed by ATK and SPD (she already stacks ample Crit DMG via Cool stacks, Nocturne, and Special Potentials)."
       ],
       "substituteArcana": [],
       "statPriorityMeters": [
@@ -46506,9 +46695,9 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       ],
       "journeyStats": {
         "power": 180,
-        "vitality": 110,
-        "endurance": 40,
-        "focus": 90,
+        "vitality": 140,
+        "endurance": 20,
+        "focus": 10,
         "protection": 10
       },
       "equipment": {
@@ -46560,7 +46749,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "effect": "Attack power increases by 8% and Crit Rate increases by 5%, maximizing single-target Ultimate reset burst."
       },
       "dupeRating": "★★☆",
-      "dupeSummary": "★★☆ (Enters Standard pool ~Feb; prioritize 1 copy after Limited Lacy: Butterfly Dream)",
+      "dupeSummary": "★★☆ (Strong Limit Break scaling for ATK +5%–15% & Cool Crit DMG 3%→9%/stack, though fully functional at 0 dupes; non-limited and enters Standard ~Feb 2027)",
       "limitBreaks": [],
       "skillPriority": [
         {
@@ -46581,37 +46770,82 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       ],
       "skillLevelProgression": {
         "basic": [
-          { "level": "2", "effect": "Damage Dealt +1%" }
+          {
+            "level": "2",
+            "effect": "Damage Dealt +1%"
+          }
         ],
         "special": [
-          { "level": "5", "effect": "Damage Dealt +2%" }
+          {
+            "level": "5",
+            "effect": "Damage Dealt +2%"
+          }
         ],
         "ultimate": [
-          { "level": "4", "effect": "Damage Dealt +3%" },
-          { "level": "10", "effect": "Damage Dealt +5%" }
+          {
+            "level": "4",
+            "effect": "Damage Dealt +3%"
+          },
+          {
+            "level": "10",
+            "effect": "Damage Dealt +5%"
+          }
         ]
       },
       "preAwakeningSkills": [],
       "curio": {
-        "name": "Noir",
-        "iconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/164448_lqjhz.webp",
+        "name": "Flame of Dawn",
+        "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/121351_ter0o.webp",
         "rank": "A",
         "rankNote": "(Easy Clear)",
-        "effect": "Enhances follow-up Ultimate burst pressure during boss Break windows."
+        "effect": "At battle start or turn start, grants self 1 Melody (undispellable). When using Dance With Dawn, recovers HP equal to 50% of damage dealt. After using Dance With Dawn, resets Let's Set Out on a Journey's cooldown (triggers once every 4 turns)."
       },
       "resonancePotentials": [
-        { "name": "Sense of attack", "effect": "Attack power increases by 5%." },
-        { "name": "Sense of destruction", "effect": "Crit DMG increases by 10%." },
-        { "name": "Sense of insight", "effect": "Crit Rate increases by 5%." }
+        {
+          "name": "Sense of attack",
+          "effect": "Attack power increases by 5%."
+        },
+        {
+          "name": "Sense of destruction",
+          "effect": "Crit DMG increases by 10%."
+        },
+        {
+          "name": "Skill of attack",
+          "effect": "Attack power increases by 2%."
+        }
       ],
       "resonanceStages": [],
       "resonanceTotalMaterials": [
-        { "name": "Ether Dust", "count": 400, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/140541_4s8yj.webp" },
-        { "name": "Shape-Memory Alloy", "count": 24, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/141907_l0qwx.webp" },
-        { "name": "Supernova Remnant I", "count": 56, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/152954_3o9p8.webp" },
-        { "name": "Hyperspace Circuit I", "count": 28, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/153116_8sdjg.webp" },
-        { "name": "Supernova Remnant II", "count": 28, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170056_pcnou.webp" },
-        { "name": "Hyperspace Circuit II", "count": 14, "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170047_z6qa7.webp" }
+        {
+          "name": "Ether Dust",
+          "count": 400,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/140541_4s8yj.webp"
+        },
+        {
+          "name": "Shape-Memory Alloy",
+          "count": 24,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/141907_l0qwx.webp"
+        },
+        {
+          "name": "Supernova Remnant I",
+          "count": 56,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/152954_3o9p8.webp"
+        },
+        {
+          "name": "Hyperspace Circuit I",
+          "count": 28,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/153116_8sdjg.webp"
+        },
+        {
+          "name": "Supernova Remnant II",
+          "count": 28,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170056_pcnou.webp"
+        },
+        {
+          "name": "Hyperspace Circuit II",
+          "count": 14,
+          "iconUrl": "https://appmedia.jp/wp-content/uploads/2025/12/170047_z6qa7.webp"
+        }
       ],
       "gifts": [
         {
@@ -46653,7 +46887,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "element": "Star",
     "role": "Defender",
     "imageUrl": "https://appmedia.jp/wp-content/themes/appmedia/lib/starsavior/img/WEST_LANCER_icon.webp",
-    "overallTier": "A",
+    "overallTier": "B",
     "rerollTier": "B",
     "score": "0",
     "summary": "Defender with excellent barrier effect · Chance to activate Special Skill when hit by general attack\n└Increase Action Gauge and give barrier to allies, greatly benefit from activation · More work due to increased Action Gauge\n└Increased chances of giving jumping stacks · Supports allies' durability with attack debuff",
@@ -46879,7 +47113,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "pvpTier": "A",
       "pveTier": "A",
       "bossTier": "B",
-      "appMediaTier": "A",
+      "appMediaTier": "B",
       "appMediaRerollTier": "B",
       "evalBullets": [
         "Defender with excellent barrier effect",
@@ -47498,7 +47732,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "element": "Sun",
     "role": "Defender",
     "imageUrl": "https://appmedia.jp/wp-content/themes/appmedia/lib/starsavior/img/OFFICER_POLICE_icon.webp",
-    "overallTier": "S",
+    "overallTier": "A",
     "rerollTier": "B",
     "score": "0",
     "summary": "A durable defender who can recover her own HP. · All attack skills depend on attack power, so it's difficult to produce firepower\n└It's different if your build focuses on firepower. · Random Action Gauge increase when using Basic Skill · Revenge Attack is now possible when the ignition stack is at maximum\n└Support your allies by increasing the frequency of Basic Skill usage · Have an extra turn with Nova Burst",
@@ -47714,7 +47948,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "pvpTier": "A",
       "pveTier": "A",
       "bossTier": "A",
-      "appMediaTier": "S",
+      "appMediaTier": "A",
       "appMediaRerollTier": "B",
       "evalBullets": [
         "A durable defender who can recover her own HP.",
@@ -55863,7 +56097,7 @@ export const STAR_SAVIOR_ARCANA_SEED = ([
     "category": "SSR Arcana",
     "subType": "Power · Universal Bonus",
     "imageUrl": "https://appmedia.jp/wp-content/uploads/2025/03/121445_x6mr0.webp",
-    "tier": "A",
+    "tier": "S",
     "score": "0",
     "effectSummary": "[Sense of attack] Attack power increases by 5%. / [Stack trigger] After using a Special Skill, your own Special Skill damage increases by 5%. Repeats up to 5 times.",
     "stats": {
@@ -55977,7 +56211,7 @@ export const STAR_SAVIOR_ARCANA_SEED = ([
         "Increase the damage of Special Skill with Special Potential\n└Recommended for characters who fight mainly with Special Skill",
         "Possesses multiple excellent effects such as Stamina recovery and Condition increase."
       ],
-      "appMediaTier": "A",
+      "appMediaTier": "S",
       "rerollTier": "S"
     }
   },
@@ -62545,6 +62779,290 @@ export const STAR_SAVIOR_ARCANA_SEED = ([
       "appMediaTier": "-",
       "rerollTier": "-"
     }
+  },
+  {
+    "gameSlug": "starsavior",
+    "slug": "arcana-80621320",
+    "name": "A Dedication to You",
+    "rarity": "SSR",
+    "category": "SSR Arcana",
+    "subType": "Power · Savior Exclusive (Lacy)",
+    "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/12/175840_qumtp.webp",
+    "tier": "S",
+    "score": "0",
+    "effectSummary": "[Sense of attack] Attack power increases by 5%. / [Focus proficiency] Effect Hit increases by 4%. / [Unstoppable Pen] (Lacy Exclusive) Attack power increases by 15%. After using an Ultimate Skill, Ultimate Skill DMG increases by 10% (stacks up to 3 times for +30%).",
+    "stats": {
+      "Tag": "Power",
+      "Class Bonus": "Savior Exclusive (Lacy)",
+      "Stat Bonus": "ATK Bonus",
+      "Featured Unit": "Lacy: Butterfly Dream"
+    },
+    "bestHolderSlugs": [
+      "dress-lacy",
+      "lacy"
+    ],
+    "staticData": {
+      "nameJp": "其方に献辞を",
+      "cardArtUrl": "https://appmedia.jp/wp-content/uploads/2026/12/180441_metra.webp",
+      "statTag": "Power",
+      "statTagIconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/t-30826-20251118080316.webp",
+      "characterName": "Lacy: Butterfly Dream",
+      "characterIconUrl": "https://appmedia.jp/wp-content/uploads/2026/12/113836_blydo.webp",
+      "statBonusType": "ATK Bonus",
+      "classBonus": "Savior Exclusive (Lacy)",
+      "potentials": [
+        {
+          "name": "Sense of attack",
+          "effect": "Attack power increases by 5%."
+        },
+        {
+          "name": "Focus proficiency",
+          "effect": "Effect Hit increases by 4%."
+        },
+        {
+          "name": "Unstoppable Pen",
+          "effect": "(Lacy Exclusive) Attack power increases by 15%. After using an Ultimate Skill, Ultimate Skill DMG increases by 10% (stacks up to 3 times for +30%)."
+        }
+      ],
+      "uniqueEffect": {
+        "name": "Dragon and Captain's Training",
+        "effect": "When Bond Points are 60 or higher, gain +1 extra Power stat during training.",
+        "unlockLevel": "Lv.35"
+      },
+      "journeyEffects": [
+        {
+          "label": "Initial Power",
+          "value": "7"
+        },
+        {
+          "label": "Condition Effect",
+          "value": "6.08%"
+        },
+        {
+          "label": "Training Effect Up",
+          "value": "13.88%"
+        },
+        {
+          "label": "Extra Potential Points",
+          "value": "+5"
+        },
+        {
+          "label": "Hyper-Resonance Training Effect",
+          "value": "22.78%"
+        },
+        {
+          "label": "Resonance Training Rate",
+          "value": "350"
+        }
+      ],
+      "journeyEvents": [
+        {
+          "eventTitle": "Same Bed, Different Dreams",
+          "choices": [
+            {
+              "choice": "No Choice Required",
+              "outcomes": [
+                "Power +15",
+                "Focus +10",
+                "Stamina +10",
+                "[Sense of attack] Potential -10%"
+              ]
+            }
+          ]
+        },
+        {
+          "eventTitle": "The Story I Want to Write",
+          "choices": [
+            {
+              "choice": "No Choice Required",
+              "outcomes": [
+                "Power +5",
+                "Health +5",
+                "Condition +1",
+                "[Focus proficiency] Potential -10%"
+              ]
+            }
+          ]
+        },
+        {
+          "eventTitle": "The Reader Is Always Right",
+          "choices": [
+            {
+              "choice": "Try writing a poetry collection",
+              "outcomes": [
+                "Power +12",
+                "Focus +8",
+                "Potential Points +20",
+                "[Unstoppable Pen] Potential"
+              ]
+            },
+            {
+              "choice": "Unleash the beast within!",
+              "outcomes": [
+                "Power +8",
+                "Focus +10",
+                "Potential Points +20",
+                "[Unstoppable Pen] Potential"
+              ]
+            }
+          ]
+        }
+      ],
+      "evalBullets": [
+        "Power-tag Savior Exclusive Arcana tailored for Lacy: Butterfly Dream (and usable on base Lacy).",
+        "Grants unconditional +15% ATK plus up to +30% stacking Ultimate Skill DMG after casting Ultimates.",
+        "Strong training performance with +5 Extra Potential Points, Condition +1, and Stamina recovery events."
+      ],
+      "appMediaTier": "S",
+      "rerollTier": "S"
+    }
+  },
+  {
+    "gameSlug": "starsavior",
+    "slug": "arcana-80658079",
+    "name": "Dance at Dawn",
+    "rarity": "SSR",
+    "category": "SSR Arcana",
+    "subType": "Health · Savior Exclusive (Carnelia)",
+    "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/12/170546_vwjx8.webp",
+    "tier": "A",
+    "score": "0",
+    "effectSummary": "[Sense of destruction] Crit DMG increases by 10%. / [Destruction proficiency] Crit DMG increases by 4%. / [Sense of Life] (Carnelia Exclusive) Crit Rate increases by 10%. After an ally other than self uses an Ultimate Skill, Crit DMG increases by 5% (stacks up to 5 times for +25%).",
+    "stats": {
+      "Tag": "Health",
+      "Class Bonus": "Savior Exclusive (Carnelia)",
+      "Stat Bonus": "Crit Rate Bonus",
+      "Featured Unit": "Carnelia: Nightfall's Eve"
+    },
+    "bestHolderSlugs": [
+      "dress-carnelia",
+      "carnelia"
+    ],
+    "staticData": {
+      "nameJp": "暁の舞踏",
+      "cardArtUrl": "https://appmedia.jp/wp-content/uploads/2026/12/172428_rv4lk.webp",
+      "statTag": "Health",
+      "statTagIconUrl": "https://appmedia.jp/wp-content/uploads/2025/11/t-51607-20251118080315.webp",
+      "characterName": "Carnelia: Nightfall's Eve",
+      "characterIconUrl": "https://appmedia.jp/wp-content/uploads/2026/11/225351_fs9ng.webp",
+      "statBonusType": "Crit Rate Bonus",
+      "classBonus": "Savior Exclusive (Carnelia)",
+      "potentials": [
+        {
+          "name": "Sense of destruction",
+          "effect": "Crit DMG increases by 10%."
+        },
+        {
+          "name": "Destruction proficiency",
+          "effect": "Crit DMG increases by 4%."
+        },
+        {
+          "name": "Sense of Life",
+          "effect": "(Carnelia Exclusive) Crit Rate increases by 10%. After an ally other than self uses an Ultimate Skill, Crit DMG increases by 5% (stacks up to 5 times for +25%)."
+        }
+      ],
+      "uniqueEffect": {
+        "name": "Pulse of Dawn",
+        "effect": "When Bond Points are 40 or higher, gain +1 extra Health stat during training.",
+        "unlockLevel": "Lv.35"
+      },
+      "journeyEffects": [
+        {
+          "label": "Initial Health",
+          "value": "7"
+        },
+        {
+          "label": "Initial Bond Points",
+          "value": "12"
+        },
+        {
+          "label": "Training Effect Up",
+          "value": "15.86%"
+        },
+        {
+          "label": "Training Failure Rate",
+          "value": "-3.22%"
+        },
+        {
+          "label": "Extra Potential Points",
+          "value": "+4"
+        },
+        {
+          "label": "Hyper-Resonance Training Effect",
+          "value": "22.78%"
+        },
+        {
+          "label": "Resonance Training Rate",
+          "value": "+6.5%"
+        }
+      ],
+      "journeyEvents": [
+        {
+          "eventTitle": "Desk Work Is Always Unpredictable",
+          "choices": [
+            {
+              "choice": "Apologize and reflect!",
+              "outcomes": [
+                "Power +10",
+                "Health +8",
+                "Endurance +5",
+                "State: [Unexpected Realization] (3 turns)"
+              ]
+            },
+            {
+              "choice": "Try winning some sympathy!",
+              "outcomes": [
+                "Power +10",
+                "Health +5",
+                "Endurance +8",
+                "State: [Unexpected Realization] (3 turns)"
+              ]
+            }
+          ]
+        },
+        {
+          "eventTitle": "Salon in the Afternoon",
+          "choices": [
+            {
+              "choice": "Enjoy tea time",
+              "outcomes": [
+                "Health +10",
+                "[Sense of destruction] Potential -10%"
+              ]
+            },
+            {
+              "choice": "...Leave this place",
+              "outcomes": [
+                "Health +5",
+                "Endurance +8",
+                "Potential Points +5"
+              ]
+            }
+          ]
+        },
+        {
+          "eventTitle": "Love for the Flowers",
+          "choices": [
+            {
+              "choice": "No Choice Required",
+              "outcomes": [
+                "Health +10",
+                "Potential Points +5",
+                "[Destruction proficiency] Potential -10%",
+                "[Sense of Life] Potential"
+              ]
+            }
+          ]
+        }
+      ],
+      "evalBullets": [
+        "Health-tag Savior Exclusive Arcana tailored for Carnelia: Nightfall's Eve (and usable on base Carnelia).",
+        "Grants +10% Crit Rate plus up to +25% Crit DMG as allies cast Ultimate Skills.",
+        "Strong Health training stat bonuses with +12 Initial Bond Points and 15.86% Training Effect Up."
+      ],
+      "appMediaTier": "A",
+      "rerollTier": "A"
+    }
   }
 ]).map((a) => ({
   ...a,
@@ -62555,62 +63073,47 @@ export const STAR_SAVIOR_ARCANA_SEED = ([
 export const STAR_SAVIOR_BANNERS_SEED = [
   {
     "gameSlug": "starsavior",
-    "slug": "witch-of-favoritism-pickup-gacha",
-    "title": "1st Anniversary: Witch of Favoritism Pickup Observation",
-    "bannerType": "Character ★★★★★ · Arcana ★★★★☆",
-    "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/11/210647_cnjo4.webp",
-    "periodLabel": "Active Until Dec 4 (Fri) 04:00 JST",
+    "slug": "dress-carnelia-pickup-gacha",
+    "title": "Carnelia: Nightfall's Eve & Dance at Dawn Pickup Observation",
+    "bannerType": "Character ★★★★★ · Arcana ★★★☆☆",
+    "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/12/175836_dj0pm.webp",
+    "periodLabel": "Active Until Jan 1, 2027 (Fri) 04:00 JST",
     "verdict": "MUST PULL",
-    "reasoning": "1st Anniversary SSS Order Striker unleashing 180% ATK defense-ignoring Boss Chain Fixed Damage, Extra Turns on Break, and Special Skill cooldown resets alongside SSR Arcana \"Faded Dream\".",
+    "reasoning": "Provisional SSS Moon Striker (Mental Damage) unleashing top-tier theoretical Ultimate burst with 5-Melody cooldown resets, +75% self Crit DMG, and 20% DEF Penetration alongside her A-Tier Health Arcana \"Dance at Dawn\". Non-limited (joins Standard pool ~Feb 2027).",
     "featuredCharacterSlugs": [
-      "witch-of-favoritism",
-      "guile",
-      "professor-m"
+      "dress-carnelia",
+      "dress-lacy",
+      "bunny-charles"
     ]
   },
   {
     "gameSlug": "starsavior",
-    "slug": "guile-pickup-gacha",
-    "title": "1st Anniversary: Guile & Endless Dance Pickup Observation",
+    "slug": "dress-lacy-pickup-gacha",
+    "title": "Lacy: Butterfly Dream & A Dedication to You Limited Pickup (Extended)",
     "bannerType": "Character ★★★★★ · Arcana ★★★★★",
-    "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/11/210645_b8maz.webp",
-    "periodLabel": "Active Until Dec 4 (Fri) 04:00 JST",
+    "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/12/181721_es64b.webp",
+    "periodLabel": "Extended Until Dec 25 (Fri) 04:00 JST",
     "verdict": "MUST PULL",
-    "reasoning": "1st Anniversary Chaos Caster (#1 Base ATK 4,489, 1 copy free via login!) granting up to +30% permanent team Break DMG, paired with universal SS Power Arcana \"Endless Dance\" (+6% ATK / +6% Crit DMG).",
+    "reasoning": "Limited Sun Assassin buffed on Dec 17 to SSS overall, with her banner extended to Dec 25 JST. Unconditionally resets Ultimate cooldown with Extra Turn, stacks up to +90% Ultimate DMG, heals, and buffs team SPD alongside S-Tier Power Arcana \"A Dedication to You\" (+15% ATK, +30% Ult DMG).",
     "featuredCharacterSlugs": [
-      "guile",
-      "witch-of-favoritism",
-      "ede"
+      "dress-lacy",
+      "dress-carnelia",
+      "bunny-charles"
     ]
   },
   {
     "gameSlug": "starsavior",
-    "slug": "maid-ceres-pickup-gacha",
-    "title": "Maid Ceres Pickup Observation",
+    "slug": "bunny-claire-pickup-gacha",
+    "title": "Bunnygirl Claire & The Perfect Bunny Girl Pickup Observation",
     "bannerType": "Character ★★★★★ · Arcana ★★★★☆",
-    "imageUrl": "https://appmedia.jp/wp-content/themes/appmedia/lib/starsavior/img/ARCANA_SAINTESS_DEMON_SSR_01.webp",
-    "periodLabel": "Concluded Nov 13 (Fri) 04:00 JST",
-    "verdict": "CONCLUDED",
-    "reasoning": "Features Maid Ceres (Sun Supporter with dual AoE heals, Regeneration, and team-wide ATK Up Ultimate) alongside SSR Arcana \"Grueling Ordeal\".",
+    "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/05/112422_bgjhe.webp",
+    "periodLabel": "Active Until Dec 24 (Thu) 04:00 JST",
+    "verdict": "HIGH VALUE",
+    "reasoning": "SS-Tier Bunnygirl Claire pickup alongside SS-Tier Power SSR Arcana \"The Perfect Bunny Girl\" through Dec 24 JST. Strong pickup value, though prioritize Limited Lacy: Butterfly Dream before her extended Dec 25 deadline.",
     "featuredCharacterSlugs": [
-      "maid-ceres",
-      "professor-m",
-      "amora"
-    ]
-  },
-  {
-    "gameSlug": "starsavior",
-    "slug": "bunny-scarlet-pickup-gacha",
-    "title": "Bunnygirl Scarlet & Bold Bunny Girl Rerun Observation",
-    "bannerType": "Character ★★☆☆☆ · Arcana ★★☆☆☆",
-    "imageUrl": "https://appmedia.jp/wp-content/uploads/2025/11/105829_y0pco.webp",
-    "periodLabel": "Active Until Dec 3 (Thu) 04:00 JST",
-    "verdict": "SKIP",
-    "reasoning": "Nov 19 – Dec 3 rerun featuring Bunnygirl Scarlet and SSR Arcana \"The Great and Amazing Bunny Girl\" (★★☆☆☆). Skip and prioritize 1st Anniversary Witch of Favoritism / Guile or save for Dec 3 Limited Dress Lacy.",
-    "featuredCharacterSlugs": [
-      "bunny-scarlet",
-      "witch-of-favoritism",
-      "guile"
+      "bunny-claire",
+      "amora",
+      "professor-m"
     ]
   },
   {
@@ -62626,6 +63129,21 @@ export const STAR_SAVIOR_BANNERS_SEED = [
       "amora",
       "professor-m",
       "dress-asherah"
+    ]
+  },
+  {
+    "gameSlug": "starsavior",
+    "slug": "witch-of-favoritism-pickup-gacha",
+    "title": "1st Anniversary: Witch of Favoritism & Guile Pickup (Concluded)",
+    "bannerType": "Character ★★★★★ · Arcana ★★★★★",
+    "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/11/210647_cnjo4.webp",
+    "periodLabel": "Concluded Dec 4 (Fri) 04:00 JST",
+    "verdict": "CONCLUDED",
+    "reasoning": "Concluded 1st Anniversary banners featuring SSS Order Striker Witch of Favoritism and Chaos Caster Guile alongside SSR Arcanas \"Faded Dream\" and \"Endless Dance\".",
+    "featuredCharacterSlugs": [
+      "witch-of-favoritism",
+      "guile",
+      "professor-m"
     ]
   }
 ];

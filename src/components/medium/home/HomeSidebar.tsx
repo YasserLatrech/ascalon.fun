@@ -57,7 +57,7 @@ export function HomeSidebar({
                 <img
                   src={group.bannerUrl}
                   alt={group.game}
-                  className="block w-full h-auto group-hover:scale-[1.02] transition-transform duration-300"
+                  className="block mx-auto max-w-full w-auto h-auto"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#06090f]/95 via-[#06090f]/45 to-transparent" />

@@ -419,7 +419,7 @@ export const SIDEBAR_PICKUP_GUIDES: ReadonlyArray<SidebarPickupGroup> = [
         thumbUrl: '/banners/starsavior/eyecatch/gameinfo_03.webp',
       },
       {
-        title: '85 Arcana Tier List & Builds',
+        title: '87 Arcana Tier List & Builds',
         href: '/starsavior/arcana',
         thumbUrl: '/banners/starsavior/eyecatch/golden_fantasia.webp',
       },

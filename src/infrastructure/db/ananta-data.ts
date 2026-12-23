@@ -33,8 +33,8 @@ export const ANANTA_GAME = {
   cities: ['Nova City', 'Chongxiao (Lingyun)'],
   iconUrl: '/banners/home/icons/portal_icon_116.webp',
   bannerUrl: '/banners/games/ananta-official-en.webp',
-  updatedAt: 'Dec 15, 2026',
-  statusLabel: 'Global Launch Hub · Jan 15, 2027',
+  updatedAt: 'Dec 22, 2026',
+  statusLabel: 'Global Launch Hub · Jan 15, 2027 (31M+ Pre-Reg)',
 } as const;
 
 export const ANANTA_GALLERY: ReadonlyArray<{ readonly src: string; readonly label: string }> = [

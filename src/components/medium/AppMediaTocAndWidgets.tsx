@@ -65,9 +65,9 @@ export function AppMediaTocBox({ items, title = 'Table of Contents' }: { items: 
 const LATEST_UPDATE_TABS = [
   {
     key: 'coupons',
-    tabLabel: 'Active Code (Dec 16)',
-    title: 'Active Code Verified Dec 16: 26THXCAPTAIN1ST Live Until Jan 13!',
-    badge: 'UPDATED · DEC 16',
+    tabLabel: 'Active Code (Dec 23)',
+    title: 'Active Code Verified Dec 23: 26THXCAPTAIN1ST Live Until Jan 13!',
+    badge: 'UPDATED · DEC 23',
     description:
       'Active: 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniversary Special Coins, valid until Jan 13, 2027 04:00 JST) — redeem via Account Settings → Coupon Entry.',
     links: [
@@ -76,51 +76,51 @@ const LATEST_UPDATE_TABS = [
     ],
   },
   {
-    key: 'dress-lacy',
-    tabLabel: 'Dress Lacy (Ended Dec 18)',
-    title: 'Limited Sun Assassin Dress Lacy Pickup (Concluded Dec 18, 04:00 JST)',
-    badge: 'CONCLUDED',
+    key: 'dress-carnelia',
+    tabLabel: 'Dress Carnelia (Until Jan 1)',
+    title: 'Live Now: Carnelia: Nightfall’s Eve & Dance at Dawn (~Jan 1 JST)!',
+    badge: 'LIVE · NEW SSS',
     description:
-      'Limited Sun Assassin Dress Lacy (Lacy: Butterfly Dream) concluded on Dec 18, 04:00 JST! Review her SSS endgame builds alongside currently live Moon Striker Dress Carnelia.',
+      'Non-limited Moon Striker (Mental Damage) is live through Jan 1, 2027 04:00 JST alongside her A-Tier Health Arcana "Dance at Dawn"! Earns provisional SSS for 5-Melody Ultimate resets and +75% self Crit DMG.',
     links: [
-      { label: 'Dress Lacy & Dress Carnelia Release & Pull Prep', href: '/starsavior/guides/dress-lacy-release-build' },
+      { label: 'Carnelia: Nightfall’s Eve Full Build & Skills', href: '/starsavior/characters/dress-carnelia' },
+      { label: 'Dance at Dawn SSR Arcana Card', href: '/starsavior/arcana#arcana-80658079' },
+    ],
+  },
+  {
+    key: 'dress-lacy',
+    tabLabel: 'Dress Lacy (Extended Dec 25)',
+    title: 'Buffed & Extended: Lacy: Butterfly Dream Live Until Dec 25, 04:00 JST!',
+    badge: 'BUFFED · SSS',
+    description:
+      'Limited Sun Assassin was buffed on Dec 17 to SSS overall and her pickup was extended to Dec 25, 04:00 JST alongside S-Tier Power Arcana "A Dedication to You" (★★★★★).',
+    links: [
+      { label: 'Lacy: Butterfly Dream Full Build & Skills', href: '/starsavior/characters/dress-lacy' },
       { label: 'Active Gacha Priority Comparison', href: '/starsavior/guides/which-gacha-to-pull' },
     ],
   },
   {
     key: 'bunny-claire',
     tabLabel: 'Bunny Claire (Until Dec 24)',
-    title: 'Bunny Claire & "The Great and Amazing Bunny Girl" Live (~Dec 24 JST)!',
+    title: 'Bunnygirl Claire & "The Perfect Bunny Girl" Live (~Dec 24 JST)!',
     badge: 'LIVE · GACHA',
     description:
-      'Bunny Claire Pickup Banner and Power SSR Arcana rerun run through Dec 24 JST! Check full priority comparison against active Moon Striker Dress Carnelia before spending Starlight Gems.',
+      'SS-Tier Bunnygirl Claire and SS-Tier Power SSR Arcana "The Perfect Bunny Girl" (★★★★☆) run through Dec 24, 04:00 JST! Compare priority against Limited Dress Lacy before spending gems.',
     links: [
       { label: 'Active Gacha Priority Comparison (Save or Pull?)', href: '/starsavior/guides/which-gacha-to-pull' },
       { label: 'Strongest Character Ranking', href: '/starsavior/tier-list' },
     ],
   },
   {
-    key: 'dress-carnelia',
-    tabLabel: 'Live: Dress Carnelia (SSS)',
-    title: 'Live Now: Moon Striker Dress Carnelia Pickup & Waltz of Dawn Event!',
-    badge: 'LIVE · NEW SSS',
-    description:
-      'Moon Striker Dress Carnelia (Carnelia: Nightfall’s Eve) is live alongside the Waltz of Dawn holiday event and earned provisional SSS ranking for her 190% Ultimate cooldown-reset burst!',
-    links: [
-      { label: 'Carnelia: Nightfall’s Eve Full Build & Skills', href: '/starsavior/characters/dress-carnelia' },
-      { label: 'Dress Lacy & Dress Carnelia Build & Pull Prep', href: '/starsavior/guides/dress-lacy-release-build' },
-    ],
-  },
-  {
     key: 'dec-maintenance',
-    tabLabel: 'Dec 10 Patch & Maint',
-    title: 'Dec 10 Maintenance (10:00–13:00 JST) & Hunt Lv.22 / Vol. 6 Live!',
-    badge: 'PATCH · DEC 10',
+    tabLabel: 'Dec 17–18 Patch & Maint',
+    title: 'Dec 18 Emergency Maint & Dec 17 Update (Cosmo Gate P10, Sector 50)!',
+    badge: 'PATCH · DEC 18',
     description:
-      'Dec 10 scheduled maintenance (10:00–13:00 JST) deployed active Dec pickup schedules on top of Hunt Quest Lv.22, Apocalypse Box Vol. 6 ("Lacy: WHAT" emote), Lydia standard pool entry, and Reobserve cap +10.',
+      'Dec 18 Emergency Maint nerfed select Operation bosses (100 Gems + Polaris Box). Dec 17 launched Dress Carnelia, buffed & extended Dress Lacy, added Cosmo Gate P10 (Alpha/Orberos/Tilia), Sector 50, Interstellar Corridor 650, and Attribute Corridor 550.',
     links: [
       { label: 'Patch Notes & Maintenance Log', href: '/starsavior/guides/patch-notes' },
-      { label: 'Cosmo Gate P8 Boss Guide (Archive)', href: '/starsavior/guides/cosmo-gate' },
+      { label: 'Cosmo Gate Boss Guide', href: '/starsavior/guides/cosmo-gate' },
     ],
   },
   {
@@ -137,11 +137,11 @@ const LATEST_UPDATE_TABS = [
   },
   {
     key: 'tier-update',
-    tabLabel: 'Strongest Ranking (Dec 14)',
-    title: 'Strongest Tier List (Dec 14 Verified) — Amora #1 / Professor M / Bride Carmen / Bunny Charle!',
+    tabLabel: 'Strongest Ranking (Dec 23)',
+    title: 'Strongest Tier List (Dec 23 Verified) — All 8 SSS Saviors!',
     badge: 'RECOMMENDED',
     description:
-      'Amora ranks #1 SSS overall alongside Professor M, Bride Carmen (Eternal Promise), Bunny Charle (Bunnygirl Charlotte), Swimsuit Smile (Sunshine Cat), and Witch of Favoritism!',
+      '8 SSS Saviors: Carnelia: Nightfall’s Eve, Lacy: Butterfly Dream, Witch of Favoritism, Professor M, Amora, Smile: Sunshine Cat, Carmen: Eternal Promise, and Bunnygirl Charlotte!',
     links: [
       { label: 'Strongest Character Ranking', href: '/starsavior/tier-list' },
       { label: 'Gauntlet (PvP) Strongest Ranking', href: '/starsavior/guides/pvp-tier-list' },

@@ -26,7 +26,7 @@ const TOP_INDEX_CELLS = [
   { label: 'Mechanics Test', href: '#mechanics-verification' },
   { label: 'Beginner Guide', href: '#beginner-guides' },
   { label: 'Characters (61)', href: '#characters-section' },
-  { label: 'Arcana (85)', href: '#arcana-section' },
+  { label: 'Arcana (87)', href: '#arcana-section' },
   { label: 'Database', href: '#database-section' },
   { label: 'Coupon Codes', href: '/starsavior/guides/promo-codes' },
   { label: 'FAQ', href: '#faq-section' },
@@ -50,12 +50,18 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
     return t === 'SSS' || t === 'SS';
   });
 
+  const dressCarnelia = characters.find((c) => c.slug === 'dress-carnelia');
+  const dressLacy = characters.find((c) => c.slug === 'dress-lacy');
   const witchOfFavoritism = characters.find((c) => c.slug === 'witch-of-favoritism');
   const guile = characters.find((c) => c.slug === 'guile');
   const bunnyScarlet = characters.find((c) => c.slug === 'bunny-scarlet');
   const bunnyClaire = characters.find((c) => c.slug === 'bunny-claire');
   const maidCeres = characters.find((c) => c.slug === 'maid-ceres');
   const bunnyFrey = characters.find((c) => c.slug === 'bunny-frey');
+  const dedicationToYou =
+    arcana.find((a) => a.slug === 'arcana-80621320' || a.name === 'A Dedication to You') || ssrArcana[0];
+  const danceAtDawn =
+    arcana.find((a) => a.slug === 'arcana-80658079' || a.name === 'Dance at Dawn') || ssrArcana[0];
   const endlessDance =
     arcana.find((a) => a.slug === 'arcana-80556268' || a.name === 'Endless Dance') || ssrArcana[0];
   const fadedDream =
@@ -85,7 +91,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           <span className="font-semibold text-[#93c5fd]">
             Star Savior Wiki · {game.patchVersion}
           </span>
-          <span>Updated Dec 15, 2026 JST</span>
+          <span>Updated Dec 23, 2026 JST</span>
         </div>
 
         <div className="flex items-center gap-3.5">
@@ -100,7 +106,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               Star Savior Strategy Wiki | Complete English Guide & Database
             </h1>
             <p className="mt-1 text-[13.5px] text-[#e8eff8] leading-relaxed">
-              Complete Star Savior strategy wiki featuring Strongest Character & Arcana Tier Lists, Reroll Rankings, Journey Event Choice Checker, all 61 playable Saviors, and all 85 Arcana cards.
+              Complete Star Savior strategy wiki featuring Strongest Character & Arcana Tier Lists, Reroll Rankings, Journey Event Choice Checker, all 61 playable Saviors, and all 87 Arcana cards.
             </p>
           </div>
         </div>
@@ -298,20 +304,20 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
             Currently Held Observation Gachas
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 divide-[#28354e]">
-            {/* Dec Limited: Dress Lacy Pickup Gacha */}
-            <div className="p-3.5 space-y-3 md:border-r md:border-[#28354e]">
+            {/* Active: Carnelia: Nightfall's Eve Pickup Gacha */}
+            <div className="p-3.5 space-y-3 md:border-r md:border-b md:border-[#28354e]">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
                 <Link prefetch={false}
-                  href="/starsavior/guides/dress-lacy-release-build"
+                  href="/starsavior/characters/dress-carnelia"
                   className="text-[14.5px] font-extrabold text-[#60a5fa] hover:underline"
                 >
-                  Dress Lacy Limited Pickup Gacha
+                  Carnelia: Nightfall&apos;s Eve Pickup Gacha
                 </Link>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[11.5px] font-semibold text-[#b8c7dc]">
-                    Ends Dec 18 JST
+                    Ends Jan 1, 2027 JST
                   </span>
-                  <LiveJstCountdown targetIso="2026-12-18T04:00:00+09:00" prefix="Ends in" compact />
+                  <LiveJstCountdown targetIso="2027-01-01T04:00:00+09:00" prefix="Ends in" compact />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2 text-center text-[13.5px]">
@@ -321,37 +327,97 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                 </div>
                 <div className="rounded border border-[#243049] bg-[#131c2e] p-2">
                   <div className="text-[11.5px] font-bold text-[#c8d4e6]">Arcana</div>
-                  <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★★★☆</div>
+                  <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★★☆☆</div>
                 </div>
               </div>
               <div>
                 <div className="text-[12.5px] font-bold text-[#93c5fd] mb-2">Pickup Targets:</div>
                 <div className="flex items-center gap-4">
-                  <AppMediaIconCell
-                    href="/starsavior/guides/dress-lacy-release-build"
-                    name="Dress Lacy"
-                    imageUrl="/banners/starsavior/icons/dress_lacy.webp"
-                    rarity="SSR"
-                  />
-                  <AppMediaIconCell
-                    href="/starsavior/guides/dress-lacy-release-build"
-                    name="Dedication to Thee"
-                    imageUrl="/banners/starsavior/icons/dedication_to_thee.webp"
-                    rarity="SSR"
-                    badgeText="SSR"
-                  />
+                  {dressCarnelia && (
+                    <AppMediaIconCell
+                      href={`/starsavior/characters/${dressCarnelia.slug}`}
+                      name={dressCarnelia.name}
+                      imageUrl={dressCarnelia.imageUrl}
+                      rarity="SSR"
+                      topLeftIconUrl={dressCarnelia.staticData?.attributeIconUrl}
+                      topRightIconUrl={dressCarnelia.staticData?.classIconUrl}
+                    />
+                  )}
+                  {danceAtDawn && (
+                    <AppMediaIconCell
+                      href={`/starsavior/arcana#${danceAtDawn.slug}`}
+                      name={danceAtDawn.name}
+                      imageUrl={danceAtDawn.imageUrl}
+                      rarity="SSR"
+                      topLeftIconUrl={danceAtDawn.staticData?.statTagIconUrl}
+                      badgeText="SSR"
+                    />
+                  )}
                 </div>
               </div>
             </div>
 
-            {/* Dec Rerun: Bunny Claire Pickup Gacha */}
-            <div className="p-3.5 space-y-3">
+            {/* Active (Extended): Lacy: Butterfly Dream Limited Pickup Gacha */}
+            <div className="p-3.5 space-y-3 md:border-b md:border-[#28354e]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
+                <Link prefetch={false}
+                  href="/starsavior/characters/dress-lacy"
+                  className="text-[14.5px] font-extrabold text-[#60a5fa] hover:underline"
+                >
+                  Lacy: Butterfly Dream Limited Pickup (Extended)
+                </Link>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11.5px] font-semibold text-[#b8c7dc]">
+                    Ends Dec 25 JST
+                  </span>
+                  <LiveJstCountdown targetIso="2026-12-25T04:00:00+09:00" prefix="Ends in" compact />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-center text-[13.5px]">
+                <div className="rounded border border-[#243049] bg-[#131c2e] p-2">
+                  <div className="text-[11.5px] font-bold text-[#c8d4e6]">Character</div>
+                  <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★★★★</div>
+                </div>
+                <div className="rounded border border-[#243049] bg-[#131c2e] p-2">
+                  <div className="text-[11.5px] font-bold text-[#c8d4e6]">Arcana</div>
+                  <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★★★★</div>
+                </div>
+              </div>
+              <div>
+                <div className="text-[12.5px] font-bold text-[#93c5fd] mb-2">Pickup Targets:</div>
+                <div className="flex items-center gap-4">
+                  {dressLacy && (
+                    <AppMediaIconCell
+                      href={`/starsavior/characters/${dressLacy.slug}`}
+                      name={dressLacy.name}
+                      imageUrl={dressLacy.imageUrl}
+                      rarity="SSR"
+                      topLeftIconUrl={dressLacy.staticData?.attributeIconUrl}
+                      topRightIconUrl={dressLacy.staticData?.classIconUrl}
+                    />
+                  )}
+                  {dedicationToYou && (
+                    <AppMediaIconCell
+                      href={`/starsavior/arcana#${dedicationToYou.slug}`}
+                      name={dedicationToYou.name}
+                      imageUrl={dedicationToYou.imageUrl}
+                      rarity="SSR"
+                      topLeftIconUrl={dedicationToYou.staticData?.statTagIconUrl}
+                      badgeText="SSR"
+                    />
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Active: Bunnygirl Claire Pickup Gacha */}
+            <div className="p-3.5 space-y-3 md:col-span-2">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
                 <Link prefetch={false}
                   href="/starsavior/guides/which-gacha-to-pull"
                   className="text-[14.5px] font-extrabold text-[#60a5fa] hover:underline"
                 >
-                  Bunny Claire Pickup Gacha (Rerun)
+                  Bunnygirl Claire Pickup Gacha
                 </Link>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[11.5px] font-semibold text-[#b8c7dc]">
@@ -363,11 +429,11 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               <div className="grid grid-cols-2 gap-2 text-center text-[13.5px]">
                 <div className="rounded border border-[#243049] bg-[#131c2e] p-2">
                   <div className="text-[11.5px] font-bold text-[#c8d4e6]">Character</div>
-                  <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★★☆☆</div>
+                  <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★★★★</div>
                 </div>
                 <div className="rounded border border-[#243049] bg-[#131c2e] p-2">
                   <div className="text-[11.5px] font-bold text-[#c8d4e6]">Arcana</div>
-                  <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★★☆☆</div>
+                  <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★★★☆</div>
                 </div>
               </div>
               <div>
@@ -410,7 +476,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               className="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-extrabold text-amber-300 hover:text-amber-200 hover:underline"
             >
               <span className="text-[11.5px] text-amber-400">▶</span>
-              <span>Dec 17 Arrival: Dress Carnelia Prep &amp; 300 Free New Year Pulls</span>
+              <span>Dress Lacy (Buffed) &amp; Dress Carnelia Live Build &amp; Pull Verdict</span>
             </Link>
           </div>
         </div>
@@ -1264,14 +1330,14 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
       </section>
 
       {/* =====================================================================
-       * SECTION 13: ARCANA (h2_105_arcana.webp + All 85 Arcana Cards)
+       * SECTION 13: ARCANA (h2_105_arcana.webp + All 87 Arcana Cards)
        * ===================================================================== */}
       <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 space-y-4">
         <AppMediaBannerH2
           id="arcana-section"
           bannerSrc="/banners/starsavior/h2/h2_105_arcana.webp"
           bannerAlt="Star Savior Arcana"
-          badge="85 CARDS"
+          badge="87 CARDS"
         >
           Star Savior Arcana
         </AppMediaBannerH2>
@@ -1547,7 +1613,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               href="https://apps.apple.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block transition-transform hover:scale-105"
+              className="inline-block"
             >
               <img
                 src="/banners/starsavior/eyecatch/badge_appstore_en.webp"
@@ -1563,7 +1629,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               href="https://play.google.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block transition-transform hover:scale-105"
+              className="inline-block"
             >
               <img
                 src="/banners/starsavior/eyecatch/badge_googleplay_en.webp"
@@ -1595,7 +1661,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                 alt="Star Savior Rescue Journey Showcase"
                 width={600}
                 height={338}
-                className="w-full h-auto block"
+                className="mx-auto max-w-full w-auto h-auto block"
                 loading="lazy"
                 decoding="async"
               />
@@ -1613,7 +1679,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                 alt="Star Savior Turn-Based Skill Battle Showcase"
                 width={600}
                 height={338}
-                className="w-full h-auto block"
+                className="mx-auto max-w-full w-auto h-auto block"
                 loading="lazy"
                 decoding="async"
               />
@@ -1631,7 +1697,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                 alt="Star Savior Character Training & Interaction Showcase"
                 width={600}
                 height={338}
-                className="w-full h-auto block"
+                className="mx-auto max-w-full w-auto h-auto block"
                 loading="lazy"
                 decoding="async"
               />

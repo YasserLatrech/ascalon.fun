@@ -9,8 +9,8 @@ export const SLIME_ISEKAI_MEMORIES_DATASET: GachaWikiDataset = {
     publisher: 'BANDAI NAMCO / WFS',
     genre: ['3D Battle RPG', 'Nation-Building RPG', 'Gacha RPG'],
     platforms: ['iOS', 'Android'],
-    patchLabel: 'Dec 15, 2026 · Demon Pirates On Stage!',
-    updatedAt: 'Dec 15, 2026',
+    patchLabel: 'Dec 22, 2026 · The Eminence in Shadow Collab',
+    updatedAt: 'Dec 22, 2026',
     iconUrl: '/banners/games/slime-isekai-memories-icon.webp',
     bannerUrl: '/banners/games/slime-isekai-memories-hero.webp',
     cardBannerUrl: '/banners/menu/slime-isekai-memories/tier-list.webp',
@@ -22,7 +22,7 @@ export const SLIME_ISEKAI_MEMORIES_DATASET: GachaWikiDataset = {
     roleLabel: 'Class / Target',
     weaponLabel: 'Category',
     hubIntro:
-      'Complete English strategy wiki for That Time I Got Reincarnated as a Slime: ISEKAI Memories (updated Dec 15, 2026 · Demon Pirates On Stage!). Covers the top 20 SSS/SS/S Battle Characters + core SSS Protectors led by Blood-Severing Luminous, Labyrinth Veldora, 4.5th Anniv. Guy Crimson, and Pirate Carrera, fast 5-minute in-app rerolling, 1+5 Soul Orb teams, and active serial/webstore codes.',
+      'Complete English strategy wiki for That Time I Got Reincarnated as a Slime: ISEKAI Memories (updated Dec 22, 2026 · The Eminence in Shadow Collab live). Covers the top 20 SSS/SS/S Battle Characters + core SSS Protectors led by Blood-Severing Luminous, Labyrinth Veldora, 4.5th Anniv. Guy Crimson, and Pirate Carrera, plus active Alpha, Beta, Epsilon & Secret Agent Shion collab updates, 5-minute rerolling, and promo codes.',
     footerNote: 'Slime: Isekai Memories Strategy Wiki, Tier List, Protectors & Squad Builds.',
   },
   menuBanners: [
@@ -65,7 +65,7 @@ export const SLIME_ISEKAI_MEMORIES_DATASET: GachaWikiDataset = {
       priority: 'S',
       bannerUrl: '/banners/gacha/slime-isekai-memories/demon-pirates-part3.webp',
       summary:
-        'SS-rank Pirate Carrera brings self-contained 3-turn Pierce-Crit buffs and versatile 2-turn Skill Soul buffs usable even on Omni orbs — top priority unless holding for the Dec 17 The Eminence in Shadow collaboration reveal.',
+        'SS-rank Pirate Carrera brings 3-turn Pierce-Crit buffs and 2-turn Skill Soul buffs usable on Omni orbs — compare against The Eminence in Shadow Collab (Dec 18 – Jan 29, 2027): Part 1 features Alpha (Overcharge Battle) & Beta (Protector, 1 free contract stone via Web Store), login welfare Shion, and bingo welfare Epsilon (Part 2 Dec 25, Part 3 Jan 1).',
       featuredNames: ['Pirate Carrera'],
     },
     {
@@ -85,7 +85,7 @@ export const SLIME_ISEKAI_MEMORIES_DATASET: GachaWikiDataset = {
       priority: 'A',
       bannerUrl: '/banners/gacha/slime-isekai-memories/demon-pirates-part1.webp',
       summary:
-        'Features SSS Speed Protector Azure Rain (+100 max skill cost cap boost + Green/Omni conversion) alongside SS anti-Fire single-target nuker Agera. Check the Dec 17 collab reveal before deep spending.',
+        'Features SSS Speed Protector Azure Rain (+100 max skill cost cap boost + Green/Omni conversion) alongside SS anti-Fire single-target nuker Agera. Compare value against the live Dec 18 The Eminence in Shadow Collaboration (Alpha, Beta, Epsilon, Secret Agent Shion) before spending.',
       featuredNames: ['Azure Rain', 'Agera'],
     },
   ],

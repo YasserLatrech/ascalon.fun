@@ -10,6 +10,28 @@ import { AZUR_PROMILIA_CHARACTERS } from './azur-promilia-data';
 
 export const AZUR_PROMILIA_ANIMAS: ReadonlyArray<AzurPromiliaAnimaEntry> = [
   {
+    slug: 'phantom-blade-slash',
+    name: 'Phantom Blade Slash',
+    targetRole: 'Burst',
+    tier: 'SS',
+    mainStats: 'HP 3,600 · ATK 650 · Crit DMG +50.0%',
+    imageUrl: '/banners/equipment/azur-promilia/phantom-blade-slash.webp',
+    bestUsers: 'Minamoto Chiyo',
+    summary:
+      'Signature 5★ Anima for Minamoto Chiyo. While holding 2+ Dark Sigils, Charged Attack, Resonance Skill, and Star Ult hits grant 1/2/3 Sharp Blade stacks (+10% Crit Rate and +28% Crit DMG per stack, max 4 stacks, 12s duration, 3s trigger CD).',
+  },
+  {
+    slug: 'rainy-courtyard',
+    name: 'Rainy Courtyard',
+    targetRole: 'Burst',
+    tier: 'S',
+    mainStats: 'HP 2,700 · ATK 492 · DEF 108 · Crit DMG +37.5%',
+    imageUrl: '/banners/equipment/azur-promilia/rainy-courtyard.webp',
+    bestUsers: 'Minamoto Chiyo',
+    summary:
+      '4★ Burst Anima granting +30% Crit Rate for 12s when the wielder activates their Star-Echo Skill. Recommended substitute Anima for Minamoto Chiyo.',
+  },
+  {
     slug: 'secret-ritual-under-the-moon',
     name: 'Secret Ritual Under the Moon',
     targetRole: 'Assault',
@@ -155,6 +177,33 @@ export const AZUR_PROMILIA_KIBO_GUIDE: ReadonlyArray<AzurPromiliaKiboGuideEntry>
     imageUrl: '/banners/equipment/azur-promilia/flunefi.webp',
     note: 'Pairs elemental damage amps with steady defensive buffs for longer Endgame Raid survivability.',
   },
+  {
+    slug: 'usugane-oni',
+    category: 'Signature Dark Burst Kibo',
+    title: 'Usugane-oni (No.159A — Minamoto Chiyo Partner)',
+    element: 'Dark / Fire',
+    highlight: 'Mind’s Eye (+22% Crit DMG) & Hellfire Barrage',
+    imageUrl: '/banners/equipment/azur-promilia/usugane-oni.webp',
+    note: 'Signature Dark/Fire Kibo for Minamoto Chiyo. Mind’s Eye grants +22% Crit DMG, while Hellfire Barrage deals 397.5% Dark DMG with a 5s Bind followed by a 485.6% Dark DMG wave inflicting +4% DMG taken for 16s.',
+  },
+  {
+    slug: 'nebulion',
+    category: 'Dark Partner Kibo (0★ Chiyo)',
+    title: 'Nebulion (Luruka Team Partner)',
+    element: 'Dark',
+    highlight: 'Umbral Aura (+14% Dark DMG) & Chaos Nebula',
+    imageUrl: '/banners/equipment/azur-promilia/nebulion.webp',
+    note: 'Recommended for 0★ Minamoto Chiyo (Luruka team). Traits: Chaos Nebula (20% chance for Poison/Laceration/Freeze/Paralyze after Kibo Special) and Umbral Aura (+14% Dark DMG for self & partner, 15s). Fixed Skill fires 10 missiles (77.3% ATK Dark DMG each) plus a 773.1% ATK dark vortex.',
+  },
+  {
+    slug: 'nightfall',
+    category: 'Dark Support Kibo (1★+ Chiyo)',
+    title: 'Nightfall (Lan Xiangzi Team Partner)',
+    element: 'Dark',
+    highlight: '+1.5%–7.5% Crit Rate Buff & Laceration',
+    imageUrl: '/banners/equipment/azur-promilia/nightfall.webp',
+    note: 'Recommended for 1★+ Minamoto Chiyo (Lan Xiangzi team). Traits: Wild Bite (7% lifesteal) and Shadow Dance (+22% Crit DMG vs Lacerated foes). Fixed Skill raises self & Dark partner Crit Rate by 1.5% (+0.2% per 100 Base ATK, max 7.5%, 16s), deals two 501.6% ATK Dark strikes inflicting Laceration (2% ATK/s, max 3 stacks, 30s), and heals 100% ATK.',
+  },
 ];
 
 export const AZUR_PROMILIA_CONTENT_GUIDES: ReadonlyArray<AzurPromiliaContentGuide> = [
@@ -215,6 +264,18 @@ export const AZUR_PROMILIA_CONTENT_GUIDES: ReadonlyArray<AzurPromiliaContentGuid
       'Pair matching high-trait Kibos in Homestead Breeding Pens to pass down combat passives and chase rare Shiny mutations.',
     ],
   },
+  {
+    id: 'hunting-festival-dec17',
+    title: 'Blades Ring! The Hunting Festival Guide',
+    category: 'Event Guide',
+    summary:
+      'Progression walkthrough for the Blades Ring! The Hunting Festival event alongside Minamoto Chiyo’s release.',
+    bullets: [
+      'Pick from 4 Training options (Mind’s Eye, Iai, Counter, Subdue) after checking stat gains, Uni cost, and remaining SP.',
+      'You get 3 Travels per day — prioritize encounters that recruit support companions early.',
+      'Open the Adventurer’s Guild via Hunting Pass and the event shop via Shopping Mastery.',
+    ],
+  },
 ];
 
 export function getAzurPromiliaCharacterBuild(slug: string): AzurPromiliaCharacterBuild | null {
@@ -223,7 +284,11 @@ export function getAzurPromiliaCharacterBuild(slug: string): AzurPromiliaCharact
 
   const matchedAnimas = AZUR_PROMILIA_ANIMAS.filter(
     (a) => a.targetRole === ch.role || a.bestUsers.toLowerCase().includes(ch.name.toLowerCase())
-  );
+  ).sort((a, b) => {
+    const aDirect = a.bestUsers.toLowerCase().includes(ch.name.toLowerCase()) ? 1 : 0;
+    const bDirect = b.bestUsers.toLowerCase().includes(ch.name.toLowerCase()) ? 1 : 0;
+    return bDirect - aDirect;
+  });
   const animaPool = matchedAnimas.length >= 2 ? matchedAnimas : [
     ...(matchedAnimas.length > 0 ? matchedAnimas : []),
     ...AZUR_PROMILIA_ANIMAS.filter((a) => !matchedAnimas.includes(a)),
@@ -247,6 +312,11 @@ export function getAzurPromiliaCharacterBuild(slug: string): AzurPromiliaCharact
       ? AZUR_PROMILIA_SIGIL_SETS[1]
       : AZUR_PROMILIA_SIGIL_SETS[0];
 
+  const preferredKibo =
+    ch.slug === 'minamoto-chiyo'
+      ? (AZUR_PROMILIA_KIBO_GUIDE.find((k) => k.slug === 'usugane-oni') ?? AZUR_PROMILIA_KIBO_GUIDE[0])
+      : AZUR_PROMILIA_KIBO_GUIDE[0];
+
   const isSupport = ch.role === 'Support';
 
   return {
@@ -267,29 +337,33 @@ export function getAzurPromiliaCharacterBuild(slug: string): AzurPromiliaCharact
     bestAnimas,
     sigilAndKibo: [
       {
-        name: `${primarySigil.name} (${ch.element})`,
+        name: ch.slug === 'minamoto-chiyo' ? `${primarySigil.name} (Equip Set: Hidden Blade's Momentum)` : `${primarySigil.name} (${ch.element})`,
         pieces: primarySigil.pieces,
         priorityStats: primarySigil.priorityStats,
         imageUrl: primarySigil.imageUrl,
         rarity: 'SS',
         href: `/azur-promilia/anima-kibo#${primarySigil.id}`,
-        note: `${primarySigil.focus} Accelerates ${ch.element} Sigil Resonance bursts cleanly.`,
+        note: ch.slug === 'minamoto-chiyo'
+          ? 'Crit-focused Hidden Blade’s Momentum set maximizes set bonus uptime via Crit Rate/Crit DMG. Substitute 4★ Anima: Rainy Courtyard (+37.5% Crit DMG; +30% Crit Rate for 12s on Star-Echo Skill).'
+          : `${primarySigil.focus} Accelerates ${ch.element} Sigil Resonance bursts cleanly.`,
       },
       {
-        name: `Synced ${ch.element} Combat Kibo`,
+        name: ch.slug === 'minamoto-chiyo' ? preferredKibo.title : `Synced ${ch.element} Combat Kibo`,
         pieces: 'Active Partner Kibo + Mount Flex',
         priorityStats: 'Affinity > Partner Skill DMG > Break',
-        imageUrl: AZUR_PROMILIA_KIBO_GUIDE[0].imageUrl,
+        imageUrl: preferredKibo.imageUrl,
         rarity: 'SS',
-        href: '/azur-promilia/anima-kibo#leidos',
-        note: `Match a ${ch.element} Partner Kibo so Kibo attacks extend ${ch.name} elemental aura uptime cleanly.`,
+        href: `/azur-promilia/anima-kibo#${preferredKibo.slug}`,
+        note: ch.slug === 'minamoto-chiyo'
+          ? `${preferredKibo.note} In teams, use Nebulion at 0★ (Luruka team) for +14% Dark DMG aura, or Nightfall at 1★+ (Lan Xiangzi team) for Crit Rate buff & Laceration.`
+          : `Match a ${ch.element} Partner Kibo so Kibo attacks extend ${ch.name} elemental aura uptime cleanly.`,
       },
     ],
     mainStatsBySlot: [
       { slot: 'Anima Slot', stat: bestAnimas[0]?.stats || `${ch.role} Scaling Anima`, iconUrl: bestAnimas[0]?.imageUrl },
       { slot: 'Earring & Ring Slot', stat: isSupport ? 'Energy Regen / HP%' : 'ATK% / Crit Rate', iconUrl: primarySigil.imageUrl },
       { slot: 'Resonance Bracelets', stat: isSupport ? 'Speed & Healing/DEF%' : `${ch.element} DMG% & Crit DMG` },
-      { slot: 'Partner Kibo Slot', stat: `${ch.element} Element-Matched Kibo`, iconUrl: AZUR_PROMILIA_KIBO_GUIDE[0].imageUrl },
+      { slot: 'Partner Kibo Slot', stat: ch.slug === 'minamoto-chiyo' ? 'Usugane-oni (No.159A)' : `${ch.element} Element-Matched Kibo`, iconUrl: preferredKibo.imageUrl },
     ],
     substatPriority: primarySigil.priorityStats,
     skillPriority: [

@@ -33,12 +33,24 @@ export const AZUR_PROMILIA_GAME = {
   platforms: ['PC', 'PlayStation 5', 'iOS', 'Android'],
   iconUrl: '/banners/home/icons/portal_icon_080.webp',
   bannerUrl: '/banners/games/azur-promilia-official.webp',
-  updatedAt: 'Dec 15, 2026',
-  statusLabel: 'Version 1.0',
+  updatedAt: 'Dec 22, 2026',
+  statusLabel: 'Version 1.0 · Dec 17 Patch',
 } as const;
 
 export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
   // SS (Tier 0)
+  {
+    slug: 'minamoto-chiyo',
+    name: 'Minamoto Chiyo',
+    jpName: '源千代',
+    element: 'Dark',
+    role: 'Burst',
+    shortRole: 'Dark · Burst',
+    tier: 'SS',
+    portraitUrl: '/banners/portraits/azur-promilia/minamoto-chiyo.webp',
+    summary:
+      'Dark Burst attacker consuming Hellfire stacks for Demon Hand coordinated follow-ups after her 3rd Basic Attack (+50% Demon Hand DMG with 2+ Dark Sigils). Star-Echo and Star-Ult hits shorten Charge time, making it easy to refill Hellfire with max-charged attacks.',
+  },
   {
     slug: 'tushan-xiaoyu',
     name: 'Tushan Xiaoyu',
@@ -141,7 +153,7 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     secondaryElement: 'Light',
     role: 'Burst',
     shortRole: 'Earth/Light · Burst',
-    tier: 'B',
+    tier: 'A',
     portraitUrl: '/banners/portraits/azur-promilia/peipei.webp',
     summary:
       'Earth/Light Burst attacker grouping enemies into scaling heavy strikes with self-ramping Defense penetration.',
@@ -259,7 +271,7 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     secondaryElement: 'Wood',
     role: 'Break',
     shortRole: 'Water/Wood · Break',
-    tier: 'B',
+    tier: 'A',
     portraitUrl: '/banners/portraits/azur-promilia/abby.webp',
     summary:
       'Water/Wood Break attacker shredding stance gauges with charged chains and Water Sigil generation.',
@@ -284,7 +296,7 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     element: 'Earth',
     role: 'Break',
     shortRole: 'Earth · Break',
-    tier: 'C',
+    tier: 'B',
     portraitUrl: '/banners/portraits/azur-promilia/nono.webp',
     summary:
       'Earth Breaker specializing in shortcut max-charge heavy strikes for rapid stance breaks and Earth EX procs.',
@@ -363,7 +375,7 @@ export const AZUR_PROMILIA_SYSTEMS: ReadonlyArray<AzurPromiliaSystemTopic> = [
 export const AZUR_PROMILIA_FAQS: ReadonlyArray<AzurPromiliaFaqItem> = [
   {
     q: 'Who are the highest-ranked characters in Azur Promilia V1.0?',
-    a: 'Tushan Xiaoyu (Wind/Light Assault), Rubina (Fire/Thunder Assault), and Protagonist (Universal Amplify) lead SS Tier-0, followed by Casbel, Luruka, Morwyn, and Metsa in S Tier-1.',
+    a: 'Minamoto Chiyo (Dark Burst), Tushan Xiaoyu (Wind/Light Assault), Rubina (Fire/Thunder Assault), and Protagonist (Universal Amplify) lead SS Tier-0, followed by Casbel, Luruka, Morwyn, and Metsa in S Tier-1.',
   },
   {
     q: 'Does Azur Promilia have a 50/50 gacha system?',
@@ -380,6 +392,11 @@ export const AZUR_PROMILIA_FAQS: ReadonlyArray<AzurPromiliaFaqItem> = [
 ];
 
 export const AZUR_PROMILIA_REROLL_ENTRIES: ReadonlyArray<AzurPromiliaRerollEntry> = [
+  {
+    slug: 'minamoto-chiyo',
+    tier: 'SS',
+    note: 'Top limited Dark Burst carry from the Dec 17 patch: lethal Demon Hand follow-ups, smooth Hellfire cycling, and zero 50/50 on Destiny Observation. Pairs cleanly with Casbel & Luruka.',
+  },
   {
     slug: 'tushan-xiaoyu',
     tier: 'SS',
@@ -438,6 +455,18 @@ export const AZUR_PROMILIA_REROLL_ENTRIES: ReadonlyArray<AzurPromiliaRerollEntry
 ];
 
 export const AZUR_PROMILIA_TEAMS: ReadonlyArray<AzurPromiliaTeamComp> = [
+  {
+    id: 'minamoto-chiyo-dark-burst',
+    name: 'Minamoto Chiyo Dark Team (0★ & 1★+)',
+    elementFocus: 'Dark',
+    badge: 'DEC 17 PATCH',
+    mainSlug: 'minamoto-chiyo',
+    subSlug: 'casbel',
+    supportSlug: 'luruka',
+    substituteSlug: 'lan-xiangzi',
+    kiboNote: '0★: Nebulion / Hellmask / Black-White Muan · 1★+: Nightfall / Hellmask / Black-White Muan',
+    summary: 'At 0★, pair with Casbel and Luruka for Crit Rate buffs (Chiyo equips Nebulion for +14% Dark DMG and Dark vulnerability). At 1★+ (+30% self Crit Rate), swap Luruka for Lan Xiangzi and switch Chiyo to Nightfall to avoid overcapping Crit Rate.',
+  },
   {
     id: 'tushan-xiaoyu-meta',
     name: 'Tushan Xiaoyu Wind/Light Meta',
@@ -577,7 +606,7 @@ export const AZUR_PROMILIA_SELECTORS: ReadonlyArray<AzurPromiliaSelectorEntry> =
     priority: 'Avoid',
     partnerSlugs: ['metsa'],
     animaName: 'N/A (Save Selector)',
-    note: 'Avoid spending your 5★ selector on Peipei — pick an S-tier carry/support or hold until Minamoto Chiyo.',
+    note: 'Avoid spending your 5★ selector on Peipei — pick an S-tier carry/support or build around live limited Dark Burst carry Minamoto Chiyo.',
   },
 ];
 

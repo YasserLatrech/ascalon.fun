@@ -298,7 +298,7 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
     ],
     popularArticles: [
       {
-        title: 'Azur Promilia V1.0 Character Tier List (22 Units)',
+        title: 'Azur Promilia V1.0 Character Tier List (23 Units)',
         href: '/azur-promilia/tier-list',
         thumbUrl: '/banners/menu/azur-promilia/tier-list.webp',
       },
@@ -580,7 +580,7 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
         thumbUrl: '/banners/starsavior/eyecatch/rank_reroll.webp',
       },
       {
-        title: 'Strongest Arcana Card Tier List (85 Cards)',
+        title: 'Strongest Arcana Card Tier List (87 Cards)',
         href: '/starsavior/arcana',
         thumbUrl: '/banners/starsavior/eyecatch/rank_arcana.webp',
       },

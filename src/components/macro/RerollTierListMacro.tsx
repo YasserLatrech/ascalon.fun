@@ -104,7 +104,7 @@ export function RerollTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
           />
           <div>
             <div className="text-[12.5px] font-bold text-[#93c5fd]">
-              Last Updated: 2026/11/30 · {game.patchVersion}
+              Last Updated: 2026/12/23 · {game.patchVersion}
             </div>
             <h1 className="mt-0.5 text-lg sm:text-xl font-black text-white">
               Reroll Tier List &amp; Stopping Line Guide

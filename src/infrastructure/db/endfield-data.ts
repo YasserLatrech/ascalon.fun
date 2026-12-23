@@ -35,7 +35,7 @@ export const ENDFIELD_GAME = {
   platforms: ['PC (Steam, Official Client & Epic Games Store)', 'PlayStation 5', 'iOS', 'Android'],
   iconUrl: '/banners/home/icons/portal_icon_012.jpeg',
   bannerUrl: '/banners/games/endfield-hero.webp',
-  updatedAt: 'Dec 16, 2026',
+  updatedAt: 'Dec 22, 2026',
   statusLabel: 'Global & Steam · Ver 1.7',
 } as const;
 
@@ -714,10 +714,10 @@ export const ENDFIELD_BANNERS: ReadonlyArray<EndfieldGachaBanner> = [
     kind: 'Operator',
     bannerUrl: '/banners/gacha/endfield/kay-chan-scout.webp',
     rating: '★★★★☆',
-    period: 'ver1.7 · Until Dec 23 11:59 JST',
+    period: 'ver1.7 · Until Dec 23 12:59 JST',
     featuredSlug: 'kay-chan',
     featuredLabel: '6★ Kay-chan (Nature Vanguard)',
-    note: 'ver1.7 flagship Special Scout pairing smoothly with Tiphros, Okugi, and Lino in Nature/Arts comps.',
+    note: 'ver1.7 flagship Special Scout ending Dec 23 (12:59 JST) ahead of Version 2.0 (Jan 6, 2027); pairs smoothly with Tiphros, Okugi, and Lino in Nature/Arts comps.',
   },
   {
     id: 'gilberta-scout',
@@ -783,7 +783,7 @@ export const ENDFIELD_BANNERS: ReadonlyArray<EndfieldGachaBanner> = [
     period: 'Dec 16, 2026 13:00 JST – End of Ver 1.7',
     featuredSlug: 'rossi',
     featuredLabel: '6★ Rossi Special Pickup',
-    note: 'Active Ver 1.7 Phase 2 Special Scout featuring double-Crush Physical/Arts sub-DPS Rossi alongside Kay-chan.',
+    note: 'Active Ver 1.7 Phase 2 Special Scout featuring double-Crush Physical/Arts sub-DPS Rossi through the end of Ver 1.7 (Ver 2.0 launches Jan 6, 2027).',
   },
   {
     id: 'crimson-fang-weapon',

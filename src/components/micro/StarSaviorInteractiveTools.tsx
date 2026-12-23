@@ -154,7 +154,7 @@ export function CharacterTierMakerTool({ characters }: { characters: CharacterEn
                                 setSelectedSlug(active ? null : c.slug);
                               }}
                               className={`group flex w-[62px] flex-col items-center text-center transition-transform ${
-                                active ? 'scale-105' : 'hover:-translate-y-0.5'
+                                active ? 'ring-2 ring-[#38bdf8]' : 'hover:-translate-y-0.5'
                               }`}
                             >
                               <div

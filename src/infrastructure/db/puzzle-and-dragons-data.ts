@@ -9,8 +9,8 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
     publisher: 'GungHo Online Entertainment',
     genre: ['Match-3 Puzzle RPG', 'Team-Building Gacha', 'Endgame Dungeon RPG'],
     platforms: ['iOS', 'Android'],
-    patchLabel: 'Dec 16, 2026 · Christmas & Trump Kingdom',
-    updatedAt: 'Dec 16, 2026',
+    patchLabel: 'Dec 22, 2026 · Naruto Collab & Christmas 2026',
+    updatedAt: 'Dec 22, 2026',
     iconUrl: '/banners/games/puzzle-and-dragons-icon.webp',
     bannerUrl: '/banners/games/puzzle-and-dragons-hero.webp',
     cardBannerUrl: '/banners/menu/puzzle-and-dragons/tier-list.webp',
@@ -22,7 +22,7 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
     roleLabel: 'Rank / LS Focus',
     weaponLabel: 'Origin / Pool',
     hubIntro:
-      'Complete English strategy wiki for Puzzle & Dragons (updated Dec 16, 2026). Covers SSS–A Strongest Leader rankings led by Magnard, Yuirin, Maomao & Jinshi, Uryu Ishida, Byakuya Kuchiki, and Mami Tomoe, Super Godfest 59.0% pickup rate breakdown, template team looping math, and December Christmas / Trump Kingdom / Thanksgiving rewards.',
+      'Complete English strategy wiki for Puzzle & Dragons (updated Dec 22, 2026). Covers SSS–A Strongest Leader rankings led by Magnard, Yuirin, Maomao & Jinshi, Uryu Ishida, Byakuya Kuchiki, and Mami Tomoe, Super Godfest 59.0% pickup rate breakdown, Naruto Collab (Sasuke Uchiha Descended & Tayuya), Christmas 2026 (through Dec 25), and December Thanksgiving rewards.',
     footerNote: 'Puzzle & Dragons Strategy Wiki, Leader Tier List, Super Godfest & Template Teams.',
   },
   menuBanners: [
@@ -69,14 +69,14 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
       featuredNames: ['Trial Dark Kali', 'G Phoenix', 'Dain'],
     },
     {
-      id: 'pd-trump-kingdom',
-      title: 'Trump Kingdom Event Rare Machine (5 Magic Stones)',
-      period: 'Dec 7, 10:00 – Dec 21, 09:59 JST',
+      id: 'pd-naruto-collab',
+      title: 'Naruto Collab (Sasuke Uchiha Descended & Tayuya)',
+      period: 'Active Dec 22, 2026',
       priority: 'S',
-      bannerUrl: '/banners/gacha/puzzle-and-dragons/trump-kingdom.webp',
+      bannerUrl: '/banners/gacha/puzzle-and-dragons/super-godfest.webp',
       summary:
-        'Currently #1 recommended active banner for rerolling (★★★☆☆). Features S-rank Light leader Dain, Wood leaders Esper and Kreis, A-rank Zephyr, and Dark badge-unlock Fest Exclusives at 5 Magic Stones per summon.',
-      featuredNames: ['Dain', 'Esper', 'Kreis'],
+        'Replaces the concluded Trump Kingdom machine (ended Dec 21 09:59 JST). Features the Sasuke Uchiha Descended dungeon and newly evaluated collab assists including Tayuya and her flute equip.',
+      featuredNames: ['Sasuke Uchiha', 'Tayuya'],
     },
     {
       id: 'pd-xmas-2026',

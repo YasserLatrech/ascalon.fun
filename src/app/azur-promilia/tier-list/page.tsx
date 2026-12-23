@@ -19,9 +19,9 @@ import { buildStandardTierGroups } from '@/domain/tier-ranks';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Azur Promilia Tier List (22 Characters Â· V1.0)',
+  title: 'Azur Promilia Tier List (23 Characters · V1.0)',
   description:
-    'Azur Promilia Version 1.0 character tier list (Dec 15, 2026): SS Tier-0 (Tushan Xiaoyu, Rubina, Protagonist), S Tier-1 (Casbel, Luruka, Morwyn, Metsa), plus A, B & C units.',
+    'Azur Promilia Version 1.0 character tier list (Dec 22, 2026): SS Tier-0 (Minamoto Chiyo, Tushan Xiaoyu, Rubina, Protagonist), S Tier-1 (Casbel, Luruka, Morwyn, Metsa), plus A, B & C units.',
   path: '/azur-promilia/tier-list',
   ogImage: AZUR_PROMILIA_GAME.bannerUrl,
   ogImageAlt: 'Azur Promilia Version 1.0 Tier List',
@@ -81,10 +81,10 @@ export default function AzurPromiliaTierListPage() {
     wikiTitle: 'Azur Promilia Wiki',
     hubPath: '/azur-promilia',
     path: '/azur-promilia/tier-list',
-    breadcrumbLabel: 'Tier List (22)',
-    headline: 'Azur Promilia Version 1.0 Character Tier List (22 Units)',
+    breadcrumbLabel: 'Tier List (23)',
+    headline: 'Azur Promilia Version 1.0 Character Tier List (23 Units)',
     description:
-      'Azur Promilia Version 1.0 character tier list: SS Tier-0 (Tushan Xiaoyu, Rubina, Protagonist), S Tier-1 (Casbel, Luruka, Morwyn, Metsa), plus A, B & C units.',
+      'Azur Promilia Version 1.0 character tier list: SS Tier-0 (Minamoto Chiyo, Tushan Xiaoyu, Rubina, Protagonist), S Tier-1 (Casbel, Luruka, Morwyn, Metsa), plus A, B & C units.',
     imageUrl: AZUR_PROMILIA_GAME.bannerUrl,
     rankedItems: AZUR_PROMILIA_CHARACTERS.map((char) => ({
       name: char.name,
@@ -115,7 +115,7 @@ export default function AzurPromiliaTierListPage() {
             items={items}
             filterLabel="All Elements"
             searchPlaceholder="Search unit, role, JP..."
-            summaryHeading="Azur Promilia V1.0 Meta Evaluations (22 Units)"
+            summaryHeading="Azur Promilia V1.0 Meta Evaluations (23 Units)"
             faqs={buildGameTierListFaqs(
               'Azur Promilia',
               AZUR_PROMILIA_CHARACTERS.map((char) => ({ name: char.name, tier: char.tier }))

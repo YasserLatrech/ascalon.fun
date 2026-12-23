@@ -38,7 +38,7 @@ export function AppMediaVisualMenuGrid({
                 alt={item.label}
                 className={`h-full w-full object-cover ${
                   item.objectPosition || 'object-center'
-                } transition-transform duration-200 group-hover:scale-[1.03]`}
+                }`}
                 loading="eager"
                 decoding="sync"
               />

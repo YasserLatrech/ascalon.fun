@@ -9,8 +9,8 @@ export const ARKNIGHTS_DATASET: GachaWikiDataset = {
     publisher: 'Yostar / Hypergryph',
     genre: ['Tactical Tower Defense RPG', 'Strategy RPG', 'Gacha RPG'],
     platforms: ['iOS', 'Android'],
-    patchLabel: 'Dec 17, 2026 · CC#5 & Dark Forest',
-    updatedAt: 'Dec 17, 2026',
+    patchLabel: 'Dec 22, 2026 · CC#5 & Crystallized Chaos',
+    updatedAt: 'Dec 22, 2026',
     iconUrl: '/banners/games/arknights-icon.webp',
     bannerUrl: '/banners/games/arknights-hero.webp',
     cardBannerUrl: '/banners/menu/arknights/tier-list.webp',
@@ -22,7 +22,7 @@ export const ARKNIGHTS_DATASET: GachaWikiDataset = {
     roleLabel: 'Branch / Role',
     weaponLabel: 'Rarity',
     hubIntro:
-      'Complete English strategy wiki for Arknights (updated Dec 17, 2026 · Contingency Contract #5 & Dark Forest). Covers the top 24 SSS, SS+, and SS ★6 Operators led by Kal’tsit Esperanta, Wang, SilverAsh Alter, Tragodia, and Wiš’adel, exact 50/150/300/120-pull pity ceilings, meta squads, and Certificate Shop priorities.',
+      'Complete English strategy wiki for Arknights (updated Dec 22, 2026 · Contingency Contract #5 & Crystallized Chaos). Covers the top 24 SSS, SS+, and SS ★6 Operators led by Kal’tsit Esperanta, Wang, SilverAsh Alter, Tragodia, and Wiš’adel, exact 50/150/300/120-pull pity ceilings, meta squads, and Certificate Shop priorities.',
     footerNote: 'Arknights Strategy Wiki, Operator Tier List & Tactical Squad Formations.',
   },
   menuBanners: [

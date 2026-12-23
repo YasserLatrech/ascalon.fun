@@ -619,6 +619,24 @@ export const RevalidateBodySchema = z
   .strict();
 export type RevalidateBody = z.infer<typeof RevalidateBodySchema>;
 
+export const IndexNowSubmitBodySchema = z
+  .object({
+    scope: z
+      .enum(['priority-hubs', 'game', 'all', 'urls'])
+      .default('priority-hubs'),
+    game: z
+      .string()
+      .trim()
+      .min(1)
+      .max(60)
+      .regex(/^[a-z0-9-]+$/, 'Invalid game slug')
+      .optional(),
+    urls: z.array(z.string().trim().min(1).max(500)).min(1).max(500).optional(),
+    dryRun: z.boolean().optional().default(false),
+  })
+  .strict();
+export type IndexNowSubmitBody = z.infer<typeof IndexNowSubmitBodySchema>;
+
 /* ============================================================================
  * Standardized Error Hierarchy & API Response Envelope
  * ============================================================================ */

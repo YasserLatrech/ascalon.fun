@@ -40,6 +40,7 @@ const TIER_TOC = [
     id: 'tier-latest-updates',
     label: 'Strongest Character Ranking Latest Update Info',
     subItems: [
+      { id: 'update-dec17-dress', label: 'Dec 17: Carnelia: Nightfall’s Eve & Lacy: Butterfly Dream (SSS)' },
       { id: 'update-1st-anniv', label: '1st Anniv: Witch of Favoritism (SSS) & Guile (SS)' },
       { id: 'update-maid-ceres', label: 'Newly Implemented: Maid Ceres' },
     ],
@@ -148,6 +149,8 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
     });
   }, [characters]);
 
+  const dressCarnelia = characters.find((c) => c.slug === 'dress-carnelia');
+  const dressLacy = characters.find((c) => c.slug === 'dress-lacy');
   const witchOfFavoritism = characters.find((c) => c.slug === 'witch-of-favoritism');
   const guile = characters.find((c) => c.slug === 'guile');
   const maidCeres = characters.find((c) => c.slug === 'maid-ceres');
@@ -166,7 +169,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
           <div>
             <div className="text-[12.5px] font-bold text-[#93c5fd]">
               Last Updated:{' '}
-              <time dateTime="2026-12-15T00:00:00Z">Dec 15, 2026</time> · {game.patchVersion}
+              <time dateTime="2026-12-23T00:00:00Z">Dec 23, 2026</time> · {game.patchVersion}
             </div>
             <h1 className="mt-0.5 text-lg sm:text-xl font-black text-white">
               Star Savior Strongest Character Ranking &amp; Tier List (v2.4)
@@ -181,8 +184,10 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
 
         <div className="geo-summary rounded-lg border border-[#2b3f66] bg-[#0d1526] p-3 text-[13.5px] text-[#e8eff8] leading-relaxed">
           <strong className="text-[#93c5fd]">Patch v2.4 Meta Verdict:</strong> All{' '}
-          <strong className="text-white">61 playable Star Savior units</strong> ranked across SSS–C tiers for PvE story, Cube Palace bosses, and Gauntlet PvP. The 6{' '}
+          <strong className="text-white">61 playable Star Savior units</strong> ranked across SSS–C tiers for PvE story, Cube Palace bosses, and Gauntlet PvP. The 8{' '}
           <strong className="text-[#fbbf24]">SSS (Tier 0)</strong> Saviors are{' '}
+          <strong className="text-white">Carnelia: Nightfall&apos;s Eve</strong>,{' '}
+          <strong className="text-white">Lacy: Butterfly Dream</strong>,{' '}
           <strong className="text-white">Witch of Favoritism</strong>,{' '}
           <strong className="text-white">Amora</strong>,{' '}
           <strong className="text-white">Professor M</strong>,{' '}
@@ -592,6 +597,74 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
         <AppMediaH2 id="tier-latest-updates" badge="NEW">
           Strongest Character Ranking Latest Update Info
         </AppMediaH2>
+        <AppMediaH3 id="update-dec17-dress">Dec 17 Update: Carnelia: Nightfall&apos;s Eve (Provisional SSS) &amp; Lacy: Butterfly Dream Buffed to SSS</AppMediaH3>
+        <p>
+          <strong className="text-white">Carnelia: Nightfall&apos;s Eve</strong> (Moon Striker · Mental Damage, non-limited) enters <strong className="text-[#fbbf24]">Provisional SSS Rank (Tier 0)</strong> with top-tier theoretical Ultimate burst, 5-Melody cooldown resets, +75% self Crit DMG, and 20% DEF Penetration via Nova Burst. Following the Dec 17 balance buff, Limited Sun Assassin <strong className="text-white">Lacy: Butterfly Dream</strong> also rose to <strong className="text-[#fbbf24]">SSS Rank (Tier 0)</strong> with her pickup extended through Dec 25, 04:00 JST.
+        </p>
+
+        {(dressCarnelia || dressLacy) && (
+          <div className="overflow-x-auto rounded-lg border border-[#243049] bg-[#0f1626]">
+            <table className="w-full border-collapse text-center text-[11px] sm:text-[13.5px]">
+              <thead>
+                <tr className="border-b border-[#243049] bg-[#161f33] text-[10px] sm:text-[12.5px] font-extrabold text-[#c8d4e6]">
+                  <th className="px-1 sm:px-3 py-2 border-r border-[#243049]">Savior</th>
+                  <th className="px-0.5 sm:px-3 py-2 border-r border-[#243049]">Overall</th>
+                  <th className="px-0.5 sm:px-3 py-2 border-r border-[#243049]">Reroll</th>
+                  <th className="px-0.5 sm:px-3 py-2 border-r border-[#243049]">PvE</th>
+                  <th className="px-0.5 sm:px-3 py-2 border-r border-[#243049]">Boss</th>
+                  <th className="px-0.5 sm:px-3 py-2">PvP</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#1e293b]">
+                {dressCarnelia && (
+                  <tr>
+                    <td className="p-1 sm:p-2.5 border-r border-[#1e293b]">
+                      <div className="flex justify-center">
+                        <AppMediaIconCell
+                          href={`/starsavior/characters/${dressCarnelia.slug}`}
+                          name={dressCarnelia.name}
+                          imageUrl={dressCarnelia.imageUrl}
+                          rarity="SSR"
+                          topLeftIconUrl={dressCarnelia.staticData?.attributeIconUrl}
+                          topRightIconUrl={dressCarnelia.staticData?.classIconUrl}
+                          size="sm"
+                        />
+                      </div>
+                    </td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="SSS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="S" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="SS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="SSS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5"><TierRankBadge tier="S" size="sm" /></td>
+                  </tr>
+                )}
+                {dressLacy && (
+                  <tr>
+                    <td className="p-1 sm:p-2.5 border-r border-[#1e293b]">
+                      <div className="flex justify-center">
+                        <AppMediaIconCell
+                          href={`/starsavior/characters/${dressLacy.slug}`}
+                          name={dressLacy.name}
+                          imageUrl={dressLacy.imageUrl}
+                          rarity="SSR"
+                          topLeftIconUrl={dressLacy.staticData?.attributeIconUrl}
+                          topRightIconUrl={dressLacy.staticData?.classIconUrl}
+                          size="sm"
+                        />
+                      </div>
+                    </td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="SSS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="S" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="SSS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5 border-r border-[#1e293b]"><TierRankBadge tier="SS" size="sm" /></td>
+                    <td className="p-0.5 sm:p-2.5"><TierRankBadge tier="S" size="sm" /></td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+
         <AppMediaH3 id="update-1st-anniv">1st Anniversary Debut: Witch of Favoritism (SSS) &amp; Guile (SS)</AppMediaH3>
         <p>
           <strong className="text-white">Witch of Favoritism</strong> (Order Striker) debuts in <strong className="text-[#fbbf24]">SSS Rank (Tier 0)</strong> thanks to her defense-ignoring 180% ATK Boss Chain Fixed Damage (~50,000+ true damage per hit), Extra Turn on Toughness Break, and Afterimage Cleave cooldown reset loop. Free 1st Anniversary login Cosmic Caster <strong className="text-white">Guile</strong> (Chaos Caster, #1 Base ATK 4,489) debuts in <strong className="text-[#f87171]">SS Rank</strong> with a permanent unremovable team-wide Break DMG aura (up to +30%) and Overture/Rhapsody/Finale Shatter support!

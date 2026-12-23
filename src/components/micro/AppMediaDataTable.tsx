@@ -127,7 +127,7 @@ export function AppMediaGachaTable({
                 <img
                   src={banner.bannerUrl}
                   alt={banner.title}
-                  className="h-full w-full object-cover object-center transition-transform duration-200 group-hover:scale-[1.03]"
+                  className="h-full w-full object-contain object-center"
                   loading="lazy"
                   decoding="async"
                 />

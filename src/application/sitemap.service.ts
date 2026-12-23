@@ -129,6 +129,132 @@ const CORE_SITEMAP_PATHS: readonly string[] = [
   '/bang-dream-on/codes',
 ];
 
+export const SITEMAP_BUCKET_SLUGS = [
+  'core',
+  'starsavior',
+  'silver-palace',
+  'azur-promilia',
+  'arknights-endfield',
+  'nte',
+  'stella-sora',
+  'ananta',
+  'blue-archive',
+  'wizardry-daphne',
+  'g-generation-eternal',
+  'fate-grand-order',
+  'arknights',
+  'slime-isekai-memories',
+  'puzzle-and-dragons',
+  'pixel-heroes',
+  'bang-dream-on',
+] as const;
+
+export type SitemapBucketSlug = (typeof SITEMAP_BUCKET_SLUGS)[number];
+
+const SITEMAP_BUCKET_SET: ReadonlySet<string> = new Set(SITEMAP_BUCKET_SLUGS);
+
+export function isSitemapBucketSlug(value: string): value is SitemapBucketSlug {
+  return SITEMAP_BUCKET_SET.has(value);
+}
+
+/** Per-game truthful last-modified dates (YYYY-MM-DD) reflecting actual verified updates. */
+export const GAME_LASTMOD_DATES: Readonly<Record<SitemapBucketSlug, string>> = {
+  core: '2026-12-22',
+  starsavior: '2026-12-22',
+  'silver-palace': '2026-12-22',
+  'azur-promilia': '2026-12-22',
+  'arknights-endfield': '2026-12-22',
+  ananta: '2026-12-22',
+  'g-generation-eternal': '2026-12-22',
+  'wizardry-daphne': '2026-12-22',
+  'fate-grand-order': '2026-12-22',
+  'puzzle-and-dragons': '2026-12-22',
+  'pixel-heroes': '2026-12-22',
+  'bang-dream-on': '2026-12-22',
+  arknights: '2026-12-21',
+  'blue-archive': '2026-12-19',
+  'slime-isekai-memories': '2026-12-18',
+  nte: '2026-12-16',
+  'stella-sora': '2026-12-16',
+};
+
+/** High-priority hub, tier-list, reroll, and code URLs for the top 7 English games. */
+export const PRIORITY_HUB_PATHS: readonly string[] = [
+  '/',
+  '/starsavior',
+  '/starsavior/tier-list',
+  '/starsavior/reroll',
+  '/starsavior/characters',
+  '/starsavior/arcana',
+  '/starsavior/guides',
+  '/silver-palace',
+  '/silver-palace/tier-list',
+  '/silver-palace/characters',
+  '/silver-palace/gacha-reroll',
+  '/silver-palace/codes',
+  '/azur-promilia',
+  '/azur-promilia/tier-list',
+  '/azur-promilia/characters',
+  '/azur-promilia/reroll',
+  '/azur-promilia/codes',
+  '/arknights-endfield',
+  '/arknights-endfield/tier-list',
+  '/arknights-endfield/operators',
+  '/arknights-endfield/reroll',
+  '/arknights-endfield/codes',
+  '/nte',
+  '/nte/tier-list',
+  '/nte/characters',
+  '/nte/reroll',
+  '/nte/codes',
+  '/stella-sora',
+  '/stella-sora/tier-list',
+  '/stella-sora/characters',
+  '/stella-sora/reroll',
+  '/stella-sora/codes',
+  '/ananta',
+  '/ananta/characters',
+  '/ananta/guides',
+  '/ananta/codes',
+];
+
+function extractRoutePath(urlOrPath: string): string {
+  const trimmed = urlOrPath.trim();
+  if (!trimmed || trimmed === '/') return '/';
+  if (/^https?:\/\//i.test(trimmed)) {
+    try {
+      return new URL(trimmed).pathname || '/';
+    } catch {
+      return '/';
+    }
+  }
+  return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+}
+
+/** Resolves a route path or absolute URL into its exact game sitemap bucket (no prefix collisions). */
+export function resolveSitemapBucketForPath(urlOrPath: string): SitemapBucketSlug {
+  const pathname = extractRoutePath(urlOrPath);
+  if (pathname === '/') return 'core';
+  const firstSegment = pathname.split('/')[1] ?? '';
+  if (firstSegment !== 'core' && isSitemapBucketSlug(firstSegment)) {
+    return firstSegment;
+  }
+  return 'core';
+}
+
+/** Resolves the truthful YYYY-MM-DD lastmod for a route, honoring explicit custom overrides. */
+export function resolveLastmodForPath(
+  routePath: string,
+  fallbackLastmod: string = SITE_LASTMOD_ISO.slice(0, 10)
+): string {
+  const defaultGlobalLastmod = SITE_LASTMOD_ISO.slice(0, 10);
+  if (fallbackLastmod && fallbackLastmod !== defaultGlobalLastmod) {
+    return fallbackLastmod;
+  }
+  const bucket = resolveSitemapBucketForPath(routePath);
+  return GAME_LASTMOD_DATES[bucket] ?? fallbackLastmod;
+}
+
 /** Escapes XML-reserved characters inside sitemap text nodes. */
 export function escapeSitemapXml(value: string): string {
   return value
@@ -162,7 +288,7 @@ export function buildStarSaviorSitemapEntries(
     const loc = `${SITE_URL}${routePath}`;
     if (seen.has(loc)) return;
     seen.add(loc);
-    entries.push({ loc, lastmod: lastmodDate });
+    entries.push({ loc, lastmod: resolveLastmodForPath(routePath, lastmodDate) });
   };
 
   for (const corePath of CORE_SITEMAP_PATHS) {
@@ -200,6 +326,49 @@ export function buildStarSaviorSitemapEntries(
   }
 
   return entries;
+}
+
+/** Partitions sitemap entries into ordered per-game buckets with zero duplicates or losses. */
+export function groupSitemapEntriesByBucket(
+  entries: readonly SitemapUrlEntry[]
+): Record<SitemapBucketSlug, SitemapUrlEntry[]> {
+  const grouped = {} as Record<SitemapBucketSlug, SitemapUrlEntry[]>;
+  for (const slug of SITEMAP_BUCKET_SLUGS) {
+    grouped[slug] = [];
+  }
+
+  const seenPerBucket = new Set<string>();
+  for (const entry of entries) {
+    const bucket = resolveSitemapBucketForPath(entry.loc);
+    const dedupeKey = `${bucket}:${entry.loc}`;
+    if (seenPerBucket.has(dedupeKey)) continue;
+    seenPerBucket.add(dedupeKey);
+    grouped[bucket].push(entry);
+  }
+
+  return grouped;
+}
+
+/** Builds ordered <sitemapindex> entries pointing to /sitemaps/<slug>.xml for non-empty buckets. */
+export function buildSitemapIndexEntries(
+  buckets: Record<SitemapBucketSlug, readonly SitemapUrlEntry[]>
+): SitemapUrlEntry[] {
+  const indexEntries: SitemapUrlEntry[] = [];
+  for (const slug of SITEMAP_BUCKET_SLUGS) {
+    const items = buckets[slug];
+    if (!items || items.length === 0) continue;
+    let maxLastmod = GAME_LASTMOD_DATES[slug];
+    for (const item of items) {
+      if (item.lastmod && (!maxLastmod || item.lastmod > maxLastmod)) {
+        maxLastmod = item.lastmod;
+      }
+    }
+    indexEntries.push({
+      loc: `${SITE_URL}/sitemaps/${slug}.xml`,
+      lastmod: maxLastmod,
+    });
+  }
+  return indexEntries;
 }
 
 /** Renders standard Sitemaps 0.9 UTF-8 XML without noisy RSC or proprietary extensions. */

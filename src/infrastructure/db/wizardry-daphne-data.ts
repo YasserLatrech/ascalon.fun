@@ -9,8 +9,8 @@ export const WIZARDRY_DAPHNE_DATASET: GachaWikiDataset = {
     publisher: 'Drecom',
     genre: ['3D Dungeon Crawler RPG', 'Turn-Based RPG', 'Gacha RPG'],
     platforms: ['iOS', 'Android', 'Steam (PC)'],
-    patchLabel: 'Dec 16, 2026 · Monk Class & Heroic Domain S2',
-    updatedAt: 'Dec 16, 2026',
+    patchLabel: 'Dec 22, 2026 · Monk Class (Shamati & Hadmun)',
+    updatedAt: 'Dec 22, 2026',
     iconUrl: '/banners/games/wizardry-daphne-icon.webp',
     bannerUrl: '/banners/games/wizardry-daphne-hero.webp',
     cardBannerUrl: '/banners/games/wizardry-daphne-hero.webp',
@@ -22,7 +22,7 @@ export const WIZARDRY_DAPHNE_DATASET: GachaWikiDataset = {
     roleLabel: 'Class',
     weaponLabel: 'Style',
     hubIntro:
-      'Complete English strategy wiki for Wizardry Variants Daphne (updated Dec 16, 2026). Covers the top 20 SSS, SS, and S Legendary Adventurers led by Alice, Lanavaille, Yuzunamiki, and Protagonist, active 1.5th Anniversary Abenius & Dec 17 Monk class patch updates, optimal 6-member Front/Back parties, and Tavern invite codes.',
+      'Complete English strategy wiki for Wizardry Variants Daphne (updated Dec 22, 2026). Covers the top 20 SSS, SS, and S Legendary Adventurers led by Alice, Lanavaille, Yuzunamiki, and Protagonist, active Monk class debut featuring Shamati (Closed-Eyed Sacred Fist) and Hadmun alongside the Treasure of the Have-Nots event, optimal 6-member Front/Back parties, and Tavern invite codes.',
     footerNote: 'Wizardry Variants Daphne Strategy Wiki, Adventurer Tier List & Party Builds.',
   },
   menuBanners: [
@@ -75,7 +75,7 @@ export const WIZARDRY_DAPHNE_DATASET: GachaWikiDataset = {
       priority: 'S',
       bannerUrl: '/banners/gacha/wizardry-daphne/which-banner.webp',
       summary:
-        'Features SS-tier sustain mage Sheririnya and fast-farming Ninja Rinne alongside Heroic Domain Season 2 event rewards and the Dec 17 Monk class debut.',
+        'Features SS-tier sustain mage Sheririnya and fast-farming Ninja Rinne alongside Heroic Domain Season 2 rewards and the now-live Monk class debut (Shamati & Hadmun) with the Treasure of the Have-Nots event.',
       featuredNames: ['Sheririnya', 'Eternal Darkness Rinne'],
     },
     {

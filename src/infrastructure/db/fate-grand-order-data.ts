@@ -9,8 +9,8 @@ export const FATE_GRAND_ORDER_DATASET: GachaWikiDataset = {
     publisher: 'Aniplex / LASENGLE',
     genre: ['Command Card RPG', 'Turn-Based RPG', 'Story RPG'],
     platforms: ['iOS', 'Android'],
-    patchLabel: 'Dec 16, 2026 · Christmas 2026',
-    updatedAt: 'Dec 16, 2026',
+    patchLabel: 'Dec 22, 2026 · Christmas 2026 Main Event Live',
+    updatedAt: 'Dec 22, 2026',
     iconUrl: '/banners/games/fate-grand-order-icon.webp',
     bannerUrl: '/banners/games/fate-grand-order-hero.webp',
     cardBannerUrl: '/banners/menu/fate-grand-order/tier-list.webp',
@@ -22,7 +22,7 @@ export const FATE_GRAND_ORDER_DATASET: GachaWikiDataset = {
     roleLabel: 'NP Card Type',
     weaponLabel: 'Availability',
     hubIntro:
-      'Complete English strategy wiki for Fate/Grand Order (updated Dec 16, 2026 · Christmas 2026). Covers the farming-weighted 90++ SSS/S/A Servant Tier List led by U-Olga Marie, Koyanskaya of Light, Oberon, and Lord Logres, full 330-pull (900 Saint Quartz) pity rules, Buster/Arts looping & Immortal stall systems, and free ★5 Selector progression.',
+      'Complete English strategy wiki for Fate/Grand Order (updated Dec 22, 2026 · Christmas 2026 Main Event Live). Covers the farming-weighted 90++ SSS/S/A Servant Tier List led by U-Olga Marie, Koyanskaya of Light, Oberon, and Lord Logres, live Christmas 2026 pickup (★5 Lancer Jeanne d’Arc Alter Santa & Welfare Caster Amakusa Shirou Santa), full 330-pull pity rules, and free ★5 Selector progression.',
     footerNote: 'Fate/Grand Order Strategy Wiki, Servant Tier List & System Loop Comps.',
   },
   menuBanners: [
@@ -79,14 +79,14 @@ export const FATE_GRAND_ORDER_DATASET: GachaWikiDataset = {
       featuredNames: ['Jeanne d’Arc (Archer)', 'Atalante Alter'],
     },
     {
-      id: 'fgo-winter-camp-tochigi',
-      title: 'Winter Camp Tochigi Commemorative Pickup',
-      period: 'Dec 10, 18:00 – Dec 17, 12:59',
-      priority: 'B',
-      bannerUrl: '/banners/gacha/fate-grand-order/winter-camp.webp',
+      id: 'fgo-xmas26-main-event',
+      title: 'Christmas 2026 Main Event Pickup (Jeanne Alter Santa)',
+      period: 'Live Now · Christmas 2026 Event',
+      priority: 'S',
+      bannerUrl: '/banners/gacha/fate-grand-order/christmas-2026.webp',
       summary:
-        'Single rate-up for permanent ★5 Lancer Karna. Save your Saint Quartz for meta NP chargers, upcoming Christmas 2026 limited drops, and New Year summoning.',
-      featuredNames: ['Karna'],
+        'Main Christmas 2026 Event Pickup featuring limited ★5 Lancer Jeanne d’Arc Alter Santa alongside Welfare Caster Amakusa Shirou Santa from event box progression.',
+      featuredNames: ["Jeanne d'Arc Alter Santa", 'Amakusa Shirou Santa'],
     },
   ],
   rerollSummary:

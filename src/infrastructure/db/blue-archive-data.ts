@@ -9,8 +9,8 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
     publisher: 'Nexon Games / Yostar',
     genre: ['Tactical RPG', 'Character Collector', 'Gacha RPG'],
     platforms: ['iOS', 'Android', 'PC'],
-    patchLabel: 'Dec 16, 2026 · Magical Heavy Caliber Rerun',
-    updatedAt: 'Dec 16, 2026',
+    patchLabel: 'Dec 22, 2026 · Magical Finale & Trinity Forest Preview',
+    updatedAt: 'Dec 22, 2026',
     iconUrl: '/banners/games/blue-archive-icon.webp',
     bannerUrl: '/banners/games/blue-archive-hero.webp',
     cardBannerUrl: '/banners/games/blue-archive-card.webp',
@@ -22,7 +22,7 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
     roleLabel: 'Class',
     weaponLabel: 'Position',
     hubIntro:
-      'Complete English strategy wiki for Blue Archive (updated Dec 16, 2026). Covers the top 20 SSS and SS ★3 Students across Explosive, Piercing, Mystic, and Sonic raids, active Dec 9–23 Magical Heavy Caliber banners, 200-pull Recruitment ceiling rules, reroll priorities, and elemental raid squads.',
+      'Complete English strategy wiki for Blue Archive (updated Dec 22, 2026). Covers the top 20 SSS and SS ★3 Students across Explosive, Piercing, Mystic, and Sonic raids, Magical Heavy Caliber finale (ending Dec 23 10:59 JST) ahead of ENGAGE! Mystery Lurking in Trinity Forest (Mami & Ikumi, Dec 23 – Jan 6), 200-pull Recruitment spark rules, and raid squads.',
     footerNote: 'Blue Archive Strategy Wiki, Student Tier List, Reroll & Raid Teams.',
   },
   menuBanners: [
@@ -65,7 +65,7 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
       priority: 'S',
       bannerUrl: '/banners/gacha/blue-archive/magical-pickup.webp',
       summary:
-        'Magical Reisa is the standout Limited rerun priority (5/5 recommendation) alongside newly debuted Magical Shimiko and Magical Suzumi. Standard reruns Ui and Tsukuyo run concurrently.',
+        'Final day before Dec 23 (10:59 JST) close: Magical Reisa is the standout Limited rerun priority alongside Magical Shimiko and Magical Suzumi. Next up: Permanent Trinity students Mami (Special Sonic MG Attacker, C-rank) and Ikumi (Striker Sonic SMG Tank, Focus Fire / DEF shred, C-rank).',
       featuredNames: ['Magical Reisa', 'Magical Suzumi', 'Magical Shimiko'],
     },
     {

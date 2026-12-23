@@ -107,7 +107,7 @@ export function AppMediaBannerH2({
           alt={bannerAlt}
           width={740}
           height={156}
-          className="w-full h-auto block object-cover"
+          className="mx-auto max-w-full w-auto h-auto block object-contain"
           loading="lazy"
           decoding="async"
         />
@@ -129,7 +129,7 @@ export function AppMediaEyecatchBanner({ src, alt }: AppMediaEyecatchBannerProps
         alt={alt}
         width={740}
         height={388}
-        className="w-full max-h-[388px] h-auto block object-cover"
+        className="mx-auto max-w-full w-auto max-h-[388px] h-auto block object-contain"
         loading="lazy"
         decoding="async"
       />
@@ -186,7 +186,7 @@ export function AppMediaGraphicButtonGrid({
                       alt={left.bannerAlt || left.label}
                       width={400}
                       height={126}
-                      className="w-full h-auto block object-cover transition-transform duration-150 group-hover:scale-[1.015]"
+                      className="mx-auto max-w-full w-auto h-auto block object-contain"
                       loading="lazy"
                       decoding="async"
                     />
@@ -205,7 +205,7 @@ export function AppMediaGraphicButtonGrid({
                         alt={right.bannerAlt || right.label}
                         width={400}
                         height={126}
-                        className="w-full h-auto block object-cover transition-transform duration-150 group-hover:scale-[1.015]"
+                        className="mx-auto max-w-full w-auto h-auto block object-contain"
                         loading="lazy"
                         decoding="async"
                       />

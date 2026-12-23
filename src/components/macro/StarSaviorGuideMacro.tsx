@@ -129,7 +129,7 @@ export function StarSaviorGuideMacro({
               alt={guide.title}
               width={400}
               height={126}
-              className="w-full h-auto block"
+              className="mx-auto max-w-full w-auto h-auto block object-contain"
             />
           </div>
         )}
@@ -362,7 +362,7 @@ export function StarSaviorGuideMacro({
                     <img
                       src={c.staticData?.arkPointUrl || c.staticData?.illustUrl || c.imageUrl}
                       alt={`${c.name} Ark Point`}
-                      className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                      className="h-full w-full object-contain"
                     />
                   </div>
                   <div className="p-2.5 flex items-center justify-between">

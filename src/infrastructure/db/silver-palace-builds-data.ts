@@ -23,9 +23,9 @@ export {
 export const SILVER_PALACE_CODES: ReadonlyArray<SilverPalaceRedeemCode> = [
   {
     code: 'SILVERPALACE1214',
-    status: 'Active',
+    status: 'Expired',
     rewards: '1,600 Reactor Crystals, 30,000 Ounce, Implement & Upgrade Materials',
-    deadline: 'Dec 21, 2026 23:59 JST (Launch Gift)',
+    deadline: 'Expired Dec 21, 2026 23:59 JST (Launch Gift)',
     platformNote: 'Redeem via In-Game Settings -> Account (PC/Android/PS5) or Official Exchange Site (iOS)',
   },
   {
@@ -163,7 +163,7 @@ export const SILVER_PALACE_CONTENT_GUIDES: ReadonlyArray<SilverPalaceContentGuid
     title: 'Launch Day-1 Roadmap: Unlocking Mail, Revelations & 14-Day Reprise Login',
     category: 'Launch Priority',
     summary:
-      'Reach Act 1 Scene 2 to unlock your Mailbox, pre-registration 4-star Cordelia, SILVERPALACE1214 (1,600 Crystals + 30k Ounce), and the Reprise login path yielding free Bentham, Cynthia II, and 5★ The Daydream Mystery.',
+      'Reach Act 1 Scene 2 to unlock your Mailbox, pre-registration 4-star Cordelia, the 6 active launch codes (JPOOH, SP777, SP888, SP1214, SILVERGIFT, SILVERPALACESPB; SILVERPALACE1214 expired Dec 21 JST), and the Reprise login path yielding free Bentham, Cynthia II, and 5★ The Daydream Mystery.',
     bullets: [
       'Complete Act 1 Scene 2 before claiming launch gift mail or pulling Repertoires banners.',
       'Reprise Login Milestones award Bentham (Day 2), 5★ Cynthia II (Day 3), and her signature 5★ Motive The Daydream Mystery (Day 14).',
@@ -205,6 +205,29 @@ export const SILVER_PALACE_CONTENT_GUIDES: ReadonlyArray<SilverPalaceContentGuid
       'Triggering a Tactical Assault swap executes all slotted Reactor Catalysts simultaneously.',
       'Parrying yellow-flash attacks staggers bosses rapidly and fills Stamina, Overheat, or Gravity Overdrive.',
       'Save Ultimates & Hold Finishers until Break Suppressors (Tinsley, Cordelia, Lorin, Captain Kaboom) shatter enemy Toughness.',
+    ],
+  },
+  {
+    id: 'assistant-resume-5star-selector',
+    title: 'Free 5★ Character Selector (Assistant Resume) Priority',
+    category: 'Selector Guide',
+    summary:
+      'Priority ranking for the free 5★ Assistant Resume character exchange: pick an unowned standard 5★ first to broaden team options.',
+    bullets: [
+      'SS Priority: Gratia (universal Glacies shield/heal/energy support) and Tinsley (top Resonance Breaker).',
+      'S Priority: Rex (Fulmen Resonance Striker) and Morgane (Resonance Support).',
+      'A Priority: Cynthia II (already obtainable free via 14-day Reprise login rewards).',
+    ],
+  },
+  {
+    id: 'motive-5star-selector',
+    title: 'Free 5★ Motive Selector (Mindless Mystery Collection) Priority',
+    category: 'Selector Guide',
+    summary:
+      'Priority guide for the free 5★ Motive exchange: Motives only trigger passive effects on matching Identity characters, so pair with your 50-pull standard or Assistant Resume unit.',
+    bullets: [
+      '#1 Overall Pick: The Unrecognised Gear Mystery (constant +20% Break DMG, rising to +30% after Charged Attack hits) — best for Tinsley and Lorin.',
+      'Character Matchups: The Chivalry Mystery (Gratia/Faith; 4★ subs: Pseudo-Family or Shrewd Mystery), Order & Punishment (Rex/Fuu), Love & Death (Morgane), Daydream (Cynthia II/Argus/Grimm).',
     ],
   },
 ];

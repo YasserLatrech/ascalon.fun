@@ -84,7 +84,7 @@ const nextConfig: NextConfig = {
 
     return [
       {
-        source: '/((?!sitemap\\.xml$|sitemap-index\\.xml$|feed\\.xml$|robots\\.txt$).*)',
+        source: '/((?!sitemap\\.xml$|sitemap-index\\.xml$|sitemaps/|feed\\.xml$|robots\\.txt$).*)',
         headers: SECURITY_HEADERS,
       },
       {
@@ -145,6 +145,10 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/sitemap-index.xml',
+        headers: sitemapXmlHeaders,
+      },
+      {
+        source: '/sitemaps/:slug',
         headers: sitemapXmlHeaders,
       },
       {

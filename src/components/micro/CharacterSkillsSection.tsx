@@ -72,9 +72,11 @@ export function CharacterSkillsSection({
                     </span>
                     <span className="text-[14px] font-black text-white">{sk.name}</span>
                   </div>
-                  <div className="mt-1 text-[12.5px] font-semibold text-[#60a5fa]">
-                    {sk.target || 'Active Skill'}
-                  </div>
+                  {sk.target && (
+                    <div className="mt-1 text-[12.5px] font-semibold text-[#60a5fa]">
+                      {sk.target}
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="text-[12.5px] font-bold text-[#e8eff8]">
@@ -114,10 +116,7 @@ export function CharacterSkillsSection({
             )}
 
             {sk.tooltips && sk.tooltips.length > 0 && (
-              <div className="rounded-lg border border-[#1e293b] bg-[#0b101b] p-2.5 space-y-1.5">
-                <div className="text-[11.5px] font-extrabold uppercase tracking-wider text-[#c8d4e6]">
-                  Skill Buff / Debuff Definitions
-                </div>
+              <div className="rounded-lg border border-[#1e293b] bg-[#0b101b] p-2.5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {sk.tooltips.map((tt, tIdx) => (
                     <div key={tIdx} className="rounded border border-[#1e293b] bg-[#111726] px-2.5 py-1.5 text-[12.5px]">

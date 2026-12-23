@@ -20,9 +20,9 @@ import {
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Azur Promilia Wiki (V1.0 Live) — 22 Characters Tier List & No-50/50 Pity',
+  title: 'Azur Promilia Wiki (V1.0 Live) — 23 Characters Tier List & No-50/50 Pity',
   description:
-    'Azur Promilia V1.0 English wiki: all 22 launch units ranked (SS Tushan Xiaoyu, Protagonist), 90/80 Observations pity (no 50/50), and Kibo guide.',
+    'Azur Promilia V1.0 English wiki: all 23 ranked units (SS Minamoto Chiyo, Tushan Xiaoyu, Rubina, Protagonist), 90/80 Observations pity (no 50/50), and Kibo guide.',
   path: '/azur-promilia',
   ogImage: AZUR_PROMILIA_GAME.bannerUrl,
   ogImageAlt: 'Azur Promilia Strategy Wiki',
@@ -49,7 +49,7 @@ export default function AzurPromiliaHubPage() {
     path: '/azur-promilia',
     headline: 'Azur Promilia Strategy Wiki & Version 1.0 Guide',
     description:
-      'Complete English wiki for Azur Promilia (V1.0): all 22 ranked units (SS Tushan Xiaoyu & Protagonist), zero-50/50 Observations gacha pity, Anima weapons, and Kibo companions.',
+      'Complete English wiki for Azur Promilia (V1.0): all 23 ranked units (SS Minamoto Chiyo, Tushan Xiaoyu, Rubina & Protagonist), zero-50/50 Observations gacha pity, Anima weapons, and Kibo companions.',
     imageUrl: AZUR_PROMILIA_GAME.bannerUrl,
     faqs: AZUR_PROMILIA_FAQS,
   });
@@ -61,7 +61,7 @@ export default function AzurPromiliaHubPage() {
         <GameHubView
           title="Azur Promilia Strategy Wiki | V1.0 Tier List & Guides"
           updatedAt={AZUR_PROMILIA_GAME.updatedAt}
-          intro="Complete English wiki for Azur Promilia (V1.0). Covers all 22 ranked units (SS Tushan Xiaoyu & Protagonist), zero-50/50 Observations gacha pity, 5★ Standard selector picks, Anima spirit builds, and Kibo companions."
+          intro="Complete English wiki for Azur Promilia (V1.0). Covers all 23 ranked units (SS Minamoto Chiyo, Tushan Xiaoyu, Rubina & Protagonist), zero-50/50 Observations gacha pity, 5★ Standard selector picks, Anima spirit builds, and Kibo companions."
           menuItems={[
             {
               href: '/azur-promilia/tier-list',

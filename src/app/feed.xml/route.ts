@@ -28,14 +28,14 @@ export async function GET(): Promise<Response> {
       title: 'Star Savior Tier List (Dec 2026 · v2.4) — All 61 Saviors Ranked',
       link: `${SITE_URL}/starsavior/tier-list`,
       description:
-        'Patch v2.4 PvE and Boss Tier List ranking all 61 SSR & SR Saviors across SSS–C tiers (SSS Tier 0: Witch of Favoritism, Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, Smile: Sunshine Cat, and Carnelia: Nightfall’s Eve).',
+        'Patch v2.4 PvE and Boss Tier List ranking all 61 SSR & SR Saviors across SSS–C tiers (SSS Tier 0: Witch of Favoritism, Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, Smile: Sunshine Cat, Lacy: Butterfly Dream, and Carnelia: Nightfall’s Eve).',
       category: 'Tier List',
     },
     {
       title: 'Star Savior Strategy Wiki — Complete English Hub & 1st Anniversary Guide',
       link: `${SITE_URL}/starsavior`,
       description:
-        'Complete English Star Savior database with active banners, Rescue Journey mechanics, Cube Palace bosses, active code 26THXCAPTAIN1ST, and all 61 Saviors & 85 Arcana cards.',
+        'Complete English Star Savior database with active banners, Rescue Journey mechanics, Cube Palace bosses, active code 26THXCAPTAIN1ST, and all 61 Saviors & 87 Arcana cards.',
       category: 'Wiki Hub',
     },
     {
@@ -53,7 +53,7 @@ export async function GET(): Promise<Response> {
       category: 'Database',
     },
     {
-      title: 'Star Savior Strongest Arcana Tier List & All 85 Cards',
+      title: 'Star Savior Strongest Arcana Tier List & All 87 Cards',
       link: `${SITE_URL}/starsavior/arcana`,
       description:
         'Complete 85-card SSR, SR, and R Arcana encyclopedia categorized by Power, Health, Endurance, Focus, and Protect tags.',
@@ -102,10 +102,10 @@ export async function GET(): Promise<Response> {
       category: 'ANANTA',
     },
     {
-      title: 'Azur Promilia Wiki (V1.0 Live) — Tier List, No-50/50 Pity & Kibo',
+      title: 'Azur Promilia Wiki (V1.0 Dec 17 Patch) — Minamoto Chiyo, Tier List & Kibo',
       link: `${SITE_URL}/azur-promilia`,
       description:
-        'Version 1.0 meta led by S-Tier Tushan Xiaoyu, 90/80 Observations pity with zero 50/50, and open-world Kibo companion guide.',
+        'Version 1.0 meta led by SS Minamoto Chiyo (Dark Burst, Phantom Blade Slash & Usugane-oni) and Tushan Xiaoyu, 90/80 Observations pity with zero 50/50, and open-world Kibo companion guide.',
       category: 'Azur Promilia',
     },
     {

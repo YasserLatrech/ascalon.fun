@@ -175,145 +175,158 @@ export function CharacterDetailMacro({
 
       {/* H1 Article Header + Intro + TOC */}
       <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 sm:p-5 space-y-3">
-        <div className="text-[12.5px] font-bold text-[#93c5fd]">
-          Updated: 2026/11/29 · Star Savior Complete Character Build Guide
-        </div>
         <h1 className="text-lg sm:text-xl font-black text-white">
-          {displayNameWithAlias} — Build, Equipment, Party &amp; Evaluation
+          {displayNameWithAlias} — Build &amp; Evaluation
         </h1>
         <p className="geo-summary text-[13.5px] text-[#e8eff8] leading-relaxed">
           <strong className="text-white">{displayNameWithAlias}</strong> ({character.title}) is an{' '}
           <strong className="text-[#fbbf24]">{character.rarity}</strong>{' '}
           <strong className="text-[#93c5fd]">{character.element}</strong>{' '}
           <strong className="text-white">{character.role}</strong> ranked{' '}
-          <strong className="text-white">{sd?.appMediaTier || character.overallTier} Tier Overall</strong> and{' '}
-          <strong className="text-white">{sd?.appMediaRerollTier || character.rerollTier} Tier for Reroll</strong> in Star Savior (Patch v2.4), with max Lv.200 stats of{' '}
+          <strong className="text-white">{sd?.appMediaTier || character.overallTier} Overall</strong> and{' '}
+          <strong className="text-white">{sd?.appMediaRerollTier || character.rerollTier} for Reroll</strong>{' '}
+          (Lv.200:{' '}
           <span className="font-mono text-[#93c5fd]">
             {character.baseStats.atk} ATK · {character.baseStats.hp} HP · {character.baseStats.def} DEF · {character.baseStats.spd} SPD
           </span>
-          . Covers evaluation, recommended equipment sets, 4-unit party formations, Rescue Journey Arcana decks, Limit Break priority, Exclusive Curio, Resonance materials, affinity gifts, and Voice Actor (CV) profile.
+          ).
         </p>
 
         <AppMediaTocBox items={tocItems} />
       </section>
 
       {/* 1. H2: 評価と性能 (Evaluation & Performance) */}
-      <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 space-y-4">
+      <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 space-y-3.5">
         <AppMediaH2 id="eval-performance" badge={sd?.appMediaTier || character.overallTier}>
           {`${character.name}'s Evaluation & Performance`}
         </AppMediaH2>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-          {/* Standing Art Card (Official Illustration) */}
-          <div className="md:col-span-5 flex flex-col items-center rounded-lg border border-[#243049] bg-[#0b101b] p-3">
-            <div className="relative h-[220px] w-[220px] rounded-lg overflow-hidden bg-[#090d16] border border-[#1e293b]">
-              <img
-                src={sd?.illustUrl || character.imageUrl}
-                alt={character.name}
-                className="h-full w-full object-contain"
-                loading="eager"
-              />
-            </div>
-            <div className="mt-2.5 flex items-center gap-2.5 w-full rounded bg-[#141c2e] border border-[#243049] p-2">
-              <img
-                src={character.imageUrl}
-                alt={character.name}
-                className="h-11 w-11 rounded border border-[#eab308]/70 object-cover shrink-0"
-                loading="eager"
-              />
-              <div className="min-w-0">
-                <div className="text-[14.5px] font-black text-white truncate">{character.name}</div>
-                <div className="text-[12.5px] font-semibold text-[#93c5fd] truncate">
-                  {sd?.profile?.affiliation || 'Voyager Rescue Squad'}
-                </div>
-              </div>
-            </div>
+        {/* Natural-aspect official illustration / eyecatch (zero letterboxing) */}
+        {sd?.illustUrl && (
+          <div className="flex justify-center overflow-hidden rounded-lg border border-[#243049] bg-[#090d16]">
+            <img
+              src={sd.illustUrl}
+              alt={character.name}
+              className="block mx-auto max-w-full w-auto h-auto max-h-[340px] object-contain"
+              loading="eager"
+            />
           </div>
+        )}
 
-          {/* Basic Spec & Tier Table */}
-          <div className="md:col-span-7 space-y-3">
-            <div className="overflow-hidden rounded-lg border border-[#243049] bg-[#0f1626] grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 text-[13.5px]">
-              <div className="flex items-center border-b border-[#1e293b] sm:border-r sm:border-[#243049]">
-                <div className="w-28 shrink-0 bg-[#161f33] px-3 py-2 font-extrabold text-[#93c5fd] border-r border-[#243049]">
-                  Rarity / Pool
-                </div>
-                <div className="px-3 py-2 font-bold text-[#fbbf24]">
+        {/* Exact AppMedia 3-Column Spec Table (rowSpan=4 100×100 portrait + 25×25 icons) */}
+        <div className="overflow-hidden rounded-lg border border-[#243049] bg-[#0f1626]">
+          <table className="w-full border-collapse text-[13.5px]">
+            <tbody className="divide-y divide-[#1e293b]">
+              <tr>
+                <td
+                  rowSpan={4}
+                  className="w-[33%] align-middle text-center p-3 border-r border-[#243049] bg-[#0b101b]"
+                >
+                  <img
+                    src={character.imageUrl}
+                    alt={character.name}
+                    width={100}
+                    height={100}
+                    className="mx-auto h-[100px] w-[100px] rounded-lg border-2 border-[#eab308]/80 object-cover bg-[#090d16]"
+                    loading="eager"
+                  />
+                  <div className="mt-2 text-[13px] font-black text-white leading-snug break-words">
+                    {character.name}
+                  </div>
+                </td>
+                <th className="w-[28%] bg-[#161f33] px-3 py-2.5 text-left font-extrabold text-[#93c5fd] border-r border-[#243049]">
+                  Rarity
+                </th>
+                <td className="px-3 py-2.5 font-bold text-[#fbbf24]">
                   {character.rarity} ({sd?.pool || 'Standard'})
-                </div>
-              </div>
-              <div className="flex items-center border-b border-[#1e293b]">
-                <div className="w-28 shrink-0 bg-[#161f33] px-3 py-2 font-extrabold text-[#93c5fd] border-r border-[#243049]">
+                </td>
+              </tr>
+              <tr>
+                <th className="bg-[#161f33] px-3 py-2.5 text-left font-extrabold text-[#93c5fd] border-r border-[#243049]">
                   Attribute
-                </div>
-                <div className="px-3 py-2 font-bold text-white">
+                </th>
+                <td className="px-3 py-2.5 font-bold text-white">
                   <span className="inline-flex items-center gap-1.5">
                     {sd?.attributeIconUrl && (
-                      <img src={sd.attributeIconUrl} alt="" className="h-4 w-4 object-contain" loading="eager" />
+                      <img
+                        src={sd.attributeIconUrl}
+                        alt=""
+                        width={25}
+                        height={25}
+                        className="h-[25px] w-[25px] object-contain shrink-0"
+                        loading="eager"
+                      />
                     )}
-                    <span>{character.element} Attribute</span>
+                    <span>{character.element}</span>
                   </span>
-                </div>
-              </div>
-              <div className="flex items-center sm:border-r sm:border-[#243049]">
-                <div className="w-28 shrink-0 bg-[#161f33] px-3 py-2 font-extrabold text-[#93c5fd] border-r border-[#243049]">
+                </td>
+              </tr>
+              <tr>
+                <th className="bg-[#161f33] px-3 py-2.5 text-left font-extrabold text-[#93c5fd] border-r border-[#243049]">
                   Class
-                </div>
-                <div className="px-3 py-2 font-bold text-white">
+                </th>
+                <td className="px-3 py-2.5 font-bold text-white">
                   <span className="inline-flex items-center gap-1.5">
                     {sd?.classIconUrl && (
-                      <img src={sd.classIconUrl} alt="" className="h-4 w-4 object-contain" loading="eager" />
+                      <img
+                        src={sd.classIconUrl}
+                        alt=""
+                        width={25}
+                        height={25}
+                        className="h-[25px] w-[25px] object-contain shrink-0"
+                        loading="eager"
+                      />
                     )}
                     <span>{character.role}</span>
                   </span>
-                </div>
-              </div>
-              <div className="flex items-center">
-                <div className="w-28 shrink-0 bg-[#161f33] px-3 py-2 font-extrabold text-[#93c5fd] border-r border-[#243049]">
+                </td>
+              </tr>
+              <tr>
+                <th className="bg-[#161f33] px-3 py-2.5 text-left font-extrabold text-[#93c5fd] border-r border-[#243049]">
                   Attack Type
-                </div>
-                <div className="px-3 py-2 font-bold text-[#e8eff8]">{sd?.attackType || 'Slash Damage'}</div>
+                </th>
+                <td className="px-3 py-2.5 font-bold text-[#e8eff8]">
+                  {sd?.attackType || 'Slash Damage'}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        {/* Full-Width Tier Ratings Strip (3x2 on mobile, 6x1 on >= sm) */}
+        <div className="overflow-hidden rounded-lg border border-[#243049] bg-[#0f1626] grid grid-cols-3 sm:grid-cols-6 divide-x divide-y sm:divide-y-0 divide-[#243049] text-center">
+          {[
+            { label: 'Overall', val: <TierRankBadge tier={sd?.appMediaTier || character.overallTier} size="sm" /> },
+            { label: 'PvE', val: <TierRankBadge tier={sd?.pveTier || sd?.appMediaTier || character.overallTier} size="sm" /> },
+            { label: 'Vs. Boss', val: <TierRankBadge tier={sd?.bossTier || sd?.appMediaTier || character.overallTier} size="sm" /> },
+            { label: 'PvP', val: <TierRankBadge tier={sd?.pvpTier || character.overallTier} size="sm" /> },
+            { label: 'Reroll', val: <TierRankBadge tier={sd?.appMediaRerollTier || character.rerollTier} size="sm" /> },
+            { label: 'Dupe', val: <span className="font-black text-[#fbbf24] text-[13px] whitespace-nowrap">{sd?.dupeRating || '—'}</span> },
+          ].map((cell) => (
+            <div key={cell.label} className="flex flex-col min-w-0">
+              <div className="min-h-[32px] flex items-center justify-center border-b border-[#243049] bg-[#161f33] px-1.5 py-1.5 text-[11px] font-extrabold uppercase tracking-tight text-[#c8d4e6] whitespace-nowrap">
+                {cell.label}
+              </div>
+              <div className="min-h-[44px] flex-1 flex items-center justify-center px-1.5 py-2">
+                {cell.val}
               </div>
             </div>
+          ))}
+        </div>
 
-            {/* AppMedia Authentic Tier Ratings Grid (3x2 on mobile, 6x1 on >= sm) */}
-            <div className="overflow-hidden rounded-lg border border-[#243049] bg-[#0f1626] grid grid-cols-3 sm:grid-cols-6 divide-x divide-y sm:divide-y-0 divide-[#243049] text-center text-[13.5px]">
-              {[
-                { label: 'Overall', val: <TierRankBadge tier={sd?.appMediaTier || character.overallTier} size="sm" /> },
-                { label: 'General PvE', val: <TierRankBadge tier={sd?.pveTier || sd?.appMediaTier || character.overallTier} size="sm" /> },
-                { label: 'Vs. Boss', val: <TierRankBadge tier={sd?.bossTier || sd?.appMediaTier || character.overallTier} size="sm" /> },
-                { label: 'Gauntlet PvP', val: <TierRankBadge tier={sd?.pvpTier || character.overallTier} size="sm" /> },
-                { label: 'Reroll', val: <TierRankBadge tier={sd?.appMediaRerollTier || character.rerollTier} size="sm" /> },
-                { label: 'Dupe Priority', val: <span className="font-black text-[#fbbf24]">{sd?.dupeRating || '—'}</span> },
-              ].map((cell) => (
-                <div key={cell.label} className="flex flex-col">
-                  <div className="border-b border-[#243049] bg-[#161f33] px-1 py-1.5 text-[10.5px] sm:text-[11px] font-extrabold uppercase leading-tight tracking-tight text-[#c8d4e6]">
-                    {cell.label}
-                  </div>
-                  <div className="flex-1 flex items-center justify-center py-2.5">
-                    {cell.val}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Quick Summary & Strengths Bullet Box */}
-            <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-3 space-y-1.5">
-              <div className="text-[12.5px] font-extrabold text-[#93c5fd]">
-                [{character.name} Performance Summary]
-              </div>
-              <ul className="space-y-1 text-[13.5px] text-[#e2e8f0] leading-relaxed">
-                {evalBullets.map((b, i) => {
-                  const isSub = b.startsWith('↳');
-                  return (
-                    <li key={i} className={isSub ? 'pl-4 text-[12.5px] text-[#c8d4e6]' : 'flex items-start gap-1.5'}>
-                      {!isSub && <span className="text-[#3b82f6] font-bold">•</span>}
-                      <span>{b}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
+        {/* Summary Bullets */}
+        <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-3.5">
+          <ul className="space-y-1.5 text-[13.5px] text-[#e2e8f0] leading-relaxed">
+            {evalBullets.map((b, i) => {
+              const isSub = b.startsWith('↳');
+              return (
+                <li key={i} className={isSub ? 'pl-4 text-[12.5px] text-[#c8d4e6]' : 'flex items-start gap-2'}>
+                  {!isSub && <span className="text-[#3b82f6] font-bold shrink-0">•</span>}
+                  <span>{b}</span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
@@ -333,7 +346,7 @@ export function CharacterDetailMacro({
                   {sd.equipment.pveSetDetails.map((s, i) => (
                     <div key={i} className="flex items-center gap-2.5 rounded-lg border border-[#243049] bg-[#111827] px-3 py-2">
                       {s.iconUrl && (
-                        <img src={s.iconUrl} alt={s.name} className="h-10 w-10 rounded border border-[#334155] bg-[#090d16] p-0.5 object-contain shrink-0" loading="lazy" decoding="async" />
+                        <img src={s.iconUrl} alt={s.name} width={44} height={44} className="h-11 w-11 rounded border border-[#334155] bg-[#090d16] p-0.5 object-contain shrink-0" loading="lazy" decoding="async" />
                       )}
                       <div>
                         <div className="font-extrabold text-white text-[13.5px]">
@@ -362,7 +375,7 @@ export function CharacterDetailMacro({
                   {sd.equipment.pvpSetDetails.map((s, i) => (
                     <div key={i} className="flex items-center gap-2.5 rounded-lg border border-[#243049] bg-[#111827] px-3 py-2">
                       {s.iconUrl && (
-                        <img src={s.iconUrl} alt={s.name} className="h-10 w-10 rounded border border-[#334155] bg-[#090d16] p-0.5 object-contain shrink-0" loading="lazy" decoding="async" />
+                        <img src={s.iconUrl} alt={s.name} width={44} height={44} className="h-11 w-11 rounded border border-[#334155] bg-[#090d16] p-0.5 object-contain shrink-0" loading="lazy" decoding="async" />
                       )}
                       <div>
                         <div className="font-extrabold text-white text-[13.5px]">
@@ -433,10 +446,7 @@ export function CharacterDetailMacro({
           <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-4 space-y-3">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 place-items-center">
               {partyPartners.map((p, idx) => (
-                <div key={`${p.unit.slug}-${idx}`} className="flex flex-col items-center text-center space-y-1">
-                  <span className="rounded bg-[#161f33] border border-[#263452] px-2 py-0.5 text-[11.5px] font-extrabold text-[#93c5fd]">
-                    {p.position} · {p.unit.role}
-                  </span>
+                <div key={`${p.unit.slug}-${idx}`} className="flex flex-col items-center text-center">
                   <AppMediaIconCell
                     href={`/starsavior/characters/${p.unit.slug}`}
                     name={p.unit.name}
@@ -471,34 +481,38 @@ export function CharacterDetailMacro({
             ? `Recommended Arcana Deck: ${sd.arcanaDeckTitle}`
             : 'Recommended SSR Arcana Deck (5-Card Setup)'}
         </AppMediaH3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="space-y-2.5">
           {recArcana.map((a) => (
             <Link prefetch={false}
               key={a.slug}
               href={`/starsavior/arcana#${a.slug}`}
-              className="group flex items-start gap-3 rounded-lg border border-[#243049] bg-[#0f1626] p-3 hover:border-[#3b82f6] transition-colors"
+              className="group flex items-start gap-3.5 rounded-lg border border-[#243049] bg-[#0f1626] p-3 hover:border-[#3b82f6] transition-colors"
             >
               <img
                 src={a.imageUrl}
                 alt={a.name}
-                className="h-[68px] w-[68px] rounded-lg border-2 border-[#eab308]/75 object-cover shrink-0 bg-[#090d16]"
+                width={60}
+                height={60}
+                className="h-[60px] w-[60px] rounded-lg border-2 border-[#eab308]/75 object-cover shrink-0 bg-[#090d16]"
                 loading="lazy"
                 decoding="async"
               />
               <div className="min-w-0 flex-1 space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-extrabold text-[13.5px] text-white group-hover:text-[#60a5fa] truncate">
+                <div className="flex items-start justify-between gap-2.5">
+                  <span className="font-extrabold text-[14px] leading-snug text-white group-hover:text-[#60a5fa]">
                     {a.name}
                   </span>
-                  <TierRankBadge tier={a.staticData?.appMediaTier || a.tier} size="sm" />
+                  <div className="shrink-0">
+                    <TierRankBadge tier={a.staticData?.appMediaTier || a.tier} size="sm" />
+                  </div>
                 </div>
-                <div className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#93c5fd]">
+                <div className="flex flex-wrap items-center gap-1.5 text-[12.5px] font-bold text-[#93c5fd]">
                   {a.staticData?.statTagIconUrl && (
-                    <img src={a.staticData.statTagIconUrl} alt="" className="h-3.5 w-3.5 object-contain" loading="lazy" decoding="async" />
+                    <img src={a.staticData.statTagIconUrl} alt="" className="h-3.5 w-3.5 object-contain shrink-0" loading="lazy" decoding="async" />
                   )}
                   <span>{a.staticData?.statTag || 'Power'} · {a.staticData?.classBonus || 'Universal Bonus'}</span>
                 </div>
-                <p className="text-[12.5px] text-[#e8eff8] line-clamp-2">{a.effectSummary}</p>
+                <p className="text-[12.5px] text-[#e2e8f0] leading-relaxed">{a.effectSummary}</p>
               </div>
             </Link>
           ))}
@@ -506,10 +520,7 @@ export function CharacterDetailMacro({
 
         {/* AppMedia Training Point Bullets (ポイント) */}
         {sd?.journeyTrainingPoints && sd.journeyTrainingPoints.length > 0 && (
-          <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-3.5 space-y-1.5">
-            <div className="text-[12.5px] font-extrabold text-[#fbbf24]">
-              [Key Arcana Deck & Rescue Journey Points]
-            </div>
+          <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-3.5">
             <ul className="space-y-1 text-[13.5px] text-[#e2e8f0] leading-relaxed">
               {sd.journeyTrainingPoints.map((pt, idx) => (
                 <li key={idx} className="flex items-start gap-1.5">
@@ -524,15 +535,14 @@ export function CharacterDetailMacro({
         {/* AppMedia 5-Column Substitute Arcana Replacement Table */}
         {substituteColumns.length > 0 && (
           <>
-            <AppMediaH4 id="arcana-substitutes">Substitute Arcana Cards (Replacement Table)</AppMediaH4>
+            <AppMediaH4 id="arcana-substitutes">Substitute Arcana Cards</AppMediaH4>
             <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-3">
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {substituteColumns.map((col, idx) => (
                   <div
                     key={idx}
                     className="flex flex-col items-center rounded-lg border border-[#1e293b] bg-[#111827] p-2.5 space-y-1.5"
                   >
-                    <span className="text-[11.5px] font-bold text-[#c8d4e6]">Target SSR</span>
                     <AppMediaIconCell
                       href={`/starsavior/arcana#${col.targetSlug}`}
                       name={col.targetName}
@@ -541,7 +551,6 @@ export function CharacterDetailMacro({
                       size="sm"
                     />
                     <span className="text-sm font-black text-[#60a5fa]">↓</span>
-                    <span className="text-[11.5px] font-bold text-[#fbbf24]">Substitutes</span>
                     <div className="flex flex-col items-center gap-1.5 w-full">
                       {col.substitutes.map((sub, sIdx) => (
                         <AppMediaIconCell
@@ -672,7 +681,7 @@ export function CharacterDetailMacro({
         <AppMediaH2 id="dupe-reliance">{`${character.name}'s Limit Break (Dupe) Reliance`}</AppMediaH2>
         <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-3.5 space-y-1.5 text-[13.5px]">
           <div className="flex items-center justify-between">
-            <span className="font-extrabold text-[#93c5fd]">{character.name} Limit Break Priority Rating</span>
+            <span className="font-extrabold text-[#93c5fd]">Limit Break Priority</span>
             <span className="font-black text-[#fbbf24] text-[14px]">
               {sd?.dupeRating || '—'}
             </span>
@@ -748,7 +757,7 @@ export function CharacterDetailMacro({
           {sd?.skillLevelProgression?.basic && sd.skillLevelProgression.basic.length > 0 && (
             <>
               <AppMediaH3>Skill Level Enhancement Effects (Lv.2 – Lv.10)</AppMediaH3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 gap-3">
                 <div className="overflow-hidden rounded-lg border border-[#243049] bg-[#0f1626]">
                   <div className="border-b border-[#243049] bg-[#161f33] px-3 py-1.5 text-[12.5px] font-extrabold text-[#93c5fd]">
                     Basic Attack (Lv.2–10)
@@ -820,7 +829,7 @@ export function CharacterDetailMacro({
         </AppMediaH2>
 
         <AppMediaH3>General Combat Stats & Server Ranking (/ {totalUnits} Saviors)</AppMediaH3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-2 gap-2.5">
           <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-3 space-y-1.5">
             <div className="flex items-center justify-between text-[12.5px] font-bold text-[#c8d4e6]">
               <span>Attack (ATK)</span>
@@ -908,7 +917,7 @@ export function CharacterDetailMacro({
         {sd?.journeyStats && (
           <>
             <AppMediaH3>Rescue Journey Base Aptitudes</AppMediaH3>
-            <div className="grid grid-cols-5 gap-2 text-center text-[13.5px]">
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 text-center text-[13.5px]">
               <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-2.5">
                 <div className="text-[11.5px] font-bold text-[#c8d4e6]">Power</div>
                 <div className="mt-0.5 font-black text-white">{sd.journeyStats.power}</div>
@@ -937,14 +946,12 @@ export function CharacterDetailMacro({
           {sd?.curio && (
             <div className="rounded-lg border border-[#243049] bg-[#0f1626] p-3.5 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[12.5px] font-extrabold text-[#fbbf24] uppercase">
-                  Exclusive Curio · Rank {sd.curio.rank}
+                <span className="text-[12.5px] font-extrabold text-[#fbbf24]">
+                  Exclusive Curio
                 </span>
-                {sd.curio.rankNote && (
-                  <span className="text-[11.5px] font-semibold text-[#c8d4e6]">
-                    {sd.curio.rankNote}
-                  </span>
-                )}
+                <span className="rounded bg-[#161f33] border border-[#243049] px-2 py-0.5 text-[11.5px] font-bold text-[#c8d4e6]">
+                  Rank {sd.curio.rank}{sd.curio.rankNote ? ` · ${sd.curio.rankNote}` : ''}
+                </span>
               </div>
               <div className="flex items-start gap-3">
                 {sd.curio.iconUrl && (
@@ -1039,7 +1046,7 @@ export function CharacterDetailMacro({
         {sd?.resonanceTotalMaterials && sd.resonanceTotalMaterials.length > 0 && (
           <>
             <AppMediaH3>Total Materials Required for Full Resonance (Stages 1–10)</AppMediaH3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-[13.5px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[13.5px]">
               {sd.resonanceTotalMaterials.map((mat, idx) => (
                 <div
                   key={idx}
@@ -1067,7 +1074,7 @@ export function CharacterDetailMacro({
           {favoriteGifts.length > 0 && (
             <div className="space-y-2">
               <AppMediaH3>Favorite Gifts (Highest Affinity Bonus)</AppMediaH3>
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {favoriteGifts.map((g, i) => (
                   <div
                     key={i}
@@ -1097,7 +1104,7 @@ export function CharacterDetailMacro({
           {likedGifts.length > 0 && (
             <div className="space-y-2">
               <AppMediaH3>Liked Gifts (Bonus Affinity)</AppMediaH3>
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {likedGifts.map((g, i) => (
                   <div
                     key={i}
@@ -1130,11 +1137,11 @@ export function CharacterDetailMacro({
       {sd?.arkPointUrl && (
         <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 space-y-3">
           <AppMediaH2 id="ark-point">{`${character.name}'s Ark Point Illustration`}</AppMediaH2>
-          <div className="overflow-hidden rounded-lg border border-[#243049] bg-[#090d16] max-w-xl">
+          <div className="flex justify-center overflow-hidden rounded-lg border border-[#243049] bg-[#090d16]">
             <img
               src={sd.arkPointUrl}
               alt={`${character.name} Ark Point`}
-              className="w-full h-auto object-contain"
+              className="block mx-auto max-w-full w-auto h-auto object-contain"
               loading="lazy"
             />
           </div>
@@ -1186,18 +1193,9 @@ export function CharacterDetailMacro({
 
       {/* Contextual Internal Links: Similar Saviors + Next Limited Banner Prep */}
       <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
-          <h2 className="text-[14.5px] font-extrabold text-white">
-            Compare Similar {character.element} &amp; {character.role} Saviors
-          </h2>
-          <Link
-            prefetch={false}
-            href="/starsavior/guides/which-gacha-to-pull"
-            className="text-[12.5px] font-extrabold text-amber-300 hover:text-amber-200 hover:underline"
-          >
-            Dress Carnelia (SSS) &amp; Active Banner Priority →
-          </Link>
-        </div>
+        <h2 className="border-b border-[#1e293b] pb-2 text-[14.5px] font-extrabold text-white">
+          Similar {character.element} &amp; {character.role} Saviors
+        </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
           {similarSaviors.map((sim) => (
             <AppMediaIconCell

@@ -12,7 +12,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ascalon.fu
 );
 
 export const SITE_NAME = 'Ascalon.fun';
-export const SITE_LASTMOD_ISO = '2026-12-20T18:00:00.000Z';
+export const SITE_LASTMOD_ISO = '2026-12-23T00:30:00.000Z';
 
 export const MIN_INDEXABLE_GUIDE_UNIQUE_WORDS = 130;
 
@@ -204,7 +204,7 @@ export const HOME_PORTAL_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: 'Which strategy wikis are live on Ascalon.fun right now?',
-    a: 'Ascalon.fun hosts 16 live English-server strategy wiki hubs: Star Savior (Patch v2.4, 61 Saviors, 85 Arcana), Arknights: Endfield (36 operators, AIC Factory guide), Azur Promilia (V1.0 tier list, 90/80 no-50/50 pity, Kibo & AZPR1126 code), NTE (Ver 1.4, 24 Espers & codes), Stella Sora (41 Trekkers, Star Tower Quiz & discs), Silver Palace (Dec 14 launch, 6 active codes, 20 builds & 4 meta teams), ANANTA (Jan 15 launch hub, 11 story-unlocked characters & PC specs), Blue Archive (20 SSS/SS Students, reroll & raid squads), Wizardry Variants Daphne (20 Legendary Adventurers, 6-member parties & invite codes), SD Gundam G Generation Eternal (20 UR Mobile Suits, Master League S19 squads & 500-Diamond codes), Fate/Grand Order (22 Servants & 90++ looping comps), Arknights (24 ★6 Operators & CC#5 squads), Slime: Isekai Memories (26 EX units & promo codes), Puzzle & Dragons (22 leaders/subs & 59% Super Godfest breakdown), Pixel Heroes (23 Primal/Supreme/Radiant heroes & 23 permanent gift codes), and BanG Dream! Our Notes (26 ranked cards led by 155% PERFECT+ Halloween Taki & Winter Soyo, 1-min 33-pull reroll & Ave Mujica builds).',
+    a: 'Ascalon.fun hosts 16 live English-server strategy wiki hubs: Star Savior (Patch v2.4, 61 Saviors, 87 Arcana), Arknights: Endfield (36 operators, AIC Factory guide), Azur Promilia (V1.0 tier list, 90/80 no-50/50 pity, Kibo & AZPR1126 code), NTE (Ver 1.4, 24 Espers & codes), Stella Sora (41 Trekkers, Star Tower Quiz & discs), Silver Palace (Dec 14 launch, 6 active codes, 20 builds & 4 meta teams), ANANTA (Jan 15 launch hub, 11 story-unlocked characters & PC specs), Blue Archive (20 SSS/SS Students, reroll & raid squads), Wizardry Variants Daphne (20 Legendary Adventurers, 6-member parties & invite codes), SD Gundam G Generation Eternal (20 UR Mobile Suits, Master League S19 squads & 500-Diamond codes), Fate/Grand Order (22 Servants & 90++ looping comps), Arknights (24 ★6 Operators & CC#5 squads), Slime: Isekai Memories (26 EX units & promo codes), Puzzle & Dragons (22 leaders/subs & 59% Super Godfest breakdown), Pixel Heroes (23 Primal/Supreme/Radiant heroes & 23 permanent gift codes), and BanG Dream! Our Notes (26 ranked cards led by 155% PERFECT+ Halloween Taki & Winter Soyo, 1-min 33-pull reroll & Ave Mujica builds).',
   },
   {
     q: 'Which strategy wiki is launching next on Ascalon.fun?',
@@ -515,7 +515,7 @@ export function buildStarSaviorPortalJsonLd(patchVersion: string): Record<string
         name: 'Star Savior',
         alternateName: ['スターセイヴァー', 'StarSavior'],
         description:
-          'Star Savior is a Training RPG combining Rescue Journey character simulation, 85 Arcana training decks, and turn-based command battles across PC (Steam), iOS, and Android.',
+          'Star Savior is a Training RPG combining Rescue Journey character simulation, 87 Arcana training decks, and turn-based command battles across PC (Steam), iOS, and Android.',
         genre: ['Training RPG', 'Turn-Based RPG', 'Simulation RPG'],
         gamePlatform: ['PC (Steam)', 'iOS', 'Android'],
         operatingSystem: 'Windows, iOS, Android',
@@ -571,7 +571,7 @@ export function buildFaqNode(
 export const STAR_SAVIOR_TIER_LIST_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   {
     q: 'Who are the strongest SSS Tier characters in Star Savior (Patch v2.4)?',
-    a: 'The top 7 SSS Tier (Tier 0) Saviors in Star Savior Patch v2.4 are Witch of Favoritism, Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, Smile: Sunshine Cat, and Carnelia: Nightfall’s Eve (provisional SSS), dominating PvE campaign, Cube Palace bosses, and high-tier team compositions.',
+    a: 'The top 8 SSS Tier (Tier 0) Saviors in Star Savior Patch v2.4 are Witch of Favoritism, Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte, Smile: Sunshine Cat, Lacy: Butterfly Dream (Dress Lacy), and Carnelia: Nightfall’s Eve (provisional SSS), dominating PvE campaign, Cube Palace bosses, and high-tier team compositions.',
   },
   {
     q: 'How often is the Star Savior Tier List updated on Ascalon.fun?',
@@ -697,7 +697,7 @@ export const GUIDE_SPECIFIC_FAQS: Record<string, ReadonlyArray<{ q: string; a: s
   'event-choice-checker': [
     {
       q: 'How does the Star Savior Journey Event Choice Checker work?',
-      a: 'Search any of the 85 Arcana Events or 29 Rescue Journey Shared Events by title or card name to see exact stat gains, stamina costs, and skill hints for every dialogue choice before clicking in-game.',
+      a: 'Search any of the 87 Arcana Events or 29 Rescue Journey Shared Events by title or card name to see exact stat gains, stamina costs, and skill hints for every dialogue choice before clicking in-game.',
     },
   ],
 };
@@ -727,7 +727,7 @@ export const STAR_SAVIOR_CHARACTERS_FAQS: ReadonlyArray<{ q: string; a: string }
 export const STAR_SAVIOR_ARCANA_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   {
     q: 'How many Arcana cards exist in Star Savior and which stat tags matter most?',
-    a: 'There are 85 Arcana cards in Star Savior (50 SSR, 15 SR, and 20 R) categorized across Power, Health, Endurance, Focus, and Protect stat tags used to build Rescue Journey training decks.',
+    a: 'There are 87 Arcana cards in Star Savior (52 SSR, 15 SR, and 20 R) categorized across Power, Health, Endurance, Focus, and Protect stat tags used to build Rescue Journey training decks.',
   },
 ];
 

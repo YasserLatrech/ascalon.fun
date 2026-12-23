@@ -13,7 +13,7 @@ import { JsonLd } from '@/components/micro/JsonLd';
 
 export const revalidate = 300;
 
-const PAGE_TITLE = 'Star Savior Arcana Tier List & All 85 Cards Database';
+const PAGE_TITLE = 'Star Savior Arcana Tier List & All 87 Cards Database';
 const PAGE_DESC =
   'Star Savior Strongest Arcana Tier List & complete 85-card SSR/SR/R encyclopedia. Filter by Power, Health, Endurance, Focus & Protect tags and Special Potentials.';
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: PAGE_DESC,
   path: '/starsavior/arcana',
   ogImage: '/banners/starsavior/eyecatch/rank_arcana.webp',
-  ogImageAlt: 'Star Savior Strongest Arcana Tier List & 85 Cards Database',
+  ogImageAlt: 'Star Savior Strongest Arcana Tier List & 87 Cards Database',
   type: 'website',
   keywords: [
     'Star Savior Arcana tier list',
@@ -44,13 +44,13 @@ export default async function ArcanaTierListPage() {
           title: PAGE_TITLE,
           description: PAGE_DESC,
           path: '/starsavior/arcana',
-          breadcrumbLabel: 'Strongest Arcana Tier List (85 Cards)',
+          breadcrumbLabel: 'Strongest Arcana Tier List (87 Cards)',
           image: '/banners/starsavior/eyecatch/rank_arcana.webp',
           schemaType: 'CollectionPage',
           topArcana,
           faqs: STAR_SAVIOR_ARCANA_FAQS,
           datasetSchema: {
-            name: 'Star Savior All 85 Arcana Cards Dataset',
+            name: 'Star Savior All 87 Arcana Cards Dataset',
             description:
               'Complete 85-card SSR, SR, and R Star Savior Arcana database covering Stat Tags (Power, Health, Endurance, Focus, Protect), tier rankings, and Special Potentials.',
             variableMeasured: [
@@ -67,7 +67,7 @@ export default async function ArcanaTierListPage() {
         game={dataset.game}
         topCharacters={topUnits}
         activeNav="arcana"
-        breadcrumbLabel="Strongest Arcana Tier List (85 Cards)"
+        breadcrumbLabel="Strongest Arcana Tier List (87 Cards)"
       >
         <ArcanaTierListMacro dataset={toArcanaClientDataset(dataset)} />
       </WikiShell>

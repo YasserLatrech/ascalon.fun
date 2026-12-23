@@ -9,8 +9,8 @@ export const PIXEL_HEROES_DATASET: GachaWikiDataset = {
     publisher: 'EFUN / HaoPlay',
     genre: ['Pixel Idle RPG', 'Strategy RPG', 'Character Collector'],
     platforms: ['iOS', 'Android'],
-    patchLabel: 'Dec 2026 · Ice & Snow Festival + Wendy Rerun',
-    updatedAt: 'Dec 16, 2026',
+    patchLabel: 'Dec 22, 2026 · Wendy Rerun & Dragon Undertaker',
+    updatedAt: 'Dec 22, 2026',
     iconUrl: '/banners/games/pixel-heroes-icon.webp',
     bannerUrl: '/banners/games/pixel-heroes-hero.webp',
     cardBannerUrl: '/banners/menu/pixel-heroes/tier-list.webp',
@@ -22,7 +22,7 @@ export const PIXEL_HEROES_DATASET: GachaWikiDataset = {
     roleLabel: 'Class / Role',
     weaponLabel: 'Hero Grade',
     hubIntro:
-      'Complete English strategy wiki for Pixel Heroes: Tales of Emond (updated Dec 16, 2026). Features full Dec 2026 Primal/Supreme/Radiant SSS–A tier rankings led by Seki, Cain & Luna, Wendy, Manti, Theodore, Natsu, and Lucy, exact Stargazing (Sun/Moon/Omni) shard & Relic odds, 6 Formation guides, and 23 active Gift Codes.',
+      'Complete English strategy wiki for Pixel Heroes: Tales of Emond (updated Dec 22, 2026). Features full Dec 2026 Primal/Supreme/Radiant SSS–A tier rankings led by Seki, Cain & Luna, Wendy, Manti, Theodore, Natsu, and Lucy, Dragon Undertaker spotlight, Wendy Rerun (through Dec 30), Stargazing shard & Relic odds, 6 Formation guides, and 23 active Gift Codes.',
     footerNote: 'Pixel Heroes Strategy Wiki, Tier List, Stargazing Guide & Redeem Codes.',
   },
   menuBanners: [
@@ -89,14 +89,14 @@ export const PIXEL_HEROES_DATASET: GachaWikiDataset = {
       featuredNames: ['Cain & Luna', 'Theodore', 'Lia'],
     },
     {
-      id: 'px-diamond-summon',
-      title: 'Supreme Dual Pickup: Cain & Luna / Theodore (40 Daily Diamond Pulls)',
-      period: 'Dec 4 – Dec 17, 2026 23:59',
+      id: 'px-dragon-undertaker',
+      title: 'New Release Spotlight: Dragon Undertaker',
+      period: 'Active Dec 22, 2026',
       priority: 'S',
       bannerUrl: '/banners/gacha/pixel-heroes/diamond-summon.webp',
       summary:
-        'Shares up to 40 Diamond Summons per day across Supreme DPS duo Cain & Luna and #1 Supporter Theodore. Max out daily Diamond pulls during dual Supreme pickups because Supreme shards rarely drop in standard pools.',
-      featuredNames: ['Cain & Luna', 'Theodore'],
+        'Follows the concluded Cain & Luna / Theodore dual pickup (ended Dec 17). Evaluate Dragon Undertaker alongside the active Primal Hero Wendy Rerun (through Dec 30) and Ice & Snow Festival (through Jan 2).',
+      featuredNames: ['Dragon Undertaker', 'Wendy'],
     },
   ],
   rerollSummary:

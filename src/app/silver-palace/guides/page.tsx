@@ -122,7 +122,7 @@ export default function SilverPalaceGuidesPage() {
             <div>
               <h2 className="text-sm font-black text-white">Claim All 6 Launch Codes First</h2>
               <p className="text-xs text-[#cbd5e1]">
-                Redeem SILVERPALACE1214 &amp; 5 launch gift codes before pulling on Cinderella’s Repertoire banner.
+                Redeem all 6 active launch gift codes (JPOOH, SP777, SP888, SP1214, SILVERGIFT, SILVERPALACESPB) before pulling on Cinderella’s Repertoire banner.
               </p>
             </div>
             <Link

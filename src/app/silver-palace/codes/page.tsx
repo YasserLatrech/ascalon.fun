@@ -12,9 +12,9 @@ import { SILVER_PALACE_CODES, SILVER_PALACE_GAME } from '@/di/container';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Silver Palace Redeem Codes (Dec 20) — 7 Active Launch Rewards',
+  title: 'Silver Palace Redeem Codes (Dec 22) — 6 Active Launch Rewards',
   description:
-    'All 7 active Silver Palace global launch redeem codes: SILVERPALACE1214 (1,600 Reactor Crystals), JPOOH, SP777, SP888, SP1214, SILVERGIFT & SILVERPALACESPB plus PC, PS5 & iOS steps.',
+    'All 6 active Silver Palace global launch redeem codes: JPOOH, SP777, SP888, SP1214, SILVERGIFT & SILVERPALACESPB (plus archived SILVERPALACE1214) and PC, PS5 & iOS steps.',
   path: '/silver-palace/codes',
   ogImage: SILVER_PALACE_GAME.bannerUrl,
   ogImageAlt: 'Silver Palace Redeem Codes & Launch Rewards',

@@ -293,13 +293,7 @@ export function EquipmentCatalogView({
                             <img
                               src={it.imageUrl}
                               alt={it.name}
-                              className={`h-full w-full ${
-                                isCard
-                                  ? 'object-cover object-center'
-                                  : isPortrait
-                                  ? 'object-cover object-[50%_18%]'
-                                  : 'object-contain'
-                              }`}
+                              className="h-full w-full object-contain"
                               loading="eager"
                               decoding="async"
                             />
@@ -350,9 +344,9 @@ export function EquipmentCatalogView({
                       alt={it.name}
                       className={`${
                         isCard
-                          ? 'h-[75px] w-[150px] object-cover object-center'
+                          ? 'h-[75px] w-[150px] object-contain'
                           : isPortrait
-                          ? 'h-[140px] w-[112px] object-cover object-[50%_18%]'
+                          ? 'h-[140px] w-[112px] object-contain'
                           : 'h-[56px] w-[56px] object-contain p-0.5'
                       } rounded border border-[#334155] bg-[#080b12]`}
                       loading="eager"
@@ -577,7 +571,7 @@ export function EquipmentCatalogView({
       {companions && companions.length > 0 && companionsTitle && (
         <section className="space-y-3">
           <AppMediaH2 id={companionsId}>{companionsTitle}</AppMediaH2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 gap-2.5">
             {companions.map((comp) => (
               <article
                 key={comp.slug}

@@ -9,8 +9,8 @@ export const BANG_DREAM_ON_DATASET: GachaWikiDataset = {
     publisher: 'Bushiroad',
     genre: ['Rhythm Adventure', 'Band Ensemble RPG', 'Gacha Card Game'],
     platforms: ['iOS', 'Android'],
-    patchLabel: 'Dec 2026 · Lumiere de Noel Gacha & Holy Lights Event (3% SSR Member / 6% Snap)',
-    updatedAt: 'Dec 18, 2026',
+    patchLabel: 'Dec 22, 2026 · Happy Birthday 26-27 (Nagi & Tomori)',
+    updatedAt: 'Dec 22, 2026',
     iconUrl: '/banners/games/bang-dream-on-icon.webp',
     bannerUrl: '/banners/games/bang-dream-on-hero.webp',
     cardBannerUrl: '/banners/menu/bang-dream-on/tier-list.webp',
@@ -22,7 +22,7 @@ export const BANG_DREAM_ON_DATASET: GachaWikiDataset = {
     roleLabel: 'Band / Skill Type',
     weaponLabel: 'Live & Gekisou Skills',
     hubIntro:
-      'Complete English strategy wiki for BanG Dream! Our Notes (updated Dec 18, 2026). Covers the strongest SSS–S member card tier rankings led by [Tonight, Bound by Magic] Taki Shiina and [Winter Snowflake] Soyo Nagasaki (155% PERFECT+ score), active Lumiere de Noel & Ave Mujica Pick Up banners (3% SSR Member / 6% Snap), 1-minute 33-pull reroll routes, Ave Mujica & MyGO!!!!! band formations, and Serial Code redemption.',
+      'Complete English strategy wiki for BanG Dream! Our Notes (updated Dec 22, 2026). Covers the strongest SSS–S member card tier rankings led by [Tonight, Bound by Magic] Taki Shiina and [Winter Snowflake] Soyo Nagasaki (155% PERFECT+ score), active [Happy Birthday 26-27] Nagi Kotohira & Tomori Takamatsu pickups (3% SSR Member / 6% Snap), 1-minute 33-pull reroll routes, Ave Mujica & MyGO!!!!! band formations, and Serial Code redemption.',
     footerNote:
       'BanG Dream! Our Notes Strategy Wiki, Card Tier List, Best Band Teams, 1-Min Reroll Guide & Serial Codes.',
   },
@@ -60,24 +60,24 @@ export const BANG_DREAM_ON_DATASET: GachaWikiDataset = {
   ],
   gachaBanners: [
     {
-      id: 'bd-lumiere-de-noel',
-      title: 'Lumiere de Noel Gacha (Anon & Soyo Christmas Pick Up)',
-      period: 'Dec 9, 2026 – Dec 19, 2026 (14:59 JST)',
-      priority: 'S',
+      id: 'bd-birthday-nagi',
+      title: '[Happy Birthday 26-27] Nagi Kotohira Birthday Pickup',
+      period: 'Active Dec 22, 2026',
+      priority: 'A',
       bannerUrl: '/banners/gacha/bang-dream-on/lumiere-de-noel.webp',
       summary:
-        'Premier holiday limited banner starring two Tier 0 powerhouse cards: [Winter Snowflake] Soyo Nagasaki (155% PERFECT+ score Judge anchor) and [Present for You!] Anon Chihaya (up to 150% Life score + Tech +130% MyGO / +20% Deep Blue). Unmatched score push alongside Halloween Taki.',
-      featuredNames: ['[Winter Snowflake] Soyo Nagasaki', '[Present for You!] Anon Chihaya'],
+        'Following the close of Lumiere de Noel (Dec 19 14:59 JST), the birthday banner features [Happy Birthday 26-27] Nagi Kotohira. Review her card skills alongside Ave Mujica and MyGO!!!!! score anchors before spending Stars.',
+      featuredNames: ['[Happy Birthday 26-27] Nagi Kotohira'],
     },
     {
-      id: 'bd-holy-lights-event',
-      title: 'Event: Under the Holy Lights, The Lost Ones',
-      period: 'Dec 9, 2026 15:00 – Dec 18, 2026 14:59 JST',
-      priority: 'S',
+      id: 'bd-birthday-tomori',
+      title: '[Happy Birthday 26-27] Tomori Takamatsu Birthday Pickup',
+      period: 'Active Dec 22, 2026',
+      priority: 'A',
       bannerUrl: '/banners/gacha/bang-dream-on/holy-light-mygo.webp',
       summary:
-        'Seasonal MyGO!!!!! story & score-ranking event pairing directly with Deep Blue / Visual holiday MyGO!!!!! cards. Clear Live missions and event exchanges for bonus Stars, training materials, and event snapshots before Dec 18 close.',
-      featuredNames: ['[Winter Snowflake] Soyo Nagasaki', '[Present for You!] Anon Chihaya'],
+        'Following Under the Holy Lights, The Lost Ones (ended Dec 18 14:59 JST), [Happy Birthday 26-27] Tomori Takamatsu joins the birthday pickup alongside [Lit by Starlight] Taki Shiina.',
+      featuredNames: ['[Happy Birthday 26-27] Tomori Takamatsu', '[Lit by Starlight] Taki Shiina'],
     },
     {
       id: 'bd-ave-mujica-rates',

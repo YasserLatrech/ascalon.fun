@@ -14,11 +14,15 @@ import {
   STELLA_SORA_CHARACTERS,
   STELLA_SORA_GUIDE_ARTICLES,
 } from './container';
-import { getIndexableStarSaviorGuides, SITE_LASTMOD_ISO, SITE_URL } from '../application/seo.service';
+import { getIndexableStarSaviorGuides, SITE_LASTMOD_ISO } from '../application/seo.service';
 import {
+  GAME_LASTMOD_DATES,
+  buildSitemapIndexEntries,
   buildStarSaviorSitemapEntries,
+  groupSitemapEntriesByBucket,
   renderSitemapIndexXml,
   renderSitemapXml,
+  type SitemapBucketSlug,
   type SitemapUrlEntry,
 } from '../application/sitemap.service';
 
@@ -67,14 +71,42 @@ export async function buildFullSitemapResponse(): Promise<Response> {
   });
 }
 
-/** Builds a standards-compliant <sitemapindex> XML response referencing /sitemap.xml. */
-export async function buildSitemapIndexResponse(): Promise<Response> {
-  const xml = renderSitemapIndexXml([
-    {
-      loc: `${SITE_URL}/sitemap.xml`,
-      lastmod: SITE_LASTMOD_ISO.slice(0, 10),
+/** Returns canonical indexable sitemap URL entries belonging to a single game bucket. */
+export async function getSitemapEntriesByBucket(
+  slug: SitemapBucketSlug
+): Promise<SitemapUrlEntry[]> {
+  const allEntries = await getAllSitemapEntries();
+  const buckets = groupSitemapEntriesByBucket(allEntries);
+  return buckets[slug] ?? [];
+}
+
+/** Builds a clean UTF-8 XML sitemap HTTP response for /sitemaps/<slug>.xml. */
+export async function buildBucketSitemapResponse(
+  slug: SitemapBucketSlug
+): Promise<Response> {
+  const entries = await getSitemapEntriesByBucket(slug);
+  const xml = renderSitemapXml(entries);
+  const bucketLastmod =
+    entries.reduce((latest, item) => (item.lastmod > latest ? item.lastmod : latest), GAME_LASTMOD_DATES[slug]) ||
+    SITE_LASTMOD_ISO.slice(0, 10);
+
+  return new Response(xml, {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Last-Modified': new Date(`${bucketLastmod}T00:00:00.000Z`).toUTCString(),
+      'Cache-Control': 'public, max-age=3600, s-maxage=3600',
+      'X-Content-Type-Options': 'nosniff',
     },
-  ]);
+  });
+}
+
+/** Builds a standards-compliant <sitemapindex> XML response referencing all per-game /sitemaps/<slug>.xml files. */
+export async function buildSitemapIndexResponse(): Promise<Response> {
+  const allEntries = await getAllSitemapEntries();
+  const buckets = groupSitemapEntriesByBucket(allEntries);
+  const indexEntries = buildSitemapIndexEntries(buckets);
+  const xml = renderSitemapIndexXml(indexEntries);
 
   return new Response(xml, {
     status: 200,

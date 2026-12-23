@@ -157,11 +157,22 @@ import {
   serializeJsonLd,
 } from '../../application/seo.service';
 import {
+  GAME_LASTMOD_DATES,
+  SITEMAP_BUCKET_SLUGS,
+  buildSitemapIndexEntries,
   buildStarSaviorSitemapEntries,
+  groupSitemapEntriesByBucket,
   renderRssFeedXml,
   renderSitemapIndexXml,
   renderSitemapXml,
+  resolveSitemapBucketForPath,
 } from '../../application/sitemap.service';
+import {
+  DEFAULT_INDEXNOW_KEY,
+  buildIndexNowPayload,
+  normalizeIndexNowUrls,
+  submitIndexNowUrls,
+} from '../../application/indexnow.service';
 import {
   computeCountdownParts,
   computeElapsedParts,
@@ -175,7 +186,7 @@ import {
   sanitizeJsonPayload,
   timingSafeVerifyBearerSecret,
 } from '../../application/security.service';
-import { RevalidateBodySchema } from '../schemas';
+import { IndexNowSubmitBodySchema, RevalidateBodySchema } from '../schemas';
 import { buildGlobalSearchIndex, queryGlobalSearchIndex } from '../search-index';
 import {
   createAnalyticsService,
@@ -238,9 +249,9 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     }
   });
 
-  it('validates all 85 real Arcana cards (50 SSR + 15 SR + 20 R) and 5 banners with 0 CJK in English fields', () => {
-    expect(STAR_SAVIOR_ARCANA_SEED.length).toBe(85);
-    expect(STAR_SAVIOR_ARCANA_SEED.filter((a) => a.rarity === 'SSR').length).toBe(50);
+  it('validates all 87 real Arcana cards (52 SSR + 15 SR + 20 R) and 5 banners with 0 CJK in English fields', () => {
+    expect(STAR_SAVIOR_ARCANA_SEED.length).toBe(87);
+    expect(STAR_SAVIOR_ARCANA_SEED.filter((a) => a.rarity === 'SSR').length).toBe(52);
     expect(STAR_SAVIOR_ARCANA_SEED.filter((a) => a.rarity === 'SR').length).toBe(15);
     expect(STAR_SAVIOR_ARCANA_SEED.filter((a) => a.rarity === 'R').length).toBe(20);
     expect(STAR_SAVIOR_BANNERS_SEED.length).toBe(5);
@@ -258,7 +269,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     }
   });
 
-  it('verifies official in-game English Savior & Arcana names and all 85 subpage guides', () => {
+  it('verifies official in-game English Savior & Arcana names and all subpage guides', () => {
     const names = new Set(STAR_SAVIOR_CHARACTERS_SEED.map((c) => c.name));
     expect(names.has('Bunnygirl Charlotte')).toBe(true);
     expect(names.has('Carmen: Eternal Promise')).toBe(true);
@@ -845,7 +856,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
   });
 
   it('validates Global Omni-Search index (280+ entries), Google/IndexNow verification assets, and First-Party Analytics service', async () => {
-    // 1. Global Search Index across Hubs + 59 Saviors + 85 Arcana + Guides + Upcoming Games
+    // 1. Global Search Index across Hubs + 61 Saviors + 87 Arcana + Guides + Upcoming Games
     const dataset = {
       game: GameConfigEntitySchema.parse(STAR_SAVIOR_GAME_SEED),
       characters: STAR_SAVIOR_CHARACTERS_SEED.map((c, idx) =>
@@ -1093,7 +1104,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(liveItems[15]?.href).toBe('/bang-dream-on');
     expect(SILVER_PALACE_CHARACTERS).toHaveLength(20);
     expect(ANANTA_CHARACTERS).toHaveLength(11);
-    expect(AZUR_PROMILIA_CHARACTERS).toHaveLength(22);
+    expect(AZUR_PROMILIA_CHARACTERS).toHaveLength(23);
     expect(ENDFIELD_OPERATORS).toHaveLength(36);
     expect(NTE_CHARACTERS).toHaveLength(24);
     expect(STELLA_SORA_CHARACTERS).toHaveLength(41);
@@ -1354,7 +1365,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     for (const g of ENDFIELD_GEAR_SETS) expect(cjkRe.test(`${g.name} ${g.focus} ${g.priorityStats}`)).toBe(false);
     for (const cg of ENDFIELD_CONTENT_GUIDES) expect(cjkRe.test(`${cg.title} ${cg.summary} ${cg.bullets.join(' ')}`)).toBe(false);
 
-    expect(AZUR_PROMILIA_CHARACTERS.length).toBe(22);
+    expect(AZUR_PROMILIA_CHARACTERS.length).toBe(23);
     for (const ch of AZUR_PROMILIA_CHARACTERS) {
       const b = getAzurPromiliaCharacterBuild(ch.slug);
       expect(b).toBeTruthy();
@@ -1374,7 +1385,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(SILVER_PALACE_EPIPHANIES.length).toBe(29);
     expect(SILVER_PALACE_CATALYSTS.length).toBe(17);
     const spSlugs = new Set(SILVER_PALACE_CHARACTERS.map((ch) => ch.slug));
-    expect(SILVER_PALACE_CODES.filter((c) => c.status === 'Active').length).toBe(7);
+    expect(SILVER_PALACE_CODES.filter((c) => c.status === 'Active').length).toBe(6);
     expect(SILVER_PALACE_CODES.some((c) => c.code === 'SILVERPALACE1214')).toBe(true);
     expect(SILVER_PALACE_CODES.some((c) => c.code === 'JPOOH' && c.status === 'Active')).toBe(true);
     for (const team of SILVER_PALACE_TEAMS) {
@@ -1717,13 +1728,13 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     const repoSrc = fs.readFileSync(path.join(rootDir, 'src/infrastructure/repositories/wiki.repository.ts'), 'utf8');
     expect(repoSrc).toContain('mergeSeedMissingBySlug');
 
-    // Content freshness & Dec 14 2026 live parity + CTR/First-Mover SEO checks
+    // Content freshness & Dec 23 2026 live parity + CTR/First-Mover SEO checks
     const patchGuide = getStarSaviorGuideBySlug('patch-notes');
-    expect(patchGuide?.updatedAt).toBe('Dec 15, 2026');
+    expect(patchGuide?.updatedAt).toBe('Dec 23, 2026');
     expect(JSON.stringify(patchGuide)).toContain('Overload Cube');
     expect(JSON.stringify(patchGuide)).toContain('Intense Battle Requests');
     expect(JSON.stringify(patchGuide)).toContain('26THXCAPTAIN1ST');
-    expect(JSON.stringify(patchGuide)).toContain('Cosmo Gate Season P8');
+    expect(JSON.stringify(patchGuide)).toContain('Cosmo Gate P10');
     expect(JSON.stringify(patchGuide)).toContain('Bunnygirl Scarlet');
     expect(JSON.stringify(patchGuide)).toContain('Lacy: WHAT');
     expect(JSON.stringify(patchGuide)).not.toContain('Upcoming 1st Anniversary');
@@ -1736,21 +1747,21 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(JSON.stringify(cosmoGuide)).toContain('Manifestation of Divergence');
 
     const dressLacyGuide = getStarSaviorGuideBySlug('dress-lacy-release-build');
-    expect(dressLacyGuide?.updatedAt).toBe('Dec 15, 2026');
+    expect(dressLacyGuide?.updatedAt).toBe('Dec 23, 2026');
     expect(indexableSlugs.has('dress-lacy-release-build')).toBe(true);
-    expect(JSON.stringify(dressLacyGuide)).toContain('Dec 3, 2026');
-    expect(JSON.stringify(dressLacyGuide)).toContain('Dress Carnelia');
+    expect(JSON.stringify(dressLacyGuide)).toContain('Dec 25, 2026');
+    expect(JSON.stringify(dressLacyGuide)).toContain('Carnelia: Nightfall');
     const dressLacyLd = serializeJsonLd(buildGuideJsonLd(dressLacyGuide!));
     expect(dressLacyLd).toContain('"@type":"FAQPage"');
 
     const whichGacha = JSON.stringify(getStarSaviorGuideBySlug('which-gacha-to-pull'));
     expect(whichGacha).not.toContain('before Nov 13');
     expect(whichGacha).toContain('Updated through Gwen');
-    expect(whichGacha).toContain('Bunnygirl Scarlet');
+    expect(whichGacha).toContain('Bunnygirl Claire');
 
     expect(APPMEDIA_HOME_PORTAL_DATA.updatedAt).toBe('2026-12-15');
 
-    // Live Nov 30 Star Savior accuracy checks: Gwen SS promotion, exact tier counts, live banners & PvP SSS
+    // Live Dec 23 Star Savior accuracy checks: Gwen SS promotion, exact tier counts, live banners & PvP SSS
     const gwenChar = STAR_SAVIOR_CHARACTERS_SEED.find((c) => c.slug === 'gwen');
     expect(gwenChar?.overallTier).toBe('SS');
     expect(gwenChar?.staticData?.appMediaTier).toBe('SS');
@@ -1759,8 +1770,11 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       const t = ch.staticData?.appMediaTier ?? ch.overallTier;
       ssCounts[t] = (ssCounts[t] ?? 0) + 1;
     }
-    expect(ssCounts).toEqual({ SSS: 7, SS: 15, S: 16, A: 14, B: 6, C: 3 });
-    expect(STAR_SAVIOR_BANNERS_SEED.some((b) => b.slug === 'bunny-scarlet-pickup-gacha')).toBe(
+    expect(ssCounts).toEqual({ SSS: 8, SS: 13, S: 14, A: 12, B: 10, C: 4 });
+    expect(STAR_SAVIOR_BANNERS_SEED.some((b) => b.slug === 'dress-carnelia-pickup-gacha')).toBe(
+      true
+    );
+    expect(STAR_SAVIOR_BANNERS_SEED.some((b) => b.slug === 'dress-lacy-pickup-gacha')).toBe(
       true
     );
     expect(
@@ -1840,7 +1854,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
         ].flatMap((w) => w.units.map((u) => `/${w.game.slug}/characters/${u.slug}`)),
       }
     );
-    expect(fullSitemapEntries.length).toBe(571);
+    expect(fullSitemapEntries.length).toBe(572);
     const fullSitemapXml = renderSitemapXml(fullSitemapEntries);
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/blue-archive/tier-list</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/wizardry-daphne/tier-list</loc>');
@@ -1873,6 +1887,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/stella-sora/characters/origin-seina</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/arknights-endfield/operators/laevatain</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/arknights-endfield/operators/mimino</loc>');
+    expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/azur-promilia/characters/minamoto-chiyo</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/azur-promilia/characters/tushan-xiaoyu</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/silver-palace/characters/cinderella</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/silver-palace/characters/red-rose</loc>');
@@ -1924,11 +1939,11 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/reroll</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/teams</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/codes</loc>');
-    expect(xml).toContain('<lastmod>2026-12-20</lastmod>');
+    expect(xml).toContain('<lastmod>2026-12-22</lastmod>');
     expect([...xml.matchAll(/<loc>/g)].length).toBe(214);
 
     const sitemapIdxXml = renderSitemapIndexXml([
-      { loc: 'https://ascalon.fun/sitemap.xml', lastmod: '2026-12-20' },
+      { loc: 'https://ascalon.fun/sitemap.xml', lastmod: '2026-12-22' },
     ]);
     expect(sitemapIdxXml).toContain('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
     expect(sitemapIdxXml).toContain('<loc>https://ascalon.fun/sitemap.xml</loc>');
@@ -2506,5 +2521,151 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(headingsSrc).not.toContain('TIER_COLOR_STYLES');
     expect(tierBoardSrc).toContain('<TierRankBadge');
     expect(tierBoardSrc).not.toContain('SPECIAL_RANK_STYLES');
+  });
+
+  it('partitions sitemaps into 17 per-game buckets with truthful lastmod dates and validates IndexNow pipeline', async () => {
+    const rootDir = path.resolve(__dirname, '../../..');
+
+    // 1. Ordered bucket list & exact prefix classification (no arknights vs arknights-endfield collision)
+    expect(SITEMAP_BUCKET_SLUGS).toHaveLength(17);
+    expect(SITEMAP_BUCKET_SLUGS.slice(0, 5)).toEqual([
+      'core',
+      'starsavior',
+      'silver-palace',
+      'azur-promilia',
+      'arknights-endfield',
+    ]);
+    expect(resolveSitemapBucketForPath('/')).toBe('core');
+    expect(resolveSitemapBucketForPath('/arknights/tier-list')).toBe('arknights');
+    expect(resolveSitemapBucketForPath('/arknights-endfield/operators/laevatain')).toBe(
+      'arknights-endfield'
+    );
+    expect(resolveSitemapBucketForPath('https://ascalon.fun/silver-palace/codes')).toBe(
+      'silver-palace'
+    );
+
+    // 2. Zero losses, zero cross-bucket duplicates, truthful per-game lastmod dates
+    const indexable = getIndexableStarSaviorGuides(STAR_SAVIOR_GUIDES);
+    const allEntries = buildStarSaviorSitemapEntries(
+      STAR_SAVIOR_CHARACTERS_SEED.map((c) => c.slug),
+      indexable.map((g) => g.slug),
+      undefined,
+      {
+        nteSlugs: NTE_CHARACTERS.map((c) => c.slug),
+        stellaSoraSlugs: STELLA_SORA_CHARACTERS.map((c) => c.slug),
+        endfieldSlugs: ENDFIELD_OPERATORS.map((o) => o.slug),
+        azurPromiliaSlugs: AZUR_PROMILIA_CHARACTERS.map((c) => c.slug),
+        silverPalaceSlugs: SILVER_PALACE_CHARACTERS.map((c) => c.slug),
+        anantaSlugs: ANANTA_CHARACTERS.map((c) => c.slug),
+        guideArticlePaths: [
+          ...SILVER_PALACE_GUIDE_ARTICLES.map((a) => `/silver-palace/guides/${a.slug}`),
+          ...NTE_GUIDE_ARTICLES.map((a) => `/nte/guides/${a.slug}`),
+          ...STELLA_SORA_GUIDE_ARTICLES.map((a) => `/stella-sora/guides/${a.slug}`),
+          ...ENDFIELD_GUIDE_ARTICLES.map((a) => `/arknights-endfield/guides/${a.slug}`),
+          ...AZUR_PROMILIA_GUIDE_ARTICLES.map((a) => `/azur-promilia/guides/${a.slug}`),
+        ],
+        extraWikiUnitPaths: [
+          BLUE_ARCHIVE_DATASET,
+          WIZARDRY_DAPHNE_DATASET,
+          G_GENERATION_ETERNAL_DATASET,
+          FATE_GRAND_ORDER_DATASET,
+          ARKNIGHTS_DATASET,
+          SLIME_ISEKAI_MEMORIES_DATASET,
+          PUZZLE_AND_DRAGONS_DATASET,
+          PIXEL_HEROES_DATASET,
+          BANG_DREAM_ON_DATASET,
+        ].flatMap((w) => w.units.map((u) => `/${w.game.slug}/characters/${u.slug}`)),
+      }
+    );
+
+    const grouped = groupSitemapEntriesByBucket(allEntries);
+    const totalGrouped = SITEMAP_BUCKET_SLUGS.reduce((sum, slug) => sum + grouped[slug].length, 0);
+    expect(totalGrouped).toBe(allEntries.length);
+
+    expect(grouped.nte.every((e) => e.lastmod === '2026-12-16')).toBe(true);
+    expect(grouped['blue-archive'].every((e) => e.lastmod === '2026-12-19')).toBe(true);
+    expect(grouped['silver-palace'].every((e) => e.lastmod === '2026-12-22')).toBe(true);
+    expect(grouped.starsavior.every((e) => e.lastmod === '2026-12-22')).toBe(true);
+    expect(grouped.arknights.every((e) => e.lastmod === GAME_LASTMOD_DATES.arknights)).toBe(true);
+
+    const indexEntries = buildSitemapIndexEntries(grouped);
+    expect(indexEntries).toHaveLength(17);
+    expect(indexEntries[0]?.loc).toBe(`${SITE_URL}/sitemaps/core.xml`);
+    expect(indexEntries[1]?.loc).toBe(`${SITE_URL}/sitemaps/starsavior.xml`);
+    expect(indexEntries[2]?.loc).toBe(`${SITE_URL}/sitemaps/silver-palace.xml`);
+    expect(indexEntries.find((e) => e.loc.endsWith('/nte.xml'))?.lastmod).toBe('2026-12-16');
+
+    const indexXml = renderSitemapIndexXml(indexEntries);
+    expect(indexXml).toContain('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+    expect(indexXml).toContain(`<loc>${SITE_URL}/sitemaps/silver-palace.xml</loc>`);
+
+    expect(fs.existsSync(path.join(rootDir, 'src/app/sitemaps/[slug]/route.ts'))).toBe(true);
+    const nextConfigSrc = fs.readFileSync(path.join(rootDir, 'next.config.ts'), 'utf8');
+    expect(nextConfigSrc).toContain("source: '/sitemaps/:slug'");
+    expect(nextConfigSrc).toContain('sitemaps/');
+
+    // 3. IndexNow normalization, payload, dry-run & mocked batch submit
+    const normalized = normalizeIndexNowUrls([
+      '/silver-palace/tier-list#top',
+      'https://ascalon.fun/silver-palace/tier-list',
+      'https://evil.example/phish',
+      '/azur-promilia',
+      '',
+    ]);
+    expect(normalized).toEqual([
+      `${SITE_URL}/silver-palace/tier-list`,
+      `${SITE_URL}/azur-promilia`,
+    ]);
+
+    const payload = buildIndexNowPayload({
+      urls: ['/silver-palace'],
+      siteUrl: 'https://ascalon.fun',
+      key: DEFAULT_INDEXNOW_KEY,
+    });
+    expect(payload).toEqual({
+      host: 'ascalon.fun',
+      key: DEFAULT_INDEXNOW_KEY,
+      keyLocation: `https://ascalon.fun/${DEFAULT_INDEXNOW_KEY}.txt`,
+      urlList: ['https://ascalon.fun/silver-palace'],
+    });
+
+    let fetchCalls = 0;
+    const mockFetch = async () => {
+      fetchCalls += 1;
+      return new Response('', { status: fetchCalls === 1 ? 200 : 202 });
+    };
+
+    const dryRes = await submitIndexNowUrls({
+      urls: ['/silver-palace', '/azur-promilia'],
+      siteUrl: 'https://ascalon.fun',
+      dryRun: true,
+      fetchImpl: mockFetch as typeof fetch,
+    });
+    expect(dryRes.ok).toBe(true);
+    expect(dryRes.dryRun).toBe(true);
+    expect(dryRes.submittedCount).toBe(2);
+    expect(fetchCalls).toBe(0);
+
+    const manyUrls = Array.from({ length: 505 }, (_, i) => `/silver-palace/guides/g-${i}`);
+    const submitRes = await submitIndexNowUrls({
+      urls: manyUrls,
+      siteUrl: 'https://ascalon.fun',
+      fetchImpl: mockFetch as typeof fetch,
+    });
+    expect(submitRes.ok).toBe(true);
+    expect(submitRes.submittedCount).toBe(505);
+    expect(submitRes.batches).toHaveLength(2);
+    expect(submitRes.batches[0]).toEqual({ count: 500, status: 200, ok: true });
+    expect(submitRes.batches[1]).toEqual({ count: 5, status: 202, ok: true });
+    expect(fetchCalls).toBe(2);
+
+    // 4. Zod schema validation
+    expect(IndexNowSubmitBodySchema.safeParse({ scope: 'game', game: 'silver-palace' }).success).toBe(
+      true
+    );
+    expect(IndexNowSubmitBodySchema.safeParse({ scope: 'all', extra: true }).success).toBe(false);
+    expect(IndexNowSubmitBodySchema.safeParse({ scope: 'game', game: '../bad' }).success).toBe(false);
+    expect(fs.existsSync(path.join(rootDir, 'src/app/api/indexnow/route.ts'))).toBe(true);
+    expect(fs.existsSync(path.join(rootDir, 'scripts/submit-indexnow.mjs'))).toBe(true);
   });
 });
