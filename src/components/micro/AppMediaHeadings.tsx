@@ -268,7 +268,7 @@ export interface AppMediaIconCellProps {
   topLeftIconUrl?: string;
   topRightIconUrl?: string;
   badgeText?: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
 }
 
 export function AppMediaIconCell({
@@ -286,8 +286,21 @@ export function AppMediaIconCell({
       ? 'h-[74px] w-[74px]'
       : size === 'sm'
       ? 'h-[56px] w-[56px]'
+      : size === 'xs'
+      ? 'h-[42px] w-[42px] sm:h-[48px] sm:w-[48px]'
       : 'h-[64px] w-[64px]';
-  const maxW = size === 'lg' ? 'w-[82px]' : size === 'sm' ? 'w-[64px]' : 'w-[72px]';
+  const maxW =
+    size === 'lg'
+      ? 'w-[82px]'
+      : size === 'sm'
+      ? 'w-[64px]'
+      : size === 'xs'
+      ? 'w-full max-w-[64px] sm:max-w-[76px]'
+      : 'w-[72px]';
+  const labelCls =
+    size === 'xs'
+      ? 'mt-1 line-clamp-2 w-full text-[10px] sm:text-[10.5px] font-bold leading-tight text-[#e2e8f0] group-hover:text-[#60a5fa] break-words'
+      : 'mt-1 line-clamp-2 w-full text-[12.5px] font-bold leading-tight text-[#e2e8f0] group-hover:text-[#60a5fa]';
   const borderCls =
     rarity === 'SSR'
       ? 'border-[#eab308]/80 group-hover:border-[#fde047]'
@@ -326,7 +339,7 @@ export function AppMediaIconCell({
           </span>
         )}
       </div>
-      <span className="mt-1 line-clamp-2 w-full text-[12.5px] font-bold leading-tight text-[#e2e8f0] group-hover:text-[#60a5fa]">
+      <span className={labelCls}>
         {name}
       </span>
     </Link>

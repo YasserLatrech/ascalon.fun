@@ -97,9 +97,6 @@ export default function EndfieldOperatorsPage() {
             bannerUrl={ENDFIELD_GAME.bannerUrl}
             bannerAlt="Arknights: Endfield Operators"
             title="Arknights: Endfield Operators Directory"
-            badge={`${ENDFIELD_OPERATORS.length} Operators`}
-            badgeClass="bg-yellow-400 text-slate-950"
-            metaNote="Grouped by Operator Class; filter by Element or search by Weapon"
             objectPositionClass="object-[50%_22%]"
           />
 

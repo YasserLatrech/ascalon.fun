@@ -73,7 +73,7 @@ export default function AzurPromiliaCodesPage() {
             {
               title: 'Pre-Registration Launch Mail Bonus',
               paragraph:
-                'Open your Mailbox icon from the main Menu after unlocking Exploration: all V1.0 accounts receive Innocent Traces (Observation pulls), upgrade materials, and free 4â˜… Anise directly via Mail.',
+                'Open your Mailbox icon from the main Menu after unlocking Exploration: all V1.0 accounts receive Innocent Traces (Observation pulls), upgrade materials, and free 4★ Anise directly via Mail.',
             },
           ]}
         />

@@ -17,6 +17,14 @@ import {
   ENDFIELD_WEAPONS,
 } from '@/di/container';
 
+const WEAPON_BANNER_ICON: Record<string, string> = {
+  'jade-scroll-weapon': '/banners/equipment/endfield/jade-inside.webp',
+  'crimson-fang-weapon': '/banners/equipment/endfield/wolfscar.webp',
+  'moonlight-reflection-weapon': '/banners/equipment/endfield/tougetsu.webp',
+  'sweet-deal-weapon': '/banners/equipment/endfield/sweet-deal.webp',
+  'mission-accomplished-weapon': '/banners/equipment/endfield/mission-accomplished.webp',
+};
+
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
@@ -98,6 +106,7 @@ export default function EndfieldHubPage() {
           gachaMoreLabel="View Full Gacha Schedule & Reroll Tier List →"
           gachaBanners={ENDFIELD_BANNERS.slice(0, 3).map((b) => {
             const unit = b.featuredSlug ? opMap.get(b.featuredSlug) : undefined;
+            const weaponIcon = b.kind === 'Weapon' ? WEAPON_BANNER_ICON[b.id] : undefined;
             return {
               id: b.id,
               title: b.title,
@@ -107,8 +116,13 @@ export default function EndfieldHubPage() {
               badge: b.kind,
               period: b.period,
               featuredName: b.featuredLabel,
-              featuredHref: unit ? `/arknights-endfield/operators/${unit.slug}` : '/arknights-endfield/reroll',
-              featuredIconUrl: unit?.portraitUrl,
+              featuredHref:
+                b.kind === 'Weapon'
+                  ? '/arknights-endfield/weapons-gear'
+                  : unit
+                    ? `/arknights-endfield/operators/${unit.slug}`
+                    : '/arknights-endfield/reroll',
+              featuredIconUrl: weaponIcon || unit?.portraitUrl,
               note: b.note,
             };
           })}

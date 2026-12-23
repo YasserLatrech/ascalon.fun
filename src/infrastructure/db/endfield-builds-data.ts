@@ -9,6 +9,56 @@ import { ENDFIELD_OPERATORS } from './endfield-data';
 
 export const ENDFIELD_WEAPONS: ReadonlyArray<EndfieldWeaponEntry> = [
   {
+    slug: 'jade-inside',
+    name: 'Jade Inside',
+    tier: 'SS',
+    weaponType: 'Greatsword',
+    signatureFor: 'Su (Cryo/Heat Support & Immobilize)',
+    imageUrl: '/banners/equipment/endfield/jade-inside.webp',
+    summary:
+      'Su signature 6-star Greatsword (ATK 500, Intellect +20, Cryo DMG +5.6%, ATK +25.6%). Inflicting Immobilize increases target damage taken by +12.0% for 30s, and Immobilize or Ultimate boosts next Link Skill DMG by +45.0%.',
+  },
+  {
+    slug: 'type-42-strict-formation',
+    name: 'Type 42: Strict Formation',
+    tier: 'SS',
+    weaponType: 'Arts Unit',
+    signatureFor: 'Okugi (Universal Arts Carry/Buffer)',
+    imageUrl: '/banners/equipment/endfield/type-42-strict-formation.webp',
+    summary:
+      'Okugi signature 6-star Arts Unit (ATK 505, Intellect +20, Ultimate Gain Efficiency +6%). Flexes with Intellect vs Will to amplify personal Arts DMG and ATK on Infliction or increase enemy Arts DMG taken on Burst and Vulnerability.',
+  },
+  {
+    slug: 'tougetsu',
+    name: 'Questioning Moon',
+    tier: 'SS',
+    weaponType: 'Sword',
+    signatureFor: 'Minho (Electric Shock Carry & Team Buff)',
+    imageUrl: '/banners/equipment/endfield/tougetsu.webp',
+    summary:
+      'SS-rated 6-star Electric Sword (ATK 505) granting Will +20, ATK +5%, squad-wide ATK buffs whenever Skills apply Shock, and bonus Electric DMG upon consuming Arts Infliction.',
+  },
+  {
+    slug: 'prism-night-debut',
+    name: 'Prism Knight Debut',
+    tier: 'SS',
+    weaponType: 'Polearm',
+    signatureFor: 'Lino (Team Sustain & Support Buff)',
+    imageUrl: '/banners/equipment/endfield/prism-night-debut.webp',
+    summary:
+      'Lino signature 6-star Support Polearm (ATK 500) combining Will +20 and Healing Efficiency UP with team-wide sustain and offensive utility.',
+  },
+  {
+    slug: 'poem-of-mourning',
+    name: 'Poem of Mourning',
+    tier: 'SS',
+    weaponType: 'Arts Unit',
+    signatureFor: 'All Arts Casters & Supporters (Universal 5★)',
+    imageUrl: '/banners/equipment/endfield/poem-of-mourning.webp',
+    summary:
+      'Universal SS-rated 5-star Arts Unit (ATK 411, Intellect +16, ATK +4%, Max HP +10.0%). Casting Ultimate grants +8.0% ATK for 20s to squadmates of different elements.',
+  },
+  {
     slug: 'thermite-cutter',
     name: 'Thermite Cutter',
     tier: 'SS',
@@ -27,6 +77,56 @@ export const ENDFIELD_WEAPONS: ReadonlyArray<EndfieldWeaponEntry> = [
     imageUrl: '/banners/equipment/endfield/clavenger.webp',
     summary:
       'Signature Greatsword stacking massive Cryo & burst damage bonuses upon applying Cryo Infliction with tactical skills.',
+  },
+  {
+    slug: 'akae',
+    name: 'Crimson Plume',
+    tier: 'SS',
+    weaponType: 'Greatsword',
+    signatureFor: 'Mi Fu / Physical Break & Crash Greatsword',
+    imageUrl: '/banners/equipment/endfield/akae.webp',
+    summary:
+      'SS-rated 6-star Physical Greatsword (ATK 510) granting Strength +20, ATK +5%, Arts Intensity on Physical Fragility, and massive Physical DMG stacking when consuming Crash.',
+  },
+  {
+    slug: 'fushuu',
+    name: 'Solitary Boat',
+    tier: 'SS',
+    weaponType: 'Arts Unit',
+    signatureFor: 'Perlica / Zhuang Fangyi / Electric Arts Casters',
+    imageUrl: '/banners/equipment/endfield/fushuu.webp',
+    summary:
+      'SS-rated 6-star Electric Arts Unit (ATK 510) granting Will +20, ATK +5%, and stacking Battle Skill Electric DMG multipliers upon consuming Arts Abnormalities or activating Ultimates.',
+  },
+  {
+    slug: 'ochikusa',
+    name: 'Fallen Weeds',
+    tier: 'SS',
+    weaponType: 'Handcannon',
+    signatureFor: 'Tangtang (Cryo Infliction & Arts Fragility)',
+    imageUrl: '/banners/equipment/endfield/ochikusa.webp',
+    summary:
+      'Tangtang signature 6-star Cryo Handcannon (ATK 505) pairing Agility +20 and Cryo DMG +16% with +20% bonus Cryo DMG and enemy Arts Vulnerability on Skill or Ultimate Infliction.',
+  },
+  {
+    slug: 'wolfscar',
+    name: 'Wolfscar',
+    tier: 'S',
+    weaponType: 'Sword',
+    signatureFor: 'Rossi (Physical/Heat Crit Guard)',
+    imageUrl: '/banners/equipment/endfield/wolfscar.webp',
+    summary:
+      'Rossi signature 6-star Sword (ATK 505, Agility +20, Crit Rate +2.5%, ATK +16.0%). Critical hits stack Wolf Blood up to 16 times (+1.0% Physical & Heat DMG per stack), unlocking +24.9% bonus Physical & Heat DMG for 20s at max stacks.',
+  },
+  {
+    slug: 'sweet-deal',
+    name: 'Sweet Deal',
+    tier: 'S',
+    weaponType: 'Polearm',
+    signatureFor: 'Kay-chan (Nature SP & Arts Support)',
+    imageUrl: '/banners/equipment/endfield/sweet-deal.webp',
+    summary:
+      'Kay-chan signature 6-star Polearm (ATK 500, Strength +20, Nature DMG +5.6%, Ultimate Gain Efficiency +28.8%). SP-restoring skills stack +3.2% team ATK up to 3 times (30s) and Arts Burst grants +10.8% team Arts DMG (15s).',
   },
   {
     slug: 'flameforge',
@@ -91,7 +191,7 @@ export const ENDFIELD_WEAPONS: ReadonlyArray<EndfieldWeaponEntry> = [
   {
     slug: 'fuyao',
     name: 'Fuyao',
-    tier: 'A',
+    tier: 'S',
     weaponType: 'Sword',
     signatureFor: 'Physical Sword Attackers (Endministrator / Chen Qianyu)',
     imageUrl: '/banners/equipment/endfield/fuyao.webp',
@@ -101,12 +201,22 @@ export const ENDFIELD_WEAPONS: ReadonlyArray<EndfieldWeaponEntry> = [
   {
     slug: 'shiranui',
     name: 'Shiranui',
-    tier: 'A',
+    tier: 'S',
     weaponType: 'Sword',
     signatureFor: 'Pogranichnik (Physical Breach)',
     imageUrl: '/banners/equipment/endfield/shiranui.webp',
     summary:
       'Pogranichnik signature Sword boosting party Physical DMG and basic attack velocity.',
+  },
+  {
+    slug: 'jet-polearm',
+    name: 'J.E.T.',
+    tier: 'S',
+    weaponType: 'Polearm',
+    signatureFor: 'Lifeng / Kay-chan / Avywenna / Polearm Units',
+    imageUrl: '/banners/equipment/endfield/jet-polearm.webp',
+    summary:
+      'Top universal Polearm specializing in continuous Tactical & Link skill spam.',
   },
   {
     slug: 'great-thunderpatch',
@@ -119,56 +229,6 @@ export const ENDFIELD_WEAPONS: ReadonlyArray<EndfieldWeaponEntry> = [
       'Ember signature Greatsword strengthening squad shields and defensive counter scaling.',
   },
   {
-    slug: 'akae',
-    name: 'Crimson Plume',
-    tier: 'SS',
-    weaponType: 'Greatsword',
-    signatureFor: 'Rossi / Physical Break & Fragility Greatsword',
-    imageUrl: '/banners/equipment/endfield/akae.webp',
-    summary:
-      'SS-rated 6-star Physical Greatsword (ATK 510) granting Strength +20, ATK +5%, Arts Intensity on Physical Fragility, and massive Physical DMG stacking when consuming Crash.',
-  },
-  {
-    slug: 'tougetsu',
-    name: 'Questioning Moon',
-    tier: 'SS',
-    weaponType: 'Sword',
-    signatureFor: 'Minho (Electric Shock Carry & Team Buff)',
-    imageUrl: '/banners/equipment/endfield/tougetsu.webp',
-    summary:
-      'SS-rated 6-star Electric Sword (ATK 505) granting Will +20, ATK +5%, squad-wide ATK buffs whenever Skills apply Shock, and bonus Electric DMG upon consuming Arts Infliction.',
-  },
-  {
-    slug: 'fushuu',
-    name: 'Solitary Boat',
-    tier: 'SS',
-    weaponType: 'Arts Unit',
-    signatureFor: 'Perlica / Zhuang Fangyi / Electric Arts Casters',
-    imageUrl: '/banners/equipment/endfield/fushuu.webp',
-    summary:
-      'SS-rated 6-star Electric Arts Unit (ATK 510) granting Will +20, ATK +5%, and stacking Battle Skill Electric DMG multipliers upon consuming Arts Abnormalities or activating Ultimates.',
-  },
-  {
-    slug: 'ochikusa',
-    name: 'Fallen Weeds',
-    tier: 'SS',
-    weaponType: 'Handcannon',
-    signatureFor: 'Tangtang (Cryo Infliction & Arts Fragility)',
-    imageUrl: '/banners/equipment/endfield/ochikusa.webp',
-    summary:
-      'Tangtang signature 6-star Cryo Handcannon (ATK 505) pairing Agility +20 and Cryo DMG +16% with +20% bonus Cryo DMG and enemy Arts Vulnerability on Skill or Ultimate Infliction.',
-  },
-  {
-    slug: 'prism-night-debut',
-    name: 'Prism Knight Debut',
-    tier: 'SS',
-    weaponType: 'Polearm',
-    signatureFor: 'Lino (Team Sustain & Support Buff)',
-    imageUrl: '/banners/equipment/endfield/prism-night-debut.webp',
-    summary:
-      'Lino signature 6-star Support Polearm (ATK 500) combining Will +20 and Healing Efficiency UP with team-wide sustain and offensive utility.',
-  },
-  {
     slug: 'rising-star',
     name: 'Rising Star',
     tier: 'A',
@@ -177,16 +237,6 @@ export const ENDFIELD_WEAPONS: ReadonlyArray<EndfieldWeaponEntry> = [
     imageUrl: '/banners/equipment/endfield/rising-star.webp',
     summary:
       '5★ Support Handcannon (Base ATK 411, Strength +20, Ultimate Gain Efficiency +6%). Triggers +14% sub-stat scaling and grants +18.2% team Physical/Arts DMG for 20s on Crush or Arts Infliction.',
-  },
-  {
-    slug: 'jet-polearm',
-    name: 'J.E.T.',
-    tier: 'A',
-    weaponType: 'Polearm',
-    signatureFor: 'Su / Lifeng / Tangtang / Polearm Units',
-    imageUrl: '/banners/equipment/endfield/jet-polearm.webp',
-    summary:
-      'Top universal Polearm specializing in continuous Tactical & Link skill spam.',
   },
 ];
 
@@ -341,13 +391,27 @@ export function getEndfieldOperatorBuild(slug: string): EndfieldOperatorBuild | 
   const op: EndfieldOperator | undefined = ENDFIELD_OPERATORS.find((item) => item.slug === slug);
   if (!op) return null;
 
-  const matchingWeapons = ENDFIELD_WEAPONS.filter(
-    (w) => w.weaponType === op.weapon || w.signatureFor.toLowerCase().includes(op.name.toLowerCase())
+  const opNameLower = op.name.toLowerCase();
+  const tierWeight = (t: EndfieldWeaponEntry['tier']) => (t === 'SS' ? 30 : t === 'S' ? 20 : 10);
+  const sameTypeOrSig = ENDFIELD_WEAPONS.filter(
+    (w) => w.weaponType === op.weapon || w.signatureFor.toLowerCase().includes(opNameLower),
   );
-  const weaponPool = matchingWeapons.length >= 2 ? matchingWeapons : [
-    ...(matchingWeapons.length > 0 ? matchingWeapons : []),
-    ...ENDFIELD_WEAPONS.filter((w) => !matchingWeapons.includes(w)),
-  ];
+  const scoreWeapon = (w: EndfieldWeaponEntry) => {
+    const isSig = w.signatureFor.toLowerCase().includes(opNameLower);
+    const sameType = w.weaponType === op.weapon;
+    const base = isSig && sameType ? 100 : sameType ? 50 : 0;
+    return base + tierWeight(w.tier);
+  };
+  const sortedPool = [...sameTypeOrSig].sort((a, b) => scoreWeapon(b) - scoreWeapon(a));
+  const weaponPool =
+    sortedPool.length >= 2
+      ? sortedPool
+      : [
+          ...sortedPool,
+          ...ENDFIELD_WEAPONS.filter((w) => !sortedPool.includes(w)).sort(
+            (a, b) => tierWeight(b.tier) - tierWeight(a.tier),
+          ),
+        ];
   const bestWeapons = weaponPool.slice(0, 3).map((w, idx) => ({
     name: w.name,
     rank: idx === 0 ? 'BiS Pick' : `${w.tier} Alt`,
@@ -381,9 +445,8 @@ export function getEndfieldOperatorBuild(slug: string): EndfieldOperatorBuild | 
     overview: `${op.summary} Deploys as a ${op.rarity} ${op.element} ${op.className} wielding ${op.weapon} in ${op.tier}-tier Ver 1.7 Talos-II squads.`,
     ratings: [
       { label: 'Overall Tier', value: op.tier, isTier: true },
-      { label: 'Boss Hunt', value: op.tier === 'SSS' || op.tier === 'SS+' ? 'SSS' : op.tier, isTier: true },
-      { label: 'Outpost Defense', value: op.className === 'Supporter' || op.className === 'Caster' ? 'SS' : 'S', isTier: true },
-      { label: 'P0 Viability', value: 'High', isTier: false },
+      { label: 'Rarity', value: op.rarity, isTier: false },
+      { label: 'Combat Role', value: op.role, isTier: false },
     ],
     strengths: [
       `Excels inside ${op.element} Arts Infliction chains—coordinate ${op.weapon} Essence stats around ${gearMatch.priorityStats}.`,

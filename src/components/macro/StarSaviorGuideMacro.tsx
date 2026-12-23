@@ -35,16 +35,16 @@ interface GuideDeadlineEntry {
 
 const GUIDE_LIVE_DEADLINES: Record<string, GuideDeadlineEntry> = {
   'dress-lacy-release-build': {
-    label: 'Upcoming Limited Banner: Sun Assassin Dress Lacy Releases 2026/12/03 12:00 JST',
-    targetIso: '2026-12-03T12:00:00+09:00',
+    label: 'Live Banners: Dress Lacy (Extended ~2026/12/25 04:00 JST) & Dress Carnelia (~2027/01/01 04:00 JST)',
+    targetIso: '2026-12-25T04:00:00+09:00',
   },
   'promo-codes': {
     label: 'Active Code: 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniv Coins — Ends 2027/01/13 04:00 JST)',
     targetIso: '2027-01-13T04:00:00+09:00',
   },
   '1st-anniversary-gacha': {
-    label: '1st Anniversary Banners: Witch of Favoritism & Guile (Gille) (~2026/12/04 04:00 JST)',
-    targetIso: '2026-12-04T04:00:00+09:00',
+    label: '1st Anniversary Banners: Witch of Favoritism & Guile (Concluded 2026/12/04 04:00 JST)',
+    concludedText: 'Concluded · Dec 4 JST',
   },
   'cosmo-gate': {
     label: 'Cosmo Gate Season P8 Window: Mogulus / Baskervilles / Divergence (2026/11/19 – 11/26 JST)',
@@ -63,8 +63,8 @@ const GUIDE_LIVE_DEADLINES: Record<string, GuideDeadlineEntry> = {
     concludedText: 'Ended · Nov 13 JST',
   },
   'which-gacha-to-pull': {
-    label: '3 Live Banners: Witch of Favoritism & Guile (Gille) (~Dec 4) · Bunnygirl Scarlet (~Dec 3 04:00 JST)',
-    targetIso: '2026-12-03T04:00:00+09:00',
+    label: '3 Live Banners: Bunnygirl Claire (~Dec 24) · Dress Lacy (~Dec 25) · Dress Carnelia (~Jan 1, 2027 JST)',
+    targetIso: '2026-12-24T04:00:00+09:00',
   },
 };
 
@@ -93,7 +93,7 @@ export function StarSaviorGuideMacro({
             Star Savior {guide.category}
           </span>
           <span>
-            Last Updated: <time dateTime="2026-11-30T00:00:00Z">{guide.updatedAt}</time>
+            Last Updated: <time dateTime="2026-12-23T00:00:00Z">{guide.updatedAt}</time>
           </span>
         </div>
 

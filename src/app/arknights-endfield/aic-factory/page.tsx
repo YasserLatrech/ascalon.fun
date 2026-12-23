@@ -6,6 +6,8 @@ import {
   buildBreadcrumbNode,
   buildPageMetadata,
 } from '@/application/seo.service';
+import { AppMediaSpecTable } from '@/components/micro/AppMediaDataTable';
+import { AppMediaH2 } from '@/components/micro/AppMediaHeadings';
 import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
 import { JsonLd } from '@/components/micro/JsonLd';
 import { EndfieldShell } from '@/components/EndfieldShell';
@@ -51,34 +53,84 @@ export default function EndfieldAicFactoryPage() {
     <>
       <JsonLd data={jsonLd} />
       <EndfieldShell activeNav="aic-factory" breadcrumbLabel="AIC Factory">
-        <div className="space-y-3">
+        <div className="space-y-4">
           <GameHeaderBanner
             variant="subpage"
             aspect="wide"
             bannerUrl={ENDFIELD_GAME.bannerUrl}
             bannerAlt="Arknights: Endfield AIC Factory"
-            eyebrow="Talos-II Systems"
-            eyebrowClass="text-yellow-300"
             title="AIC Factory & Squad Combat"
             objectPositionClass="object-[50%_22%]"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-            {ENDFIELD_SYSTEMS.map((sys, idx) => (
-              <section
-                key={sys.id}
-                className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-1.5"
-              >
-                <div className="text-[10px] font-black uppercase text-yellow-300">
-                  0{idx + 1} · System
-                </div>
-                <h2 className="text-sm font-black text-white">{sys.title}</h2>
-                <p className="text-xs text-[#cbd5e1] leading-relaxed">{sys.summary}</p>
-              </section>
-            ))}
-          </div>
+          <section className="space-y-2.5">
+            <AppMediaH2 id="development-priority">AIC Industrial Development Priority</AppMediaH2>
+            <AppMediaSpecTable
+              headers={['Category', 'Priority', 'Unlock Focus']}
+              rows={[
+                [
+                  'Raw Material Mining',
+                  '★★★★★ (Highest)',
+                  'Unlock automated Ore Mining Rigs early to prevent bottlenecks across all assembly lines.',
+                ],
+                [
+                  'Power & Core Grid',
+                  '★★★★★ (Highest)',
+                  'Maintain surplus power relays and Originium Battery loops so production never browns out.',
+                ],
+                [
+                  'Material Processing',
+                  '★★★★☆ (High)',
+                  'Smelters, Crushers, and Component Assemblers required to craft Gold Talos-II gear blueprints.',
+                ],
+                [
+                  'Exploration Support',
+                  '★★★★☆ (High)',
+                  'Zipline relays and field terminals speeding up Valley IV survey traversal and supply drops.',
+                ],
+                [
+                  'Logistics & Transport',
+                  '★★★☆☆ (Medium)',
+                  'Conveyor splitters and storage buffers once primary mining and smelting ratios stabilize.',
+                ],
+                [
+                  'Combat Support',
+                  '★★☆☆☆ (Low)',
+                  'Automated defense turrets; invest after core resource and gear production lines are running.',
+                ],
+              ]}
+            />
+          </section>
 
-          <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-2">
+          <section className="space-y-2.5">
+            <AppMediaH2 id="expansion-flow">How to Expand Your AIC Factory</AppMediaH2>
+            <div className="rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#1e293b]">
+              {[
+                'Collect Basic Industry Points from Agreement Survey Devices across Talos-II.',
+                'Unlock priority blueprints and processing recipes in the order listed above.',
+                'Expand zone cores through main story progression to open additional factory power loops.',
+              ].map((step, i) => (
+                <div key={step} className="flex items-start gap-2.5 px-3 py-2.5 text-[13px] text-[#dbe7f7] leading-relaxed">
+                  <span className="shrink-0 font-black text-yellow-300">{i + 1}.</span>
+                  <span>{step}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="space-y-2.5">
+            <AppMediaH2 id="talos-systems">Core Talos-II Systems</AppMediaH2>
+            <div className="rounded-none border border-[#232e47] bg-[#0e1422] divide-y divide-[#1e293b]">
+              {ENDFIELD_SYSTEMS.map((sys) => (
+                <div key={sys.id} className="px-3.5 py-3 space-y-1">
+                  <h3 className="text-[13.5px] font-black text-white">{sys.title}</h3>
+                  <p className="text-[12.5px] text-[#cbd5e1] leading-relaxed">{sys.summary}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="rounded-none border border-[#232e47] bg-[#0e1422] p-3.5 space-y-2">
             <h2 className="text-sm font-black text-white">
               Talos-II Industrial Priorities &amp; Combat Loop Alignment
             </h2>

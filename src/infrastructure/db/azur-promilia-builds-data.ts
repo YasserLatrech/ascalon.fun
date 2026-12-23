@@ -108,6 +108,28 @@ export const AZUR_PROMILIA_ANIMAS: ReadonlyArray<AzurPromiliaAnimaEntry> = [
     summary:
       'Consistent Break/Energy Anima keeping Partner switches and Kibo Ultimates humming smoothly.',
   },
+  {
+    slug: 'dream-of-a-thousand-dawns',
+    name: 'Dream of a Thousand Dawns',
+    targetRole: 'Amplify',
+    tier: 'S',
+    mainStats: 'HP 3,492 · ATK 635 · DEF 173 · Special 270',
+    imageUrl: '/banners/equipment/azur-promilia/dream-of-a-thousand-dawns.webp',
+    bestUsers: 'Lan Xiangzi, Protagonist',
+    summary:
+      'Signature 5★ Amplify Anima for Lan Xiangzi. Dealing Dark DMG increases team ATK by +8.8% (max 5 stacks, 20s duration, 2.8s CD).',
+  },
+  {
+    slug: 'thorough-cleaning',
+    name: 'Thorough Cleaning!',
+    targetRole: 'Break',
+    tier: 'S',
+    mainStats: 'HP 3,708 · ATK 635 · DEF 148 · Special 180',
+    imageUrl: '/banners/equipment/azur-promilia/thorough-cleaning.webp',
+    bestUsers: 'Casbel',
+    summary:
+      'Signature 5★ Break Anima for Casbel. Consuming Thunder or Dark Sigils via Charged Attacks grants +18% Break Efficiency (24s); consuming them via Star Ult grants +24% team Crit Rate (24s).',
+  },
 ];
 
 export const AZUR_PROMILIA_SIGIL_SETS: ReadonlyArray<AzurPromiliaSigilSetEntry> = [
@@ -248,7 +270,7 @@ export const AZUR_PROMILIA_CONTENT_GUIDES: ReadonlyArray<AzurPromiliaContentGuid
       'Reroll timing breakdown: when guest-account rerolling makes sense and why most players can skip straight into progression.',
     bullets: [
       'Each Azur Promilia reroll cycle takes 30–60 minutes because story & Observation unlocks are gated behind opening Promilia exploration.',
-      'If rerolling, log in as Guest, claim pre-registration Mail rewards (4-Star Anise + Innocent Traces), redeem AZPR1126, and target Tushan Xiaoyu (SS).',
+      'If rerolling, log in as Guest, claim pre-registration Mail rewards (4-Star Anise + Innocent Traces), redeem AZPR1126, and target active limited pickup Minamoto Chiyo (SS).',
       'Reset via Title Screen -> Menu -> Delete User Data; if skipping reroll, lean on the 90/80 no-50/50 pity and 5-Star Selectors (Metsa/Rubina/Luruka).',
     ],
   },
@@ -282,17 +304,27 @@ export function getAzurPromiliaCharacterBuild(slug: string): AzurPromiliaCharact
   const ch: AzurPromiliaCharacter | undefined = AZUR_PROMILIA_CHARACTERS.find((item) => item.slug === slug);
   if (!ch) return null;
 
+  const chNameLower = ch.name.toLowerCase();
+  const tierWeight = (t: AzurPromiliaAnimaEntry['tier']) => (t === 'SS' ? 30 : t === 'S' ? 20 : 10);
   const matchedAnimas = AZUR_PROMILIA_ANIMAS.filter(
-    (a) => a.targetRole === ch.role || a.bestUsers.toLowerCase().includes(ch.name.toLowerCase())
+    (a) => a.targetRole === ch.role || a.bestUsers.toLowerCase().includes(chNameLower),
   ).sort((a, b) => {
-    const aDirect = a.bestUsers.toLowerCase().includes(ch.name.toLowerCase()) ? 1 : 0;
-    const bDirect = b.bestUsers.toLowerCase().includes(ch.name.toLowerCase()) ? 1 : 0;
-    return bDirect - aDirect;
+    const score = (x: AzurPromiliaAnimaEntry) => {
+      const direct = x.bestUsers.toLowerCase().includes(chNameLower) ? 100 : 0;
+      const roleMatch = x.targetRole === ch.role ? 50 : 0;
+      return direct + roleMatch + tierWeight(x.tier);
+    };
+    return score(b) - score(a);
   });
-  const animaPool = matchedAnimas.length >= 2 ? matchedAnimas : [
-    ...(matchedAnimas.length > 0 ? matchedAnimas : []),
-    ...AZUR_PROMILIA_ANIMAS.filter((a) => !matchedAnimas.includes(a)),
-  ];
+  const animaPool =
+    matchedAnimas.length >= 2
+      ? matchedAnimas
+      : [
+          ...matchedAnimas,
+          ...AZUR_PROMILIA_ANIMAS.filter((a) => !matchedAnimas.includes(a)).sort(
+            (a, b) => tierWeight(b.tier) - tierWeight(a.tier),
+          ),
+        ];
   const bestAnimas = animaPool.slice(0, 3).map((a, idx) => ({
     name: a.name,
     rank: idx === 0 ? 'BiS Pick' : `${a.tier} Alt`,
@@ -325,9 +357,8 @@ export function getAzurPromiliaCharacterBuild(slug: string): AzurPromiliaCharact
     } ${ch.role} unit.`,
     ratings: [
       { label: 'Overall Tier', value: ch.tier, isTier: true },
-      { label: 'Boss Raid', value: ch.tier === 'SS' ? 'SS' : 'S', isTier: true },
-      { label: 'Exploration', value: isSupport ? 'S' : 'SS', isTier: true },
-      { label: 'Role Focus', value: ch.role, isTier: false },
+      { label: 'Element', value: ch.secondaryElement ? `${ch.element} / ${ch.secondaryElement}` : ch.element, isTier: false },
+      { label: 'Combat Role', value: ch.role, isTier: false },
     ],
     strengths: [
       `No-50/50 90-pull character banner & 80-pull Anima pity make building ${ch.name} highly F2P-accessible.`,

@@ -126,7 +126,7 @@ export default async function EndfieldOperatorDetailPage({
           recommendedTeams={teamsToShow.map((team) => ({
             id: team.id,
             name: team.name,
-            tag: `${team.elementFocus} · ${team.badge}`,
+            tag: team.elementFocus,
             href: `/arknights-endfield/teams#${team.id}`,
             summary: team.rotationSummary,
             members: team.memberSlugs

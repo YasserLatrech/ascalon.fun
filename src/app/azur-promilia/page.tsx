@@ -38,7 +38,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function AzurPromiliaHubPage() {
   const charMap = new Map(AZUR_PROMILIA_CHARACTERS.map((c) => [c.slug, c]));
-  const tushan = charMap.get('tushan-xiaoyu');
+  const chiyo = charMap.get('minamoto-chiyo');
 
   const jsonLd = buildGameHubJsonLd({
     gameSlug: 'azur-promilia',
@@ -100,28 +100,28 @@ export default function AzurPromiliaHubPage() {
           gachaBanners={[
             {
               id: 'ap-destiny',
-              title: 'Peach Blossom Pact (Destiny Observation)',
+              title: 'Blade Concealing a Flame Heart',
               href: '/azur-promilia/reroll',
-              bannerUrl: '/banners/gacha/azur-promilia/peach-blossom-pact.webp',
-              rating: '★★★★★ Top Pull',
-              badge: '90 Pity · Zero 50/50',
-              period: 'V1.0 Featured Limited Banner',
-              featuredName: 'Tushan Xiaoyu (SS Wind/Light Assault)',
-              featuredHref: '/azur-promilia/characters/tushan-xiaoyu',
-              featuredIconUrl: tushan?.portraitUrl,
+              bannerUrl: '/banners/gacha/azur-promilia/flame-heart-chiyo.webp',
+              rating: '★★★★★',
+              badge: '90 Pity · No 50/50',
+              period: 'Dec 17, 2026 – Jan 5, 2027',
+              featuredName: 'Minamoto Chiyo (SS Dark Burst)',
+              featuredHref: '/azur-promilia/characters/minamoto-chiyo',
+              featuredIconUrl: chiyo?.portraitUrl,
               note: AZUR_PROMILIA_GACHA_SPECS.characterBanner,
             },
             {
               id: 'ap-bond',
-              title: "Dream's Memory (Bond Observation)",
+              title: 'Lone Sword to Its Sheath',
               href: '/azur-promilia/gacha-kibo',
-              bannerUrl: '/banners/gacha/azur-promilia/dreams-memory-anima.webp',
-              rating: '★★★★☆ Anima Pool',
-              badge: '80 Pity · Guaranteed',
-              period: 'Ongoing Limited Anima Scout',
-              featuredName: AZUR_PROMILIA_ANIMAS[0]?.name || 'Secret Ritual Under the Moon',
-              featuredHref: '/azur-promilia/anima-kibo',
-              featuredIconUrl: AZUR_PROMILIA_ANIMAS[0]?.imageUrl,
+              bannerUrl: '/banners/gacha/azur-promilia/lone-sword-anima.webp',
+              rating: '★★★★★',
+              badge: '80 Pity · No 50/50',
+              period: 'Dec 17, 2026 – Jan 5, 2027',
+              featuredName: 'Phantom Blade Slash (SS Burst Anima)',
+              featuredHref: '/azur-promilia/anima-kibo#phantom-blade-slash',
+              featuredIconUrl: '/banners/equipment/azur-promilia/phantom-blade-slash.webp',
               note: AZUR_PROMILIA_GACHA_SPECS.animaBanner,
             },
           ]}

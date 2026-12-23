@@ -10,6 +10,7 @@ import {
 } from '@/application/seo.service';
 import { AzurPromiliaShell } from '@/components/AzurPromiliaShell';
 import { WikiGuideListGrid } from '@/components/medium/WikiGuideListGrid';
+import { AppMediaH2 } from '@/components/micro/AppMediaHeadings';
 import { GameHeaderBanner } from '@/components/micro/GameHeaderBanner';
 import { JsonLd } from '@/components/micro/JsonLd';
 import {
@@ -21,7 +22,7 @@ import {
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Azur Promilia Endgame, Homestead & Kibo Breeding Guides â€” V1.0',
+  title: 'Azur Promilia Endgame, Homestead & Kibo Breeding Guides — V1.0',
   description:
     'Complete Azur Promilia V1.0 progression guide: Star Break / Resonance reactions, Homestead Kibo Shiny breeding & Boss / Tower clears.',
   path: '/azur-promilia/guides',
@@ -66,29 +67,9 @@ export default function AzurPromiliaGuidesPage() {
             aspect="wide"
             bannerUrl="/banners/games/azur-promilia-wiki-hero.webp"
             bannerAlt="Azur Promilia Endgame and Content Guides"
-            eyebrow="V1.0"
-            eyebrowClass="text-emerald-300"
-            title="Azur Promilia Endgame, Homestead &amp; Combat Guides"
-            badge={`${AZUR_PROMILIA_CONTENT_GUIDES.length} Core Guides`}
-            badgeClass="bg-emerald-400 text-slate-950"
-            metaNote="Elemental Break chains, Homestead Kibo & daily stamina"
+            title="Azur Promilia Endgame, Homestead & Combat Guides"
             objectPositionClass="object-[48%_18%]"
           />
-
-          <nav
-            aria-label="Quick guide jump links"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#243049] bg-[#111726] p-2.5"
-          >
-            {AZUR_PROMILIA_CONTENT_GUIDES.map((g) => (
-              <a
-                key={g.id}
-                href={`#${g.id}`}
-                className="rounded-md border border-[#26334d] bg-[#161f33] px-2.5 py-1 text-[11px] font-bold text-[#e2e8f0] hover:border-emerald-400/70 hover:text-emerald-300 transition-colors"
-              >
-                {g.category}
-              </a>
-            ))}
-          </nav>
 
           <section aria-labelledby="all-ap-guides">
             <WikiGuideListGrid
@@ -99,42 +80,45 @@ export default function AzurPromiliaGuidesPage() {
             />
           </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {AZUR_PROMILIA_CONTENT_GUIDES.map((guide) => (
-              <section
-                key={guide.id}
-                id={guide.id}
-                className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4 space-y-2.5"
-              >
-                <div className="border-b border-[#1e293b] pb-2">
-                  <div className="text-[11px] font-bold text-emerald-300">{guide.category}</div>
-                  <h2 className="text-sm font-black text-white">{guide.title}</h2>
-                </div>
-                <p className="text-xs leading-relaxed text-[#dbe7f7]">{guide.summary}</p>
-                <ul className="space-y-1.5 text-xs text-[#cbd5e1]">
-                  {guide.bullets.map((bullet) => (
-                    <li key={bullet} className="rounded-lg border border-[#1e293b] bg-[#0b111e] px-3 py-2">
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
+          <section className="space-y-3">
+            <AppMediaH2 id="ap-topic-guides">Key Progression &amp; Event Guides</AppMediaH2>
+            <div className="space-y-3">
+              {AZUR_PROMILIA_CONTENT_GUIDES.map((guide) => (
+                <section
+                  key={guide.id}
+                  id={guide.id}
+                  className="rounded-none border border-[#232e47] bg-[#0e1422] p-3.5 space-y-2.5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
+                    <h3 className="text-sm font-black text-white">{guide.title}</h3>
+                    <span className="text-[11px] font-bold text-emerald-300">{guide.category}</span>
+                  </div>
+                  <p className="text-[13px] leading-relaxed text-[#dbe7f7]">{guide.summary}</p>
+                  <ul className="space-y-1.5 text-[12.5px] text-[#cbd5e1]">
+                    {guide.bullets.map((bullet) => (
+                      <li key={bullet} className="rounded-none border border-[#1e293b] bg-[#0b111e] px-3 py-2">
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </section>
 
-          <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 flex flex-wrap items-center justify-between gap-2">
+          <section className="rounded-none border border-[#232e47] bg-[#0e1422] p-3.5 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-black text-white">Check No-50/50 Gacha Pity &amp; Selectors</h2>
               <p className="text-xs text-[#cbd5e1]">
-                Review 90/80 pity thresholds and standard 5â˜… exchange priorities before investing launch pulls.
+                Review 90/80 pity thresholds and standard 5★ exchange priorities before investing launch pulls.
               </p>
             </div>
             <Link
               prefetch={false}
               href="/azur-promilia/gacha-kibo"
-              className="rounded-lg bg-emerald-400 px-3 py-1.5 text-xs font-black text-slate-950 hover:bg-emerald-300"
+              className="rounded bg-emerald-400 px-3 py-1.5 text-xs font-black text-slate-950 hover:bg-emerald-300"
             >
-              Open Gacha &amp; Pity Guide â†’
+              Open Gacha &amp; Pity Guide →
             </Link>
           </section>
         </div>

@@ -34,8 +34,8 @@ const ARCANA_TOC = [
     id: 'arcana-latest-news',
     label: 'Strongest Arcana Latest Release Info',
     subItems: [
-      { id: 'arcana-new-maid-ceres', label: 'Maid Ceres SSR Arcana "Grueling Ordeal" Implemented!' },
-      { id: 'arcana-new-seira', label: 'Seira SSR Arcana "Drowsy Day Out" Implemented!' },
+      { id: 'arcana-new-dedication', label: 'Lacy: Butterfly Dream SSR Arcana "A Dedication to You" (S Rank)' },
+      { id: 'arcana-new-dance-at-dawn', label: 'Carnelia: Nightfall\'s Eve SSR Arcana "Dance at Dawn" (A Rank)' },
     ],
   },
   {
@@ -65,7 +65,7 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
   const [selectedRarity, setSelectedRarity] = useState<string>('ALL');
   const [selectedTag, setSelectedTag] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [mobileMatrixView, setMobileMatrixView] = useState<boolean>(false);
+  const [mobileMatrixView, setMobileMatrixView] = useState<boolean>(true);
 
   const ssrArcana = useMemo(() => arcana.filter((a) => a.rarity === 'SSR'), [arcana]);
 
@@ -171,7 +171,7 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
                   : 'bg-[#161f33] text-[#e8eff8]'
               }`}
             >
-              By Tag Matrix ↔
+              By Tag Matrix
             </button>
           </div>
         </div>
@@ -181,7 +181,7 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
           <div className="overflow-x-clip rounded-none border border-[#232e47] bg-[#0e1422]">
             <table className="w-full border-collapse">
               <tbody>
-                {(['SS', 'S', 'A', 'B', 'C'] as const).map((tierKey, idx) => {
+                {(['SS', 'S', 'A', 'B', 'C', 'D'] as const).map((tierKey, idx) => {
                   const rowCards = ssrArcana.filter(
                     (a) => (a.staticData?.appMediaTier || a.tier) === tierKey
                   );
@@ -217,34 +217,34 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
             </table>
           </div>
         ) : (
-          <div className="overflow-x-auto max-w-full rounded-none border border-[#232e47] bg-[#0e1422]">
-            <table className="w-full min-w-[780px] border-collapse">
+          <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422]">
+            <table className="w-full table-fixed border-collapse">
               <thead>
-                <tr className="border-b border-[#232e47] bg-[#161f33] text-[12.5px] font-extrabold text-[#e8eff8]">
-                  <th className="w-24 px-2 py-2.5 text-center border-r border-[#232e47]">RANK</th>
+                <tr className="border-b border-[#232e47] bg-[#161f33] text-[10.5px] sm:text-[11.5px] font-extrabold text-[#e8eff8]">
+                  <th className="w-[46px] sm:w-[58px] px-1 py-2 text-center border-r border-[#232e47]">RANK</th>
                   {TAG_COLUMNS.map((tag) => (
-                    <th key={tag} className="px-2.5 py-2.5 text-center border-r last:border-r-0 border-[#232e47]">
-                      {tag} Tag
+                    <th key={tag} className="px-1 py-2 text-center border-r last:border-r-0 border-[#232e47] leading-tight">
+                      {tag}
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#1e293b]">
-                {(['SS', 'S', 'A', 'B', 'C'] as const).map((tierKey, idx) => {
+                {(['SS', 'S', 'A', 'B', 'C', 'D'] as const).map((tierKey, idx) => {
                   const rowCards = ssrArcana.filter((a) => (a.staticData?.appMediaTier || a.tier) === tierKey);
                   return (
                     <tr key={tierKey} className="hover:bg-[#111827]/60">
-                      <td className={`p-2 text-center align-middle border-r border-[#232e47] ${getTierRowTintClass(tierKey)}`}>
-                        <TierRankBadge tier={tierKey} size="md" subLabel={`Tier ${idx + 1}`} />
+                      <td className={`p-1 sm:p-1.5 text-center align-middle border-r border-[#232e47] ${getTierRowTintClass(tierKey)}`}>
+                        <TierRankBadge tier={tierKey} size="sm" subLabel={`Tier ${idx + 1}`} />
                       </td>
                       {TAG_COLUMNS.map((tag) => {
                         const cellCards = rowCards.filter((a) => (a.staticData?.statTag || 'Power') === tag);
                         return (
-                          <td key={tag} className="p-2.5 align-top border-r last:border-r-0 border-[#1e293b]">
+                          <td key={tag} className="p-1 sm:p-1.5 align-top border-r last:border-r-0 border-[#1e293b]">
                             {cellCards.length === 0 ? (
-                              <div className="py-4 text-center text-[12.5px] text-[#475569]">—</div>
+                              <div className="py-3 text-center text-[11px] text-[#475569]">—</div>
                             ) : (
-                              <div className="flex flex-wrap gap-2">
+                              <div className="flex flex-col items-center gap-2">
                                 {cellCards.map((a) => (
                                   <AppMediaIconCell
                                     key={a.slug}
@@ -253,8 +253,7 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
                                     imageUrl={a.imageUrl}
                                     rarity="SSR"
                                     topLeftIconUrl={a.staticData?.statTagIconUrl}
-                                    badgeText={a.staticData?.appMediaTier || a.tier}
-                                    size="md"
+                                    size="xs"
                                   />
                                 ))}
                               </div>
@@ -297,21 +296,25 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
         <AppMediaH2 id="arcana-latest-news" badge="NEW">
           Strongest Arcana Latest Release Info
         </AppMediaH2>
-        <AppMediaH3 id="arcana-new-maid-ceres">Maid Ceres SSR Arcana &quot;Grueling Ordeal&quot; Implemented!</AppMediaH3>
+        <AppMediaH3 id="arcana-new-dedication">
+          Lacy: Butterfly Dream SSR Arcana &quot;A Dedication to You&quot; (S Rank)
+        </AppMediaH3>
         <p>
-          Maid Ceres&apos;s featured SSR Arcana <strong className="text-white">&quot;Grueling Ordeal&quot;</strong> has been implemented as a Health Tag Supporter-Exclusive card. Its Special Potential increases Speed by 4 whenever a non-attack Special Skill is used (stacking up to 5 times for +20 Speed). Because Offensive Supporters whose Special Skill is an attack (such as Asherah: Waltz of Starlight) cannot trigger it, it is rated <strong className="text-[#fbbf24]">A Rank</strong>.
+          Lacy: Butterfly Dream&apos;s featured SSR Arcana <strong className="text-white">&quot;A Dedication to You&quot;</strong> is a <strong className="text-[#fbbf24]">Power Tag</strong> card delivering strong universal Power training support for Sun and Assassin carries. Rated <strong className="text-[#fbbf24]">S Rank</strong> overall and <strong className="text-[#fbbf24]">★★★★★</strong> on its extended pickup banner (~Dec 25, 2026 JST).
         </p>
 
-        <AppMediaH3 id="arcana-new-seira">Seira SSR Arcana &quot;Drowsy Day Out&quot; Implemented!</AppMediaH3>
+        <AppMediaH3 id="arcana-new-dance-at-dawn">
+          Carnelia: Nightfall&apos;s Eve SSR Arcana &quot;Dance at Dawn&quot; (A Rank)
+        </AppMediaH3>
         <p>
-          Seira&apos;s featured SSR Arcana <strong className="text-white">&quot;Drowsy Day Out&quot;</strong> (Health Tag / Savior-Exclusive) grants &quot;Sweet Dreams&quot; (+1 Toughness damage for 3 turns) and +2 Nova Force after using a non-attack skill. While +2 Nova Force is convenient, running offensive Power/Endurance Arcana generally yields higher DPS.
+          Carnelia: Nightfall&apos;s Eve&apos;s featured SSR Arcana <strong className="text-white">&quot;Dance at Dawn&quot;</strong> is a <strong className="text-[#fbbf24]">Health Tag</strong> card tailored for Ultimate-loop builds. Rated <strong className="text-[#fbbf24]">A Rank</strong> overall (<strong className="text-white">B Rank</strong> for rerolling) and <strong className="text-[#fbbf24]">★★★☆☆</strong> on her pickup banner (~Jan 1, 2027 JST).
         </p>
       </section>
 
       {/* H2: 最強アルカナの簡易解説 */}
       <section className="rounded-lg border border-[#243049] bg-[#111726] p-4 space-y-5">
         <AppMediaH2 id="arcana-brief-overviews">Brief Overview of Strongest SSR Arcana by Rank</AppMediaH2>
-        {(['SS', 'S', 'A', 'B', 'C'] as const).map((tierKey, idx) => {
+        {(['SS', 'S', 'A', 'B', 'C', 'D'] as const).map((tierKey, idx) => {
           const group = ssrArcana.filter((a) => (a.staticData?.appMediaTier || a.tier) === tierKey);
           return (
             <div key={tierKey} className="space-y-2.5">

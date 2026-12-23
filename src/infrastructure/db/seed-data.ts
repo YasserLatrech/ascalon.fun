@@ -24505,7 +24505,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "role": "Defender",
     "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/01/194443_qs2vo.webp",
     "overallTier": "SS",
-    "rerollTier": "A",
+    "rerollTier": "S",
     "score": "0",
     "summary": "Excellent overall attack firepower with ultimate continuous fire & increased damage · High self-durability due to barrier created by Basic Skill burst\n└Durability further increased by utilizing hard potential · Support allies' durability by adding offensive and defensive buffs and barriers · Burst dependence and standalone support are delicate in automatic operation",
     "recommendedDupes": "★★☆ (LB1)",
@@ -24722,7 +24722,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "pveTier": "SS",
       "bossTier": "S",
       "appMediaTier": "SS",
-      "appMediaRerollTier": "A",
+      "appMediaRerollTier": "S",
       "evalBullets": [
         "Excellent overall attack firepower with ultimate continuous fire & increased damage",
         "High self-durability due to barrier created by Basic Skill burst\n└Durability further increased by utilizing hard potential",
@@ -34794,7 +34794,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "role": "Caster",
     "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/06/151138_sphtu.webp",
     "overallTier": "S",
-    "rerollTier": "S",
+    "rerollTier": "A",
     "score": "0",
     "summary": "Super high damage buff of 150% to barrier holders\n└In addition, it can be strongly applied to barrier holders such as Action Gauge reduction · Her skill multipliers are excellent across the board and she is simply powerful as an attacker. · Grant an additional turn with Special Skill when the ignition stack is at maximum\n└The difficulty of applying the ignition stack itself is not high, but you need to wait 2 turns including the additional turn. · Nova Burst is a 20% damage increase type, so it can't make that much of a difference.",
     "recommendedDupes": "★☆☆ (LB1)",
@@ -34932,7 +34932,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "pveTier": "SS",
       "bossTier": "SS",
       "appMediaTier": "S",
-      "appMediaRerollTier": "S",
+      "appMediaRerollTier": "A",
       "evalBullets": [
         "Super high damage buff of 150% to barrier holders\n└In addition, it can be strongly applied to barrier holders such as Action Gauge reduction",
         "Her skill multipliers are excellent across the board and she is simply powerful as an attacker.",
@@ -42090,7 +42090,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "role": "Striker",
     "imageUrl": "https://appmedia.jp/wp-content/uploads/2026/09/205936_ywjad.webp",
     "overallTier": "SS",
-    "rerollTier": "A",
+    "rerollTier": "S",
     "score": "0",
     "summary": "Special skill is additionally activated by consuming 5 unique stacks. · Unique stack accumulates by 1 when an ally attacks, up to a maximum of 10 stacks\n└When attacking with Special Skill, 1 is added for a total of 2 stacks · Compatible with characters with many Special Skills (Great)\n└Smile: Sunshine Cat, Professor M, etc. · Possesses on-site standby, which has an effect similar to incubation.\n└Defend Forward cannot be nullified, but it will not be canceled even if attacked. · Even as a covert agent, it is outstanding in terms of performance and ease of use.\n└Recommended as a companion for characters who want to concentrate their attacks, such as Fei.",
     "recommendedDupes": "★☆☆ (LB1)",
@@ -42280,7 +42280,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "pveTier": "SS",
       "bossTier": "S",
       "appMediaTier": "SS",
-      "appMediaRerollTier": "A",
+      "appMediaRerollTier": "S",
       "evalBullets": [
         "Special skill is additionally activated by consuming 5 unique stacks.",
         "Unique stack accumulates by 1 when an ally attacks, up to a maximum of 10 stacks\n└When attacking with Special Skill, 1 is added for a total of 2 stacks",
@@ -46150,7 +46150,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "pveTier": "SSS",
       "bossTier": "SS",
       "appMediaTier": "SSS",
-      "appMediaRerollTier": "SS",
+      "appMediaRerollTier": "S",
       "evalBullets": [
         "Second Limited Savior with 2% pickup rate and Sun Attribute flexibility",
         "Special Skill resets Ultimate cooldown unconditionally and triggers an Extra Turn into ignore-RES DEF Down",
@@ -46452,7 +46452,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "hpBarPct": 81.4,
       "spd": 100,
       "spdRank": "16/61",
-      "spdBarPct": 87.0,
+      "spdBarPct": 87,
       "atk": 4395,
       "atkRank": "6/61",
       "atkBarPct": 97.9,
@@ -59677,12 +59677,30 @@ export const STAR_SAVIOR_ARCANA_SEED = ([
         "unlockLevel": "Lv.35"
       },
       "supportBonuses": [
-        { "label": "Initial Bond Points", "value": "15" },
-        { "label": "Condition Effect", "value": "10.3%" },
-        { "label": "Training Effect Up", "value": "17.84%" },
-        { "label": "Power Bonus", "value": "4" },
-        { "label": "Hyper-Resonance Training Effect", "value": "25.76%" },
-        { "label": "Resonance Training Rate", "value": "400" }
+        {
+          "label": "Initial Bond Points",
+          "value": "15"
+        },
+        {
+          "label": "Condition Effect",
+          "value": "10.3%"
+        },
+        {
+          "label": "Training Effect Up",
+          "value": "17.84%"
+        },
+        {
+          "label": "Power Bonus",
+          "value": "4"
+        },
+        {
+          "label": "Hyper-Resonance Training Effect",
+          "value": "25.76%"
+        },
+        {
+          "label": "Resonance Training Rate",
+          "value": "400"
+        }
       ],
       "journeyEvents": [
         {
@@ -59789,12 +59807,30 @@ export const STAR_SAVIOR_ARCANA_SEED = ([
         "unlockLevel": "Lv.35"
       },
       "supportBonuses": [
-        { "label": "Initial Power", "value": "7" },
-        { "label": "Initial Bond Points", "value": "15" },
-        { "label": "Training Effect Up", "value": "15.86%" },
-        { "label": "Power Bonus", "value": "3" },
-        { "label": "Hyper-Resonance Training Effect", "value": "25.76%" },
-        { "label": "Resonance Training Rate", "value": "380" }
+        {
+          "label": "Initial Power",
+          "value": "7"
+        },
+        {
+          "label": "Initial Bond Points",
+          "value": "15"
+        },
+        {
+          "label": "Training Effect Up",
+          "value": "15.86%"
+        },
+        {
+          "label": "Power Bonus",
+          "value": "3"
+        },
+        {
+          "label": "Hyper-Resonance Training Effect",
+          "value": "25.76%"
+        },
+        {
+          "label": "Resonance Training Rate",
+          "value": "380"
+        }
       ],
       "journeyEvents": [
         {
@@ -59855,7 +59891,7 @@ export const STAR_SAVIOR_ARCANA_SEED = ([
         "Securing 1 base copy is recommended for Break teams while focusing dupes on Endless Dance"
       ],
       "appMediaTier": "S",
-      "rerollTier": "S"
+      "rerollTier": "A"
     }
   },
   {
@@ -63061,7 +63097,7 @@ export const STAR_SAVIOR_ARCANA_SEED = ([
         "Strong Health training stat bonuses with +12 Initial Bond Points and 15.86% Training Effect Up."
       ],
       "appMediaTier": "A",
-      "rerollTier": "A"
+      "rerollTier": "B"
     }
   }
 ]).map((a) => ({

@@ -141,10 +141,10 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
       { name: 'Gilberta', href: '/arknights-endfield/operators/gilberta', portraitUrl: '/banners/portraits/endfield/gilberta.webp' },
     ],
     featuredEquipment: [
-      { label: 'Thermite Cutter', href: '/arknights-endfield/weapons-gear#thermite-cutter' },
-      { label: 'Clavenger', href: '/arknights-endfield/weapons-gear#clavenger' },
-      { label: 'Flameforge', href: '/arknights-endfield/weapons-gear#flameforge' },
-      { label: 'Art Dictator', href: '/arknights-endfield/weapons-gear#art-dictator' },
+      { label: 'Jade Inside', href: '/arknights-endfield/weapons-gear#jade-inside' },
+      { label: 'Type 42: Strict Formation', href: '/arknights-endfield/weapons-gear#type-42-strict-formation' },
+      { label: 'Questioning Moon', href: '/arknights-endfield/weapons-gear#tougetsu' },
+      { label: 'Wolfscar', href: '/arknights-endfield/weapons-gear#wolfscar' },
     ],
     quickGuides: [
       { label: 'Ver 1.7 Special Scouts', href: '/arknights-endfield/reroll#gacha-schedule' },
@@ -186,8 +186,8 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
         thumbUrl: '/banners/games/endfield-card-16x9.webp',
       },
       {
-        title: 'Gilberta Special Scout & Support Build',
-        href: '/arknights-endfield/operators/gilberta',
+        title: 'Rossi Special Scout & Wolfscar Build',
+        href: '/arknights-endfield/operators/rossi',
         thumbUrl: '/banners/menu/endfield/reroll.webp',
       },
       {
@@ -278,11 +278,11 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
     bannerUrl: '/banners/games/azur-promilia-wiki-hero.webp',
     bannerObjectPosition: 'object-[32%_center]',
     featuredCharacters: [
+      { name: 'Minamoto Chiyo', href: '/azur-promilia/characters/minamoto-chiyo', portraitUrl: '/banners/portraits/azur-promilia/minamoto-chiyo.webp' },
       { name: 'Tushan Xiaoyu', href: '/azur-promilia/characters/tushan-xiaoyu', portraitUrl: '/banners/portraits/azur-promilia/tushan-xiaoyu.webp' },
       { name: 'Protagonist', href: '/azur-promilia/characters/protagonist', portraitUrl: '/banners/portraits/azur-promilia/protagonist.webp' },
       { name: 'Rubina', href: '/azur-promilia/characters/rubina', portraitUrl: '/banners/portraits/azur-promilia/rubina.webp' },
       { name: 'Shalle', href: '/azur-promilia/characters/shalle', portraitUrl: '/banners/portraits/azur-promilia/shalle.webp' },
-      { name: 'Maple', href: '/azur-promilia/characters/maple', portraitUrl: '/banners/portraits/azur-promilia/maple.webp' },
     ],
     featuredEquipment: [
       { label: 'Secret Ritual Under the Moon', href: '/azur-promilia/anima-kibo#secret-ritual-under-the-moon' },
@@ -308,7 +308,7 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
         thumbUrl: '/banners/menu/azur-promilia/gacha-kibo.webp',
       },
       {
-        title: 'V1.0 Reroll Tier List & Peach Blossom Banner',
+        title: 'V1.0 Reroll Tier List & Minamoto Chiyo Banner',
         href: '/azur-promilia/reroll',
         thumbUrl: '/banners/menu/azur-promilia/reroll.webp',
       },
@@ -330,8 +330,8 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
         thumbUrl: '/banners/games/azur-promilia-official.webp',
       },
       {
-        title: 'Maple Starter DPS Build & Fire Synergies',
-        href: '/azur-promilia/characters/maple',
+        title: 'Minamoto Chiyo Dark Burst Build & Kibo',
+        href: '/azur-promilia/characters/minamoto-chiyo',
         thumbUrl: '/banners/menu/azur-promilia/tier-list.webp',
       },
       {

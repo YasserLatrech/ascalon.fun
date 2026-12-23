@@ -80,10 +80,10 @@ const TIER_TOC = [
 ];
 
 const ROLE_COLUMNS = [
-  { key: 'attacker', label: 'Attacker (Striker / Assassin)', roles: ['Striker', 'Assassin'] },
-  { key: 'sub', label: 'Sub-DPS / Debuffer (Ranger / Caster)', roles: ['Ranger', 'Caster'] },
+  { key: 'attacker', label: 'Attacker', roles: ['Striker', 'Assassin'] },
+  { key: 'sub', label: 'Sub-DPS', roles: ['Ranger', 'Caster'] },
   { key: 'supporter', label: 'Supporter', roles: ['Supporter'] },
-  { key: 'defender', label: 'Tank / Defender', roles: ['Defender'] },
+  { key: 'defender', label: 'Defender', roles: ['Defender'] },
 ];
 
 function resolveDisplayTier(c: CharacterEntity): 'SSS' | 'SS' | 'S' | 'A' | 'B' | 'C' {
@@ -104,7 +104,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
   const [selectedRole, setSelectedRole] = useState<string>('ALL');
   const [selectedRarity, setSelectedRarity] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [mobileMatrixView, setMobileMatrixView] = useState<boolean>(false);
+  const [mobileMatrixView, setMobileMatrixView] = useState<boolean>(true);
 
   const filteredCharacters = useMemo(() => {
     return characters.filter((c) => {
@@ -336,7 +336,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
                   : 'bg-[#161f33] text-[#e8eff8]'
               }`}
             >
-              By Role Matrix ↔
+              By Role Matrix
             </button>
           </div>
         </div>
@@ -392,13 +392,13 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
             </table>
           </div>
         ) : (
-          <div className="overflow-x-auto max-w-full rounded-none border border-[#232e47] bg-[#0e1422]">
-            <table className="w-full min-w-[780px] border-collapse">
+          <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422]">
+            <table className="w-full table-fixed border-collapse">
               <thead>
-                <tr className="border-b border-[#232e47] bg-[#161f33] text-[12.5px] font-extrabold text-[#e8eff8]">
-                  <th className="w-24 px-2 py-2.5 text-center border-r border-[#232e47]">RANK</th>
+                <tr className="border-b border-[#232e47] bg-[#161f33] text-[10.5px] sm:text-[11.5px] font-extrabold text-[#e8eff8]">
+                  <th className="w-[48px] sm:w-[58px] px-1 py-2 text-center border-r border-[#232e47]">RANK</th>
                   {ROLE_COLUMNS.map((col) => (
-                    <th key={col.key} className="px-2.5 py-2.5 text-center border-r last:border-r-0 border-[#232e47]">
+                    <th key={col.key} className="px-1 py-2 text-center border-r last:border-r-0 border-[#232e47] leading-tight">
                       {col.label}
                     </th>
                   ))}
@@ -410,20 +410,20 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
                   const tSpec = getTierRankSpec(tierKey);
                   return (
                     <tr key={tierKey} className="hover:bg-[#111827]/60">
-                      <td className={`p-2 text-center align-middle border-r border-[#232e47] ${getTierRowTintClass(tierKey)}`}>
-                        <TierRankBadge tier={tierKey} size="md" subLabel={tSpec.label} />
+                      <td className={`p-1 sm:p-1.5 text-center align-middle border-r border-[#232e47] ${getTierRowTintClass(tierKey)}`}>
+                        <TierRankBadge tier={tierKey} size="sm" subLabel={tSpec.label} />
                       </td>
                       {ROLE_COLUMNS.map((col) => {
                         const cellChars = rowChars.filter((c) => col.roles.includes(c.role));
                         return (
                           <td
                             key={col.key}
-                            className="p-2.5 align-top border-r last:border-r-0 border-[#1e293b]"
+                            className="p-1 sm:p-1.5 align-top border-r last:border-r-0 border-[#1e293b]"
                           >
                             {cellChars.length === 0 ? (
-                              <div className="py-4 text-center text-[12.5px] text-[#475569]">—</div>
+                              <div className="py-3 text-center text-[11px] text-[#475569]">—</div>
                             ) : (
-                              <div className="flex flex-wrap gap-2">
+                              <div className="flex flex-wrap justify-center gap-1.5">
                                 {cellChars.map((c) => (
                                   <AppMediaIconCell
                                     key={c.slug}
@@ -433,8 +433,7 @@ export function StrongestTierListMacro({ dataset }: { dataset: GameWikiDataset }
                                     rarity={c.rarity}
                                     topLeftIconUrl={c.staticData?.attributeIconUrl}
                                     topRightIconUrl={c.staticData?.classIconUrl}
-                                    badgeText={resolveDisplayTier(c)}
-                                    size="md"
+                                    size="xs"
                                   />
                                 ))}
                               </div>

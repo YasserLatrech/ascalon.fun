@@ -21,7 +21,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPageMetadata({
   title: 'Azur Promilia Tier List (23 Characters · V1.0)',
   description:
-    'Azur Promilia Version 1.0 character tier list (Dec 22, 2026): SS Tier-0 (Minamoto Chiyo, Tushan Xiaoyu, Rubina, Protagonist), S Tier-1 (Casbel, Luruka, Morwyn, Metsa), plus A, B & C units.',
+    'Azur Promilia Version 1.0 character tier list (Dec 23, 2026): SS Tier-0 (Minamoto Chiyo, Tushan Xiaoyu, Rubina, Protagonist), S Tier-1 (Casbel, Luruka, Morwyn, Metsa), plus A, B & C units.',
   path: '/azur-promilia/tier-list',
   ogImage: AZUR_PROMILIA_GAME.bannerUrl,
   ogImageAlt: 'Azur Promilia Version 1.0 Tier List',
@@ -104,9 +104,6 @@ export default function AzurPromiliaTierListPage() {
             bannerUrl="/banners/games/azur-promilia-wiki-hero.webp"
             bannerAlt="Azur Promilia"
             title="Azur Promilia V1.0 Tier List"
-            badge={`${AZUR_PROMILIA_CHARACTERS.length} Units`}
-            badgeClass="bg-emerald-400 text-slate-950"
-            metaNote="Tap icon for kit & elements"
             objectPositionClass="object-[48%_18%]"
           />
 

@@ -26,14 +26,14 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPageMetadata({
   title: 'Azur Promilia Reroll Tier List & Best Starting Banner',
   description:
-    'Azur Promilia V1.0 reroll guide: SS Tushan Xiaoyu + Maple stopping line, Peach Blossom Pact limited banner priority & no-50/50 starter picks.',
+    'Azur Promilia V1.0 reroll guide: SS Minamoto Chiyo (Dec 17 – Jan 5 limited pickup), Rubina, Luruka, Morwyn & Metsa plus zero-50/50 Observations pity.',
   path: '/azur-promilia/reroll',
   ogImage: AZUR_PROMILIA_GAME.bannerUrl,
   ogImageAlt: 'Azur Promilia Reroll Tier List',
   type: 'article',
   keywords: [
     'Azur Promilia reroll tier list',
-    'Azur Promilia Tushan Xiaoyu reroll',
+    'Azur Promilia Minamoto Chiyo reroll',
     'Azur Promilia best starting banner',
   ],
 });
@@ -42,8 +42,7 @@ const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = buildStandardTierGroups([
 
 export default function AzurPromiliaRerollPage() {
   const charMap = new Map(AZUR_PROMILIA_CHARACTERS.map((c) => [c.slug, c]));
-  const tushan = charMap.get('tushan-xiaoyu');
-  const maple = charMap.get('maple');
+  const chiyo = charMap.get('minamoto-chiyo');
 
   const items: VisualBoardItem[] = [];
   const detailRows: GachaRerollDetailRow[] = [];
@@ -56,7 +55,7 @@ export default function AzurPromiliaRerollPage() {
       name: ch.name,
       group: entry.tier,
       tag: ch.element,
-      shortRole: `${ch.tier} Meta Â· ${ch.role}`,
+      shortRole: `${ch.tier} · ${ch.role}`,
       portraitUrl: ch.portraitUrl,
       summary: `${entry.note} ${ch.summary}`,
       detailHref: `/azur-promilia/characters/${ch.slug}`,
@@ -65,7 +64,7 @@ export default function AzurPromiliaRerollPage() {
       slug: ch.slug,
       name: ch.name,
       tier: entry.tier,
-      role: `${ch.tier} Meta Â· ${ch.element} ${ch.role}`,
+      role: `${ch.tier} · ${ch.element} ${ch.role}`,
       portraitUrl: ch.portraitUrl,
       href: `/azur-promilia/characters/${ch.slug}`,
       note: entry.note,
@@ -94,60 +93,60 @@ export default function AzurPromiliaRerollPage() {
       <JsonLd data={jsonLd} />
       <AzurPromiliaShell activeNav="reroll" breadcrumbLabel="Reroll Guide">
         <GachaGuideView
-          eyebrow="Azur Promilia Â· V1.0"
           title="Azur Promilia Reroll Tier List & Best Starting Banner"
           updatedAt={AZUR_PROMILIA_GAME.updatedAt}
           eyecatchUrl="/banners/games/azur-promilia-wiki-hero.webp"
           eyecatchAlt="Azur Promilia Reroll Tier List"
           eyecatchObjectPosition="object-[35%_center]"
-          intro="Complete V1.0 reroll priority and starting banner guide for Azur Promilia: target Tushan Xiaoyu on Peach Blossom Pact (90-pull No-50/50 guarantee), pair Maple for Wind/SP resonance, and pick optimal Standard 5â˜… selector units."
+          intro="Complete V1.0 reroll priority and active banner guide for Azur Promilia: target Minamoto Chiyo on Blade Concealing a Flame Heart (Dec 17, 2026 – Jan 5, 2027; 90-pull No-50/50 guarantee), or pair Phantom Blade Slash on Lone Sword to Its Sheath."
           gachaBanners={[
             {
-              id: 'peach-blossom-pact',
-              title: 'Peach Blossom Pact (Limited Banner)',
-              href: '/azur-promilia/characters/tushan-xiaoyu',
-              bannerUrl: '/banners/gacha/azur-promilia/peach-blossom-pact.webp',
-              rating: 'â˜…â˜…â˜…â˜…â˜… #1 Reroll Banner',
-              badge: '90 Pity Â· Zero 50/50',
-              period: 'V1.0 Launch Featured Window',
-              featuredName: 'Tushan Xiaoyu (SS Wind/Light Assault)',
-              featuredHref: '/azur-promilia/characters/tushan-xiaoyu',
-              featuredIconUrl: tushan?.portraitUrl,
-              note: 'Spend Limited Destiny Observations here first for guaranteed featured 5â˜… Tushan Xiaoyu.',
+              id: 'blade-concealing-flame-heart',
+              title: 'Blade Concealing a Flame Heart',
+              href: '/azur-promilia/characters/minamoto-chiyo',
+              bannerUrl: '/banners/gacha/azur-promilia/flame-heart-chiyo.webp',
+              rating: '★★★★★',
+              badge: '90 Pity · No 50/50',
+              period: 'Dec 17, 2026 – Jan 5, 2027',
+              featuredName: 'Minamoto Chiyo (SS Dark Burst)',
+              featuredHref: '/azur-promilia/characters/minamoto-chiyo',
+              featuredIconUrl: chiyo?.portraitUrl,
+              note: AZUR_PROMILIA_GACHA_SPECS.characterBanner,
             },
             {
-              id: 'maple-wind-partner',
-              title: 'Wind Resonance Rate-Up Partner',
-              href: '/azur-promilia/characters/maple',
-              bannerUrl: '/banners/gacha/azur-promilia/maple-wind-partner.webp',
-              rating: 'â˜…â˜…â˜…â˜…â˜† Duo Synergy',
-              badge: 'SP & Wind Support',
-              period: 'V1.0 Companion Setup',
-              featuredName: 'Maple (Wind / Fire Support)',
-              featuredHref: '/azur-promilia/characters/maple',
-              featuredIconUrl: maple?.portraitUrl,
-              note: 'Top partner alongside Tushan Xiaoyu for rapid Wind/Light Sigil cycling.',
+              id: 'lone-sword-to-its-sheath',
+              title: 'Lone Sword to Its Sheath',
+              href: '/azur-promilia/anima-kibo#phantom-blade-slash',
+              bannerUrl: '/banners/gacha/azur-promilia/lone-sword-anima.webp',
+              rating: '★★★★★',
+              badge: '80 Pity · No 50/50',
+              period: 'Dec 17, 2026 – Jan 5, 2027',
+              featuredName: 'Phantom Blade Slash (SS Burst Anima)',
+              featuredHref: '/azur-promilia/anima-kibo#phantom-blade-slash',
+              featuredIconUrl: '/banners/equipment/azur-promilia/phantom-blade-slash.webp',
+              note: AZUR_PROMILIA_GACHA_SPECS.animaBanner,
             },
           ]}
           recommendTitle="Ideal Reroll Stopping Line"
           recommendPoints={[
             {
-              highlight: 'Target #1 Tushan Xiaoyu:',
-              text: 'Securing SS-tier Tushan Xiaoyu is the fastest path to clearing V1.0 endgame & Homeland loops.',
+              highlight: 'Target #1 Minamoto Chiyo:',
+              text: 'Current SS-tier limited Dark Burst carry (Dec 17, 2026 – Jan 5, 2027) with Hellfire & Demon Hand follow-up damage.',
             },
             {
               highlight: 'Zero 50/50 Safety Net:',
               text: AZUR_PROMILIA_GACHA_SPECS.characterBanner,
             },
             {
-              highlight: 'Standard Selector Fallback:',
-              text: 'Pull any single S-tier starter (Rubina, Shalle, Luruka, or Morwyn) early and claim missing coverage via the 50/200 selectors.',
+              highlight: 'S-Tier Standard Stops:',
+              text: 'Rubina, Luruka, Morwyn, or Metsa are strong early stops paired with the 50/200-pull Standard 5★ selectors.',
             },
           ]}
           pityHeaders={['Banner', 'Hard Pity', 'Rule', 'Selector Milestone']}
           pityRows={[
-            ['Peach Blossom Pact (Destiny)', '90 Pulls', 'No 50/50 Â· Guaranteed Tushan Xiaoyu', 'First 5â˜… guaranteed featured'],
-            ['Order Observation (Standard)', 'Standard Pool', 'Beginner 30 pulls for 24 tickets', 'Free 5â˜… Selector at 50 & 200 pulls'],
+            ['Blade Concealing a Flame Heart (Destiny)', '90 Pulls', 'No 50/50 · Guaranteed Minamoto Chiyo', 'First 5★ guaranteed featured'],
+            ['Lone Sword to Its Sheath (Bond)', '80 Pulls', 'No 50/50 · Guaranteed Phantom Blade Slash', 'First 5★ guaranteed featured'],
+            ['Order Observation (Standard)', 'Standard Pool', 'Beginner 30 pulls for 24 tickets', 'Free 5★ Selector at 50 & 200 pulls'],
           ]}
           rerollTitle="V1.0 Reroll Tier List & Target Verdicts"
           rerollGroups={REROLL_GROUPS}

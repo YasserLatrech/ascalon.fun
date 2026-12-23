@@ -49,7 +49,7 @@ export interface WikiService {
 export function createWikiService(repository: IWikiRepository): WikiService {
   const cachedFetch = unstable_cache(
     async () => repository.getGameWikiDataset('starsavior'),
-    ['starsavior-wiki-dataset-v10'],
+    ['starsavior-wiki-dataset-v11'],
     { revalidate: 300, tags: ['starsavior-wiki'] }
   );
 

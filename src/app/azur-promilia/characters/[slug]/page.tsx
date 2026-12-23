@@ -134,7 +134,7 @@ export default async function AzurPromiliaCharacterDetailPage({
           recommendedTeams={teamsToShow.map((team) => ({
             id: team.id,
             name: team.name,
-            tag: `${team.elementFocus} · ${team.badge}`,
+            tag: team.elementFocus,
             href: `/azur-promilia/teams#${team.id}`,
             summary: `${team.summary} Kibo: ${team.kiboNote}`,
             members: [team.mainSlug, team.subSlug, team.supportSlug]

@@ -1,0 +1,29 @@
+# AppMedia JP Audit & Alignment Tracker
+
+Last Updated: **2026-12-23**
+
+Tracks which of the 16 live English wikis on `ascalon.fun` have been audited and aligned 1:1 against live AppMedia JP (tiers, active banners, equipment/weapons, reroll rankings, teams, codes, layouts, and clean copy with zero added labels/mojibake).
+
+## Completed & Verified (3 / 16)
+
+| # | Game | Route | Verified Date | Summary of Verified Alignment |
+|---|---|---|---|---|
+| 1 | **Arknights: Endfield** | `/arknights-endfield` | Dec 23, 2026 | 36 operators (`Mimino A→S`, `Arclight S→A`); 8 live-ordered banners (`Rossi`, `Jade Scroll`, `Crimson Fang` first w/ matching icons); 23 weapons w/ 5 new official SS/S icons (`Jade Inside`, `Type 42: Strict Formation`, `Poem of Mourning`, `Wolfscar`, `Sweet Deal`); signature-first BiS sorting; fake codes removed (`ENDFIELDGIFT`/`ENDFIELD4PC` active); AIC Factory full-width AppMedia priority table; single-column guides; zero added labels/badges. |
+| 2 | **Azur Promilia** | `/azur-promilia` | Dec 23, 2026 | 23 characters ordered cleanly by live AppMedia tier (`SS: 4, S: 4, A: 7, B: 5, C: 3`); live Dec 17 – Jan 5 banners (`Blade Concealing a Flame Heart` / `Minamoto Chiyo` & `Lone Sword to Its Sheath` / `Phantom Blade Slash`) w/ official art; exact reroll (`SS`: Minamoto Chiyo only), teams (`Rubina`, `Morwyn`, `Shalle`, `Terara Fire/Wind`, `Symphoria`), and 5★ selector pairings; 11 Animas incl. `Dream of a Thousand Dawns` & `Thorough Cleaning!`; 0 mojibake across all files; single-column guides; clean sidebar. |
+| 3 | **Star Savior** | `/starsavior` | Dec 23, 2026 | 61 Saviors & 87 Arcanas (`Arcana (87)` footer/metadata synced); 4 character reroll tiers synced (`dress-lacy → S`, `bride-epindel → A`, `gwen → S`, `emily → S`) & 2 Arcana reroll tiers synced (`Faded Dream → A`, `Dance at Dawn → B`); live Dec 24/25/Jan 1 countdowns & `26THXCAPTAIN1ST` coupon code; updated Dec 2026 Arcana release info (`A Dedication to You` & `Dance at Dawn`); full-width single-column gacha & guide lists; full-width 5-Tag Arcana matrix, 4-Role Character matrix, and 7-column Stats table with `0px` clipped columns on desktop & mobile. |
+
+## Pending Audit (13 / 16)
+
+- [ ] **Silver Palace** (`/silver-palace`)
+- [ ] **Neverness to Everness (NTE)** (`/nte`)
+- [ ] **Stella Sora** (`/stella-sora`)
+- [ ] **ANANTA** (`/ananta`)
+- [ ] **Blue Archive** (`/blue-archive`)
+- [ ] **Wizardry Variants Daphne** (`/wizardry-daphne`)
+- [ ] **SD Gundam G Generation Eternal** (`/g-generation-eternal`)
+- [ ] **Fate/Grand Order** (`/fate-grand-order`)
+- [ ] **Arknights** (`/arknights`)
+- [ ] **Slime: ISEKAI Memories** (`/slime-isekai-memories`)
+- [ ] **Puzzle & Dragons** (`/puzzle-and-dragons`)
+- [ ] **Pixel Heroes** (`/pixel-heroes`)
+- [ ] **BanG Dream! Our Notes** (`/bang-dream-on`)

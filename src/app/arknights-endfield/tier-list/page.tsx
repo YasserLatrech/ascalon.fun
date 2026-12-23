@@ -99,9 +99,6 @@ export default function EndfieldTierListPage() {
             bannerUrl={ENDFIELD_GAME.bannerUrl}
             bannerAlt="Arknights: Endfield"
             title="Arknights: Endfield Tier List"
-            badge={`${ENDFIELD_OPERATORS.length} Operators`}
-            badgeClass="bg-yellow-400 text-slate-950"
-            metaNote="Tap icon for skills & weapon"
             objectPositionClass="object-[50%_22%]"
           />
 

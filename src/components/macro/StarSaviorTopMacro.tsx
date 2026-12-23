@@ -303,9 +303,9 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           <div className="border-b border-[#28354e] bg-[#162136] px-3 py-2 text-center text-[13.5px] font-extrabold text-[#dbeafe]">
             Currently Held Observation Gachas
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 divide-[#28354e]">
+          <div className="divide-y divide-[#28354e]">
             {/* Active: Carnelia: Nightfall's Eve Pickup Gacha */}
-            <div className="p-3.5 space-y-3 md:border-r md:border-b md:border-[#28354e]">
+            <div className="p-3.5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
                 <Link prefetch={false}
                   href="/starsavior/characters/dress-carnelia"
@@ -358,7 +358,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
             </div>
 
             {/* Active (Extended): Lacy: Butterfly Dream Limited Pickup Gacha */}
-            <div className="p-3.5 space-y-3 md:border-b md:border-[#28354e]">
+            <div className="p-3.5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
                 <Link prefetch={false}
                   href="/starsavior/characters/dress-lacy"
@@ -411,7 +411,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
             </div>
 
             {/* Active: Bunnygirl Claire Pickup Gacha */}
-            <div className="p-3.5 space-y-3 md:col-span-2">
+            <div className="p-3.5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
                 <Link prefetch={false}
                   href="/starsavior/guides/which-gacha-to-pull"
@@ -489,9 +489,9 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
               5 ENDED
             </span>
           </summary>
-          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-[#243049] divide-y md:divide-y-0 divide-[#28354e]">
+          <div className="border-t border-[#243049] divide-y divide-[#28354e]">
             {/* 1st Anniv: Witch of Favoritism Gacha (Concluded Dec 4 JST) */}
-            <div className="p-3.5 space-y-3 md:border-r md:border-b md:border-[#28354e]">
+            <div className="p-3.5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
                 <Link prefetch={false}
                   href="/starsavior/guides/1st-anniversary-gacha"
@@ -533,7 +533,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
             </div>
 
             {/* 1st Anniv: Guile Gacha (Concluded Dec 4 JST) */}
-            <div className="p-3.5 space-y-3 md:border-b md:border-[#28354e]">
+            <div className="p-3.5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
                 <Link prefetch={false}
                   href="/starsavior/guides/1st-anniversary-gacha"
@@ -575,7 +575,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
             </div>
 
             {/* Nov 19 Rerun: Bunnygirl Scarlet Pickup Gacha (Concluded Dec 3 JST) */}
-            <div className="p-3.5 space-y-3 md:col-span-2 md:border-b md:border-[#28354e]">
+            <div className="p-3.5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
                 <Link prefetch={false}
                   href="/starsavior/guides/which-gacha-to-pull"
@@ -617,7 +617,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
             </div>
 
             {/* Frey: Noble Princess Gacha (Concluded Nov 19 JST) */}
-            <div className="p-3.5 space-y-3 md:border-r md:border-[#28354e]">
+            <div className="p-3.5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
                 <Link prefetch={false}
                   href="/starsavior/guides/which-gacha-to-pull"

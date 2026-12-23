@@ -18,7 +18,6 @@ import {
   ENDFIELD_GAME,
   ENDFIELD_OPERATORS,
   ENDFIELD_REROLL_ENTRIES,
-  ENDFIELD_WEAPONS,
 } from '@/di/container';
 import { buildStandardTierGroups } from '@/domain/tier-ranks';
 
@@ -27,7 +26,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPageMetadata({
   title: 'Arknights: Endfield Gacha Schedule, Reroll Tier List & ver1.7 Banners',
   description:
-    'Arknights: Endfield gacha & reroll guide: ver1.7 Special Scouts (Kay-chan, Gilberta), Weapon Requests, 120-pull guarantee, and SS Minho/Su reroll targets.',
+    'Arknights: Endfield gacha & reroll guide: active ver1.7 Phase 2 Special Scout (Rossi), Weapon Requests (Jade Scroll, Crimson Fang), 120-pull guarantee, and SS Minho/Su reroll targets.',
   path: '/arknights-endfield/reroll',
   ogImage: ENDFIELD_GAME.bannerUrl,
   ogImageAlt: 'Arknights: Endfield Gacha and Reroll Guide',
@@ -36,9 +35,17 @@ export const metadata: Metadata = buildPageMetadata({
     'Arknights Endfield gacha',
     'Arknights Endfield reroll tier list',
     'Endfield Minho Su reroll',
-    'Endfield Kay-chan Gilberta banner',
+    'Endfield Rossi Jade Scroll banner',
   ],
 });
+
+const WEAPON_BANNER_ICON: Record<string, string> = {
+  'jade-scroll-weapon': '/banners/equipment/endfield/jade-inside.webp',
+  'crimson-fang-weapon': '/banners/equipment/endfield/wolfscar.webp',
+  'moonlight-reflection-weapon': '/banners/equipment/endfield/tougetsu.webp',
+  'sweet-deal-weapon': '/banners/equipment/endfield/sweet-deal.webp',
+  'mission-accomplished-weapon': '/banners/equipment/endfield/mission-accomplished.webp',
+};
 
 const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = buildStandardTierGroups(['SS', 'S', 'A']);
 
@@ -81,14 +88,9 @@ export default function EndfieldRerollPage() {
     });
   }
 
-  const gachaBanners = ENDFIELD_BANNERS.map((banner, idx) => {
+  const gachaBanners = ENDFIELD_BANNERS.map((banner) => {
     const unit = banner.featuredSlug ? operatorBySlug.get(banner.featuredSlug) : undefined;
-    const weaponIcon =
-      banner.kind === 'Weapon'
-        ? banner.id === 'crimson-fang-weapon'
-          ? '/banners/equipment/endfield/crimson-fang.webp'
-          : ENDFIELD_WEAPONS[idx % ENDFIELD_WEAPONS.length]?.imageUrl
-        : undefined;
+    const weaponIcon = banner.kind === 'Weapon' ? WEAPON_BANNER_ICON[banner.id] : undefined;
     return {
       id: banner.id,
       title: banner.title,
@@ -99,7 +101,7 @@ export default function EndfieldRerollPage() {
       period: banner.period,
       featuredName: banner.featuredLabel,
       featuredHref: unit ? `/arknights-endfield/operators/${unit.slug}` : '/arknights-endfield/weapons-gear',
-      featuredIconUrl: unit?.portraitUrl || weaponIcon,
+      featuredIconUrl: weaponIcon || unit?.portraitUrl,
       note: banner.note,
     };
   });
@@ -126,13 +128,12 @@ export default function EndfieldRerollPage() {
       <JsonLd data={jsonLd} />
       <EndfieldShell activeNav="reroll" breadcrumbLabel="Gacha & Reroll">
         <GachaGuideView
-          eyebrow="Arknights: Endfield · ver1.7"
           title="Gacha Schedule, Special Scouts & Reroll Priority List"
           updatedAt={ENDFIELD_GAME.updatedAt}
           eyecatchUrl={ENDFIELD_GAME.bannerUrl}
           eyecatchAlt="Arknights: Endfield ver1.7 Gacha Schedule"
           eyecatchObjectPosition="object-[50%_22%]"
-          intro="Complete guide covering Arknights: Endfield's active ver1.7 Special Scouts (Kay-chan & Gilberta), top Weapon Requests (Jade Scroll & Moonlight Reflection), 80/120 pity rules, and SS Tier-0 Minho & Su reroll targets."
+          intro="Complete guide covering Arknights: Endfield's active ver1.7 Phase 2 Special Scout (Rossi), top Weapon Requests (Jade Scroll, Crimson Fang & Moonlight Reflection), 80/120 pity rules, and SS Tier-0 Minho & Su reroll targets."
           gachaBanners={gachaBanners}
           recommendTitle="Why Special Scouts Are Recommended First"
           recommendPoints={[

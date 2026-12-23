@@ -441,7 +441,7 @@ export function WikiShell({
               Characters (61)
             </Link>
             <Link prefetch={false} href="/starsavior/arcana" className="px-3 py-0.5 hover:text-[#38bdf8]">
-              Arcana (85)
+              Arcana (87)
             </Link>
           </div>
 

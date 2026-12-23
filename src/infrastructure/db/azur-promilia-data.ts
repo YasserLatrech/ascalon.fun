@@ -33,12 +33,12 @@ export const AZUR_PROMILIA_GAME = {
   platforms: ['PC', 'PlayStation 5', 'iOS', 'Android'],
   iconUrl: '/banners/home/icons/portal_icon_080.webp',
   bannerUrl: '/banners/games/azur-promilia-official.webp',
-  updatedAt: 'Dec 22, 2026',
+  updatedAt: 'Dec 23, 2026',
   statusLabel: 'Version 1.0 · Dec 17 Patch',
 } as const;
 
 export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
-  // SS (Tier 0)
+  // SS (Tier 0) — 4 units
   {
     slug: 'minamoto-chiyo',
     name: 'Minamoto Chiyo',
@@ -65,6 +65,19 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
       'High-damage Wind/Light Assault hypercarry combining lethal AoE EX attacks with enhanced normal & charged attacks after her Star Ult and passive ATK/EX scaling.',
   },
   {
+    slug: 'rubina',
+    name: 'Rubina',
+    jpName: 'ルビーナ',
+    element: 'Fire',
+    secondaryElement: 'Thunder',
+    role: 'Assault',
+    shortRole: 'Fire/Thunder · Assault',
+    tier: 'SS',
+    portraitUrl: '/banners/portraits/azur-promilia/rubina.webp',
+    summary:
+      'Ammo-driven Fire/Thunder ranged Assault DPS unleashing rapid enhanced shots that consume Sigils for sustained burst while boosting Crit stats via talents and Anima.',
+  },
+  {
     slug: 'protagonist',
     name: 'Protagonist',
     jpName: '主人公',
@@ -77,32 +90,19 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
       'Premier universal Amplify support copying the last acquired elemental Sigil to fit any squad while boosting team ATK, DEF penetration, and all-element enemy damage taken.',
   },
 
-  // S (Tier 1)
+  // S (Tier 1) — 4 units
   {
-    slug: 'rubina',
-    name: 'Rubina',
-    jpName: 'ルビーナ',
-    element: 'Fire',
-    secondaryElement: 'Thunder',
-    role: 'Assault',
-    shortRole: 'Fire/Thunder · Assault',
-    tier: 'SS',
-    portraitUrl: '/banners/portraits/azur-promilia/rubina.webp',
+    slug: 'casbel',
+    name: 'Casbel',
+    jpName: 'キャスベル',
+    element: 'Thunder',
+    secondaryElement: 'Dark',
+    role: 'Break',
+    shortRole: 'Thunder/Dark · Break',
+    tier: 'S',
+    portraitUrl: '/banners/portraits/azur-promilia/casbel.webp',
     summary:
-      'Promoted to SS Tier-0: ammo-driven Fire/Thunder ranged Assault DPS unleashing rapid enhanced shots that stack Crit Rate while refilling full ammo bursts via Star Ult.',
-  },
-  {
-    slug: 'shalle',
-    name: 'Shalle',
-    jpName: 'シャル',
-    element: 'Water',
-    secondaryElement: 'Light',
-    role: 'Burst',
-    shortRole: 'Water/Light · Burst',
-    tier: 'A',
-    portraitUrl: '/banners/portraits/azur-promilia/shalle.webp',
-    summary:
-      'Water/Light Burst specialist grouping enemies cleanly before chaining high-multiplier Light Star Ults and Sigil-fueled spear throws.',
+      'Thunder/Dark Break specialist accelerating Stance Break efficiency squad-wide and shredding gauge bars on Star Ult.',
   },
   {
     slug: 'luruka',
@@ -144,7 +144,7 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
       'Top Wood/Wind Support providing team-wide exit/Ult healing alongside crowd grouping and Defense shred on charged attacks.',
   },
 
-  // A (Tier 2)
+  // A (Tier 2) — 7 units
   {
     slug: 'peipei',
     name: 'Peipei',
@@ -157,19 +157,6 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     portraitUrl: '/banners/portraits/azur-promilia/peipei.webp',
     summary:
       'Earth/Light Burst attacker grouping enemies into scaling heavy strikes with self-ramping Defense penetration.',
-  },
-  {
-    slug: 'casbel',
-    name: 'Casbel',
-    jpName: 'キャスベル',
-    element: 'Thunder',
-    secondaryElement: 'Dark',
-    role: 'Break',
-    shortRole: 'Thunder/Dark · Break',
-    tier: 'S',
-    portraitUrl: '/banners/portraits/azur-promilia/casbel.webp',
-    summary:
-      'Promoted to S Tier-1: Thunder/Dark Break specialist accelerating Stance Break efficiency squad-wide and shredding gauge bars on Star Ult.',
   },
   {
     slug: 'lan-xiangzi',
@@ -185,6 +172,45 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
       'Dark/Ice Amplify buffer deploying off-field coffin attacks that evolve mid-rotation to stack team-wide ATK buffs.',
   },
   {
+    slug: 'abby',
+    name: 'Abby',
+    jpName: 'アビィ',
+    element: 'Water',
+    secondaryElement: 'Wood',
+    role: 'Break',
+    shortRole: 'Water/Wood · Break',
+    tier: 'A',
+    portraitUrl: '/banners/portraits/azur-promilia/abby.webp',
+    summary:
+      'Water/Wood Break attacker shredding stance gauges with charged chains and Water Sigil generation.',
+  },
+  {
+    slug: 'shalle',
+    name: 'Shalle',
+    jpName: 'シャル',
+    element: 'Water',
+    secondaryElement: 'Light',
+    role: 'Burst',
+    shortRole: 'Water/Light · Burst',
+    tier: 'A',
+    portraitUrl: '/banners/portraits/azur-promilia/shalle.webp',
+    summary:
+      'Water/Light Burst specialist grouping enemies cleanly before chaining high-multiplier Light Star Ults and Sigil-fueled spear throws.',
+  },
+  {
+    slug: 'faranta',
+    name: 'Faranta',
+    jpName: 'ファランタ',
+    element: 'Wind',
+    secondaryElement: 'Thunder',
+    role: 'Break',
+    shortRole: 'Wind/Thunder · Break',
+    tier: 'A',
+    portraitUrl: '/banners/portraits/azur-promilia/faranta.webp',
+    summary:
+      'Wind/Thunder Break unit building squad Crit Damage on follow-up chains while shattering boss stance bars.',
+  },
+  {
     slug: 'maple',
     name: 'Maple',
     jpName: 'メイプル',
@@ -196,6 +222,32 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
     portraitUrl: '/banners/portraits/azur-promilia/maple.webp',
     summary:
       'Light/Wood Amplify support applying Light Sigils and an EX-intensity magic circle paired with Light/Wood elemental buffs.',
+  },
+  {
+    slug: 'mity',
+    name: 'Mity',
+    jpName: 'ミィティ',
+    element: 'Thunder',
+    role: 'Amplify',
+    shortRole: 'Thunder · Amplify',
+    tier: 'A',
+    portraitUrl: '/banners/portraits/azur-promilia/mity.webp',
+    summary:
+      'Thunder bow Amplify support excelling in multi-target waves with bouncing Lightning arrows and continuous team Star Ult energy regen.',
+  },
+
+  // B (Tier 3) — 5 units
+  {
+    slug: 'nono',
+    name: 'Nono',
+    jpName: 'ノノ',
+    element: 'Earth',
+    role: 'Break',
+    shortRole: 'Earth · Break',
+    tier: 'B',
+    portraitUrl: '/banners/portraits/azur-promilia/nono.webp',
+    summary:
+      'Earth Breaker specializing in shortcut max-charge heavy strikes for rapid stance breaks and Earth EX procs.',
   },
   {
     slug: 'anais',
@@ -224,18 +276,6 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
       'Defensive Earth/Fire Shield Support passing sturdy Star Ult barriers to swap-ins while amplifying enemy damage taken on switch-out.',
   },
   {
-    slug: 'mity',
-    name: 'Mity',
-    jpName: 'ミィティ',
-    element: 'Thunder',
-    role: 'Amplify',
-    shortRole: 'Thunder · Amplify',
-    tier: 'A',
-    portraitUrl: '/banners/portraits/azur-promilia/mity.webp',
-    summary:
-      'Thunder bow Amplify support excelling in multi-target waves with bouncing Lightning arrows and continuous team Star Ult energy regen.',
-  },
-  {
     slug: 'terara',
     name: 'Terara',
     jpName: 'テララ',
@@ -262,45 +302,7 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
       'Fire/Wood Amplify support boosting squad EX intensity through firework detonations and just-parries while feeding Fire Sigils.',
   },
 
-  // B (Tier 3)
-  {
-    slug: 'abby',
-    name: 'Abby',
-    jpName: 'アビィ',
-    element: 'Water',
-    secondaryElement: 'Wood',
-    role: 'Break',
-    shortRole: 'Water/Wood · Break',
-    tier: 'A',
-    portraitUrl: '/banners/portraits/azur-promilia/abby.webp',
-    summary:
-      'Water/Wood Break attacker shredding stance gauges with charged chains and Water Sigil generation.',
-  },
-  {
-    slug: 'faranta',
-    name: 'Faranta',
-    jpName: 'ファランタ',
-    element: 'Wind',
-    secondaryElement: 'Thunder',
-    role: 'Break',
-    shortRole: 'Wind/Thunder · Break',
-    tier: 'A',
-    portraitUrl: '/banners/portraits/azur-promilia/faranta.webp',
-    summary:
-      'Promoted to A Tier-2: Wind/Thunder Break unit building squad Crit Damage on follow-up chains while shattering boss stance bars.',
-  },
-  {
-    slug: 'nono',
-    name: 'Nono',
-    jpName: 'ノノ',
-    element: 'Earth',
-    role: 'Break',
-    shortRole: 'Earth · Break',
-    tier: 'B',
-    portraitUrl: '/banners/portraits/azur-promilia/nono.webp',
-    summary:
-      'Earth Breaker specializing in shortcut max-charge heavy strikes for rapid stance breaks and Earth EX procs.',
-  },
+  // C (Tier 4) — 3 units
   {
     slug: 'symphoria',
     name: 'Symphoria',
@@ -344,11 +346,11 @@ export const AZUR_PROMILIA_CHARACTERS: ReadonlyArray<AzurPromiliaCharacter> = [
 export const AZUR_PROMILIA_GACHA_SPECS = {
   systemName: 'Observations',
   characterBanner:
-    "Destiny Observation (Light's Memory) — 90-pull hard pity, ~0.8% base 5★ rate, NO 50/50 (first 5★ is guaranteed featured)",
+    'Blade Concealing a Flame Heart (Destiny Observation) — Dec 17, 2026 – Jan 5, 2027. 90-pull hard pity, ~0.8% base 5★ rate, NO 50/50 (first 5★ is guaranteed Minamoto Chiyo).',
   animaBanner:
-    "Bond Observation (Dream's Memory) — 80-pull hard pity, NO 50/50 on limited Anima spirits",
+    'Lone Sword to Its Sheath (Bond Observation) — Dec 17, 2026 – Jan 5, 2027. 80-pull hard pity, NO 50/50 (first 5★ is guaranteed Phantom Blade Slash).',
   standardBanner:
-    "Order Observation (Star's Memory) — Standard selector milestones at 50 & 200 pulls; Beginner Banner discounts 30 pulls to 24 tickets",
+    "Order Observation (Star's Memory) — Standard selector milestones at 50 & 200 pulls; Beginner Banner discounts 30 pulls to 24 tickets.",
 } as const;
 
 export const AZUR_PROMILIA_SYSTEMS: ReadonlyArray<AzurPromiliaSystemTopic> = [
@@ -395,62 +397,57 @@ export const AZUR_PROMILIA_REROLL_ENTRIES: ReadonlyArray<AzurPromiliaRerollEntry
   {
     slug: 'minamoto-chiyo',
     tier: 'SS',
-    note: 'Top limited Dark Burst carry from the Dec 17 patch: lethal Demon Hand follow-ups, smooth Hellfire cycling, and zero 50/50 on Destiny Observation. Pairs cleanly with Casbel & Luruka.',
-  },
-  {
-    slug: 'tushan-xiaoyu',
-    tier: 'SS',
-    note: 'Consensus #1 V1.0 reroll goal: unmatched Wind/Light Assault hypercarry damage, AoE EX bursts, and zero 50/50 on Destiny Observation.',
+    note: 'Dark Burst — current Dec 17 – Jan 5 limited Destiny Observation pickup; Hellfire + Demon Hand coordinated damage, zero 50/50 at 90 pulls.',
   },
   {
     slug: 'rubina',
     tier: 'S',
-    note: 'Top standard ranged DPS stacking Crit Rate through enhanced Fire/Thunder ammo shots.',
-  },
-  {
-    slug: 'shalle',
-    tier: 'S',
-    note: 'Strong Water/Light Burst lead capable of heavy AoE Star Ult damage when paired with Abby & Luruka.',
+    note: 'Fire/Thunder Assault — high-tempo enhanced ammo attacks & Crit Rate scaling.',
   },
   {
     slug: 'luruka',
     tier: 'S',
-    note: 'Premier multi-element Amplify/Healer raising Max HP, DEF, and element RES while supplying Water/Light Sigils.',
+    note: 'Water/Ice Support — summon spirits providing off-field AoE healing, Crit Rate buffs, and taunt.',
   },
   {
     slug: 'morwyn',
     tier: 'S',
-    note: 'High-impact Thunder/Earth Break specialist cutting enemy stagger gauges rapidly while buffing Heavy Attack DPS.',
+    note: 'Thunder/Wind Assault — rapid Thunder EX procs and Star Ult skill resets.',
   },
   {
     slug: 'metsa',
     tier: 'S',
-    note: 'High-tempo Wind/Wood Support feeding Wind Sigils, Wind DMG buffs, and ATK speed across hypercarry rotations.',
+    note: 'Wood/Wind Support — team healing, crowd grouping, and DEF shred on charged attacks.',
   },
   {
     slug: 'casbel',
     tier: 'A',
-    note: 'Reliable Thunder/Wood Break + ATK buffer doubling as a strong Metsa alternative in electro/wind squads.',
+    note: 'Thunder/Dark Break — raises squad Stance Break efficiency and shreds boss stance bars.',
   },
   {
     slug: 'lan-xiangzi',
     tier: 'A',
-    note: 'Versatile Wood/Ice melee Assault carry with Dodge Counter healing and high mobility.',
+    note: 'Dark/Ice Amplify — off-field coffin attacks stacking team ATK buffs; top partner for Minamoto Chiyo.',
+  },
+  {
+    slug: 'shalle',
+    tier: 'A',
+    note: 'Water/Light Burst — enemy grouping into high-multiplier Light Star Ult bursts.',
   },
   {
     slug: 'peipei',
     tier: 'B',
-    note: 'Usable Fire/Wood Break bruiser early on, though easily replaced in limited endgame teams.',
+    note: 'Earth/Light Burst — enemy grouping and self-ramping DEF penetration.',
   },
   {
     slug: 'abby',
     tier: 'B',
-    note: 'Water/Ice Burst pick best utilized as a sub-DPS partner inside Shalle freeze/vaporize setups.',
+    note: 'Water/Wood Break — stance gauge shredding and Water Sigil generation.',
   },
   {
     slug: 'faranta',
     tier: 'B',
-    note: 'Wood/Wind healer-support with revive utility; outclassed offensively by Metsa and Protagonist.',
+    note: 'Wind/Thunder Break — stance break efficiency and follow-up squad Crit DMG buffs.',
   },
 ];
 
@@ -459,81 +456,92 @@ export const AZUR_PROMILIA_TEAMS: ReadonlyArray<AzurPromiliaTeamComp> = [
     id: 'minamoto-chiyo-dark-burst',
     name: 'Minamoto Chiyo Dark Team (0★ & 1★+)',
     elementFocus: 'Dark',
-    badge: 'DEC 17 PATCH',
+    badge: '',
     mainSlug: 'minamoto-chiyo',
     subSlug: 'casbel',
     supportSlug: 'luruka',
     substituteSlug: 'lan-xiangzi',
     kiboNote: '0★: Nebulion / Hellmask / Black-White Muan · 1★+: Nightfall / Hellmask / Black-White Muan',
-    summary: 'At 0★, pair with Casbel and Luruka for Crit Rate buffs (Chiyo equips Nebulion for +14% Dark DMG and Dark vulnerability). At 1★+ (+30% self Crit Rate), swap Luruka for Lan Xiangzi and switch Chiyo to Nightfall to avoid overcapping Crit Rate.',
+    summary:
+      'At 0★, pair with Casbel and Luruka for Crit Rate buffs (Chiyo equips Nebulion for +14% Dark DMG and Dark vulnerability). At 1★+ (+30% self Crit Rate), swap Luruka for Lan Xiangzi and switch Chiyo to Nightfall to avoid overcapping Crit Rate.',
   },
   {
     id: 'tushan-xiaoyu-meta',
-    name: 'Tushan Xiaoyu Wind/Light Meta',
+    name: 'Tushan Xiaoyu Wind/Light Squad',
     elementFocus: 'Wind',
-    badge: 'META #1',
+    badge: '',
     mainSlug: 'tushan-xiaoyu',
     subSlug: 'protagonist',
     supportSlug: 'maple',
     substituteSlug: 'metsa',
-    kiboNote: 'Morfela (Main) · Frogremi (Sub & Support)',
-    summary: 'Protagonist copies Wind/Light Sigils while Maple feeds Wind DMG & SP regen so Tushan Xiaoyu chains enhanced EX bursts.',
-  },
-  {
-    id: 'morwyn-electro',
-    name: 'Morwyn Electro Break Squad',
-    elementFocus: 'Thunder',
-    badge: 'STAGGER BREAK',
-    mainSlug: 'morwyn',
-    subSlug: 'mity',
-    supportSlug: 'metsa',
-    substituteSlug: 'casbel',
-    kiboNote: 'Elec-Cutter (Main) · Radiva / Furnefy (Support)',
-    summary: 'Mity & Metsa feed rapid Break pressure while Casbel can swap in to add Thunder Sigils + team ATK during Break windows.',
+    kiboNote: 'Morfela / Frogremi / Frogremi',
+    summary:
+      'Protagonist copies Wind/Light Sigils while Maple feeds Wind DMG & EX buffs so Tushan Xiaoyu chains enhanced EX bursts (Metsa can sub for Maple for extra Wind Sigils and Wind DMG buff on Star Ult).',
   },
   {
     id: 'rubina-fire-thunder',
-    name: 'Rubina Fire/Thunder Ranged',
+    name: 'Rubina Fire/Thunder Squad',
     elementFocus: 'Fire',
-    badge: 'CRIT ASSAULT',
+    badge: '',
     mainSlug: 'rubina',
-    subSlug: 'han-youyou',
-    supportSlug: 'luruka',
-    kiboNote: 'Ember-Cub / Spark-Owl · Hydro Kibo Support',
-    summary: 'Unload Rubina enhanced crit ammo barrages under Han Youyou off-field pressure and Luruka survivability.',
+    subSlug: 'protagonist',
+    supportSlug: 'casbel',
+    substituteSlug: 'faranta',
+    kiboNote: 'Dragblaze / Radiva / Nine-Tails of Dream Blossom',
+    summary:
+      'Protagonist supplies copied Fire/Thunder Sigils while Casbel accelerates Stance Break (swap in Faranta for higher Break on bosses, or Mity for extra Thunder Sigils in general play).',
+  },
+  {
+    id: 'morwyn-electro',
+    name: 'Morwyn Thunder/Wind Squad',
+    elementFocus: 'Thunder',
+    badge: '',
+    mainSlug: 'morwyn',
+    subSlug: 'mity',
+    supportSlug: 'casbel',
+    substituteSlug: 'metsa',
+    kiboNote: 'Elec-Cutter / Radiva / Rurunefi',
+    summary:
+      'Mity feeds Thunder Sigils and Star Ult energy while Casbel drives Stance Break (swap in Metsa for healing, grouping, and DEF shred).',
   },
   {
     id: 'shalle-water-burst',
-    name: 'Shalle Water/Light Burst',
+    name: 'Shalle Water/Light Burst Squad',
     elementFocus: 'Water',
-    badge: 'WATER NUKE',
+    badge: '',
     mainSlug: 'shalle',
     subSlug: 'abby',
     supportSlug: 'luruka',
-    kiboNote: 'Tide-Fin / Hydro-Sprite (Water Sigil Stack)',
-    summary: 'Abby stacks Water/Ice Sigils alongside Luruka while Shalle unleashes huge AoE Burst Star Ultimates.',
+    substituteSlug: 'protagonist',
+    kiboNote: 'Yellow Albi / Azdran / Amaltheia',
+    summary:
+      'Abby shreds stance gauges and feeds Water Sigils alongside Luruka healing/Crit buffs while Shalle delivers Water/Light Burst Ults (Protagonist can sub in for universal Sigil supply and all-element DMG boost).',
   },
   {
     id: 'terara-balanced',
-    name: 'Terara Ice/Light All-Rounder',
-    elementFocus: 'Ice',
-    badge: 'F2P FRIENDLY',
+    name: 'Terara Fire/Wind Squad',
+    elementFocus: 'Fire',
+    badge: '',
     mainSlug: 'terara',
     subSlug: 'han-youyou',
     supportSlug: 'metsa',
-    kiboNote: 'Frost-Puff · Gale-Wing Kibo',
-    summary: 'Easy-to-assemble launch lineup using starter Terara parry counters alongside reliable buffs from Han Youyou & Metsa.',
+    substituteSlug: 'protagonist',
+    kiboNote: 'Dragblaze / Crimsol / Ceresia',
+    summary:
+      'Han Youyou supplies Fire Sigils and EX intensity buffs alongside Metsa healing and grouping while Terara chains Flame Dance heavy strikes (Protagonist can sub for Han Youyou).',
   },
   {
     id: 'symphoria-flex',
-    name: 'Symphoria Companion Sync',
+    name: 'Symphoria Wind/Wood Squad',
     elementFocus: 'Wind',
-    badge: 'BUDGET FLEX',
+    badge: '',
     mainSlug: 'symphoria',
     subSlug: 'protagonist',
     supportSlug: 'metsa',
-    kiboNote: 'Dual Wind Kibo Partners',
-    summary: 'Coordinated partner strikes pair Protagonist Sigil mimicry with Metsa Wind DMG buffs.',
+    substituteSlug: 'lily',
+    kiboNote: 'Morfela / Foundy / Frogremi',
+    summary:
+      "Protagonist copies Wind Sigils alongside Metsa buffs for Symphoria's multi-hit companion attacks (Lily can sub for Protagonist to supply Wind Sigils and Protection shields).",
   },
 ];
 
@@ -541,72 +549,72 @@ export const AZUR_PROMILIA_SELECTORS: ReadonlyArray<AzurPromiliaSelectorEntry> =
   {
     slug: 'morwyn',
     priority: 'Top DPS',
-    partnerSlugs: ['metsa', 'mity'],
-    animaName: "Kitchen's Secret",
-    note: '#1 Standard Attack/Break selector target for accounts lacking a dedicated Thunder/Earth carry; pairs best with Metsa.',
+    partnerSlugs: ['casbel', 'metsa'],
+    animaName: 'Kitchen Secret',
+    note: 'Thunder/Wind Assault carry with rapid Thunder EX procs and Star Ult cooldown resets; pairs best with Casbel or Metsa.',
   },
   {
     slug: 'rubina',
     priority: 'Top DPS',
-    partnerSlugs: ['luruka', 'han-youyou'],
-    animaName: 'Moonlit Secret Ritual',
-    note: 'Premier ranged Fire/Thunder selector pick with self-stacking Crit Rate and clean Partner synergy with Luruka.',
+    partnerSlugs: ['casbel', 'protagonist'],
+    animaName: 'Secret Ritual Under the Moon',
+    note: 'SS-tier ranged Fire/Thunder Assault DPS with sustained Sigil-fueled enhanced shots; pairs cleanly with Casbel & Protagonist.',
   },
   {
     slug: 'shalle',
     priority: 'Top DPS',
     partnerSlugs: ['abby', 'luruka'],
-    animaName: 'Thoughts Fluttering in Night',
-    note: 'Top Water AoE Burst selector choice; shines immediately when paired with Abby & Luruka.',
+    animaName: 'Thoughts Flapping in the Night',
+    note: 'Water/Light AoE Burst attacker; excels when paired with Abby & Luruka for Water Sigil generation and Crit/healing buffs.',
   },
   {
     slug: 'metsa',
     priority: 'Top Support',
-    partnerSlugs: ['tushan-xiaoyu', 'morwyn', 'faranta'],
-    animaName: 'Newbirth',
-    note: 'Top overall Support selector — best-in-slot Wind & Speed buffer for Tushan Xiaoyu and flexible across Standard teams.',
+    partnerSlugs: ['peipei', 'morwyn', 'tushan-xiaoyu'],
+    animaName: 'Newborn',
+    note: 'Top Wood/Wind Support offering team healing, crowd grouping, and DEF shred across Peipei, Morwyn, and Tushan Xiaoyu squads.',
   },
   {
     slug: 'luruka',
     priority: 'Top Support',
-    partnerSlugs: ['rubina', 'shalle'],
-    animaName: 'Call of the Spirit',
-    note: 'Universal defense/HP healer-buffer elevating Rubina, Shalle, and high-pressure Endgame survival.',
+    partnerSlugs: ['shalle', 'minamoto-chiyo'],
+    animaName: 'Voice of Spirit',
+    note: 'Water/Ice summon Support providing off-field AoE healing, Crit Rate buffs, and taunt for Shalle and 0★ Minamoto Chiyo.',
   },
   {
     slug: 'casbel',
     priority: 'Solid Flex',
-    partnerSlugs: ['lan-xiangzi', 'morwyn'],
+    partnerSlugs: ['morwyn', 'rubina', 'minamoto-chiyo'],
     animaName: 'Thorough Cleaning!',
-    note: 'Strong Thunder Sigil & Break battery if you already picked up Lan Xiangzi or Morwyn.',
+    note: 'S-tier Thunder/Dark Break specialist accelerating squad Stance Break efficiency for Morwyn, Rubina, and Minamoto Chiyo.',
   },
   {
     slug: 'lan-xiangzi',
     priority: 'Solid Flex',
-    partnerSlugs: ['casbel', 'metsa'],
+    partnerSlugs: ['minamoto-chiyo', 'casbel'],
     animaName: 'Dream of a Thousand Dawns',
-    note: 'Smooth Wood/Ice melee Assault carry with Dodge Counter healing; best paired with Casbel.',
+    note: 'Dark/Ice Amplify buffer stacking team-wide ATK buffs via off-field coffin attacks; top partner for Minamoto Chiyo.',
   },
   {
     slug: 'abby',
     priority: 'Solid Flex',
-    partnerSlugs: ['shalle'],
-    animaName: 'Energy Resupply',
-    note: 'Specialized Water/Ice partner picked mainly to complete a Shalle squad.',
+    partnerSlugs: ['shalle', 'luruka'],
+    animaName: 'Energy Supply',
+    note: 'Water/Wood Break partner for Shalle, shredding stance gauges while feeding Water Sigils.',
   },
   {
     slug: 'faranta',
     priority: 'Solid Flex',
-    partnerSlugs: ['metsa'],
-    animaName: 'Beneath the Azure Sky',
-    note: 'Defensive Wood/Wind revive support when extra safety matters, though Metsa takes priority.',
+    partnerSlugs: ['rubina', 'casbel'],
+    animaName: 'Under Azure Skies',
+    note: 'Wind/Thunder Break unit raising squad Crit DMG on follow-up chains while shattering boss stance bars.',
   },
   {
     slug: 'peipei',
     priority: 'Avoid',
     partnerSlugs: ['metsa'],
-    animaName: 'N/A (Save Selector)',
-    note: 'Avoid spending your 5★ selector on Peipei — pick an S-tier carry/support or build around live limited Dark Burst carry Minamoto Chiyo.',
+    animaName: 'Save Selector',
+    note: 'Earth/Light Burst unit; lowest priority compared to SS/S selector picks.',
   },
 ];
 

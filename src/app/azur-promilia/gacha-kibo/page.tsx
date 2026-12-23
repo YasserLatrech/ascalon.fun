@@ -10,7 +10,6 @@ import { AzurPromiliaShell } from '@/components/AzurPromiliaShell';
 import { GachaGuideView } from '@/components/macro/GachaGuideView';
 import { JsonLd } from '@/components/micro/JsonLd';
 import {
-  AZUR_PROMILIA_ANIMAS,
   AZUR_PROMILIA_CHARACTERS,
   AZUR_PROMILIA_GACHA_SPECS,
   AZUR_PROMILIA_GAME,
@@ -37,9 +36,8 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function AzurPromiliaGachaKiboPage() {
   const charMap = new Map(AZUR_PROMILIA_CHARACTERS.map((c) => [c.slug, c]));
-  const tushan = charMap.get('tushan-xiaoyu');
+  const chiyo = charMap.get('minamoto-chiyo');
   const rubina = charMap.get('rubina');
-  const sigAnima = AZUR_PROMILIA_ANIMAS[0];
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -63,7 +61,6 @@ export default function AzurPromiliaGachaKiboPage() {
       <JsonLd data={jsonLd} />
       <AzurPromiliaShell activeNav="gacha-kibo" breadcrumbLabel="Gacha & Kibo">
         <GachaGuideView
-          eyebrow={`[Azur Promilia] ${AZUR_PROMILIA_GACHA_SPECS.systemName} System`}
           title="No-50/50 Observations Gacha, Pity Ceilings & Kibo Capture"
           updatedAt={AZUR_PROMILIA_GAME.updatedAt}
           eyecatchUrl="/banners/games/azur-promilia-wiki-hero.webp"
@@ -73,28 +70,28 @@ export default function AzurPromiliaGachaKiboPage() {
           gachaBanners={[
             {
               id: 'destiny-obs',
-              title: "Destiny Observation (Light's Memory)",
+              title: 'Blade Concealing a Flame Heart',
               href: '/azur-promilia/reroll',
-              bannerUrl: '/banners/gacha/azur-promilia/peach-blossom-pact.webp',
-              rating: 'â˜…â˜…â˜…â˜…â˜… Priority Pull',
-              badge: '90 Pity Â· Zero 50/50',
-              period: 'V1.0 Featured Limited Rotation',
-              featuredName: 'Tushan Xiaoyu (SS Wind/Light Assault)',
-              featuredHref: '/azur-promilia/characters/tushan-xiaoyu',
-              featuredIconUrl: tushan?.portraitUrl,
+              bannerUrl: '/banners/gacha/azur-promilia/flame-heart-chiyo.webp',
+              rating: '★★★★★',
+              badge: '90 Pity · No 50/50',
+              period: 'Dec 17, 2026 – Jan 5, 2027',
+              featuredName: 'Minamoto Chiyo (SS Dark Burst)',
+              featuredHref: '/azur-promilia/characters/minamoto-chiyo',
+              featuredIconUrl: chiyo?.portraitUrl,
               note: AZUR_PROMILIA_GACHA_SPECS.characterBanner,
             },
             {
               id: 'bond-obs',
-              title: "Bond Observation (Dream's Memory)",
-              href: '/azur-promilia/anima-kibo',
-              bannerUrl: '/banners/gacha/azur-promilia/dreams-memory-anima.webp',
-              rating: 'â˜…â˜…â˜…â˜…â˜† Anima Spirits',
-              badge: '80 Pity Â· No 50/50',
-              period: 'Ongoing Limited Anima Banner',
-              featuredName: sigAnima?.name || 'Secret Ritual Under the Moon',
-              featuredHref: '/azur-promilia/anima-kibo',
-              featuredIconUrl: sigAnima?.imageUrl,
+              title: 'Lone Sword to Its Sheath',
+              href: '/azur-promilia/anima-kibo#phantom-blade-slash',
+              bannerUrl: '/banners/gacha/azur-promilia/lone-sword-anima.webp',
+              rating: '★★★★★',
+              badge: '80 Pity · No 50/50',
+              period: 'Dec 17, 2026 – Jan 5, 2027',
+              featuredName: 'Phantom Blade Slash (SS Burst Anima)',
+              featuredHref: '/azur-promilia/anima-kibo#phantom-blade-slash',
+              featuredIconUrl: '/banners/equipment/azur-promilia/phantom-blade-slash.webp',
               note: AZUR_PROMILIA_GACHA_SPECS.animaBanner,
             },
             {
@@ -102,10 +99,10 @@ export default function AzurPromiliaGachaKiboPage() {
               title: "Order Observation (Star's Memory)",
               href: '/azur-promilia/selectors',
               bannerUrl: '/banners/gacha/azur-promilia/order-observation.webp',
-              rating: 'â˜…â˜…â˜…â˜†â˜† Selector Milestones',
+              rating: '★★★☆☆',
               badge: '50 & 200 Pull Pick',
               period: 'Permanent Standard & Beginner Banner',
-              featuredName: '5â˜… Selector (Rubina / Shalle / Luruka / Morwyn)',
+              featuredName: '5★ Selector (Rubina / Shalle / Luruka / Morwyn)',
               featuredHref: '/azur-promilia/selectors',
               featuredIconUrl: rubina?.portraitUrl,
               note: AZUR_PROMILIA_GACHA_SPECS.standardBanner,
@@ -115,11 +112,11 @@ export default function AzurPromiliaGachaKiboPage() {
           recommendPoints={[
             {
               highlight: 'Zero 50/50 Coin-Flip:',
-              text: 'Your first 5â˜… on limited Destiny Observation banners is 100% guaranteed to be the featured character.',
+              text: 'Your first 5★ on limited Destiny Observation banners is 100% guaranteed to be the featured character.',
             },
             {
               highlight: 'Beginner Discount + Selector:',
-              text: 'Clear Beginner discount pulls (30 pulls for 24 tickets) and unlock Standard 5â˜… selector rewards at 50 & 200 pulls.',
+              text: 'Clear Beginner discount pulls (30 pulls for 24 tickets) and unlock Standard 5★ selector rewards at 50 & 200 pulls.',
             },
             {
               highlight: 'Zero Gacha for Kibo:',
@@ -128,7 +125,7 @@ export default function AzurPromiliaGachaKiboPage() {
           ]}
           pityHeaders={['Observation Banner', 'Hard Pity', '50/50 Rule', 'Highlights']}
           pityRows={[
-            ['Destiny (Character)', '90 Pulls', 'No 50/50 (Guaranteed Featured)', '~0.8% base 5â˜… rate'],
+            ['Destiny (Character)', '90 Pulls', 'No 50/50 (Guaranteed Featured)', '~0.8% base 5★ rate'],
             ['Bond (Anima)', '80 Pulls', 'No 50/50 (Guaranteed Featured)', 'Focused limited Anima equipment'],
             ['Order (Standard)', 'Selector @ 50 & 200', 'Permanent Standard Pool', 'Beginner 30-pull discount for 24 tickets'],
           ]}

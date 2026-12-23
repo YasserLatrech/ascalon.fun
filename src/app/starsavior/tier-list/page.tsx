@@ -15,7 +15,7 @@ export const revalidate = 300;
 
 const PAGE_TITLE = 'Star Savior Tier List (Dec 2026 · v2.4) — All 61 Ranked';
 const PAGE_DESC =
-  'Dec 2026 Star Savior Tier List (v2.4): all 61 Saviors ranked SSS–C. Tier 0 led by Witch of Favoritism, Amora, Professor M, Carmen & Guile (Gille).';
+  "Dec 2026 Star Savior Tier List (v2.4): all 61 Saviors ranked SSS–C. Tier 0 led by Carnelia: Nightfall's Eve, Lacy: Butterfly Dream, Witch of Favoritism, Amora, Professor M, Carmen: Eternal Promise, Bunnygirl Charlotte & Smile: Sunshine Cat.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: `${PAGE_TITLE} | Ascalon`,

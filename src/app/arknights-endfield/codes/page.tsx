@@ -14,7 +14,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPageMetadata({
   title: 'Arknights: Endfield Active Redeem Codes & Rewards (ver1.7)',
   description:
-    'All active Arknights: Endfield serial codes (ENDFIELD4PC, ENDFIELDGIFT, RETURNOFALL, ALLFIELD), exact rewards & expiry dates, plus Valley IV redemption instructions.',
+    'All active Arknights: Endfield serial codes (ENDFIELDGIFT, ENDFIELD4PC), exact rewards & expiry dates, plus Valley IV redemption instructions.',
   path: '/arknights-endfield/codes',
   ogImage: ENDFIELD_GAME.bannerUrl,
   ogImageAlt: 'Arknights: Endfield Active Codes',
@@ -35,7 +35,7 @@ export default function EndfieldCodesPage() {
     breadcrumbLabel: 'Redeem Codes',
     headline: 'Arknights: Endfield Active Redeem Codes & How to Redeem',
     description:
-      'All active Arknights: Endfield serial codes (ENDFIELD4PC, ENDFIELDGIFT, RETURNOFALL, ALLFIELD), rewards, and Valley IV redemption instructions.',
+      'All active Arknights: Endfield serial codes (ENDFIELDGIFT, ENDFIELD4PC), rewards, and Valley IV redemption instructions.',
     imageUrl: ENDFIELD_GAME.bannerUrl,
     howToName: 'How to Redeem Arknights: Endfield Serial Codes',
     howToSteps: [

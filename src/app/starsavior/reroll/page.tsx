@@ -15,7 +15,7 @@ export const revalidate = 300;
 
 const PAGE_TITLE = 'Star Savior Reroll Tier List — Best Starting SSRs & Guide';
 const PAGE_DESC =
-  'Star Savior Reroll Tier List & 10-minute fast reroll guide: best starting SSR Saviors (Carmen: Eternal Promise, Amora), Power Arcana targets & stopping line.';
+  'Star Savior Reroll Tier List & 10-minute fast reroll guide: best starting SSR Saviors (Witch of Favoritism, Professor M, Amora, Carmen: Eternal Promise), Power Arcana targets & stopping line.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,

@@ -1033,42 +1033,42 @@ export function CharacterStatsTableInteractive({ characters }: { characters: Cha
       </div>
 
       <div className="overflow-x-auto rounded border border-[#263450] bg-[#0f1626]">
-        <table className="w-full min-w-[640px] border-collapse text-[13.5px]">
+        <table className="w-full border-collapse text-[11px] sm:text-[12px]">
           <thead>
             <tr className="border-b border-[#263450] bg-[#162136] text-left font-extrabold text-[#dbeafe]">
-              <th className="p-2.5">Savior</th>
-              <th className="p-2.5 text-center">Class / Attr</th>
-              <th className="p-2.5 text-right">ATK</th>
-              <th className="p-2.5 text-right">HP</th>
-              <th className="p-2.5 text-right">DEF</th>
-              <th className="p-2.5 text-right">SPD</th>
-              <th className="p-2.5 text-right">CRIT</th>
+              <th className="px-1.5 py-2">Savior</th>
+              <th className="px-1.5 py-2 text-center">Class</th>
+              <th className="px-1.5 py-2 text-right">ATK</th>
+              <th className="px-1.5 py-2 text-right">HP</th>
+              <th className="px-1.5 py-2 text-right">DEF</th>
+              <th className="px-1.5 py-2 text-right">SPD</th>
+              <th className="px-1.5 py-2 text-right">CRIT</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#1e293b]">
             {sorted.map((c) => (
               <tr key={c.slug} className="hover:bg-[#162036]">
-                <td className="p-2">
-                  <Link prefetch={false} href={`/starsavior/characters/${c.slug}`} className="flex items-center gap-2.5 group">
+                <td className="px-1.5 py-2">
+                  <Link prefetch={false} href={`/starsavior/characters/${c.slug}`} className="flex items-center gap-1.5 group">
                     <img
                       src={c.imageUrl}
                       alt={c.name}
-                      className="h-9 w-9 rounded border border-[#334155] object-cover"
+                      className="h-7 w-7 sm:h-8 sm:w-8 rounded border border-[#334155] object-cover shrink-0"
                     />
-                    <div>
-                      <div className="font-bold text-[#60a5fa] group-hover:underline">{c.name}</div>
-                      <div className="text-[11.5px] text-[#c8d4e6]">{c.rarity}</div>
+                    <div className="min-w-0">
+                      <div className="font-bold text-[#60a5fa] group-hover:underline leading-tight">{c.name}</div>
+                      <div className="text-[10px] text-[#c8d4e6]">{c.rarity}</div>
                     </div>
                   </Link>
                 </td>
-                <td className="p-2 text-center text-[12.5px] text-[#e8eff8]">
+                <td className="px-1.5 py-2 text-center text-[10.5px] sm:text-[11px] text-[#e8eff8] leading-tight">
                   {c.element} / {c.role}
                 </td>
-                <td className="p-2 text-right font-mono font-bold text-[#f87171]">{c.baseStats.atk}</td>
-                <td className="p-2 text-right font-mono font-bold text-[#4ade80]">{c.baseStats.hp}</td>
-                <td className="p-2 text-right font-mono font-bold text-[#60a5fa]">{c.baseStats.def}</td>
-                <td className="p-2 text-right font-mono font-bold text-[#fbbf24]">{c.baseStats.spd}</td>
-                <td className="p-2 text-right font-mono text-[#e8eff8]">{c.baseStats.crit}%</td>
+                <td className="px-1.5 py-2 text-right font-mono font-bold text-[#f87171]">{c.baseStats.atk}</td>
+                <td className="px-1.5 py-2 text-right font-mono font-bold text-[#4ade80]">{c.baseStats.hp}</td>
+                <td className="px-1.5 py-2 text-right font-mono font-bold text-[#60a5fa]">{c.baseStats.def}</td>
+                <td className="px-1.5 py-2 text-right font-mono font-bold text-[#fbbf24]">{c.baseStats.spd}</td>
+                <td className="px-1.5 py-2 text-right font-mono text-[#e8eff8]">{c.baseStats.crit}%</td>
               </tr>
             ))}
           </tbody>
