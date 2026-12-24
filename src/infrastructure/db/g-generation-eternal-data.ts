@@ -9,8 +9,8 @@ export const G_GENERATION_ETERNAL_DATASET: GachaWikiDataset = {
     publisher: 'Bandai Namco Entertainment',
     genre: ['Tactical Strategy RPG', 'Mecha Gacha RPG'],
     platforms: ['iOS', 'Android'],
-    patchLabel: 'Dec 22, 2026 · Year-End Livestream & Lacus/Destiny Rerun',
-    updatedAt: 'Dec 22, 2026',
+    patchLabel: 'Dec 24, 2026 · Master League S19 Live & Dec 31 UR Preview',
+    updatedAt: 'Dec 24, 2026',
     iconUrl: '/banners/games/g-generation-eternal-icon.webp',
     bannerUrl: '/banners/games/g-generation-eternal-hero.webp',
     cardBannerUrl: '/banners/games/g-generation-eternal-hero.webp',
@@ -22,7 +22,7 @@ export const G_GENERATION_ETERNAL_DATASET: GachaWikiDataset = {
     roleLabel: 'Series',
     weaponLabel: 'Signature Trait',
     hubIntro:
-      'Complete English strategy wiki for SD Gundam G Generation Eternal (updated Dec 22, 2026). Covers the top 20 SSS and SS UR Mobile Suits led by God Gundam, Barbatos Lupus Rex, Wing Zero EW, 00 Raiser, V2 Assault-Buster, and Todesritter, Dec 22 Year-End Livestream reveals (Destiny Spec II Zeus Silhouette, G-Self Perfect Pack, Kabakali), Lacus/Destiny rerun, Master League S19, and 500-Diamond invite codes.',
+      'Complete English strategy wiki for SD Gundam G Generation Eternal (updated Dec 24, 2026). Covers the top 20 SSS and SS UR Mobile Suits led by God Gundam, Barbatos Lupus Rex, Wing Zero EW, 00 Raiser, V2 Assault-Buster, and Todesritter, Master League S19 (now live), Missing Link & Legend/Oberon banners ending Dec 31, and the Dec 31 New Year Limited URs (G-Self Perfect Pack, Destiny Gundam Spec II, Kabakali) alongside the Lacus/Destiny rerun.',
     footerNote: 'SD Gundam G Generation Eternal Strategy Wiki, UR Tier List & Master League Squads.',
   },
   menuBanners: [
@@ -61,7 +61,7 @@ export const G_GENERATION_ETERNAL_DATASET: GachaWikiDataset = {
     {
       id: 'ggen-missing-link',
       title: 'Missing Link Pickup: Limited UR Todesritter & Qubeley (ZZ)',
-      period: 'Active Until Dec 31, 2026 (11:29 JST)',
+      period: 'Until Dec 31, 2026 (11:29 JST)',
       priority: 'S',
       bannerUrl: '/banners/gacha/g-generation-eternal/missing-link.webp',
       summary:
@@ -71,21 +71,21 @@ export const G_GENERATION_ETERNAL_DATASET: GachaWikiDataset = {
     {
       id: 'ggen-legend-oberon',
       title: 'Legend Gundam & Oberon Pickup Assembly',
-      period: 'Active Until Dec 31, 2026 (11:29 JST)',
-      priority: 'A',
+      period: 'Until Dec 31, 2026 (11:29 JST)',
+      priority: 'B',
       bannerUrl: '/banners/gacha/g-generation-eternal/legend-oberon.webp',
       summary:
-        'Features new UR Legend Gundam, Oberon, and Neo alongside Large-Scale Offensive Vol. 3 and Destiny Impulse R Fierce Enemy Assault.',
+        'Features standard UR Legend Gundam (S) and Support Oberon (S) alongside Large-Scale Offensive Vol. 3 and Destiny Impulse R Fierce Enemy Assault. Lower priority than Missing Link and the Dec 31 New Year Limited URs.',
       featuredNames: ['Legend Gundam', 'Oberon'],
     },
     {
       id: 'ggen-master-league-19',
-      title: 'Year-End Livestream Reveals, Lacus/Destiny Rerun & Master League S19',
-      period: 'Livestream Dec 22 · Master League S19 Starts Dec 24',
-      priority: 'A',
+      title: 'Dec 31 New Year Limited URs (G-Self / Destiny Spec II) & Master League S19',
+      period: 'Master League S19 Live · New URs Dec 31, 2026',
+      priority: 'S',
       bannerUrl: '/banners/gacha/g-generation-eternal/livestream.webp',
       summary:
-        'Year-End Rerun features Limited UR Destiny Gundam (8,000+ POWER EX + Shinn), Astray Red Frame Kai, and Supporter Lacus — hold Diamonds until New Year Limited specs drop. Confirmed upcoming units: Limited Destiny Gundam Spec II (Zeus Silhouette), Limited G-Self (Perfect Pack), Permanent Kabakali, plus Pick & Keep Free 10-Pull Gacha.',
+        'Master League S19 is now live. Starting Dec 31, Limited UR G-Self (Perfect Pack), Limited UR Destiny Gundam Spec II, and permanent UR Kabakali debut alongside the Lacus & Destiny rerun — hold Diamonds for New Year Limited specs.',
       featuredNames: ['Destiny Gundam Spec II', 'G-Self (Perfect Pack)', 'Kabakali'],
     },
   ],

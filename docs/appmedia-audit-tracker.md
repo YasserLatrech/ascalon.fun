@@ -4,7 +4,7 @@ Last Updated: **2026-12-24**
 
 Tracks which of the 16 live English wikis on `ascalon.fun` have been audited and aligned 1:1 against live AppMedia JP (tiers, active banners, equipment/weapons, reroll rankings, teams, codes, layouts, and clean copy with zero added labels/mojibake).
 
-## Completed & Verified (9 / 16)
+## Completed & Verified (13 / 16)
 
 | # | Game | Route | Verified Date | Summary of Verified Alignment |
 |---|---|---|---|---|
@@ -17,13 +17,13 @@ Tracks which of the 16 live English wikis on `ascalon.fun` have been audited and
 | 7 | **ANANTA** | `/ananta` | Dec 24, 2026 | Pre-launch Jan 15, 2027 (no AppMedia wiki yet). Removed invented `SS`/`S` tier ratings across all 11 operative builds; stripped `eyebrow`/`badge`/`metaNote`/jump links/`01 · Core System`/`team.badge`; converted cramped 2/3-col grids to clean 1-col (guides/gameplay) and 2-col (specs/factions); 0 mojibake. |
 | 8 | **Blue Archive** | `/blue-archive` | Dec 24, 2026 | 20 top units match live `SSS: 15, SS: 5`; updated expired Dec 9–23 Magical banner to live Dec 23–Jan 6 `Mami & Ikumi (Trinity Forest)` w/ Jan 23–24 6th Anniv Fes preview; synced live reroll tiers (`Swimsuit Hoshino`/`Urara → SSS`, `Camp Hare`/`Dress Aru → S`); shared `StandardGachaPages.tsx` fixed to hide invented Reroll Rank & display `SSS` reroll tier cleanly. |
 | 9 | **Wizardry Variants Daphne** | `/wizardry-daphne` | Dec 24, 2026 | 20 top units match live `SSS: 7, SS: 10, S: 3` & reroll (`SS: Alice/Wandering Lanavaille/Lanavaille`, `S: Abenius`); replaced expired Dec 23 Ashen Gillion banner with all 5 live Dec 24 banners (`1.5th Anniv Abenius`, `Anemone`, `Shamati`, `Rare Heroes II`, `Domain Heroes Part 2`) w/ 4 new official AppMedia `.webp` banners. |
+| 10 | **SD Gundam G Generation Eternal** | `/g-generation-eternal` | Dec 24, 2026 | 20 top units synced (`SSS/SS`); updated Master League S19 (live Dec 24), Missing Link (`S`, until Dec 31), Legend/Oberon (`B`, until Dec 31), and Dec 31 New Year Limited URs (`G-Self Perfect Pack`, `Destiny Spec II`, `Kabakali`). |
+| 11 | **Fate/Grand Order** | `/fate-grand-order` | Dec 24, 2026 | Replaced expired Dec 23 pre-release banners with live Dec 24 Christmas 2026 PU1–PU3 (`Jeanne d'Arc Alter Santa`, `B`-priority per AppMedia ★☆☆) and New Year 2027 saving notes. |
+| 12 | **Arknights** | `/arknights` | Dec 24, 2026 | Replaced expired Joint Operation w/ live Dec 24 banners (`Crystallized Chaos / Afriza`, `Standard / Mlynar & Baseline`, `Kernel / Eyjafjalla & Specter`); synced reroll A-tier (`Ch'en Red Blade`, `Lemuen`, `Mon3tr`, `Ines`). |
+| 13 | **Slime: ISEKAI Memories** | `/slime-isekai-memories` | Dec 24, 2026 | Updated all 5 live Dec 24 banners (`Demon Pirates Part.3 SS`, `Eminence in Shadow Collab Part.1 & Part.2 S` w/ official collab `.webp` art, `Demon Pirates Part.2 & Part.1 S`). |
 
-## Pending Audit (7 / 16)
+## Pending Audit (3 / 16)
 
-- [ ] **SD Gundam G Generation Eternal** (`/g-generation-eternal`)
-- [ ] **Fate/Grand Order** (`/fate-grand-order`)
-- [ ] **Arknights** (`/arknights`)
-- [ ] **Slime: ISEKAI Memories** (`/slime-isekai-memories`)
 - [ ] **Puzzle & Dragons** (`/puzzle-and-dragons`)
 - [ ] **Pixel Heroes** (`/pixel-heroes`)
 - [ ] **BanG Dream! Our Notes** (`/bang-dream-on`)
