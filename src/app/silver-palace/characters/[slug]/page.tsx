@@ -167,7 +167,7 @@ export default async function SilverPalaceCharacterDetailPage({
           recommendedTeams={teamsToShow.map((team) => ({
             id: team.id,
             name: team.name,
-            tag: `${team.attributeFocus} · ${team.badge}`,
+            tag: team.attributeFocus,
             href: `/silver-palace/teams#${team.id}`,
             summary: team.rotationSummary,
             members: team.memberSlugs

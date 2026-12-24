@@ -1,7 +1,7 @@
 export type NteTier = 'SS' | 'S' | 'A' | 'B';
 export type NteElement = 'Phase' | 'Dark' | 'Curse' | 'Spirit' | 'Light';
 export type NteRole = 'Main DPS' | 'Sub-DPS' | 'Support';
-export type NteRerollTier = 'SS' | 'S' | 'A';
+export type NteRerollTier = 'SS' | 'A' | 'B';
 
 export interface NteCharacter {
   readonly slug: string;

@@ -19,9 +19,9 @@ import {
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Stella Sora Best Teams â€” 6 Elemental 3-Trekker Formations',
+  title: 'Stella Sora Best Teams — 6 Elemental 3-Trekker Formations',
   description:
-    'Stella Sora best party builds across Water (Chitose), Fire (Fuyuka), Light (Firstlight Noya), Wind (Nazuka), Earth (Sparkla) & Dark (Karin).',
+    'Stella Sora best party builds across Water (Chitose), Light (Shia), Wind (Wraith), Earth (Nazuna), Fire (Fuyuka) & Dark (Cosette).',
   path: '/stella-sora/teams',
   ogImage: STELLA_SORA_GAME.bannerUrl,
   ogImageAlt: 'Stella Sora Best Party Formations',

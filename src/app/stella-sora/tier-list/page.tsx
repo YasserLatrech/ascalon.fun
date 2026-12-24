@@ -20,9 +20,9 @@ import { buildStandardTierGroups } from '@/domain/tier-ranks';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Stella Sora Tier List â€” All 41 Trekkers Ranked SS to D',
+  title: 'Stella Sora Tier List — All 41 Trekkers Ranked SSS to C',
   description:
-    'Stella Sora Main Trekker Tier List across all 41 Trekkers: SS (Firstlight Noya, Fuyuka), S (Chitose, Shia, Nazuna, Nazuka, Sparkla, Chaton, Karin, Allie), A, B, C, and D.',
+    'Stella Sora Main Trekker Tier List across all 41 Trekkers: SSS (Firstlight Noya, Fuyuka), SS (Allie, Karin, Chaton, Sparkla, Nazuka, Shia, Nazuna, Chitose), S, A, B, and C.',
   path: '/stella-sora/tier-list',
   ogImage: STELLA_SORA_GAME.bannerUrl,
   ogImageAlt: 'Stella Sora Trekker Tier List',
@@ -31,12 +31,12 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 const TIER_GROUPS: ReadonlyArray<VisualBoardGroup> = buildStandardTierGroups([
+  'SSS',
   'SS',
   'S',
   'A',
   'B',
   'C',
-  'D',
 ]);
 
 const ELEMENT_BADGES: Record<StellaSoraElement, string> = {
@@ -61,7 +61,7 @@ export default function StellaSoraTierListPage() {
     detailHref: `/stella-sora/characters/${ch.slug}`,
     meta: [
       { label: 'Tier', value: `${ch.tier} Tier` },
-      { label: 'Rarity', value: ch.rarity ?? '5â˜…' },
+      { label: 'Rarity', value: ch.rarity ?? '5★' },
       { label: 'Element', value: ch.element },
       { label: 'Role', value: ch.role },
       { label: 'Range', value: ch.attackType },
@@ -74,9 +74,9 @@ export default function StellaSoraTierListPage() {
     hubPath: '/stella-sora',
     path: '/stella-sora/tier-list',
     breadcrumbLabel: 'Tier List',
-    headline: 'Stella Sora Live Trekker Tier List â€” 41 Units',
+    headline: 'Stella Sora Live Trekker Tier List — 41 Units',
     description:
-      'Stella Sora Main Trekker Tier List across all 41 Trekkers: SS (Firstlight Noya, Fuyuka), S (Chitose, Shia, Nazuna, Nazuka, Sparkla, Chaton, Karin, Allie), A, B, C, and D.',
+      'Stella Sora Main Trekker Tier List across all 41 Trekkers: SSS (Firstlight Noya, Fuyuka), SS (Allie, Karin, Chaton, Sparkla, Nazuka, Shia, Nazuna, Chitose), S, A, B, and C.',
     imageUrl: STELLA_SORA_GAME.bannerUrl,
     rankedItems: STELLA_SORA_CHARACTERS.map((ch) => ({
       name: ch.name,
@@ -96,7 +96,6 @@ export default function StellaSoraTierListPage() {
             bannerUrl="/banners/games/stella-sora-wiki-hero.webp"
             bannerAlt="Stella Sora Tier List"
             title="Stella Sora Trekker Tier List"
-            metaNote="41 Trekkers (25 5â˜… + 16 4â˜…) ranked by Star Tower & boss clear efficiency. Tap any portrait to zoom."
             objectPositionClass="object-center"
           />
 

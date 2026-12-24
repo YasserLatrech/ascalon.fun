@@ -27,7 +27,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Melee',
     shortRole: 'Light · Melee Attacker',
-    tier: 'SS',
+    tier: 'SSS',
     portraitUrl: '/banners/portraits/stella-sora/origin-seina.webp',
     summary:
       'Dual-stance Light frontline carry switching between Greatsword DEF-pierce normal attacks and rapid Longsword skill combos scaling with Max HP.',
@@ -41,7 +41,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Melee',
     shortRole: 'Fire · Melee Attacker',
-    tier: 'SS',
+    tier: 'SSS',
     portraitUrl: '/banners/portraits/stella-sora/fuyuka.webp',
     summary:
       'Top Fire Main Attacker whose loaded-magazine basic attacks shred waves while her homing ultimate lands full hits even on mobile bosses.',
@@ -55,7 +55,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Melee',
     shortRole: 'Water · Melee Attacker',
-    tier: 'S',
+    tier: 'SS',
     portraitUrl: '/banners/portraits/stella-sora/chitose.webp',
     summary:
       'High-mobility Water swordswoman supporting both sustained basic-attack DPS builds and burst boss break specializations.',
@@ -69,7 +69,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Ranged',
     shortRole: 'Light · Ranged Attacker',
-    tier: 'S',
+    tier: 'SS',
     portraitUrl: '/banners/portraits/stella-sora/shia.webp',
     summary:
       'Autonomous drone-assisted Light marksman delivering uninterrupted DPS while repositioning and pinpointing ground-targeted ultimates.',
@@ -83,7 +83,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Supporter',
     attackType: 'Ranged',
     shortRole: 'Earth · Supporter',
-    tier: 'S',
+    tier: 'SS',
     portraitUrl: '/banners/portraits/stella-sora/nazuna.webp',
     summary:
       'Essential Earth Supporter whose random slot draws either boost party firepower or restore full Trekker HP between Monolith floors.',
@@ -97,7 +97,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Balancer',
     attackType: 'Ranged',
     shortRole: 'Wind · Ranged Balancer',
-    tier: 'S',
+    tier: 'SS',
     portraitUrl: '/banners/portraits/stella-sora/nazuka.webp',
     summary:
       'Versatile Wind Balancer combining off-field fire support with enemy slow zones across floral field AoE zones.',
@@ -111,7 +111,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Ranged',
     shortRole: 'Earth · Ranged Attacker',
-    tier: 'S',
+    tier: 'SS',
     portraitUrl: '/banners/portraits/stella-sora/sparkle.webp',
     summary:
       'Technical Earth Attacker rewarding disciplined tap vs. hold skill inputs with soaring sustained DPS when built properly.',
@@ -125,7 +125,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Ranged',
     shortRole: 'Fire · Ranged Attacker',
-    tier: 'S',
+    tier: 'SS',
     portraitUrl: '/banners/portraits/stella-sora/chaton.webp',
     summary:
       'Smooth Fire marksman converting normal attacks into ultimate-scaled damage after activation for dependable sustained clears.',
@@ -139,7 +139,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Ranged',
     shortRole: 'Dark · Ranged Attacker',
-    tier: 'S',
+    tier: 'SS',
     portraitUrl: '/banners/portraits/stella-sora/karin.webp',
     summary:
       'Mark-focused Dark DPS who chains basic attacks onto marked targets, synergy-scaling with dual normal+ultimate Loss Records.',
@@ -153,7 +153,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Melee',
     shortRole: 'Water · Melee Attacker',
-    tier: 'S',
+    tier: 'SS',
     portraitUrl: '/banners/portraits/stella-sora/ellie.webp',
     summary:
       'Flexible Water Attacker triggering gauge-free follow-up ultimates from main skill activations in either Sweep or Purge routes.',
@@ -167,7 +167,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Melee',
     shortRole: 'Dark · Melee Attacker',
-    tier: 'A',
+    tier: 'S',
     portraitUrl: '/banners/portraits/stella-sora/eleanor.webp',
     summary:
       'Dependable frontline Dark striker delivering balanced AoE slashes and consistent elemental seal procs.',
@@ -181,7 +181,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Ranged',
     shortRole: 'Fire · Ranged Attacker',
-    tier: 'A',
+    tier: 'S',
     portraitUrl: '/banners/portraits/stella-sora/hotaru.webp',
     summary:
       'Steady Fire Attacker pairing well with Ignition buffs for mid-game Monolith floors.',
@@ -195,7 +195,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Ranged',
     shortRole: 'Wind · Ranged Attacker',
-    tier: 'A',
+    tier: 'S',
     portraitUrl: '/banners/portraits/stella-sora/otoha.webp',
     summary:
       'Agile Wind carry who pairs cleanly with Nazuka and Nanoha to maintain uninterrupted elemental mark uptime.',
@@ -209,7 +209,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Supporter',
     attackType: 'Ranged',
     shortRole: 'Water · Supporter',
-    tier: 'A',
+    tier: 'S',
     portraitUrl: '/banners/portraits/stella-sora/tona.webp',
     summary:
       'Key Aqua Support generating pickup delivery buffs during combat; essential alongside Chitose and Freesia.',
@@ -219,14 +219,14 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     name: 'Wraith',
     jpName: 'レイス',
     rarity: '5★',
-    element: 'Dark',
+    element: 'Wind',
     role: 'Attacker',
     attackType: 'Ranged',
-    shortRole: 'Dark · Ranged Attacker',
-    tier: 'A',
+    shortRole: 'Wind · Ranged Attacker',
+    tier: 'S',
     portraitUrl: '/banners/portraits/stella-sora/wraith.webp',
     summary:
-      'Long-range Dark Trekker offering steady backline pressure in Umbra squads.',
+      'Long-range Wind Attacker whose normal attacks adapt to enemy distance and stackable main skills deliver crisp burst damage.',
   },
   {
     slug: 'springseek-coronis',
@@ -237,7 +237,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Balancer',
     attackType: 'Ranged',
     shortRole: 'Earth · Ranged Balancer',
-    tier: 'A',
+    tier: 'S',
     portraitUrl: '/banners/portraits/stella-sora/springseek-coronis.webp',
     summary:
       'Festive Terra variant chaining Earth Seal damage spikes and steady ranged skill rotations around Gerie and Sparkla.',
@@ -251,7 +251,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Balancer',
     attackType: 'Melee',
     shortRole: 'Fire · Melee Balancer',
-    tier: 'A',
+    tier: 'S',
     portraitUrl: '/banners/portraits/stella-sora/snowish-laru.webp',
     summary:
       'Limited holiday Ignis Balancer supporting Fuyuka and Chaton with rapid melee Fire combos and Flame Seal uptime.',
@@ -265,7 +265,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Melee',
     shortRole: 'Earth · Melee Attacker',
-    tier: 'A',
+    tier: 'S',
     portraitUrl: '/banners/portraits/stella-sora/grey.webp',
     summary:
       'High-value Start Dash Earth Attacker gaining sharp damage bonuses while fighting inside her deployed domain circle.',
@@ -279,7 +279,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Balancer',
     attackType: 'Melee',
     shortRole: 'Light · Balancer',
-    tier: 'A',
+    tier: 'S',
     portraitUrl: '/banners/portraits/stella-sora/minerva.webp',
     summary:
       'Core standard 5-Star Light Balancer anchoring Light squads alongside Firstlight Noya and Shia.',
@@ -293,7 +293,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Melee',
     shortRole: 'Wind · Melee Attacker',
-    tier: 'A',
+    tier: 'S',
     portraitUrl: '/banners/portraits/stella-sora/nanoha.webp',
     summary:
       'Fast melee Wind Trekker well suited to starter Ventus comps and fluid dash combos.',
@@ -307,7 +307,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Supporter',
     attackType: 'Ranged',
     shortRole: 'Water · Ranged Supporter',
-    tier: 'B',
+    tier: 'A',
     portraitUrl: '/banners/portraits/stella-sora/suntide-willow.webp',
     summary:
       'Summer Aqua Supporter amplifying team attack speed and Water Seal vulnerability during boss burn phases.',
@@ -321,7 +321,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Melee',
     shortRole: 'Dark · Melee Attacker',
-    tier: 'B',
+    tier: 'A',
     portraitUrl: '/banners/portraits/stella-sora/firenze.webp',
     summary:
       'United Harvest Umbra melee slasher delivering steady frontline cleaves when paired with Dark seal generators.',
@@ -335,7 +335,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Balancer',
     attackType: 'Melee',
     shortRole: 'Fire · Balancer',
-    tier: 'B',
+    tier: 'A',
     portraitUrl: '/banners/portraits/stella-sora/chixia.webp',
     summary:
       'Top Start Dash Flame Balancer combining sweeping brush combos with multi-hit flame bursts.',
@@ -349,7 +349,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Balancer',
     attackType: 'Ranged',
     shortRole: 'Dark · Ranged Balancer',
-    tier: 'B',
+    tier: 'A',
     portraitUrl: '/banners/portraits/stella-sora/mistique.webp',
     summary:
       'Ranged Umbra Balancer from Scarlet Sights Media providing ranged AoE harass and reliable Dark Seal setup.',
@@ -363,7 +363,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Balancer',
     attackType: 'Melee',
     shortRole: 'Water · Balancer',
-    tier: 'B',
+    tier: 'A',
     portraitUrl: '/banners/portraits/stella-sora/freesia.webp',
     summary:
       'Dedicated Water Balancer whose off-field support slots directly into flagship Chitose Aqua teams.',
@@ -377,7 +377,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Balancer',
     attackType: 'Ranged',
     shortRole: 'Earth · Ranged Balancer',
-    tier: 'C',
+    tier: 'B',
     portraitUrl: '/banners/portraits/stella-sora/ridge.webp',
     summary:
       'Accessible 4-Star Terra Balancer offering dependable ranged Earth Seal triggers for budget Gerie or Nazuna comps.',
@@ -391,7 +391,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Supporter',
     attackType: 'Melee',
     shortRole: 'Dark · Melee Supporter',
-    tier: 'C',
+    tier: 'B',
     portraitUrl: '/banners/portraits/stella-sora/cosette.webp',
     summary:
       'Key 4-Star Umbra Supporter feeding Darkness Seal stacks and damage amplification to Karin and Eleanor squads.',
@@ -405,7 +405,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Supporter',
     attackType: 'Ranged',
     shortRole: 'Fire · Ranged Supporter',
-    tier: 'C',
+    tier: 'B',
     portraitUrl: '/banners/portraits/stella-sora/flora.webp',
     summary:
       'Budget Ignis Supporter providing steady Attack buffs and ranged Fire Seal application until full 5-Star cores are built.',
@@ -419,7 +419,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Supporter',
     attackType: 'Melee',
     shortRole: 'Wind · Melee Supporter',
-    tier: 'C',
+    tier: 'B',
     portraitUrl: '/banners/portraits/stella-sora/ann.webp',
     summary:
       'Accessible Ventus Supporter boosting squad attack tempo and sustaining early Wind Seal rotations.',
@@ -433,7 +433,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Balancer',
     attackType: 'Ranged',
     shortRole: 'Wind · Ranged Balancer',
-    tier: 'C',
+    tier: 'B',
     portraitUrl: '/banners/portraits/stella-sora/canace.webp',
     summary:
       'Grace Imperium 4-Star Wind Balancer supplying smooth off-field Ventus coverage alongside Nazuka and Nanoha.',
@@ -447,7 +447,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Melee',
     shortRole: 'Wind · Melee Attacker',
-    tier: 'C',
+    tier: 'B',
     portraitUrl: '/banners/portraits/stella-sora/noya.webp',
     summary:
       'Starter New Star Guild swordswoman delivering fast Ventus slashes for early story progression and Wind challenges.',
@@ -461,7 +461,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Balancer',
     attackType: 'Ranged',
     shortRole: 'Water · Ranged Balancer',
-    tier: 'C',
+    tier: 'B',
     portraitUrl: '/banners/portraits/stella-sora/iris.webp',
     summary:
       'Free starter New Star Guild Aqua Balancer providing wide AoE chill zones and reliable Water Seal triggers.',
@@ -475,7 +475,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Supporter',
     attackType: 'Melee',
     shortRole: 'Light · Melee Supporter',
-    tier: 'C',
+    tier: 'B',
     portraitUrl: '/banners/portraits/stella-sora/tilia.webp',
     summary:
       'Top budget Lux Supporter triggering frequent Light Seals and team DMG boosts for Shia or Firstlight Noya.',
@@ -489,7 +489,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Ranged',
     shortRole: 'Fire · Ranged Attacker',
-    tier: 'C',
+    tier: 'B',
     portraitUrl: '/banners/portraits/stella-sora/amber.webp',
     summary:
       'Starter New Star Guild twin-pistol Ignis marksman clearing early packs with agile ranged volleys.',
@@ -503,7 +503,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Supporter',
     attackType: 'Melee',
     shortRole: 'Water · Melee Supporter',
-    tier: 'C',
+    tier: 'B',
     portraitUrl: '/banners/portraits/stella-sora/teresa.webp',
     summary:
       'Workhorse 4-Star Aqua Supporter granting shields, Water Seals, and ATK utility in budget Chitose comps.',
@@ -517,7 +517,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Balancer',
     attackType: 'Ranged',
     shortRole: 'Light · Ranged Balancer',
-    tier: 'C',
+    tier: 'B',
     portraitUrl: '/banners/portraits/stella-sora/jinglin.webp',
     summary:
       'Inquisitive Lux sub-carry generating off-field Light bursts to bridge gaps in Light Monolith clears.',
@@ -531,7 +531,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Melee',
     shortRole: 'Light · Melee Attacker',
-    tier: 'D',
+    tier: 'C',
     portraitUrl: '/banners/portraits/stella-sora/laru.webp',
     summary:
       'Base 4-Star Grace Imperium Lux melee striker with straightforward Light combos before unlocking 5-Star Light carries.',
@@ -545,7 +545,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Ranged',
     shortRole: 'Dark · Ranged Attacker',
-    tier: 'D',
+    tier: 'C',
     portraitUrl: '/banners/portraits/stella-sora/caramel.webp',
     summary:
       'Freelance Umbra ranged attacker providing AoE sound-wave bursts for early Dark element clears.',
@@ -559,7 +559,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Balancer',
     attackType: 'Melee',
     shortRole: 'Dark · Melee Balancer',
-    tier: 'D',
+    tier: 'C',
     portraitUrl: '/banners/portraits/stella-sora/coronis.webp',
     summary:
       'Base 4-Star Dark Balancer dealing melee AoE hits and supplementary Umbra debuffs in starter rosters.',
@@ -573,7 +573,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Attacker',
     attackType: 'Melee',
     shortRole: 'Water · Melee Attacker',
-    tier: 'D',
+    tier: 'C',
     portraitUrl: '/banners/portraits/stella-sora/shimiao.webp',
     summary:
       'Close-range 4-Star Aqua brawler offering punchy melee combos for early-game Water element missions.',
@@ -587,7 +587,7 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
     role: 'Balancer',
     attackType: 'Ranged',
     shortRole: 'Fire · Ranged Balancer',
-    tier: 'D',
+    tier: 'C',
     portraitUrl: '/banners/portraits/stella-sora/kasimira.webp',
     summary:
       'Adventurous 4-Star Ignis riflewoman filling third-slot Ignis synergy in early Fire squads.',
@@ -596,24 +596,9 @@ export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [
 
 export const STELLA_SORA_REROLL_ENTRIES: ReadonlyArray<StellaSoraRerollEntry> = [
   {
-    slug: 'chixia',
+    slug: 'origin-seina',
     tier: 'SS',
-    note: '#1 Start Dash target alongside Gerie and Nazuna. Excels in multi-hit Flame clearing and pairs seamlessly with Fuyuka.',
-  },
-  {
-    slug: 'grey',
-    tier: 'SS',
-    note: 'Premier Earth Start Dash DPS dealing boosted domain damage around deployed traps; key partner for Nazuna.',
-  },
-  {
-    slug: 'nazuna',
-    tier: 'SS',
-    note: 'Must-have Earth Supporter for Monolith sustain thanks to on-demand party healing between waves.',
-  },
-  {
-    slug: 'freesia',
-    tier: 'S',
-    note: 'Strong Water Balancer prioritized when building around Chitose in the Aqua composition.',
+    note: '#1 overall reroll target. Dual-stance Light Melee Attacker whose skills and normals scale with Max HP.',
   },
   {
     slug: 'nanoha',
@@ -621,93 +606,123 @@ export const STELLA_SORA_REROLL_ENTRIES: ReadonlyArray<StellaSoraRerollEntry> = 
     note: 'Fast Wind starter carry offering smooth early progression for Ventus squads.',
   },
   {
-    slug: 'minerva',
+    slug: 'grey',
     tier: 'S',
-    note: 'Only standard 5-Star Light Balancer—lock in if targeting a Firstlight Noya + Shia Lux squad.',
+    note: 'Strong Earth DPS dealing boosted domain damage around deployed traps; key partner for Nazuna.',
   },
   {
-    slug: 'tona',
-    tier: 'A',
-    note: 'High-impact Aqua delivery buffer to keep on the same Start Dash draw as Chitose or Freesia.',
+    slug: 'nazuna',
+    tier: 'S',
+    note: 'Essential Earth Supporter for Monolith sustain thanks to on-demand party healing between waves.',
   },
   {
-    slug: 'otoha',
+    slug: 'minerva',
     tier: 'A',
-    note: 'Solid Wind secondary carry pairing smoothly with Nazuka.',
+    note: 'Top versatile 5-Star Light Balancer—lock in alongside Firstlight Noya or Shia squads.',
   },
   {
-    slug: 'wraith',
-    tier: 'A',
-    note: 'Reliable Umbra backline unit when paired with Karin or Dark SR supports.',
+    slug: 'freesia',
+    tier: 'B',
+    note: 'Reliable Water Balancer prioritized when building around Chitose in the Aqua composition.',
+  },
+  {
+    slug: 'mistique',
+    tier: 'B',
+    note: 'Core Dark supporter anchoring summon-mark damage alongside Cosette in Umbra comps.',
+  },
+  {
+    slug: 'chixia',
+    tier: 'B',
+    note: 'Versatile Fire supporter used in both Ignis and Dark cross-element compositions.',
+  },
+  {
+    slug: 'teresa',
+    tier: 'B',
+    note: 'Accessible Water supporter granting Surge Shield synergy and Afternoon Rain disc triggers.',
+  },
+  {
+    slug: 'tilia',
+    tier: 'B',
+    note: 'Light defender/support boosting Mark damage across Light and flex Earth teams.',
+  },
+  {
+    slug: 'flora',
+    tier: 'B',
+    note: 'Core Fire crit buffer essential inside Fuyuka’s Ignis burst squad.',
+  },
+  {
+    slug: 'cosette',
+    tier: 'B',
+    note: 'Dark frontline carry pairing directly with Mistique for Shadow Mark detonation.',
   },
 ];
 
 export const STELLA_SORA_TEAMS: ReadonlyArray<StellaSoraTeamComp> = [
   {
     id: 'aqua-chitose',
-    name: 'Chitose Aqua Evade Comp',
+    name: 'Chitose Water Team',
     elementFocus: 'Water',
     mainSlug: 'chitose',
     supportSlugs: ['freesia', 'tona'],
-    substituteSlug: 'ellie',
-    substituteNote: 'Run Allie as secondary Water main if Chitose is unavailable; prioritize dodge-reset final strikes and Donna support letters.',
+    substituteSlug: 'teresa',
+    substituteNote: 'Substitute Teresa when missing a Water support slot; Surge Shield traits shine against stationary bosses.',
     buildNotes:
-      'Pick Hydra/Shadow Mirror potential traits on Chitose to weave basic attacks cleanly after skills while picking up Donna delivery buffs.',
+      'Pick Dragon / Water Shadow potentials on Chitose to weave basic attacks cleanly after Main Skill and trigger Water Seals continuously.',
+  },
+  {
+    id: 'lux-shia',
+    name: 'Shia Light Team',
+    elementFocus: 'Light',
+    mainSlug: 'shia',
+    supportSlugs: ['minerva', 'tilia'],
+    substituteSlug: 'jinglin',
+    substituteNote: 'Swap Jinglin in for Minova when unavailable; focus potentials on skill cycling and main-unit amplification.',
+    buildNotes:
+      'Pairs Snow Rabbit / Night Rabbit autonomous drone skills with Minova and Tilia Light Mark buffs for strong single-target or AoE clears.',
+  },
+  {
+    id: 'ventus-wraith',
+    name: 'Wraith Wind Team',
+    elementFocus: 'Wind',
+    mainSlug: 'wraith',
+    supportSlugs: ['nazuka', 'ann'],
+    substituteSlug: 'canace',
+    substituteNote: 'Canace can pilot the main slot to amplify support-heavy Nazuka builds if you avoid getting hit.',
+    buildNotes:
+      'Focus Dust Storm / Double Hunt potentials on Wraith so Wind whirlwinds track enemies and trigger Nazuka and Ann Wind Seals continuously.',
+  },
+  {
+    id: 'terra-nazuna',
+    name: 'Nazuna Earth Team',
+    elementFocus: 'Earth',
+    mainSlug: 'nazuna',
+    supportSlugs: ['grey', 'springseek-coronis'],
+    substituteSlug: 'tilia',
+    substituteNote: 'Tilia slots in cleanly when missing Springseek Coronis thanks to her universal Mark DMG buff.',
+    buildNotes:
+      'Combines Nazuna’s plushie penguin domain damage & team healing with Gerie and Springseek Coronis Earth Seal detonations.',
   },
   {
     id: 'ignis-fuyuka',
-    name: 'Fuyuka Ignis Burst Comp',
+    name: 'Fuyuka Fire Team',
     elementFocus: 'Fire',
     mainSlug: 'fuyuka',
-    supportSlugs: ['chixia', 'chaton'],
-    substituteSlug: 'hotaru',
-    substituteNote: 'Firefly substitutes cleanly into the second Ignis support slot during early account progression.',
-    buildNotes:
-      'Maintain bullet stacks on Fuyuka via Main Skill uptime and drop homing Ultimates immediately when bosses stagger.',
-  },
-  {
-    id: 'lux-origin-seina',
-    name: 'Firstlight Noya Lux Dual-Stance',
-    elementFocus: 'Light',
-    mainSlug: 'origin-seina',
-    supportSlugs: ['shia', 'minerva'],
-    substituteSlug: 'tona',
-    substituteNote: 'Pair HP-scaling Loss Records on Firstlight Noya while Shia drones add continuous Light pressure.',
-    buildNotes:
-      'Alternate Greatsword piercing ultimates and rapid Longsword skill combos while scaling Max HP & Light Pierce traits.',
-  },
-  {
-    id: 'ventus-nazuka',
-    name: 'Nazuka Ventus Floral Comp',
-    elementFocus: 'Wind',
-    mainSlug: 'nazuka',
-    supportSlugs: ['nanoha', 'otoha'],
-    substituteSlug: 'tona',
-    substituteNote: 'Keep enemies slowed inside floral fields so Nanoha and Otoha land full multi-hit strings.',
-    buildNotes:
-      'Drop floral slow fields centered on elite waves before unleashing Nanoha dash rotations.',
-  },
-  {
-    id: 'terra-sparkle',
-    name: 'Sparkla Terra Control Comp',
-    elementFocus: 'Earth',
-    mainSlug: 'sparkle',
-    supportSlugs: ['nazuna', 'grey'],
+    supportSlugs: ['snowish-laru', 'flora'],
     substituteSlug: 'chixia',
-    substituteNote: 'Nazuna heals between Monolith stages while Gerie anchors tight arena fights.',
+    substituteNote: 'Swap Chixia in for Snowish Laru—never drop Flora since she anchors the team’s crit-focused core.',
     buildNotes:
-      'Commit strictly to either tap-skill or hold-skill potential trees on Sparkla and summon Nazuna hearts when topping off HP.',
+      'Triggers Scratch Mark follow-ups and loaded Fire combos via Fuyuka’s Flame Stance while Flora drives critical hit uptime.',
   },
   {
-    id: 'umbra-karin',
-    name: 'Karin Umbra Mark Comp',
+    id: 'umbra-cosette',
+    name: 'Cosette Dark Team',
     elementFocus: 'Dark',
-    mainSlug: 'karin',
-    supportSlugs: ['wraith', 'eleanor'],
-    substituteSlug: 'nazuna',
-    substituteNote: 'Slot any utility healer on high-damage Monolith endurance floors.',
+    mainSlug: 'cosette',
+    supportSlugs: ['mistique', 'chixia'],
+    substituteSlug: 'coronis',
+    substituteNote: 'Swap Coronis (grouping) or Caramel (extra Dark Mark triggers) in for Chixia depending on encounter needs.',
     buildNotes:
-      'Build Hunting Instinct stacks for continuous Dark marks and equip Loss Records boosting both Normal Attack and Ultimate damage.',
+      'Stack Dark Shadow Marks through Cosette’s enhanced normal-attack window and Mistique’s support summons to apply +32% Dark DMG taken.',
   },
 ];
 
@@ -722,12 +737,12 @@ export const STELLA_SORA_CODES: ReadonlyArray<StellaSoraRedeemCode> = [
 
 export const STELLA_SORA_FAQS: ReadonlyArray<StellaSoraFaqItem> = [
   {
-    q: 'Who are the SS-Tier Trekkers in Stella Sora right now?',
-    a: 'Firstlight Noya (Light Melee Attacker) and Fuyuka (Fire Melee Attacker) sit at the top of the current Main Trekker Tier List, followed closely by Chitose, Shia, and Nazuka.',
+    q: 'Who are the SSS-Tier Trekkers in Stella Sora right now?',
+    a: 'Firstlight Noya (Light Melee Attacker) and Fuyuka (Fire Melee Attacker) lead the SSS Main Trekker Tier List, followed by SS picks Allie, Karin, Chaton, Sparkla, Nazuka, Shia, Nazuna, and Chitose.',
   },
   {
-    q: 'Who should I pick in the Start Dash Infinite Redraw gacha?',
-    a: 'Chixia, Gerie, and Nazuna are the top Start Dash reroll picks, while Freesia, Nanoha, and Minova serve as strong secondary targets matching your chosen elemental squad.',
+    q: 'Who should I target first when rerolling in Stella Sora?',
+    a: 'Firstlight Noya is the lone SS reroll target, followed by S-tier priorities Nanoha, Gerie, and Nazuna, with Minova in A tier.',
   },
   {
     q: 'How are Stella Sora teams structured?',

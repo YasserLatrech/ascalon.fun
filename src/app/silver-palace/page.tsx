@@ -22,7 +22,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPageMetadata({
   title: 'Silver Palace Wiki — Dec 14 Release, Tier List, Gacha & Combat',
   description:
-    'Silver Palace English wiki & Dec 14, 2026 launch guide: SS Launch Tier List (Cinderella, Gratia, Tinsley), 20 characters, Revelations 100-pull pity, and combat guide.',
+    'Silver Palace English wiki & Dec 14, 2026 launch guide: SS Launch Tier List (Cinderella, Cynthia II, Gratia, Tinsley), 20 characters, Revelations 100-pull pity, and combat guide.',
   path: '/silver-palace',
   ogImage: SILVER_PALACE_GAME.bannerUrl,
   ogImageAlt: 'Silver Palace Strategy Wiki & Launch Hub',

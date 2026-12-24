@@ -62,29 +62,9 @@ export default function SilverPalaceGuidesPage() {
             aspect="wide"
             bannerUrl="/banners/games/silver-palace-wiki-hero.webp"
             bannerAlt="Silver Palace Content Guides"
-            eyebrow="Launch Guides"
-            eyebrowClass="text-amber-300"
             title="Silver Palace Launch &amp; Progression Guides"
-            badge={`${SILVER_PALACE_CONTENT_GUIDES.length} Guides`}
-            badgeClass="bg-amber-400 text-slate-950"
-            metaNote="Reputation Rank, Act 1 Scene 2 reroll timing, Motives & Reactor combos."
             objectPositionClass="object-[50%_20%]"
           />
-
-          <nav
-            aria-label="Quick guide jump links"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#243049] bg-[#111726] p-2.5"
-          >
-            {SILVER_PALACE_CONTENT_GUIDES.map((g) => (
-              <a
-                key={g.id}
-                href={`#${g.id}`}
-                className="rounded-md border border-[#26334d] bg-[#161f33] px-2.5 py-1 text-[11px] font-bold text-[#e2e8f0] hover:border-amber-400/70 hover:text-amber-300 transition-colors"
-              >
-                {g.category}
-              </a>
-            ))}
-          </nav>
 
           <section aria-labelledby="all-guides">
             <WikiGuideListGrid
@@ -95,7 +75,7 @@ export default function SilverPalaceGuidesPage() {
             />
           </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="space-y-3">
             {SILVER_PALACE_CONTENT_GUIDES.map((guide) => (
               <section
                 key={guide.id}

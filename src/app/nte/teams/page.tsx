@@ -15,9 +15,9 @@ import { NTE_CHARACTERS, NTE_GAME, NTE_TEAMS } from '@/di/container';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'NTE Best Party Formations â€” 5 Meta Esper Link Squads',
+  title: 'NTE Best Party Formations — 6 Meta Esper Link Squads',
   description:
-    'Top Ver 1.4 party compositions for Neverness to Everness (NTE): Linko Mudburn Core, Zankou Iroi Mudburn, Iroi Surge Charge, Akane Rin Phase Hypercarry & Dark Break.',
+    'Top Ver 1.4 party compositions for Neverness to Everness (NTE): Blackbird Discordance, Linko Mudburn, Zankou Mudburn, Iroi & Shinku Surge Charge, Chaos Delay & Lacrimosa Optimal.',
   path: '/nte/teams',
   ogImage: NTE_GAME.bannerUrl,
   ogImageAlt: 'NTE Best Party Formations',

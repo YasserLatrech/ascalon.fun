@@ -19,7 +19,7 @@ export interface CatalogItemUser {
 export interface EquipmentCatalogItem {
   readonly slug: string;
   readonly name: string;
-  readonly tier: 'SS' | 'S' | 'A';
+  readonly tier: 'SSS' | 'SS' | 'S' | 'A';
   readonly imageUrl: string;
   readonly imageAspect?: 'square' | 'card' | 'portrait';
   readonly category: string;
@@ -50,7 +50,7 @@ export interface GearSetCatalogEntry {
 export interface EpiphanyCatalogEntry {
   readonly slug: string;
   readonly name: string;
-  readonly tier: 'SS' | 'S' | 'A';
+  readonly tier: 'SSS' | 'SS' | 'S' | 'A';
   readonly level: string;
   readonly mainStat: string;
   readonly substats: string;
@@ -116,9 +116,10 @@ export interface EquipmentCatalogViewProps {
   readonly companions?: ReadonlyArray<CompanionGuideEntry>;
 }
 
-const TIER_GROUPS: ReadonlyArray<'SS' | 'S' | 'A'> = ['SS', 'S', 'A'];
+const TIER_GROUPS: ReadonlyArray<'SSS' | 'SS' | 'S' | 'A'> = ['SSS', 'SS', 'S', 'A'];
 
-function getTierBorderClass(tier: 'SS' | 'S' | 'A'): string {
+function getTierBorderClass(tier: 'SSS' | 'SS' | 'S' | 'A'): string {
+  if (tier === 'SSS') return 'border-[#f472b6]/85 group-hover:border-[#fbcfe8]';
   if (tier === 'SS') return 'border-[#eab308]/80 group-hover:border-[#fde047]';
   if (tier === 'S') return 'border-[#a855f7]/80 group-hover:border-[#d8b4fe]';
   return 'border-[#38bdf8]/75 group-hover:border-[#7dd3fc]';

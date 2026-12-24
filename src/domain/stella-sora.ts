@@ -1,8 +1,8 @@
-export type StellaSoraTier = 'SS' | 'S' | 'A' | 'B' | 'C' | 'D';
+export type StellaSoraTier = 'SSS' | 'SS' | 'S' | 'A' | 'B' | 'C';
 export type StellaSoraElement = 'Light' | 'Fire' | 'Water' | 'Earth' | 'Wind' | 'Dark';
 export type StellaSoraRole = 'Attacker' | 'Balancer' | 'Supporter';
 export type StellaSoraAttackType = 'Melee' | 'Ranged';
-export type StellaSoraRerollTier = 'SS' | 'S' | 'A';
+export type StellaSoraRerollTier = 'SS' | 'S' | 'A' | 'B';
 
 export interface StellaSoraCharacter {
   readonly slug: string;
@@ -55,7 +55,7 @@ export interface StellaSoraSearchDataset {
 export interface StellaSoraDiscEntry {
   readonly slug: string;
   readonly name: string;
-  readonly tier: 'SS' | 'S' | 'A';
+  readonly tier: 'SSS' | 'SS' | 'S' | 'A';
   readonly element: StellaSoraElement;
   readonly mainStats: string;
   readonly imageUrl: string;

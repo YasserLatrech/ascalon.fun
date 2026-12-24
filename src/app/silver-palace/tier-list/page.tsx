@@ -20,7 +20,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPageMetadata({
   title: 'Silver Palace Tier List (Dec 2026 Launch) — Best Characters & Roles',
   description:
-    'Silver Palace launch tier list across all 20 characters: SS Cinderella, Gratia & Tinsley; S The Detective, Cynthia II, Rex, Morgane, Firtho, Captain Kaboom & Cordelia; plus A-rank and Upcoming roster.',
+    'Silver Palace launch tier list across all 20 characters: SS Cinderella, Cynthia II, Gratia & Tinsley; S The Detective, Rex, Morgane, Firtho, Captain Kaboom & Cordelia; plus A-rank and Upcoming roster.',
   path: '/silver-palace/tier-list',
   ogImage: SILVER_PALACE_GAME.bannerUrl,
   ogImageAlt: 'Silver Palace Launch Tier List',
@@ -91,7 +91,7 @@ export default function SilverPalaceTierListPage() {
     breadcrumbLabel: 'Tier List',
     headline: 'Silver Palace Launch Tier List & Character Power Rankings',
     description:
-      'Silver Palace launch tier list across all 20 characters: SS Cinderella, Gratia & Tinsley; S The Detective, Cynthia II, Rex, Morgane, Firtho, Captain Kaboom & Cordelia.',
+      'Silver Palace launch tier list across all 20 characters: SS Cinderella, Cynthia II, Gratia & Tinsley; S The Detective, Rex, Morgane, Firtho, Captain Kaboom & Cordelia.',
     imageUrl: SILVER_PALACE_GAME.bannerUrl,
     rankedItems: SILVER_PALACE_CHARACTERS.map((char) => ({
       name: char.name,
@@ -111,9 +111,6 @@ export default function SilverPalaceTierListPage() {
             bannerUrl="/banners/games/silver-palace-wiki-hero.webp"
             bannerAlt="Silver Palace"
             title="Silver Palace Tier List"
-            badge={`${SILVER_PALACE_CHARACTERS.length} Units`}
-            badgeClass="bg-amber-400 text-slate-950"
-            metaNote="Tap unit for kit & full art"
             objectPositionClass="object-[50%_20%]"
           />
 

@@ -207,10 +207,10 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
     bannerObjectPosition: 'object-[50%_20%]',
     featuredCharacters: [
       { name: 'Cinderella', href: '/silver-palace/characters/cinderella', portraitUrl: '/banners/portraits/silver-palace/cinderella.webp' },
+      { name: 'Cynthia II', href: '/silver-palace/characters/cynthia-ii', portraitUrl: '/banners/portraits/silver-palace/cynthia-ii.webp' },
       { name: 'Gratia', href: '/silver-palace/characters/gratia', portraitUrl: '/banners/portraits/silver-palace/gratia.webp' },
       { name: 'Tinsley', href: '/silver-palace/characters/tinsley', portraitUrl: '/banners/portraits/silver-palace/tinsley.webp' },
       { name: 'The Detective', href: '/silver-palace/characters/the-detective', portraitUrl: '/banners/portraits/silver-palace/the-detective.webp' },
-      { name: 'Rex', href: '/silver-palace/characters/rex', portraitUrl: '/banners/portraits/silver-palace/rex.webp' },
     ],
     featuredEquipment: [
       { label: 'The Burning Stone Mystery', href: '/silver-palace/weapons-gear#the-burning-stone-mystery' },

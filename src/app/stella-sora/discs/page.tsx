@@ -15,9 +15,9 @@ import { STELLA_SORA_DISCS, STELLA_SORA_EMBLEMS, STELLA_SORA_GAME } from '@/di/c
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Stella Sora Best Loss Records (Discs) & Emblems â€” Complete Guide',
+  title: 'Stella Sora Best Loss Records (Discs) & Emblems — Complete Guide',
   description:
-    'Stella Sora Loss Record / Disc tier list (SS, S, A) with official Loss Record card art and Level 70+ Element Emblem priorities.',
+    'Stella Sora Loss Record / Disc tier list (SSS, SS, S) with official Loss Record card art and Level 70+ Element Emblem priorities.',
   path: '/stella-sora/discs',
   ogImage: STELLA_SORA_GAME.bannerUrl,
   ogImageAlt: 'Stella Sora Best Loss Records and Emblems Tier List',
@@ -60,9 +60,9 @@ export default function StellaSoraDiscsPage() {
           }}
           tocTitle="Stella Sora Discs & Emblems Contents"
           tierBoardId="discs-board"
-          tierBoardTitle="Loss Record Tier Ranking Board (SS â€“ A)"
+          tierBoardTitle="Loss Record Tier Ranking Board (SSS – S)"
           catalogHref="/stella-sora/tier-list"
-          catalogLabel="Trekker Builds â†’"
+          catalogLabel="Trekker Builds →"
           detailsId="loss-records"
           detailsTitle="Loss Record Evaluations & Sources"
           itemColumnLabel="Loss Record"

@@ -17,7 +17,7 @@ import { NTE_CONTENT_GUIDES, NTE_GACHA_BANNERS, NTE_GAME, NTE_GUIDE_ARTICLES } f
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'NTE Endgame, Gacha Banners & Progression Guides â€” Ver 1.4',
+  title: 'NTE Endgame, Gacha Banners & Progression Guides — Ver 1.4',
   description:
     'Complete Neverness to Everness (NTE) progression hub: Ver 1.4 Banner Pull Priority, Off-Orbit Dusk Ring Lv.65 clears, Esper Link reactions & Hethereau dailies.',
   path: '/nte/guides',
@@ -58,24 +58,8 @@ export default function NteGuidesPage() {
             bannerUrl="/banners/games/nte-wiki-hero.webp"
             bannerAlt="NTE Endgame & Content Guides"
             title="NTE Ver 1.4 Endgame & Progression Guides"
-            metaNote="Gacha banner pull verdicts, Off-Orbit Dusk Ring clears & Esper Link mastery."
             objectPositionClass="object-center"
           />
-
-          <nav
-            aria-label="Quick guide jump links"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#243049] bg-[#111726] p-2.5"
-          >
-            {NTE_CONTENT_GUIDES.map((g) => (
-              <a
-                key={g.id}
-                href={`#${g.id}`}
-                className="rounded-md border border-[#26334d] bg-[#161f33] px-2.5 py-1 text-[11px] font-bold text-[#e2e8f0] hover:border-purple-400/70 hover:text-purple-300 transition-colors"
-              >
-                {g.category}
-              </a>
-            ))}
-          </nav>
 
           <section aria-labelledby="all-nte-guides">
             <WikiGuideListGrid
@@ -90,10 +74,10 @@ export default function NteGuidesPage() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
               <h2 className="text-sm sm:text-base font-black text-white">Current Gacha Banner Pull Priority</h2>
               <Link prefetch={false} href="/nte/reroll" className="text-xs font-bold text-purple-300 hover:underline">
-                View Reroll Priority â†’
+                View Reroll Priority →
               </Link>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="space-y-3">
               {NTE_GACHA_BANNERS.map((banner) => (
                 <article
                   key={banner.title}
@@ -104,7 +88,7 @@ export default function NteGuidesPage() {
                     <span className="text-[11px] font-bold text-amber-300">{banner.priority}</span>
                   </div>
                   <div className="text-xs font-semibold text-purple-300">
-                    {banner.featured} Â· <span className="text-[#9fb3d1]">{banner.window}</span>
+                    {banner.featured} · <span className="text-[#9fb3d1]">{banner.window}</span>
                   </div>
                   <p className="text-xs leading-relaxed text-[#cbd5e1]">{banner.summary}</p>
                 </article>
@@ -112,7 +96,7 @@ export default function NteGuidesPage() {
             </div>
           </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="space-y-3">
             {NTE_CONTENT_GUIDES.map((guide) => (
               <section
                 key={guide.id}

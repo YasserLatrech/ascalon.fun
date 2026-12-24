@@ -67,24 +67,8 @@ export default function StellaSoraGuidesPage() {
             bannerUrl="/banners/games/stella-sora-wiki-hero.webp"
             bannerAlt="Stella Sora Star Tower Guides"
             title="Stella Sora Star Tower Quiz & Progression Guides"
-            metaNote="Verified Star Tower quiz answer key, Tower Research tree priority & endgame farming."
             objectPositionClass="object-center"
           />
-
-          <nav
-            aria-label="Quick guide jump links"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#243049] bg-[#111726] p-2.5"
-          >
-            {STELLA_SORA_CONTENT_GUIDES.map((g) => (
-              <a
-                key={g.id}
-                href={`#${g.id}`}
-                className="rounded-md border border-[#26334d] bg-[#161f33] px-2.5 py-1 text-[11px] font-bold text-[#e2e8f0] hover:border-rose-400/70 hover:text-rose-300 transition-colors"
-              >
-                {g.category}
-              </a>
-            ))}
-          </nav>
 
           <section aria-labelledby="all-stella-sora-guides">
             <WikiGuideListGrid
@@ -97,7 +81,7 @@ export default function StellaSoraGuidesPage() {
 
           <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 sm:p-4 space-y-3">
             <h2 className="text-sm sm:text-base font-black text-white">Star Tower Research Unlock Priority</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {STELLA_SORA_TOWER_RESEARCH.map((node) => (
                 <div key={node.name} className="rounded-xl border border-[#243049] bg-[#0b111e] p-3 space-y-1.5">
                   <div className="text-[11px] font-bold text-amber-300">{node.tier}</div>
@@ -114,20 +98,20 @@ export default function StellaSoraGuidesPage() {
               <span className="text-xs font-semibold text-rose-300">{STELLA_SORA_STAR_TOWER_QUIZ.length} Verified Prompts</span>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[620px] border-collapse text-left text-xs">
+              <table className="w-full table-fixed border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-[#243049] text-[10px] font-black uppercase text-[#9fb3d1]">
-                    <th className="py-2 pr-3">Topic</th>
-                    <th className="py-2 pr-3">Quiz Prompt</th>
-                    <th className="py-2">Correct Answer</th>
+                    <th className="w-[24%] py-2 pr-2">Topic</th>
+                    <th className="w-[44%] py-2 pr-2">Quiz Prompt</th>
+                    <th className="w-[32%] py-2">Correct Answer</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#1e293b]">
                   {STELLA_SORA_STAR_TOWER_QUIZ.map((row) => (
                     <tr key={row.question} className="align-top">
-                      <td className="py-2.5 pr-3 font-bold text-rose-300 whitespace-nowrap">{row.topic}</td>
-                      <td className="py-2.5 pr-3 text-[#dbe7f7]">{row.question}</td>
-                      <td className="py-2.5 font-black text-emerald-300 whitespace-nowrap">{row.answer}</td>
+                      <td className="py-2.5 pr-2 font-bold text-rose-300 break-words">{row.topic}</td>
+                      <td className="py-2.5 pr-2 text-[#dbe7f7] break-words">{row.question}</td>
+                      <td className="py-2.5 font-black text-emerald-300 break-words">{row.answer}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -135,7 +119,7 @@ export default function StellaSoraGuidesPage() {
             </div>
           </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="space-y-3">
             {STELLA_SORA_CONTENT_GUIDES.map((guide) => (
               <section
                 key={guide.id}

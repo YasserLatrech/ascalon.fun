@@ -115,9 +115,6 @@ export default function SilverPalaceCharactersPage() {
             bannerUrl="/banners/games/silver-palace-wiki-hero.webp"
             bannerAlt="Silver Palace Characters"
             title="Silver Palace Characters"
-            badge={`${SILVER_PALACE_CHARACTERS.length} Units`}
-            badgeClass="bg-amber-400 text-slate-950"
-            metaNote="Grouped by Combat Style"
             objectPositionClass="object-[50%_20%]"
           />
 

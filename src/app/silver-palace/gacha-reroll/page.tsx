@@ -94,7 +94,6 @@ export default function SilverPalaceGachaRerollPage() {
       <JsonLd data={jsonLd} />
       <SilverPalaceShell activeNav="gacha-reroll" breadcrumbLabel="Gacha & Pity">
         <GachaGuideView
-          eyebrow={`[Silver Palace] ${SILVER_PALACE_GACHA_SPECS.systemName} Gacha System`}
           title="Silver Palace Gacha Banners, 100-Pull Pity & Day-1 Reroll Guide"
           updatedAt={SILVER_PALACE_GAME.updatedAt}
           eyecatchUrl="/banners/games/silver-palace-wiki-hero.webp"

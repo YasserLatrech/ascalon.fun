@@ -26,9 +26,31 @@ export const NTE_WEAPONS: ReadonlyArray<NteWeaponEntry> = [
     arcDisc: 'Liquid',
     mainStats: 'ATK 512 · Crit Rate & Dodge Buff',
     imageUrl: '/banners/equipment/nte/swift-cotton.webp',
-    bestUsers: ['akane-rin', 'daffodil'],
+    bestUsers: ['akane-rin', 'lacrimosa', 'irohi'],
     summary:
-      'Top accessible Liquid alternative for Akane Rin and Phase/Dark carries, boosting fluid handling and enhanced skill uptime.',
+      'Top accessible Liquid Arc Disc for Akane Rin, Lacrimosa, and Iroi, boosting fluid handling and enhanced skill uptime.',
+  },
+  {
+    slug: 'false-gate',
+    name: 'False Gate',
+    tier: 'SS',
+    arcDisc: 'Liquid',
+    mainStats: 'ATK 556 · Healing & Support Amp',
+    imageUrl: '/banners/equipment/nte/false-gate.webp',
+    bestUsers: ['irohi'],
+    summary:
+      'Iroi best-in-slot Liquid Arc Disc reinforcing Spirit healing output, team survivability, and smooth Esper Link cycling.',
+  },
+  {
+    slug: 'pitch-black-youth',
+    name: 'Pitch-Black Youth Fantasy',
+    tier: 'SS',
+    arcDisc: 'Liquid',
+    mainStats: 'ATK 490 · Flat ATK Scaling',
+    imageUrl: '/banners/equipment/nte/pitch-black-youth.webp',
+    bestUsers: ['daffodil', 'irohi', 'akane-rin'],
+    summary:
+      'Top SS Liquid Arc Disc for Daffodil and strong alternative for Iroi and Akane Rin, delivering reliable ATK% and break-window scaling.',
   },
   {
     slug: 'heart-eating-blade',
@@ -37,7 +59,7 @@ export const NTE_WEAPONS: ReadonlyArray<NteWeaponEntry> = [
     arcDisc: 'Gas',
     mainStats: 'ATK 564 · Curse & Mudburn DMG',
     imageUrl: '/banners/equipment/nte/heart-eating-blade.webp',
-    bestUsers: ['zanko', 'kurobane'],
+    bestUsers: ['zanko'],
     summary:
       'Zankou signature Gas Arc Disc accelerating Finisher charge and scaling stacked Curse Mudburn bursts across boss phases.',
   },
@@ -48,9 +70,20 @@ export const NTE_WEAPONS: ReadonlyArray<NteWeaponEntry> = [
     arcDisc: 'Gas',
     mainStats: 'ATK 560 · Sub-DPS & Follow-Up Amp',
     imageUrl: '/banners/equipment/nte/crime-and-punishment.webp',
-    bestUsers: ['kurobane', 'lacrimosa'],
+    bestUsers: ['kurobane'],
     summary:
       'Blackbird signature Gas Arc Disc multiplying off-field follow-up bursts and Esper Link reaction chains.',
+  },
+  {
+    slug: 'walkies-doggo',
+    name: 'Walkies Doggo',
+    tier: 'SS',
+    arcDisc: 'Gas',
+    mainStats: 'ATK 505 · Sub-DPS & Break Amp',
+    imageUrl: '/banners/equipment/nte/walkies-doggo.webp',
+    bestUsers: ['sagiri', 'kurobane', 'zanko'],
+    summary:
+      'Sakiri best-in-slot SS Gas Arc Disc and reliable secondary option for Blackbird and Zankou with easy activation and boss-stagger bonus damage.',
   },
   {
     slug: 'astro-caller',
@@ -59,9 +92,20 @@ export const NTE_WEAPONS: ReadonlyArray<NteWeaponEntry> = [
     arcDisc: 'Plasma',
     mainStats: 'ATK 498 · Team ATK & Energy Regen',
     imageUrl: '/banners/equipment/nte/astro-caller.webp',
-    bestUsers: ['rinko', 'zero', 'sagiri'],
+    bestUsers: ['rinko'],
     summary:
       'Linko signature Plasma Arc Disc generating team Esper energy after triggering Mudburn or Surge Charge reactions.',
+  },
+  {
+    slug: 'flame-soul-hurricane',
+    name: 'Flame Soul Hurricane',
+    tier: 'SS',
+    arcDisc: 'Plasma',
+    mainStats: 'ATK 520 · Surge & Delay Crit',
+    imageUrl: '/banners/equipment/nte/flame-soul-hurricane.webp',
+    bestUsers: ['hathor', 'rinko'],
+    summary:
+      'Hathor best-in-slot SS Plasma Arc Disc rewarding frequent dodge counters and Finisher triggers with stacking Crit DMG.',
   },
   {
     slug: 'crimson-mirage',
@@ -70,53 +114,20 @@ export const NTE_WEAPONS: ReadonlyArray<NteWeaponEntry> = [
     arcDisc: 'Collect',
     mainStats: 'ATK 562 · Light / Finisher Amp',
     imageUrl: '/banners/equipment/nte/crimson-mirage.webp',
-    bestUsers: ['shinku', 'irohi', 'chaos'],
+    bestUsers: ['shinku'],
     summary:
-      'Shinku signature Collective Arc Disc surging Surge Charge rotations and Finisher burst multipliers.',
+      'Shinku signature Collect Arc Disc surging Surge Charge rotations and Finisher burst multipliers.',
   },
   {
     slug: 'omni-desire',
     name: 'Omni-Desire',
-    tier: 'S',
+    tier: 'SS',
     arcDisc: 'Collect',
     mainStats: 'ATK 545 · Anomaly Mastery & CRIT',
     imageUrl: '/banners/equipment/nte/omni-desire.webp',
-    bestUsers: ['lacrimosa', 'irohi', 'hathor'],
+    bestUsers: ['chaos', 'shinku'],
     summary:
-      'Universal Collective S-rank Arc Disc amplifying Esper Link multipliers for hypercarries and healers.',
-  },
-  {
-    slug: 'pitch-black-youth',
-    name: 'Pitch-Black Youth Fantasy',
-    tier: 'S',
-    arcDisc: 'Liquid',
-    mainStats: 'ATK 490 · Flat ATK Scaling',
-    imageUrl: '/banners/equipment/nte/pitch-black-youth.webp',
-    bestUsers: ['akane-rin', 'lacrimosa'],
-    summary:
-      'Accessible F2P Liquid fallback delivering straightforward ATK% scaling until you acquire B-Side of the Moon.',
-  },
-  {
-    slug: 'walkies-doggo',
-    name: 'Walkies Doggo',
-    tier: 'S',
-    arcDisc: 'Gas',
-    mainStats: 'ATK 505 · Sub-DPS & Break Amp',
-    imageUrl: '/banners/equipment/nte/walkies-doggo.webp',
-    bestUsers: ['kurobane', 'zanko', 'adler'],
-    summary:
-      'High-refinement Gas utility disc praising easy activation and reliable boss-stagger bonus damage.',
-  },
-  {
-    slug: 'flame-soul-hurricane',
-    name: 'Flame Soul Hurricane',
-    tier: 'S',
-    arcDisc: 'Plasma',
-    mainStats: 'ATK 520 · Surge & Delay Crit',
-    imageUrl: '/banners/equipment/nte/flame-soul-hurricane.webp',
-    bestUsers: ['chaos', 'hathor', 'nanally', 'rinko'],
-    summary:
-      'Consistent Plasma Arc Disc rewarding frequent dodge counters and Finisher triggers with stacking Crit DMG.',
+      'Chaos best-in-slot SS Collect Arc Disc and co-best option for Shinku amplifying Esper Link multipliers and burst windows.',
   },
   {
     slug: 'indomitable-brocade',
@@ -125,20 +136,9 @@ export const NTE_WEAPONS: ReadonlyArray<NteWeaponEntry> = [
     arcDisc: 'Plasma',
     mainStats: 'ATK 495 · Team Support & Shield',
     imageUrl: '/banners/equipment/nte/indomitable-brocade.webp',
-    bestUsers: ['rinko', 'hania', 'xun'],
+    bestUsers: ['rinko', 'nanally', 'hathor'],
     summary:
-      'Reliable Plasma support disc boosting party barrier potency and Energy Regen on Link swaps.',
-  },
-  {
-    slug: 'false-gate',
-    name: 'False Gate',
-    tier: 'A',
-    arcDisc: 'Solid',
-    mainStats: 'ATK 480 · Stagger & Guard Break',
-    imageUrl: '/banners/equipment/nte/false-gate.webp',
-    bestUsers: ['hakuzo', 'taygedo', 'jiuyuan'],
-    summary:
-      'Dependable progression Solid disc built for frontline brawlers shattering elite armor gauges.',
+      'Reliable S-rank Plasma support disc boosting party barrier potency and Energy Regen on Link swaps.',
   },
 ];
 
@@ -260,7 +260,7 @@ export const NTE_CONTENT_GUIDES: ReadonlyArray<NteContentGuide> = [
     summary:
       'Fastest Day-1 to Endgame account progression covering story unlocks, code redemption, and Anomaly Link mastery.',
     bullets: [
-      'Redeem NTEGIFT, COMEBACK, DRAGONGIRL, and LACRIMOSA0603 immediately after clearing the tutorial.',
+      'Redeem active codes NTEGIFT and COMEBACK immediately after clearing the tutorial.',
       'Invest resources strictly in 1 core 4-Esper squad (1 Main DPS, 1 Sub-DPS, 1 Reaction Enabler, 1 Healer/Buffer) until Level 50.',
     ],
   },
@@ -295,9 +295,8 @@ const NTE_SIGNATURE_OVERRIDES: Record<string, Partial<NteCharacterBuild>> = {
       'Akane Rin is Ver 1.4 best Phase Main DPS. Once your team triggers a Delay Esper Link, her Harmonize and Live-Area skills refresh Delay automatically every 3s for nonstop wide-area annihilation.',
     ratings: [
       { label: 'Overall Tier', value: 'SS', isTier: true },
-      { label: 'Off-Orbit Boss', value: 'SS', isTier: true },
-      { label: 'Pixel Overflow', value: 'SS', isTier: true },
-      { label: 'C0 Strength', value: 'Complete', isTier: false },
+      { label: 'Element', value: 'Phase', isTier: false },
+      { label: 'Arc Disc', value: 'Liquid', isTier: false },
     ],
     bestWeapons: [
       {
@@ -339,22 +338,31 @@ const NTE_SIGNATURE_OVERRIDES: Record<string, Partial<NteCharacterBuild>> = {
       'Iroi is NTE premier Spirit Support, combining full-team healing, emergency revive utility, and fast Finisher rotation support across every endgame team.',
     bestWeapons: [
       {
-        name: 'Omni-Desire',
+        name: 'False Gate',
         rank: 'SS (BiS)',
-        stats: 'ATK 545 · Mastery',
-        imageUrl: '/banners/equipment/nte/omni-desire.webp',
+        stats: 'ATK 556 · Support Amp',
+        imageUrl: '/banners/equipment/nte/false-gate.webp',
         rarity: 'SS',
-        href: '/nte/weapons-gear#omni-desire',
-        reason: 'Amplifies Spirit Link sustain and team buff duration.',
+        href: '/nte/weapons-gear#false-gate',
+        reason: 'Best-in-slot Liquid Arc Disc reinforcing Spirit healing output and Esper Link cycling.',
       },
       {
-        name: 'Astro Caller',
-        rank: 'S',
-        stats: 'ATK 498 · Energy',
-        imageUrl: '/banners/equipment/nte/astro-caller.webp',
+        name: 'Pitch-Black Youth Fantasy',
+        rank: 'SS (Alt)',
+        stats: 'ATK 490 · Flat ATK',
+        imageUrl: '/banners/equipment/nte/pitch-black-youth.webp',
         rarity: 'SS',
-        href: '/nte/weapons-gear#astro-caller',
-        reason: 'Smooths team Ultimate cycling inside Surge Charge comps.',
+        href: '/nte/weapons-gear#pitch-black-youth',
+        reason: 'Strong alternative Liquid disc providing accessible offensive and sustain scaling.',
+      },
+      {
+        name: 'Swift Cotton',
+        rank: 'SS (Alt)',
+        stats: 'ATK 512 · Dodge Buff',
+        imageUrl: '/banners/equipment/nte/swift-cotton.webp',
+        rarity: 'SS',
+        href: '/nte/weapons-gear#swift-cotton',
+        reason: 'Smooths dodge handling and enhanced skill uptime.',
       },
     ],
   },
@@ -441,7 +449,7 @@ export function getNteCharacterBuild(slug: string): NteCharacterBuild | null {
 
   const matchingDiscs = NTE_WEAPONS.filter(
     (w) => w.arcDisc === ch.arcDisc || w.bestUsers.includes(ch.slug)
-  );
+  ).sort((a, b) => Number(b.bestUsers.includes(ch.slug)) - Number(a.bestUsers.includes(ch.slug)));
   const discPool = matchingDiscs.length >= 2 ? matchingDiscs : [
     ...(matchingDiscs.length > 0 ? matchingDiscs : []),
     ...NTE_WEAPONS.filter((w) => !matchingDiscs.includes(w)),
@@ -462,9 +470,8 @@ export function getNteCharacterBuild(slug: string): NteCharacterBuild | null {
     overview: override?.overview ?? `${ch.summary} Excels inside ${ch.element} Esper Link setups using ${ch.arcDisc} Arc Discs.`,
     ratings: override?.ratings ?? [
       { label: 'Overall Tier', value: ch.tier, isTier: true },
-      { label: 'Dusk Ring Boss', value: ch.tier === 'SS' ? 'SS' : 'S', isTier: true },
-      { label: 'Wave Clear', value: isSupport ? 'S' : ch.tier, isTier: true },
-      { label: 'Arc Disc Synergy', value: ch.arcDisc, isTier: false },
+      { label: 'Element', value: ch.element, isTier: false },
+      { label: 'Arc Disc', value: ch.arcDisc, isTier: false },
     ],
     strengths: [
       `Matches ${ch.arcDisc} Arc Disc passives—refining strong 4-Star A-rank discs competes closely with base S-ranks.`,

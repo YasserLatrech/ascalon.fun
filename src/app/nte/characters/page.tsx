@@ -21,7 +21,7 @@ import type { NteTier } from '@/domain/nte';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `NTE Characters Directory (All ${NTE_CHARACTERS.length} Espers) â€” Ver 1.4 Roster`,
+  title: `NTE Characters Directory (All ${NTE_CHARACTERS.length} Espers) — Ver 1.4 Roster`,
   description: `Complete NTE (Neverness to Everness) database of all ${NTE_CHARACTERS.length} playable Espers organized by Anomaly Element (Phase, Curse, Spirit, Dark, Light), Roles, and Arc Discs.`,
   path: '/nte/characters',
   ogImage: NTE_GAME.bannerUrl,
@@ -95,7 +95,6 @@ export default function NteCharactersPage() {
             bannerUrl="/banners/games/nte-wiki-hero.webp"
             bannerAlt="NTE Characters Directory"
             title={`NTE All ${NTE_CHARACTERS.length} Playable Espers`}
-            metaNote={`Complete Ver 1.4 Esper directory grouped by Anomaly element. Tap any portrait to inspect full art or open build details.`}
             objectPositionClass="object-center"
           />
 

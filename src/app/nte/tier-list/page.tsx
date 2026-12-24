@@ -20,7 +20,7 @@ import { buildStandardTierGroups } from '@/domain/tier-ranks';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'NTE Tier List (Ver 1.4) â€” All 24 Espers Ranked SS to B',
+  title: 'NTE Tier List (Ver 1.4) — All 24 Espers Ranked SS to B',
   description:
     'NTE (Neverness to Everness) tier list covering all 24 playable Espers across SS (Akane Rin, Blackbird, Linko, Zankou, Iroi, Shinku, Lacrimosa, Esper Zero), S, A, and B.',
   path: '/nte/tier-list',
@@ -71,7 +71,7 @@ export default function NteTierListPage() {
     hubPath: '/nte',
     path: '/nte/tier-list',
     breadcrumbLabel: 'Tier List',
-    headline: 'NTE (Neverness to Everness) Live Esper Tier List â€” 24 Units',
+    headline: 'NTE (Neverness to Everness) Live Esper Tier List — 24 Units',
     description:
       'NTE (Neverness to Everness) tier list covering all 24 playable Espers across SS (Akane Rin, Blackbird, Linko, Zankou, Iroi, Shinku, Lacrimosa, Esper Zero), S, A, and B.',
     imageUrl: NTE_GAME.bannerUrl,
@@ -93,7 +93,6 @@ export default function NteTierListPage() {
             bannerUrl="/banners/games/nte-wiki-hero.webp"
             bannerAlt="NTE Tier List"
             title="NTE Ver 1.4 Esper Tier List"
-            metaNote="24 playable Espers ranked across Main DPS, Sub-DPS, and Esper Link Support utility. Tap any portrait to inspect full art."
             objectPositionClass="object-center"
           />
 

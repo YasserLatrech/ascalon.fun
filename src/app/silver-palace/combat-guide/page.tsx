@@ -57,22 +57,17 @@ export default function SilverPalaceCombatGuidePage() {
             aspect="wide"
             bannerUrl="/banners/games/silver-palace-wiki-hero.webp"
             bannerAlt="Silver Palace Combat"
-            eyebrow="Action & Investigation"
-            eyebrowClass="text-amber-300"
             title="Combat & Detective Mechanics"
             objectPositionClass="object-[50%_20%]"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            {SILVER_PALACE_COMBAT_MECHANICS.map((mech, idx) => (
+          <div className="space-y-3">
+            {SILVER_PALACE_COMBAT_MECHANICS.map((mech) => (
               <section
                 key={mech.id}
                 id={mech.id}
                 className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-1.5"
               >
-                <div className="text-[10px] font-black uppercase text-amber-300">
-                  0{idx + 1} · Pillar
-                </div>
                 <h2 className="text-sm font-black text-white">{mech.title}</h2>
                 <p className="text-xs text-[#cbd5e1] leading-relaxed">{mech.summary}</p>
               </section>

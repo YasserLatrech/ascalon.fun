@@ -26,9 +26,9 @@ import { buildStandardTierGroups } from '@/domain/tier-ranks';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'NTE Reroll Tier List â€” Ver 1.4 Priority & Stopping Line',
+  title: 'NTE Reroll Tier List — Ver 1.4 Priority & Stopping Line',
   description:
-    'NTE reroll tier list: SS Akane Rin #1 target, S Daffodil / Hathor / Jiuyuan / Sakiri, plus A-tier starter picks.',
+    'NTE reroll tier list: SS Akane Rin #1 target, A Daffodil / Hathor / Jiuyuan / Sakiri, plus B-tier starter picks Baicang and Fadia.',
   path: '/nte/reroll',
   ogImage: NTE_GAME.bannerUrl,
   ogImageAlt: 'NTE Reroll Tier List',
@@ -36,7 +36,7 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: ['NTE reroll tier list', 'NTE best starting character', 'Akane Rin reroll'],
 });
 
-const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = buildStandardTierGroups(['SS', 'S', 'A']);
+const REROLL_GROUPS: ReadonlyArray<VisualBoardGroup> = buildStandardTierGroups(['SS', 'A', 'B']);
 
 export default function NteRerollPage() {
   const charMap = new Map(NTE_CHARACTERS.map((ch) => [ch.slug, ch]));
@@ -54,7 +54,7 @@ export default function NteRerollPage() {
       name: ch.name,
       group: entry.tier,
       tag: ch.element,
-      shortRole: `${ch.element} Â· ${ch.role}`,
+      shortRole: `${ch.element} · ${ch.role}`,
       portraitUrl: ch.portraitUrl,
       summary: `${entry.note} ${ch.summary}`,
       detailHref: `/nte/characters/${ch.slug}`,
@@ -63,7 +63,7 @@ export default function NteRerollPage() {
       slug: ch.slug,
       name: ch.name,
       tier: entry.tier,
-      role: `${ch.element} Â· ${ch.role}`,
+      role: `${ch.element} · ${ch.role}`,
       portraitUrl: ch.portraitUrl,
       href: `/nte/characters/${ch.slug}`,
       note: entry.note,
@@ -111,12 +111,11 @@ export default function NteRerollPage() {
       <JsonLd data={jsonLd} />
       <NteShell activeNav="reroll" breadcrumbLabel="Reroll Tier List">
         <GachaGuideView
-          eyebrow="[NTE] Neverness to Everness Â· Ver 1.4"
           title="Ver 1.4 Gacha Schedule & Reroll Stopping Line Guide"
           updatedAt={NTE_GAME.patchLabel}
           eyecatchUrl="/banners/games/nte-wiki-hero.webp"
           eyecatchAlt="NTE Ver 1.4 Gacha and Reroll Guide"
-          intro="Complete Ver 1.4 NTE banner guide and reroll tier list. Roll Akane Rin Limited Pickup Scout first, evaluate B-Side of the Moon Arc Disc value, and lock in S-tier standard partners like Daffodil or Sakiri."
+          intro="Complete Ver 1.4 NTE banner guide and reroll tier list. Roll Akane Rin Limited Pickup Scout first, evaluate B-Side of the Moon Arc Disc value, and lock in A-tier standard partners like Daffodil, Hathor, Jiuyuan, or Sakiri."
           gachaBanners={gachaBanners}
           recommendTitle="Ver 1.4 Pull Strategy"
           recommendPoints={[
@@ -130,14 +129,14 @@ export default function NteRerollPage() {
             },
             {
               highlight: 'Ideal Standard Pairings:',
-              text: 'Stopping on any S-tier standard pickup (Daffodil, Hathor, Jiuyuan, or Sakiri) alongside Akane Rin sets up a complete endgame squad.',
+              text: 'Stopping on any A-tier standard pickup (Daffodil, Hathor, Jiuyuan, or Sakiri) alongside Akane Rin sets up a complete endgame squad.',
             },
           ]}
           pityHeaders={['Scout Pool', 'Primary Target', 'Priority Rating', 'Pull Advice']}
           pityRows={[
-            ['Limited Esper Pickup', 'Akane Rin (SS Phase DPS)', 'â˜…â˜…â˜…â˜…â˜… Top Priority', 'Spend Square Stones here first'],
-            ['Special Arc Disc Scout', 'B-Side of the Moon', 'â˜…â˜…â˜…â˜…â˜† After Carry', 'Roll once primary Esper is secured'],
-            ['Standard Esper Scout', 'Daffodil / Jiuyuan / Sakiri', 'â˜…â˜…â˜…â˜†â˜† Standard Tickets', 'Never spend premium currency here'],
+            ['Limited Esper Pickup', 'Akane Rin (SS Phase DPS)', '★★★★★ Top Priority', 'Spend Square Stones here first'],
+            ['Special Arc Disc Scout', 'B-Side of the Moon', '★★★★☆ After Carry', 'Roll once primary Esper is secured'],
+            ['Standard Esper Scout', 'Daffodil / Jiuyuan / Sakiri', '★★★☆☆ Standard Tickets', 'Never spend premium currency here'],
           ]}
           rerollTitle="Ver 1.4 Reroll Tier List & Verdicts"
           rerollGroups={REROLL_GROUPS}

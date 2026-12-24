@@ -68,92 +68,59 @@ export const SILVER_PALACE_CODES: ReadonlyArray<SilverPalaceRedeemCode> = [
 
 export const SILVER_PALACE_TEAMS: ReadonlyArray<SilverPalaceTeamComp> = [
   {
-    id: 'ignis-red-rose-hypercarry',
-    name: 'T0 Premium Ignis Burn Core (Red Rose Variant)',
-    attributeFocus: 'Ignis',
-    badge: 'Best Endgame Clear (SS)',
-    memberSlugs: ['cinderella', 'cordelia', 'red-rose', 'gratia'],
-    substituteSlug: 'cynthia-ii',
-    substituteNote: 'Swap Cynthia II in before pulling limited Support Red Rose, or run Firtho over Gratia if sustain pressure spikes.',
-    rotationSummary:
-      'Open on Gratia (Flowing Shield) + Red Rose (War of the Roses Crimson Bloom +20% Team DMG & Grand Finale +40–60% Team CRIT DMG), shred boss Toughness with Cordelia’s Rose Chainsaw, then swap Cinderella in on Tactical Assault for Quenched chainsword bursts and All to Ashes Executions.',
-  },
-  {
     id: 'ignis-quenched-hypercarry',
-    name: 'T0 Launch Ignis Quenched Hypercarry (F2P Core)',
+    name: 'Cinderella Ignis Team',
     attributeFocus: 'Ignis',
-    badge: '100% Launch Clear (SS)',
+    badge: '★★★★★',
     memberSlugs: ['cinderella', 'cordelia', 'cynthia-ii', 'gratia'],
     substituteSlug: 'firtho',
-    substituteNote: 'Swap Firtho (4★ story reward) into slot 4 before pulling Gratia, or swap Alf into slot 2 early.',
+    substituteNote: 'Swap Firtho (Radiatio, 4★ Story Ch. 2-3 reward) in for Gratia when you need team-wide healing before pulling Gratia.',
     rotationSummary:
-      'Deploy Gratia’s Flowing Shield & Spear of Glory for team energy + barrier, swap Cynthia II for Sweetness Overload (+15% DMG taken) and Crescent Boon grouping, break Toughness with free Cordelia, then unleash Cinderella’s 12s Quenched burst.',
-  },
-  {
-    id: 'fulmen-rex-resonance',
-    name: 'Fulmen Rage Resonance Execution Squad',
-    attributeFocus: 'Fulmen',
-    badge: 'Boss Burst (S)',
-    memberSlugs: ['rex', 'lorin', 'morgane', 'gratia'],
-    substituteSlug: 'cynthia-ii',
-    substituteNote: 'Cynthia II or Grimm slot cleanly into Morgane/support slots depending on banner luck; Tinsley upgrades Breaker slot.',
-    rotationSummary:
-      'Stack Gratia’s shield battery and Morgane’s Torment +18% Resonance CRIT buff, shred Toughness with Lorin (Street Smarts) or Tinsley, then unleash Rex’s Adaptive Rule into Nunchucks Law and Thunderous Judgement.',
+      'Cinderella-led Ignis burst composition combining enemy DMG-taken debuffs (Cynthia II) and team-wide DMG buffs, with Gratia providing full-team shields to sustain aggressive Quenched rotations.',
   },
   {
     id: 'detective-gravitas-starter',
-    name: 'The Detective Gravitas Skill CRIT (Starter Friendly)',
+    name: 'The Detective Gravitas Team',
     attributeFocus: 'Gravitas',
-    badge: 'Starter & Bosses (S)',
+    badge: '★★★★☆',
     memberSlugs: ['the-detective', 'tinsley', 'susan', 'feys'],
     substituteSlug: 'gratia',
-    substituteNote: 'Cordelia covers Breaker before Tinsley; Cynthia II and Gratia raise ceiling further.',
+    substituteNote: 'Swap Gratia or Cynthia II in for Feys depending on whether you want stronger team shielding or higher offensive amplification.',
     rotationSummary:
-      'Charge Gravitas shred via Susan (Clockfeather Longbow + Final Delivery +15% Gravitas DMG), maintain Feys’s shield safety, break with Tinsley’s Parameter Adjustment, then swap The Detective on Tactical Assault into Raven Slayer Hold shots.',
+      'Built around The Detective’s high AoE skill clear, amplified by Susan’s Ultimate Gravitas DMG buff (with a second team Gravitas DMG buff unlocked at Psyche V) and Tinsley’s rapid Break suppression.',
+  },
+  {
+    id: 'fulmen-rex-resonance',
+    name: 'Rex Fulmen Team',
+    attributeFocus: 'Fulmen',
+    badge: '★★★★☆',
+    memberSlugs: ['rex', 'lorin', 'grimm', 'gratia'],
+    substituteSlug: 'cynthia-ii',
+    substituteNote: 'Swap Cynthia II in for Gratia when you want team-wide offensive buffs and DMG-taken debuffs instead of shielding.',
+    rotationSummary:
+      'Fulmen Resonance squad pairing Gratia’s shield battery and Grimm’s Fulmen buffs with Lorin’s Break suppression so Rex can unload Rage-fueled Nunchucks Law and Thunderous Judgement.',
   },
   {
     id: 'glacies-control-f2p',
-    name: 'Glacies Resonance Freeze Control (Login Core)',
+    name: 'Bentham Glacies Team',
     attributeFocus: 'Glacies',
-    badge: 'Zero-Cost Core (S)',
+    badge: '★★★☆☆',
     memberSlugs: ['bentham', 'tinsley', 'argos', 'gratia'],
     substituteSlug: 'cynthia-ii',
-    substituteNote: 'Cynthia II + Bentham unlock free from the 14-Day Reprise Login Calendar.',
+    substituteNote: 'Swap Cynthia II in for Gratia to push offensive amplification if you are comfortable dodging without heavy shielding.',
     rotationSummary:
-      'Stack Inebriated (+10–20% Glacies DMG taken) with Argos, strip Toughness with Tinsley, shield with Gratia, and weave Bentham’s Spot Check & Unflinching Order into Glacies Resonance procs.',
+      'Glacies Freeze core stacking Argos’s Glacies DMG-taken debuffs with Tinsley’s Break pressure and Gratia’s shields to power Bentham’s Spot Check & Glacies Resonance procs.',
   },
   {
-    id: 'radiatio-detective-break',
-    name: 'Radiatio Detective Dual-Sustain Break Squad',
-    attributeFocus: 'Radiatio',
-    badge: 'Radiatio Clear (S)',
-    memberSlugs: ['the-detective', 'captain-kaboom', 'skink', 'firtho'],
-    substituteSlug: 'tinsley',
-    substituteNote: 'Swap Tinsley over Captain Kaboom when facing heavy multi-phase Toughness gauges.',
+    id: 'starter-early-squad',
+    name: 'Early-Game Starter Team',
+    attributeFocus: 'Gravitas',
+    badge: '★★☆☆☆',
+    memberSlugs: ['the-detective', 'cordelia', 'susan', 'feys'],
+    substituteSlug: 'cynthia-ii',
+    substituteNote: 'Slot Cynthia II in as soon as Day 3 Login unlocks her, and upgrade Cordelia to Tinsley or Cinderella when pulled.',
     rotationSummary:
-      'Maintain Firtho’s Serum Effect (+12% Team ATK +30% Energy), strip Toughness with Captain Kaboom’s Calliper Charges, stack Skink’s From the Abyss (+15% Radiatio DMG) + Shadow Gaze (+8% DMG), and execute on The Detective.',
-  },
-  {
-    id: 'fulmen-rex-triple-support',
-    name: 'Fulmen Rex & Double-Support Execution Core',
-    attributeFocus: 'Fulmen',
-    badge: 'Fulmen Core (S)',
-    memberSlugs: ['rex', 'lorin', 'grimm', 'gucia'],
-    substituteSlug: 'tinsley',
-    substituteNote: 'Upgrade Lorin to Tinsley or Gucia to Morgane / Cynthia II as your 5★ roster expands.',
-    rotationSummary:
-      'Build Scoop & Relentless Tail (+10–20% Fulmen DMG taken) with Grimm and +10% Alba/Resonance Utility on Gucia, crack boss bars with Lorin’s Silverfist Wallop, then unleash Rex’s Nunchucks Law.',
-  },
-  {
-    id: 'ignis-alf-budget-core',
-    name: 'Ignis Starter Tutorial Squad (Alf Carry)',
-    attributeFocus: 'Ignis',
-    badge: 'Day-1 F2P (A)',
-    memberSlugs: ['alf', 'cordelia', 'cynthia-ii', 'morgane'],
-    substituteSlug: 'cinderella',
-    substituteNote: 'Swap Cinderella directly into Alf’s hypercarry slot once you pull her limited banner.',
-    rotationSummary:
-      'Trigger Morgane’s Torment Resonance CRIT (+18%) and Cynthia II’s Sweetness Overload (+15% DMG taken), break with free Cordelia, then slide-shot Alf’s Zeroth Shell into Artless Strike.',
+      'Accessible opening team using free launch units: Susan buffs The Detective’s Gravitas output, Feys sustains with shields, and free pre-reg Cordelia handles boss Toughness breaks.',
   },
 ];
 
@@ -467,9 +434,8 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Cinderella (Ashley) is the undisputed SS / T0 limited hypercarry of Silver Palace’s launch meta, pairing invulnerability frames inside Re-Smelt with devastating melee/ranged Quenched Chainsword fire and explosive All to Ashes finishers.',
     ratings: [
       { label: 'Overall Tier', value: 'SS', isTier: true },
-      { label: 'Story / Map', value: 'SS', isTier: true },
-      { label: 'Boss Hunt', value: 'SS', isTier: true },
-      { label: 'Build Effort', value: 'Low (Fixed Gear)', isTier: false },
+      { label: 'Reroll Tier', value: 'SS', isTier: true },
+      { label: 'Attribute', value: 'Ignis', isTier: false },
     ],
     strengths: [
       'Unmatched 12s Quenched burst loop combining Chainsword combos, i-frame Re-Smelt sprays, and All to Ashes finishers.',
@@ -513,7 +479,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
     ],
     materialsSpec: { commonMat: { name: 'Golden Bough Mistletoe', slug: 'gold-mistletoe' }, tieredLine: CLAW_LINE, bossMat: BOSS_CHAINSWORD },
     teamReplacements: [
-      { slug: 'red-rose', note: 'Premium Ignis upgrade over Cynthia II in boss sprints (+20% Team DMG & +40–60% Team CRIT DMG).' },
+      { slug: 'red-rose', note: 'Upcoming Ignis support option (not yet on launch banner); run Cynthia II until Red Rose releases.' },
       { slug: 'firtho', note: 'Accessible Ch.2-3 healer replacement for Gratia in high-damage endgame domains.' },
     ],
     rotationSteps: [
@@ -528,9 +494,8 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Gratia is Silver Palace’s universal SS / T0 Sustain Healer & Shield Battery, providing massive HP-scaling 50s barriers, +45% opening Ultimate Charge Efficiency, and team-wide +8% DMG amplification.',
     ratings: [
       { label: 'Overall Tier', value: 'SS', isTier: true },
-      { label: 'Shield & Sustain', value: 'SS', isTier: true },
-      { label: 'Team Flex', value: 'SS', isTier: true },
-      { label: 'Dupe Reliance', value: 'Very Low', isTier: false },
+      { label: 'Reroll Tier', value: 'S', isTier: true },
+      { label: 'Attribute', value: 'Glacies', isTier: false },
     ],
     strengths: [
       'Passive Silverium Blessing grants +45% Ultimate Charge Efficiency on battle entry plus +4 Reactor Energy per BA hit.',
@@ -588,9 +553,8 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Tinsley (Oz School of Metallurgy) is Silver Palace’s SS / T0 Apex Resonance Breaker: innate +250 Break Exploit, +35% Resonance RES Penetration, and +20 Reactor Energy on Stun make her top-tier across every boss encounter.',
     ratings: [
       { label: 'Overall Tier', value: 'SS', isTier: true },
-      { label: 'Toughness Break', value: 'SS', isTier: true },
-      { label: 'Team Flex', value: 'SS', isTier: true },
-      { label: 'Dupe Reliance', value: 'Low', isTier: false },
+      { label: 'Reroll Tier', value: 'S', isTier: true },
+      { label: 'Attribute', value: 'Alba', isTier: false },
     ],
     strengths: [
       'Passive Collected Findings gives +250 Break Exploit, +35% Resonance RES Penetration, and +20 Reactor Energy whenever an enemy is Stunned.',
@@ -646,12 +610,10 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
 
   'red-rose': {
     overview:
-      'Red Rose ("The Rose as an Engine of War") is Silver Palace’s limited 5★ Ignis Saviour Skill Support, purpose-built to hypercharge Cinderella with +20% Team DMG, +40–60% Team CRIT DMG on Grand Finale, and stacking Ignis DMG.',
+      'Red Rose ("The Rose as an Engine of War") is an upcoming 5★ Ignis Saviour Skill Support not yet active in the Dec 2026 launch tier list, designed around +20% Team DMG, +40–60% Team CRIT DMG on Grand Finale, and stacking Ignis DMG.',
     ratings: [
-      { label: 'Overall Tier', value: 'S', isTier: true },
-      { label: 'Ignis Support', value: 'SS', isTier: true },
-      { label: 'Boss Speedrun', value: 'SS', isTier: true },
-      { label: 'Dupe Reliance', value: 'Low (V = Spike)', isTier: false },
+      { label: 'Overall Tier', value: 'TBA', isTier: false },
+      { label: 'Attribute', value: 'Ignis', isTier: false },
     ],
     strengths: [
       'Crimson Bloom delivers a 50s +20% Team DMG buff alongside Grand Finale’s massive 50s +40% (up to +60% scaling off ATK) Team CRIT DMG.',
@@ -709,9 +671,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Protagonist The Detective (Hugin & Munin variants) is a zero-cost S-tier Gravitas Skill Striker excelling at piercing Raven Slayer Hold shots, Time Dilation crowd control, and lethal Parry Executions.',
     ratings: [
       { label: 'Overall Tier', value: 'S', isTier: true },
-      { label: 'Story / Map', value: 'SS', isTier: true },
-      { label: 'Boss Hunt', value: 'S', isTier: true },
-      { label: 'F2P Value', value: 'Free Starter', isTier: false },
+      { label: 'Attribute', value: 'Gravitas', isTier: false },
     ],
     strengths: [
       'Completely free 5-star starter with seamless melee sword + revolver gunplay and strong Parry synergy.',
@@ -767,12 +727,10 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
 
   'cynthia-ii': {
     overview:
-      'Free Day-3 5-star Alba Universal Support Cynthia II ("The Goldbud") pairs with her Day-14 free signature The Daydream Mystery to deliver +15% Enemy DMG Taken (Sweetness Overload), +12% Team DMG, and 5s AoE grouping pulls.',
+      'SS-tier free Day-3 5-star Alba Universal Support Cynthia II ("The Goldbud") pairs with her Day-14 free signature The Daydream Mystery to deliver +15% Enemy DMG Taken (Sweetness Overload), +12% Team DMG, and 5s AoE grouping pulls.',
     ratings: [
       { label: 'Overall Tier', value: 'SS', isTier: true },
-      { label: 'Universal Buff', value: 'SS', isTier: true },
-      { label: 'Crowd Control', value: 'S', isTier: true },
-      { label: 'F2P Value', value: 'Free Login 5★', isTier: false },
+      { label: 'Attribute', value: 'Alba', isTier: false },
     ],
     strengths: [
       'Completely free 5-star Unit (Day 3) + 5-star Signature Motive (Day 14 Reprise Login).',
@@ -830,9 +788,8 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Rex (River Constabulary) is Silver Palace’s premier S-tier Fulmen Resonance Striker, banking Rage via Composite Club into sweeping Dual Truncheons, Nunchucks Law invulnerability frames, and huge Thunderous Judgement bursts.',
     ratings: [
       { label: 'Overall Tier', value: 'S', isTier: true },
-      { label: 'Resonance Burst', value: 'SS', isTier: true },
-      { label: 'Single Target', value: 'S', isTier: true },
-      { label: 'Dupe Reliance', value: 'Medium (P2/P6)', isTier: false },
+      { label: 'Reroll Tier', value: 'A', isTier: true },
+      { label: 'Attribute', value: 'Fulmen', isTier: false },
     ],
     strengths: [
       'Highest natural Resonance Efficiency (+40.8% from Righteous Spirit) and enormous Resonance CRIT scaling with The Ordinance Mystery (+144% Multiplier).',
@@ -891,9 +848,8 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Morgane ("The Mind Witch") is an S-tier 5★ Ferrugo Victim Resonance Support fueling Resonance Strikers (Rex, Bentham, Alf) with +18% Team Resonance CRIT, +12% Team DMG, and lingering off-field floral pressure.',
     ratings: [
       { label: 'Overall Tier', value: 'S', isTier: true },
-      { label: 'Resonance Buff', value: 'SS', isTier: true },
-      { label: 'Off-Field Utility', value: 'S', isTier: true },
-      { label: 'Dupe Reliance', value: 'P1 Boosts Ceiling', isTier: false },
+      { label: 'Reroll Tier', value: 'A', isTier: true },
+      { label: 'Attribute', value: 'Ferrugo', isTier: false },
     ],
     strengths: [
       'Passive Mind in Flood gives entire squad +18% Resonance CRIT for 50s upon Torment detonation.',
@@ -951,9 +907,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Firtho ("The Medical Lancet") is Silver Palace’s top 4★ Sustain Healer, earned free from Story Ch. 2-3. Combines burst + HoT healing, +12% Team ATK via Serum Effect, and +30% opening Team Ultimate Charge Efficiency.',
     ratings: [
       { label: 'Overall Tier', value: 'S', isTier: true },
-      { label: 'Healing Output', value: 'SS', isTier: true },
-      { label: 'Team Utility', value: 'S', isTier: true },
-      { label: 'F2P Value', value: 'Free Ch.2-3', isTier: false },
+      { label: 'Attribute', value: 'Radiatio', isTier: false },
     ],
     strengths: [
       'Hold Second Heart builds 8 stacks of Serum Effect (+1.5%×8 = +12% Team ATK for 50s) alongside strong burst + 12s HoT healing.',
@@ -1012,9 +966,8 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Captain Kaboom ("Of Tinkers and Tunes") is an S-tier 4★ Radiatio Saviour Skill Breaker from UMI wielding a 3-stage Pressure Calliper to shred boss Toughness bars and refund Reactor Energy.',
     ratings: [
       { label: 'Overall Tier', value: 'S', isTier: true },
-      { label: 'Toughness Break', value: 'SS', isTier: true },
-      { label: 'Sub-DPS', value: 'S', isTier: true },
-      { label: 'Dupe Reliance', value: 'P1 / P5 Strong', isTier: false },
+      { label: 'Reroll Tier', value: 'B', isTier: true },
+      { label: 'Attribute', value: 'Radiatio', isTier: false },
     ],
     strengths: [
       '+250 Break Exploit passive alongside +20 Reactor Energy restored on enemy Stun.',
@@ -1072,9 +1025,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Cordelia ("Hard Times") is a free pre-registration S-tier 4★ Ignis Victim Skill Breaker and Cinderella’s core budget partner, shredding boss Toughness via Chainsaw Speed charges and Special Parry stamina loops.',
     ratings: [
       { label: 'Overall Tier', value: 'S', isTier: true },
-      { label: 'Cinderella Partner', value: 'SS', isTier: true },
-      { label: 'Toughness Break', value: 'S', isTier: true },
-      { label: 'F2P Value', value: 'Free Pre-Reg', isTier: false },
+      { label: 'Attribute', value: 'Ignis', isTier: false },
     ],
     strengths: [
       'Shreds Ignis-weak & neutral boss bars rapidly with multi-hit Rose Chainsaw Charged sweeps and saw blade pursuits.',
@@ -1133,9 +1084,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Alf ("A Story Truly Yours") is the guaranteed tutorial 4★ Ignis Hero Resonance Striker (Break Specialist), offering +40% Resonance Efficiency, shotgun slide chains, and +14% Stun Buildup Efficiency early.',
     ratings: [
       { label: 'Overall Tier', value: 'A', isTier: true },
-      { label: 'Early Carry', value: 'S', isTier: true },
-      { label: 'Breaker / Stun', value: 'S', isTier: true },
-      { label: 'Dupe Reliance', value: 'Low', isTier: false },
+      { label: 'Attribute', value: 'Ignis', isTier: false },
     ],
     strengths: [
       'Passive Maid in Training provides +40% Resonance Efficiency and +20% Skill DMG on Reserve-Ammo Zeroth Shell entry.',
@@ -1192,9 +1141,8 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Argos ("The Eye of Argos") is a 4★ Glacies Witness Universal Support specializing in Inebriation (+10%–20% Glacies DMG taken) fields alongside +8% Team DMG from Bartending Insight.',
     ratings: [
       { label: 'Overall Tier', value: 'A', isTier: true },
-      { label: 'Glacies Support', value: 'S', isTier: true },
-      { label: 'Team Buffs', value: 'S', isTier: true },
-      { label: 'Dupe Reliance', value: 'P1 Core', isTier: false },
+      { label: 'Reroll Tier', value: 'B', isTier: true },
+      { label: 'Attribute', value: 'Glacies', isTier: false },
     ],
     strengths: [
       'Overflowing Champagne during Tipsy applies Inebriation (+10% Glacies DMG taken, doubled to +20% at Psyche I).',
@@ -1250,10 +1198,8 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
     overview:
       'Lorin (River Constabulary) is the free Story Ch. 1-1 4★ Fulmen Resonance Breaker featuring Street Smarts & Combat Instinct gauges to stagger bosses beside Rex.',
     ratings: [
-      { label: 'Overall Tier', value: 'S', isTier: true },
-      { label: 'Rex Partner', value: 'SS', isTier: true },
-      { label: 'Toughness Break', value: 'S', isTier: true },
-      { label: 'F2P Value', value: 'Free Ch.1-1', isTier: false },
+      { label: 'Overall Tier', value: 'A', isTier: true },
+      { label: 'Attribute', value: 'Fulmen', isTier: false },
     ],
     strengths: [
       '+250 Break Exploit, +35% Resonance RES Penetration, and +20 Reactor Energy on Stun.',
@@ -1311,9 +1257,7 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Bentham ("The Quartz Net") is an accessible Day-2 login 4★ Glacies Outlaw Resonance Striker weaving whip combos and Liquid Assets into extra Glacies Resonance procs.',
     ratings: [
       { label: 'Overall Tier', value: 'A', isTier: true },
-      { label: 'F2P Resonance', value: 'S', isTier: true },
-      { label: 'Freeze Team', value: 'S', isTier: true },
-      { label: 'F2P Value', value: 'Free Day-2', isTier: false },
+      { label: 'Attribute', value: 'Glacies', isTier: false },
     ],
     strengths: [
       'Passive Set Schedule triggers 2 extra Glacies Resonance Effect DMG ticks automatically.',
@@ -1370,9 +1314,8 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Grimm ("Silver-tongued Headliner") is a 4★ Fulmen Witness Universal Support from S.T.A.T.S. pairing off-field photography triggers with Relentless Tail (+10%–20% Fulmen DMG taken) on Rex squads.',
     ratings: [
       { label: 'Overall Tier', value: 'A', isTier: true },
-      { label: 'Fulmen Support', value: 'S', isTier: true },
-      { label: 'Off-Field Utility', value: 'S', isTier: true },
-      { label: 'Dupe Reliance', value: 'P1 / P2 Strong', isTier: false },
+      { label: 'Reroll Tier', value: 'B', isTier: true },
+      { label: 'Attribute', value: 'Fulmen', isTier: false },
     ],
     strengths: [
       'Automatically snaps enemy photos from off-field whenever teammates Tactical Assault (Joint Reporting: +5%→15% Fulmen DMG).',
@@ -1429,9 +1372,8 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Gucia ("From the Ivory Tower") is a 4★ Alba Saviour Resonance Support using Research Fever stacks to apply +10% Alba DMG taken while delivering +8% Team DMG and Concentration ATK buffs.',
     ratings: [
       { label: 'Overall Tier', value: 'A', isTier: true },
-      { label: 'Alba Support', value: 'S', isTier: true },
-      { label: 'Team Flex', value: 'A', isTier: true },
-      { label: 'Dupe Reliance', value: 'P1 Strong', isTier: false },
+      { label: 'Reroll Tier', value: 'B', isTier: true },
+      { label: 'Attribute', value: 'Alba', isTier: false },
     ],
     strengths: [
       'Metaphysical Inquiry increases enemy Alba DMG taken by +10% for 50s alongside +8% Team DMG on Unknown Species Detected.',
@@ -1488,9 +1430,8 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Susan ("The Songless Bird, Lost") is a 4★ Gravitas Guardian Universal Support tailored for The Detective, delivering +15% Team Gravitas DMG on Final Delivery alongside +8% Team DMG + pull grouping on Urgent Delivery.',
     ratings: [
       { label: 'Overall Tier', value: 'A', isTier: true },
-      { label: 'Detective Support', value: 'SS', isTier: true },
-      { label: 'Crowd Pull', value: 'S', isTier: true },
-      { label: 'Dupe Reliance', value: 'Low (P1/P5 Boost)', isTier: false },
+      { label: 'Reroll Tier', value: 'B', isTier: true },
+      { label: 'Attribute', value: 'Gravitas', isTier: false },
     ],
     strengths: [
       'Delivers +15% Team Gravitas DMG (Final Delivery) + +8% Team DMG (Urgent Delivery) + pull grouping in one kit.',
@@ -1547,9 +1488,8 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Feys ("A Ship Adrift") is a 4★ Gravitas Guardian Sustain Healer from MISS providing DEF-scaling 50s squad barriers, +8% Team ATK on Stress Relief, and +30% Team Ultimate Charge Efficiency.',
     ratings: [
       { label: 'Overall Tier', value: 'A', isTier: true },
-      { label: 'Shield & Sustain', value: 'S', isTier: true },
-      { label: 'Team Flex', value: 'S', isTier: true },
-      { label: 'Dupe Reliance', value: 'P1 Adds Regen', isTier: false },
+      { label: 'Reroll Tier', value: 'B', isTier: true },
+      { label: 'Attribute', value: 'Gravitas', isTier: false },
     ],
     strengths: [
       'Grants thick 50s squad shield (69.6% DEF + 588) plus +8% Team ATK via Stress Relief and +30% opening Team Ultimate Charge Efficiency.',
@@ -1606,9 +1546,8 @@ const BUILD_SPECS: Record<string, CharBuildDetailSpec> = {
       'Skink ("The Honeyed Tongue") is a 4★ Radiatio Outlaw Universal Support from Crag Edgers bringing 6-knife Chilling Malice combos, +15% Team Radiatio DMG, and +8% Team DMG from Shadow Gaze.',
     ratings: [
       { label: 'Overall Tier', value: 'A', isTier: true },
-      { label: 'Radiatio Support', value: 'S', isTier: true },
-      { label: 'Buff Synergy', value: 'S', isTier: true },
-      { label: 'Dupe Reliance', value: 'P1 / P3 Value', isTier: false },
+      { label: 'Reroll Tier', value: 'B', isTier: true },
+      { label: 'Attribute', value: 'Radiatio', isTier: false },
     ],
     strengths: [
       'From the Abyss boosts Team Radiatio DMG by +15% (50s), pairing naturally with Captain Kaboom + Firtho comps.',

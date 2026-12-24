@@ -21,7 +21,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPageMetadata({
   title: 'Stella Sora Wiki (Yostar) — 41 Trekkers Tier List & Elemental Teams',
   description:
-    'Stella Sora English wiki: all 41 Trekkers ranked (SS Firstlight Noya & Fuyuka), Start Dash reroll priority, 6 elemental 3-Trekker squads & serial codes.',
+    'Stella Sora English wiki: all 41 Trekkers ranked (SSS Firstlight Noya & Fuyuka), Start Dash reroll priority, 6 elemental 3-Trekker squads & serial codes.',
   path: '/stella-sora',
   ogImage: STELLA_SORA_GAME.bannerUrl,
   ogImageAlt: 'Stella Sora Strategy Wiki',
@@ -49,7 +49,7 @@ export default function StellaSoraHubPage() {
     path: '/stella-sora',
     headline: 'Stella Sora Strategy Wiki & Trekker Hub',
     description:
-      'Complete English strategy wiki for Yostar Stella Sora: all 41 ranked Trekkers (SS Firstlight Noya & Fuyuka), Start Dash reroll priority, Loss Records, and elemental teams.',
+      'Complete English strategy wiki for Yostar Stella Sora: all 41 ranked Trekkers (SSS Firstlight Noya & Fuyuka), Start Dash reroll priority, Loss Records, and elemental teams.',
     imageUrl: STELLA_SORA_GAME.bannerUrl,
     faqs: STELLA_SORA_FAQS,
   });
@@ -106,7 +106,7 @@ export default function StellaSoraHubPage() {
               rating: '★★★★★ Priority Pull',
               badge: 'Limited Trekker',
               period: 'Dec 2026 Featured Rotation',
-              featuredName: 'Firstlight Noya (SS Light Main Attacker)',
+              featuredName: 'Firstlight Noya (SSS Light Main Attacker)',
               featuredHref: '/stella-sora/characters/origin-seina',
               featuredIconUrl: noya?.portraitUrl,
               note: 'Premier dual-stance Light Attacker scaling with Max HP and piercing enemy DEF.',
