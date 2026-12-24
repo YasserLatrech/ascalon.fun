@@ -124,7 +124,7 @@ export default async function AnantaCharacterDetailPage({
           recommendedTeams={teamsToShow.map((team) => ({
             id: team.id,
             name: team.name,
-            tag: `${team.cityFocus} · ${team.badge}`,
+            tag: team.cityFocus,
             href: `/ananta/teams#${team.id}`,
             summary: team.rotationSummary,
             members: team.memberSlugs

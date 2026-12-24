@@ -20,7 +20,7 @@ import {
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'ANANTA Signature Kits, Traversal Weapons & Loadout Sets â€” Wiki Guide',
+  title: 'ANANTA Signature Kits, Traversal Weapons & Loadout Sets — Wiki Guide',
   description:
     'Complete ANANTA (Project Mugen) operative signature kits, morphing vehicles, ACD / Chongxiao district combat loadouts & traversal modules ahead of Jan 15 launch.',
   path: '/ananta/weapons-gear',
@@ -73,7 +73,7 @@ export default function AnantaWeaponsGearPage() {
           tocTitle="ANANTA Gear & Loadouts Contents"
           showTierBoard={false}
           catalogHref="/ananta/characters"
-          catalogLabel="Operative Builds â†’"
+          catalogLabel="Operative Builds →"
           detailsId="signature-kits"
           detailsTitle="Operative Signature Weapons & Traversal Kits"
           itemColumnLabel="Signature Kit"

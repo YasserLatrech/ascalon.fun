@@ -94,9 +94,6 @@ export default function AnantaCharactersPage() {
             bannerUrl="/banners/games/ananta-wiki-hero.webp"
             bannerAlt="ANANTA Characters"
             title="ANANTA Characters & Factions"
-            badge={`${ANANTA_CHARACTERS.length} Story-Unlocked Units`}
-            badgeClass="bg-sky-400 text-slate-950"
-            metaNote="Zero Character Gacha"
             objectPositionClass="object-[55%_22%]"
           />
 
@@ -111,7 +108,7 @@ export default function AnantaCharactersPage() {
             <h2 className="text-xs font-black uppercase tracking-wide text-[#9fb3d1]">
               City Factions ({ANANTA_FACTIONS.length})
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {ANANTA_FACTIONS.map((faction) => (
                 <div
                   key={faction.name}

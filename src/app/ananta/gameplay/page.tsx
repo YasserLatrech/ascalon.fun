@@ -57,22 +57,17 @@ export default function AnantaGameplayPage() {
             aspect="wide"
             bannerUrl="/banners/games/ananta-wiki-hero.webp"
             bannerAlt="ANANTA Gameplay"
-            eyebrow="No-Gacha Action RPG"
-            eyebrowClass="text-sky-300"
             title="Traversal, Cities & Squad Combat"
             objectPositionClass="object-[55%_22%]"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            {ANANTA_SYSTEMS.map((sys, idx) => (
+          <div className="space-y-3">
+            {ANANTA_SYSTEMS.map((sys) => (
               <section
                 key={sys.id}
                 id={sys.id}
                 className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 space-y-1.5"
               >
-                <div className="text-[10px] font-black uppercase text-sky-300">
-                  0{idx + 1} Â· Core System
-                </div>
                 <h2 className="text-sm font-black text-white">{sys.title}</h2>
                 <p className="text-xs text-[#cbd5e1] leading-relaxed">{sys.summary}</p>
               </section>

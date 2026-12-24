@@ -9,8 +9,8 @@ export const WIZARDRY_DAPHNE_DATASET: GachaWikiDataset = {
     publisher: 'Drecom',
     genre: ['3D Dungeon Crawler RPG', 'Turn-Based RPG', 'Gacha RPG'],
     platforms: ['iOS', 'Android', 'Steam (PC)'],
-    patchLabel: 'Dec 22, 2026 · Monk Class (Shamati & Hadmun)',
-    updatedAt: 'Dec 22, 2026',
+    patchLabel: 'Dec 24, 2026 · Monk Class (Shamati) & Anemone Pickup',
+    updatedAt: 'Dec 24, 2026',
     iconUrl: '/banners/games/wizardry-daphne-icon.webp',
     bannerUrl: '/banners/games/wizardry-daphne-hero.webp',
     cardBannerUrl: '/banners/games/wizardry-daphne-hero.webp',
@@ -22,7 +22,7 @@ export const WIZARDRY_DAPHNE_DATASET: GachaWikiDataset = {
     roleLabel: 'Class',
     weaponLabel: 'Style',
     hubIntro:
-      'Complete English strategy wiki for Wizardry Variants Daphne (updated Dec 22, 2026). Covers the top 20 SSS, SS, and S Legendary Adventurers led by Alice, Lanavaille, Yuzunamiki, and Protagonist, active Monk class debut featuring Shamati (Closed-Eyed Sacred Fist) and Hadmun alongside the Treasure of the Have-Nots event, optimal 6-member Front/Back parties, and Tavern invite codes.',
+      'Complete English strategy wiki for Wizardry Variants Daphne (updated Dec 24, 2026). Covers the top 20 SSS, SS, and S Legendary Adventurers led by Alice, Lanavaille, Yuzunamiki, and Protagonist, active Monk class debut featuring Shamati (Closed-Eyed Sacred Fist) and Hadmun alongside the Anemone and 1.5th Anniv Abenius pickups, optimal 6-member Front/Back parties, and Tavern invite codes.',
     footerNote: 'Wizardry Variants Daphne Strategy Wiki, Adventurer Tier List & Party Builds.',
   },
   menuBanners: [
@@ -60,33 +60,53 @@ export const WIZARDRY_DAPHNE_DATASET: GachaWikiDataset = {
   gachaBanners: [
     {
       id: 'wd-anniv-abenius',
-      title: "Owen's Flash: 1.5th Anniversary Abenius Pickup Rerun",
-      period: 'Active Until Dec 31, 2026',
-      priority: 'S',
+      title: "Owen's Flash: 1.5th Anniversary Abenius Pickup",
+      period: 'Until Dec 31, 2026',
+      priority: 'SS',
       bannerUrl: '/banners/gacha/wizardry-daphne/abenius-rerun.webp',
       summary:
-        'SS-rank speed-farming powerhouse with opening-turn preemptive strikes and follow-up attacks that dramatically accelerate Abyss clearing and daily dungeon loops.',
+        'Top-priority active banner featuring SS-rank speed-farming powerhouse 1.5th Anniv Abenius with opening-turn preemptive strikes and follow-up attacks.',
       featuredNames: ['1.5th Anniv Abenius', 'Abenius'],
+    },
+    {
+      id: 'wd-unfading-flower-anemone',
+      title: 'Unfading Flower: Anemone Pickup',
+      period: 'Until Jan 20, 2027',
+      priority: 'S',
+      bannerUrl: '/banners/gacha/wizardry-daphne/anemone-banner.webp',
+      summary:
+        'High-value active banner featuring SS-tier support Anemone, prized for status-ailment boss resistance and reliable endgame utility.',
+      featuredNames: ['Anemone'],
+    },
+    {
+      id: 'wd-closed-eyed-shamati',
+      title: 'Closed-Eyed Sacred Fist: Shamati (Monk Class) Pickup',
+      period: 'Until Jan 13, 2027',
+      priority: 'A',
+      bannerUrl: '/banners/gacha/wizardry-daphne/shamati-banner.webp',
+      summary:
+        'Monk class debut banner featuring S-tier frontline striker Shamati alongside the Treasure of the Have-Nots event.',
+      featuredNames: ['Shamati'],
+    },
+    {
+      id: 'wd-rare-heroes-2',
+      title: 'Rare Heroes II (Yursa / Linaria / Swimsuit Livana / Eternal Darkness Rinne)',
+      period: 'Until Jan 20, 2027',
+      priority: 'A',
+      bannerUrl: '/banners/gacha/wizardry-daphne/rare-heroes-2.webp',
+      summary:
+        'Multi-pickup rerun banner highlighting SS-tier Eternal Darkness Rinne and S-tier cross-aura supporter Linaria.',
+      featuredNames: ['Eternal Darkness Rinne', 'Linaria'],
     },
     {
       id: 'wd-heroic-domain-2',
       title: 'Chronicle of Domain Heroes Part 2 (Rinne / Sheririnya / Rafael / Elvin)',
-      period: 'Active Until Jan 13, 2027',
-      priority: 'S',
-      bannerUrl: '/banners/gacha/wizardry-daphne/which-banner.webp',
-      summary:
-        'Features SS-tier sustain mage Sheririnya and fast-farming Ninja Rinne alongside Heroic Domain Season 2 rewards and the now-live Monk class debut (Shamati & Hadmun) with the Treasure of the Have-Nots event.',
-      featuredNames: ['Sheririnya', 'Eternal Darkness Rinne'],
-    },
-    {
-      id: 'wd-ash-demon',
-      title: 'Ashen War Demon Pickup (Ashen Gillion)',
-      period: 'Active Until Dec 23, 2026',
+      period: 'Until Jan 13, 2027',
       priority: 'A',
-      bannerUrl: '/banners/gacha/wizardry-daphne/ashen-gillion.webp',
+      bannerUrl: '/banners/gacha/wizardry-daphne/domain-heroes-2.webp',
       summary:
-        'Specialized frontline damage dealer pickup; prioritize Alice, Lanavaille, or 1.5th Anniv Abenius first if building your core 6-member dungeon squad.',
-      featuredNames: ['Ashen Gillion'],
+        'Features SS-tier sustain mage Sheririnya and fast-farming Ninja Rinne alongside Heroic Domain Season 2 rewards.',
+      featuredNames: ['Sheririnya', 'Eternal Darkness Rinne'],
     },
   ],
   rerollSummary:

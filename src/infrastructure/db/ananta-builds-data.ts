@@ -265,12 +265,6 @@ const ANANTA_SIGNATURE_OVERRIDES: Record<string, Partial<AnantaCharacterBuild>> 
   taffy: {
     overview:
       'Taffy is one of ANANTA’s flagship ACD operatives—wielding a heavy kinetic mallet in melee combat that morphs directly into a high-speed motorcycle for seamless Nova City traversal.',
-    ratings: [
-      { label: 'Story Unlock', value: 'Free Roster', isTier: false },
-      { label: 'Exploration', value: 'SS', isTier: true },
-      { label: 'Stagger / DPS', value: 'SS', isTier: true },
-      { label: 'Gacha Cost', value: 'Zero (No Char Gacha)', isTier: false },
-    ],
     bestWeapons: [
       {
         name: 'Cat Express Kinetic Mallet',
@@ -363,9 +357,8 @@ export function getAnantaCharacterBuild(slug: string): AnantaCharacterBuild | nu
       `${ch.summary} Unlocked via story/exploration progression (no character gacha) in ${ch.city}.`,
     ratings: override?.ratings ?? [
       { label: 'Roster Status', value: ch.status, isTier: false },
-      { label: 'Combat Impact', value: ch.status === 'Confirmed Roster' ? 'SS' : 'S', isTier: true },
-      { label: 'City Utility', value: 'S', isTier: true },
-      { label: 'Gacha Pulls', value: 'None Required', isTier: false },
+      { label: 'City', value: ch.city, isTier: false },
+      { label: 'Gacha Cost', value: 'None (Story Unlock)', isTier: false },
     ],
     strengths: [
       `Zero character gacha: ${ch.name} joins your roster naturally through ${ch.city} story & district progress.`,

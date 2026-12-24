@@ -178,7 +178,6 @@ export function StandardGachaTierListPage({ dataset }: { readonly dataset: Gacha
             bannerUrl={game.bannerUrl}
             bannerAlt={`${game.name} Tier List`}
             title={`${game.name} Tier List`}
-            badge={`${units.length} ${game.unitPluralLabel}`}
           />
           <VisualTierBoard
             groups={activeGroups}
@@ -241,7 +240,6 @@ export function StandardGachaCharactersPage({ dataset }: { readonly dataset: Gac
             bannerUrl={game.bannerUrl}
             bannerAlt={`${game.name} ${game.unitPluralLabel}`}
             title={`${game.name} ${game.unitPluralLabel} Database`}
-            badge={`${units.length} Ranked`}
           />
           <VisualTierBoard
             groups={elementGroups}
@@ -303,7 +301,9 @@ export function StandardGachaUnitDetailPage({
           overview={unit.summary}
           ratings={[
             { label: 'Overall Tier', value: unit.tier, isTier: true },
-            { label: 'Reroll Rank', value: unit.rerollTier ?? unit.tier, isTier: true },
+            ...(unit.rerollTier
+              ? [{ label: 'Reroll Rank', value: unit.rerollTier, isTier: true }]
+              : []),
             { label: game.roleLabel, value: unit.shortRole },
           ]}
           strengths={unit.strengths}
@@ -353,12 +353,15 @@ export function StandardGachaUnitDetailPage({
 export function StandardGachaRerollPage({ dataset }: { readonly dataset: GachaWikiDataset }) {
   const { game, units } = dataset;
   const basePath = `/${game.slug}`;
-  const rerollUnits = units.filter((u) => u.rerollTier);
-  const rerollGroups: ReadonlyArray<VisualBoardGroup> = [
-    { id: 'SS', label: 'SS', badgeClass: 'bg-rose-500 text-white' },
-    { id: 'S', label: 'S', badgeClass: 'bg-amber-400 text-slate-950' },
-    { id: 'A', label: 'A', badgeClass: 'bg-emerald-400 text-slate-950' },
-  ];
+  const REROLL_ORDER: ReadonlyArray<'SSS' | 'SS' | 'S' | 'A'> = ['SSS', 'SS', 'S', 'A'];
+  const rerollUnits = [...units]
+    .filter((u): u is typeof u & { readonly rerollTier: 'SSS' | 'SS' | 'S' | 'A' } => Boolean(u.rerollTier))
+    .sort((a, b) => REROLL_ORDER.indexOf(a.rerollTier) - REROLL_ORDER.indexOf(b.rerollTier));
+  const usedRerollTiers = new Set(rerollUnits.map((u) => u.rerollTier));
+  const activeRerollTiers = REROLL_ORDER.filter((t) => usedRerollTiers.has(t));
+  const rerollGroups: ReadonlyArray<VisualBoardGroup> = buildStandardTierGroups(
+    activeRerollTiers.length > 0 ? activeRerollTiers : ['SS', 'S', 'A']
+  );
 
   return (
     <>
@@ -386,10 +389,10 @@ export function StandardGachaRerollPage({ dataset }: { readonly dataset: GachaWi
             summary: u.summary,
             detailHref: `${basePath}/characters/${u.slug}`,
           }))}
-          rerollDetailRows={rerollUnits.slice(0, 8).map((u) => ({
+          rerollDetailRows={rerollUnits.slice(0, 10).map((u) => ({
             slug: u.slug,
             name: u.name,
-            tier: u.rerollTier ?? 'S',
+            tier: u.rerollTier,
             role: `${u.element} · ${u.role}`,
             portraitUrl: u.portraitUrl,
             href: `${basePath}/characters/${u.slug}`,
@@ -417,7 +420,6 @@ export function StandardGachaTeamsPage({ dataset }: { readonly dataset: GachaWik
             bannerUrl: game.bannerUrl,
             bannerAlt: `${game.name} Best Teams`,
             title: `${game.name} Best Meta Teams`,
-            badge: `${teams.length} Formations`,
           }}
           teams={teams.map((t) => {
             const sub = t.substituteSlug ? unitMap.get(t.substituteSlug) : undefined;

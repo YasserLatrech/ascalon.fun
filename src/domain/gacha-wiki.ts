@@ -36,7 +36,7 @@ export interface GachaWikiUnit {
   readonly name: string;
   readonly rarity: string;
   readonly tier: StandardTierRank;
-  readonly rerollTier?: 'SS' | 'S' | 'A';
+  readonly rerollTier?: 'SSS' | 'SS' | 'S' | 'A';
   readonly element: string;
   readonly role: string;
   readonly shortRole: string;
@@ -72,7 +72,7 @@ export interface GachaWikiBannerItem {
   readonly id: string;
   readonly title: string;
   readonly period: string;
-  readonly priority: 'S' | 'A' | 'B';
+  readonly priority: 'SS' | 'S' | 'A' | 'B' | 'C';
   readonly summary: string;
   readonly bannerUrl?: string;
   readonly featuredNames: ReadonlyArray<string>;

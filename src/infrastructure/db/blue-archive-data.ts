@@ -9,8 +9,8 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
     publisher: 'Nexon Games / Yostar',
     genre: ['Tactical RPG', 'Character Collector', 'Gacha RPG'],
     platforms: ['iOS', 'Android', 'PC'],
-    patchLabel: 'Dec 22, 2026 · Magical Finale & Trinity Forest Preview',
-    updatedAt: 'Dec 22, 2026',
+    patchLabel: 'Dec 24, 2026 · Mami & Ikumi (Trinity Forest) Pickup',
+    updatedAt: 'Dec 24, 2026',
     iconUrl: '/banners/games/blue-archive-icon.webp',
     bannerUrl: '/banners/games/blue-archive-hero.webp',
     cardBannerUrl: '/banners/games/blue-archive-card.webp',
@@ -22,7 +22,7 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
     roleLabel: 'Class',
     weaponLabel: 'Position',
     hubIntro:
-      'Complete English strategy wiki for Blue Archive (updated Dec 22, 2026). Covers the top 20 SSS and SS ★3 Students across Explosive, Piercing, Mystic, and Sonic raids, Magical Heavy Caliber finale (ending Dec 23 10:59 JST) ahead of ENGAGE! Mystery Lurking in Trinity Forest (Mami & Ikumi, Dec 23 – Jan 6), 200-pull Recruitment spark rules, and raid squads.',
+      'Complete English strategy wiki for Blue Archive (updated Dec 24, 2026). Covers the top 20 SSS and SS ★3 Students across Explosive, Piercing, Mystic, and Sonic raids, the live Mami & Ikumi pickup (ENGAGE! Mystery Lurking in Trinity Forest, Dec 23 – Jan 6) ahead of the Jan 23–24 6th Anniversary Fes preview, 200-pull Recruitment spark rules, and raid squads.',
     footerNote: 'Blue Archive Strategy Wiki, Student Tier List, Reroll & Raid Teams.',
   },
   menuBanners: [
@@ -59,14 +59,14 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
   ],
   gachaBanners: [
     {
-      id: 'ba-magical-reisa-suzumi',
-      title: 'Limited Reruns: Magical Reisa & Magical Suzumi + New Magical Shimiko',
-      period: 'Dec 9 – Dec 23, 2026 (10:59 JST)',
-      priority: 'S',
+      id: 'ba-mami-ikumi-pickup',
+      title: 'Trinity Forest Pickup: Mami & Ikumi (Permanent ★3)',
+      period: 'Dec 23, 2026 – Jan 6, 2027',
+      priority: 'B',
       bannerUrl: '/banners/gacha/blue-archive/magical-pickup.webp',
       summary:
-        'Final day before Dec 23 (10:59 JST) close: Magical Reisa is the standout Limited rerun priority alongside Magical Shimiko and Magical Suzumi. Next up: Permanent Trinity students Mami (Special Sonic MG Attacker, C-rank) and Ikumi (Striker Sonic SMG Tank, Focus Fire / DEF shred, C-rank).',
-      featuredNames: ['Magical Reisa', 'Magical Suzumi', 'Magical Shimiko'],
+        'Permanent Trinity students Mami and Ikumi debut alongside ENGAGE! Mystery Lurking in Trinity Forest. Low priority compared to saving 24,000 Pyroxenes ahead of the Jan 23–24, 2027 6th Anniversary Fes (with 100 Free Pulls + new Fest units).',
+      featuredNames: ['Mami', 'Ikumi'],
     },
     {
       id: 'ba-limited-dash',
@@ -190,7 +190,7 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
       name: 'Swimsuit Hoshino',
       rarity: '★3 (Fest)',
       tier: 'SSS',
-      rerollTier: 'SS',
+      rerollTier: 'SSS',
       element: 'Explosive',
       role: 'Supporter',
       shortRole: 'Aura Buffer & Off-Tank',
@@ -516,7 +516,7 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
       name: 'Urara',
       rarity: '★3',
       tier: 'SSS',
-      rerollTier: 'SS',
+      rerollTier: 'SSS',
       element: 'Piercing',
       role: 'Supporter',
       shortRole: 'Cost-Over & ATK Buffer',
@@ -656,6 +656,7 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
       name: 'Camp Hare',
       rarity: '★3',
       tier: 'SS',
+      rerollTier: 'S',
       element: 'Explosive',
       role: 'Supporter',
       shortRole: '2-Cost Striker ATK Buffer',
@@ -761,6 +762,7 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
       name: 'Dress Aru',
       rarity: '★3',
       tier: 'SS',
+      rerollTier: 'S',
       element: 'Piercing',
       role: 'Supporter',
       shortRole: 'Striker Crit DMG Buffer',
@@ -859,7 +861,7 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
   ],
   codes: [],
   codesIntroNote:
-    'No permanent global serial coupon code is currently active as of Dec 16, 2026. Claim free Pyroxenes directly from your in-game Mailbox during maintenance updates, Total Assault / Grand Assault rewards, and official livestream gift campaigns.',
+    'No permanent global serial coupon code is currently active as of Dec 24, 2026. Claim free Pyroxenes directly from your in-game Mailbox during maintenance updates, Total Assault / Grand Assault rewards, and official livestream gift campaigns.',
   redeemSteps: [
     'On Android/PC, open Menu (top-right gear icon) -> Account -> Coupon and enter your uppercase event code.',
     'On iOS, copy your Member Code from Menu -> Account -> Customer Center and redeem it on the official Nexon Blue Archive Coupon Web Page.',
@@ -868,7 +870,7 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
   faqs: [
     {
       q: 'Who are the strongest SSS Students in Blue Archive right now?',
-      a: 'Top SSS Students as of Dec 16, 2026 include Dress Hina, Swimsuit Hoshino, Swimsuit Iroha, Uniform Neru, Armed Hoshino, Armed Aris, Kei, Swimsuit Hanako, Swimsuit Mika, Kisaki, Rio, Urara, Dress Michiru, Swimsuit Nagisa, and Swimsuit Ibuki.',
+      a: 'Top SSS Students as of Dec 24, 2026 include Dress Hina, Swimsuit Hoshino, Swimsuit Iroha, Uniform Neru, Armed Hoshino, Armed Aris, Kei, Swimsuit Hanako, Swimsuit Mika, Kisaki, Rio, Urara, Dress Michiru, Swimsuit Nagisa, and Swimsuit Ibuki.',
     },
     {
       q: 'Who should beginners reroll for in Blue Archive?',

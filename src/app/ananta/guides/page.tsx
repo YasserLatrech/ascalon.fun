@@ -61,31 +61,11 @@ export default function AnantaGuidesPage() {
             aspect="wide"
             bannerUrl="/banners/games/ananta-wiki-hero.webp"
             bannerAlt="ANANTA Launch Guides"
-            eyebrow="Jan 15 Launch"
-            eyebrowClass="text-sky-300"
             title="ANANTA Launch &amp; Exploration Guides"
-            badge={`${ANANTA_CONTENT_GUIDES.length} Guides`}
-            badgeClass="bg-sky-400 text-slate-950"
-            metaNote="Pre-registration checklist, dual-city hubs & stamina-free combat."
             objectPositionClass="object-[55%_22%]"
           />
 
-          <nav
-            aria-label="Quick guide jump links"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#243049] bg-[#111726] p-2.5"
-          >
-            {ANANTA_CONTENT_GUIDES.map((g) => (
-              <a
-                key={g.id}
-                href={`#${g.id}`}
-                className="rounded-md border border-[#26334d] bg-[#161f33] px-2.5 py-1 text-[11px] font-bold text-[#e2e8f0] hover:border-sky-400/70 hover:text-sky-300 transition-colors"
-              >
-                {g.category}
-              </a>
-            ))}
-          </nav>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="space-y-3">
             {ANANTA_CONTENT_GUIDES.map((guide) => (
               <section
                 key={guide.id}
@@ -121,7 +101,7 @@ export default function AnantaGuidesPage() {
               style={{ color: '#020617' }}
               className="rounded-lg bg-sky-400 px-3 py-1.5 text-xs font-black hover:bg-sky-300"
             >
-              Open PC Specs â†’
+              Open PC Specs →
             </Link>
           </section>
         </div>
