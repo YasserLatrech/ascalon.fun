@@ -15,6 +15,7 @@ export const STELLA_SORA_GAME = {
   developer: 'Yostar',
   platforms: 'PC · iOS · Android',
   patchLabel: 'Global & JP',
+  updatedAt: 'Dec 24, 2026',
 } as const;
 
 export const STELLA_SORA_CHARACTERS: ReadonlyArray<StellaSoraCharacter> = [

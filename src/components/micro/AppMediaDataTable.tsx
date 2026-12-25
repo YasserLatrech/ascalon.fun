@@ -220,13 +220,13 @@ export function AppMediaSpecTable({
 }) {
   return (
     <div className="overflow-x-auto rounded-none border border-[#232e47] bg-[#0e1422]">
-      <table className="w-full border-collapse text-left">
+      <table className="w-full table-fixed border-collapse text-left">
         <thead>
           <tr>
             {headers.map((h) => (
               <th
                 key={h}
-                className="border-b border-r last:border-r-0 border-[#232e47] bg-[#161f33] px-2.5 py-2 text-[12.5px] font-extrabold text-[#dbeafe] whitespace-nowrap"
+                className="border-b border-r last:border-r-0 border-[#232e47] bg-[#161f33] px-1.5 sm:px-2.5 py-2 text-[11px] sm:text-[12.5px] font-extrabold text-[#dbeafe] leading-tight break-words sm:whitespace-nowrap"
               >
                 {h}
               </th>
@@ -239,7 +239,7 @@ export function AppMediaSpecTable({
               {row.map((cell, cellIdx) => (
                 <td
                   key={cellIdx}
-                  className={`border-r last:border-r-0 border-[#1e293b] px-2.5 py-2 text-[13px] leading-[1.55] ${
+                  className={`border-r last:border-r-0 border-[#1e293b] px-1.5 sm:px-2.5 py-2 text-[11.5px] sm:text-[13px] leading-[1.5] break-words ${
                     cellIdx === 0
                       ? 'font-bold text-[#93c5fd]'
                       : 'text-[#e2e8f0]'

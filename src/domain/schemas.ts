@@ -3,11 +3,16 @@ import { z } from 'zod';
 export const TierRankSchema = z.enum(['SS', 'S', 'A', 'B']);
 export type TierRank = z.infer<typeof TierRankSchema>;
 
+const AssetOrHttpUrlSchema = z.union([
+  z.string().url(),
+  z.string().regex(/^\/(?!\/)[^\s]+$/, 'Must be a valid URL or root-relative asset path'),
+]);
+
 export const ElementOptionSchema = z.object({
   key: z.string().min(1),
   label: z.string().min(1),
   colorHex: z.string().min(4),
-  iconUrl: z.string().url(),
+  iconUrl: AssetOrHttpUrlSchema,
 });
 export type ElementOption = z.infer<typeof ElementOptionSchema>;
 
@@ -15,7 +20,7 @@ export const RoleOptionSchema = z.object({
   key: z.string().min(1),
   label: z.string().min(1),
   colorHex: z.string().min(4),
-  iconUrl: z.string().url(),
+  iconUrl: AssetOrHttpUrlSchema,
 });
 export type RoleOption = z.infer<typeof RoleOptionSchema>;
 
@@ -24,7 +29,7 @@ export const ShortcutItemSchema = z.object({
   title: z.string().min(1),
   subtitle: z.string().min(1),
   href: z.string().min(1),
-  iconUrl: z.string().url(),
+  iconUrl: AssetOrHttpUrlSchema,
   badge: z.string().min(1),
 });
 export type ShortcutItem = z.infer<typeof ShortcutItemSchema>;
@@ -280,7 +285,7 @@ export const CharacterEntitySchema = z.object({
   rarity: z.string().min(1),
   element: z.string().min(1),
   role: z.string().min(1),
-  imageUrl: z.string().url(),
+  imageUrl: AssetOrHttpUrlSchema,
   overallTier: TierRankSchema,
   rerollTier: TierRankSchema,
   score: z.number().min(0).max(10),
@@ -350,7 +355,7 @@ export const ArcanaEntitySchema = z.object({
   rarity: z.string().min(1),
   category: z.string().min(1),
   subType: z.string().min(1),
-  imageUrl: z.string().url(),
+  imageUrl: AssetOrHttpUrlSchema,
   tier: TierRankSchema,
   score: z.number().min(0).max(10),
   effectSummary: z.string(),
@@ -366,18 +371,13 @@ export const BannerEntitySchema = z.object({
   slug: z.string().min(1),
   title: z.string().min(1),
   bannerType: z.string().min(1),
-  imageUrl: z.string().url(),
+  imageUrl: AssetOrHttpUrlSchema,
   periodLabel: z.string().min(1),
   verdict: z.string().min(1),
   reasoning: z.string().min(1),
   featuredCharacterSlugs: z.array(z.string()),
 });
 export type BannerEntity = z.infer<typeof BannerEntitySchema>;
-
-const AssetOrHttpUrlSchema = z.union([
-  z.string().url(),
-  z.string().regex(/^\/(?!\/)[^\s]+$/, 'Must be a valid URL or root-relative asset path'),
-]);
 
 export const GameConfigEntitySchema = z.object({
   slug: z.string().min(1),

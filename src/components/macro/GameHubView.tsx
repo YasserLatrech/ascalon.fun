@@ -159,7 +159,7 @@ export function GameHubView({
       <section className="space-y-3">
         <AppMediaH2 id="characters">{topCharactersTitle}</AppMediaH2>
         <div className="overflow-hidden rounded-none border border-[#232e47] bg-[#0e1422]">
-          <div className="grid grid-cols-4 sm:grid-cols-5 gap-2.5 p-3">
+          <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5 p-3">
             {topCharacters.map((char, idx) => (
               <PortraitCard
                 key={char.slug}

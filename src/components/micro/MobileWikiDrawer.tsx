@@ -123,8 +123,8 @@ export function MobileWikiDrawer({
               ))}
 
               {/* Attributes Quick Grid */}
-              <div className="border-y border-[#1e293b] border-l-3 border-l-[#eab308] bg-[#161f33] px-3.5 py-2 text-[12.5px] font-extrabold tracking-wider text-[#93c5fd]">
-                ATTRIBUTES & CLASSES
+              <div className="border-y border-[#1e293b] border-l-3 border-l-[#eab308] bg-[#161f33] px-3.5 py-2 text-[12.5px] font-extrabold tracking-wide text-[#93c5fd]">
+                Attributes &amp; Classes
               </div>
               <div className="grid grid-cols-5 gap-1.5 p-2.5 border-b border-[#1e293b]">
                 {elementsConfig.map((el) => (
@@ -141,8 +141,8 @@ export function MobileWikiDrawer({
               </div>
 
               {/* Popular SS-Tier Units */}
-              <div className="border-b border-[#1e293b] border-l-3 border-l-[#f59e0b] bg-[#161f33] px-3.5 py-2 text-[12.5px] font-extrabold tracking-wider text-[#93c5fd]">
-                POPULAR SS-TIER UNITS
+              <div className="border-b border-[#1e293b] border-l-3 border-l-[#f59e0b] bg-[#161f33] px-3.5 py-2 text-[12.5px] font-extrabold tracking-wide text-[#93c5fd]">
+                Top-Tier Characters
               </div>
               <div className="p-2.5 space-y-1.5">
                 {topCharacters.slice(0, 8).map((unit) => (

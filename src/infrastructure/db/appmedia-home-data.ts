@@ -413,7 +413,7 @@ export const APPMEDIA_HOME_PORTAL_DATA = {
       "title": "Duck Survivor",
       "titleJa": "ダックサバイバー",
       "iconUrl": "/banners/home/icons/portal_icon_002.webp",
-      "bannerUrl": "https://tool.matomeroyal.com/wp-content/themes/tool/appmediaTool/recommendAppli/article_imgs/article_img_4928.webp",
+      "bannerUrl": "/banners/home/ext/article_img_4928-4af9d364.webp",
       "evaluation": "5",
       "genre": "Action · New Release",
       "releaseDate": "2026/10/16",
@@ -447,7 +447,7 @@ export const APPMEDIA_HOME_PORTAL_DATA = {
       "title": "Turbulent Water World",
       "titleJa": "波乱水世界",
       "iconUrl": "/banners/home/icons/portal_icon_004.webp",
-      "bannerUrl": "https://tool.matomeroyal.com/wp-content/themes/tool/appmediaTool/recommendAppli/article_imgs/article_img_4869.webp",
+      "bannerUrl": "/banners/home/ext/article_img_4869-96a4a8bd.webp",
       "evaluation": "5",
       "genre": "Simulation · New Release",
       "releaseDate": "2026/09/01",
@@ -549,7 +549,7 @@ export const APPMEDIA_HOME_PORTAL_DATA = {
       "title": "Monster Loop: Beast God Reincarnation",
       "titleJa": "モンスターループ：獣神転生",
       "iconUrl": "/banners/home/icons/portal_icon_010.webp",
-      "bannerUrl": "https://tool.matomeroyal.com/wp-content/themes/tool/appmediaTool/recommendAppli/article_imgs/article_img_4858.webp",
+      "bannerUrl": "/banners/home/ext/article_img_4858-e936babf.webp",
       "evaluation": "5",
       "genre": "RPG · New Release",
       "releaseDate": "2026/08/27",
@@ -583,7 +583,7 @@ export const APPMEDIA_HOME_PORTAL_DATA = {
       "title": "DATE A LIVE: Love Limit Break",
       "titleJa": "DATE A LIVE: Love Limit Break",
       "iconUrl": "/banners/home/icons/portal_icon_012.jpeg",
-      "bannerUrl": "https://tool.matomeroyal.com/wp-content/themes/tool/appmediaTool/recommendAppli/article_imgs/article_img_4569.webp",
+      "bannerUrl": "/banners/home/ext/article_img_4569-0a4ac0d9.webp",
       "evaluation": "5",
       "genre": "Simulation · Best Time to Start",
       "releaseDate": "",
@@ -634,7 +634,7 @@ export const APPMEDIA_HOME_PORTAL_DATA = {
       "title": "Plants on Fire",
       "titleJa": "プランツ・オン・ファイア",
       "iconUrl": "/banners/home/icons/portal_icon_015.webp",
-      "bannerUrl": "https://tool.matomeroyal.com/wp-content/themes/tool/appmediaTool/recommendAppli/article_imgs/article_img_4874.webp",
+      "bannerUrl": "/banners/home/ext/article_img_4874-bc6ead3e.webp",
       "evaluation": "5",
       "genre": "Simulation · New Release",
       "releaseDate": "2026/08/27",
@@ -804,7 +804,7 @@ export const APPMEDIA_HOME_PORTAL_DATA = {
       "title": "Kiou - Authentic Shogi -",
       "titleJa": "棋桜 - 本格将棋 -",
       "iconUrl": "/banners/home/icons/portal_icon_025.webp",
-      "bannerUrl": "https://tool.matomeroyal.com/wp-content/themes/tool/appmediaTool/recommendAppli/article_imgs/article_img_4765.webp",
+      "bannerUrl": "/banners/home/ext/article_img_4765-32019239.webp",
       "evaluation": "5",
       "genre": "Board Game · Simulation · Popular App",
       "releaseDate": "2026/06/12",
@@ -1957,35 +1957,35 @@ export const APPMEDIA_HOME_PORTAL_DATA = {
       "rank": 1,
       "title": "Room Tidy Up!",
       "titleJa": "お部屋片付け！",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/26/79/43/26794367-1567-e316-b643-0ae8206f236b/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.png",
+      "iconUrl": "/banners/home/ext/appstore-6910a596.png",
       "storeUrl": "https://apps.apple.com/jp/app/%E3%81%8A%E9%83%A8%E5%B1%8B%E7%89%87%E4%BB%98%E3%81%91/id6831317859?uo=2"
     },
     {
       "rank": 2,
       "title": "Tidy House - Storage Puzzle",
       "titleJa": "Tidy House - 収納アイテム探しゲーム",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/ab/87/d3ab8749-a719-4209-8a1e-24ad4f38ed7d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.png",
+      "iconUrl": "/banners/home/ext/appstore-a06166c7.png",
       "storeUrl": "https://apps.apple.com/jp/app/tidy-house-%E5%8F%8E%E7%B4%8D%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0%E6%8E%A2%E3%81%97%E3%82%B2%E3%83%BC%E3%83%A0/id6829605223?uo=2"
     },
     {
       "rank": 3,
       "title": "Silver Palace",
       "titleJa": "白銀の城",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ab/53/2d/ab532d4c-7950-9ce0-b6f6-2814953d8805/AppIcon-0-0-1x_U007emarketing-0-4-85-220.png/120x120bb.png",
+      "iconUrl": "/banners/home/ext/appstore-3abbb362.png",
       "storeUrl": "https://apps.apple.com/jp/app/%E7%99%BD%E9%8A%80%E3%81%AE%E5%9F%8E/id6758292278?uo=2"
     },
     {
       "rank": 4,
       "title": "Meowdoku!",
       "titleJa": "Meowdoku!",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/cc/29/4acc29b5-307e-78e9-39e1-c08a2d176aa5/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/120x120bb.png",
+      "iconUrl": "/banners/home/ext/appstore-d1ba788e.png",
       "storeUrl": "https://apps.apple.com/jp/app/meowdoku/id6761760135?uo=2"
     },
     {
       "rank": 5,
       "title": "Mahjong Blast",
       "titleJa": "麻雀ブラスト (Mahjong Blast)",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/47/f3/99/47f399c9-ce08-a902-b0fd-102167d563c2/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/120x120bb.png",
+      "iconUrl": "/banners/home/ext/appstore-7d6be07d.png",
       "storeUrl": "https://apps.apple.com/jp/app/%E9%BA%BB%E9%9B%80%E3%83%96%E3%83%A9%E3%82%B9%E3%83%88-mahjong-blast/id6747492600?uo=2"
     }
   ],
@@ -1994,35 +1994,35 @@ export const APPMEDIA_HOME_PORTAL_DATA = {
       "rank": 1,
       "title": "eFootball™",
       "titleJa": "eFootball™",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/97/cc/aa/97ccaaa3-07e6-e386-482a-d50dd4f5a6bd/PesMobile-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "iconUrl": "/banners/home/ext/appstore-a7627afd.png",
       "storeUrl": "https://appmedia.jp/app_review/5442865"
     },
     {
       "rank": 2,
       "title": "Whiteout Survival",
       "titleJa": "ホワイトアウト・サバイバル",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e6/9e/98/e69e9840-fa2b-7b53-c7f9-75a75021de26/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "iconUrl": "/banners/home/ext/appstore-935606d9.png",
       "storeUrl": "https://appmedia.jp/app_review/76788296"
     },
     {
       "rank": 3,
       "title": "Gossip Harbor: Merge & Story",
       "titleJa": "ゴシップハーバー：マージ & ストーリー",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6f/bd/dc/6fbddcde-bc51-664f-629a-c877ac2d0b5e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "iconUrl": "/banners/home/ext/appstore-40435206.png",
       "storeUrl": "https://appmedia.jp/app_review/78279680"
     },
     {
       "rank": 4,
       "title": "Silver Palace",
       "titleJa": "白銀の城",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ab/53/2d/ab532d4c-7950-9ce0-b6f6-2814953d8805/AppIcon-0-0-1x_U007emarketing-0-4-85-220.png/100x100bb.png",
+      "iconUrl": "/banners/home/ext/appstore-cc0c4c92.png",
       "storeUrl": "https://appmedia.jp/app_review/80649784"
     },
     {
       "rank": 5,
       "title": "Monster Hunter Outlanders",
       "titleJa": "モンスターハンターアウトランダーズ",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/00/73/e0/0073e0c8-a9e4-1956-8966-f83a136ee71e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "iconUrl": "/banners/home/ext/appstore-540b1f0c.png",
       "storeUrl": "https://appmedia.jp/app_review/80525695"
     }
   ],

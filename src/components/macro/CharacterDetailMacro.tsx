@@ -213,47 +213,47 @@ export function CharacterDetailMacro({
           </div>
         )}
 
-        {/* Exact AppMedia 3-Column Spec Table (rowSpan=4 100×100 portrait + 25×25 icons) */}
+        {/* Exact AppMedia 3-Column Spec Table (rowSpan=4 portrait + icons) */}
         <div className="overflow-hidden rounded-lg border border-[#243049] bg-[#0f1626]">
-          <table className="w-full border-collapse text-[13.5px]">
+          <table className="w-full table-fixed border-collapse text-[12px] sm:text-[13.5px]">
             <tbody className="divide-y divide-[#1e293b]">
               <tr>
                 <td
                   rowSpan={4}
-                  className="w-[33%] align-middle text-center p-3 border-r border-[#243049] bg-[#0b101b]"
+                  className="w-[34%] sm:w-[33%] align-middle text-center p-2 sm:p-3 border-r border-[#243049] bg-[#0b101b]"
                 >
                   <img
                     src={character.imageUrl}
                     alt={character.name}
                     width={100}
                     height={100}
-                    className="mx-auto h-[100px] w-[100px] rounded-lg border-2 border-[#eab308]/80 object-cover bg-[#090d16]"
+                    className="mx-auto h-[84px] w-[84px] sm:h-[100px] sm:w-[100px] max-w-full rounded-lg border-2 border-[#eab308]/80 object-cover bg-[#090d16]"
                     loading="eager"
                   />
-                  <div className="mt-2 text-[13px] font-black text-white leading-snug break-words">
+                  <div className="mt-2 text-[11.5px] sm:text-[13px] font-black text-white leading-snug break-words">
                     {character.name}
                   </div>
                 </td>
-                <th className="w-[28%] bg-[#161f33] px-3 py-2.5 text-left font-extrabold text-[#93c5fd] border-r border-[#243049]">
+                <th className="w-[24%] sm:w-[22%] bg-[#161f33] px-2 sm:px-3 py-2 sm:py-2.5 text-left font-extrabold text-[#93c5fd] border-r border-[#243049] break-words">
                   Rarity
                 </th>
-                <td className="px-3 py-2.5 font-bold text-[#fbbf24]">
+                <td className="px-2 sm:px-3 py-2 sm:py-2.5 font-bold text-[#fbbf24] break-words">
                   {character.rarity} ({sd?.pool || 'Standard'})
                 </td>
               </tr>
               <tr>
-                <th className="bg-[#161f33] px-3 py-2.5 text-left font-extrabold text-[#93c5fd] border-r border-[#243049]">
+                <th className="bg-[#161f33] px-2 sm:px-3 py-2 sm:py-2.5 text-left font-extrabold text-[#93c5fd] border-r border-[#243049] break-words">
                   Attribute
                 </th>
-                <td className="px-3 py-2.5 font-bold text-white">
-                  <span className="inline-flex items-center gap-1.5">
+                <td className="px-2 sm:px-3 py-2 sm:py-2.5 font-bold text-white break-words">
+                  <span className="inline-flex flex-wrap items-center gap-1.5">
                     {sd?.attributeIconUrl && (
                       <img
                         src={sd.attributeIconUrl}
                         alt=""
                         width={25}
                         height={25}
-                        className="h-[25px] w-[25px] object-contain shrink-0"
+                        className="h-[22px] w-[22px] sm:h-[25px] sm:w-[25px] object-contain shrink-0"
                         loading="eager"
                       />
                     )}
@@ -262,18 +262,18 @@ export function CharacterDetailMacro({
                 </td>
               </tr>
               <tr>
-                <th className="bg-[#161f33] px-3 py-2.5 text-left font-extrabold text-[#93c5fd] border-r border-[#243049]">
+                <th className="bg-[#161f33] px-2 sm:px-3 py-2 sm:py-2.5 text-left font-extrabold text-[#93c5fd] border-r border-[#243049] break-words">
                   Class
                 </th>
-                <td className="px-3 py-2.5 font-bold text-white">
-                  <span className="inline-flex items-center gap-1.5">
+                <td className="px-2 sm:px-3 py-2 sm:py-2.5 font-bold text-white break-words">
+                  <span className="inline-flex flex-wrap items-center gap-1.5">
                     {sd?.classIconUrl && (
                       <img
                         src={sd.classIconUrl}
                         alt=""
                         width={25}
                         height={25}
-                        className="h-[25px] w-[25px] object-contain shrink-0"
+                        className="h-[22px] w-[22px] sm:h-[25px] sm:w-[25px] object-contain shrink-0"
                         loading="eager"
                       />
                     )}
@@ -282,10 +282,10 @@ export function CharacterDetailMacro({
                 </td>
               </tr>
               <tr>
-                <th className="bg-[#161f33] px-3 py-2.5 text-left font-extrabold text-[#93c5fd] border-r border-[#243049]">
+                <th className="bg-[#161f33] px-2 sm:px-3 py-2 sm:py-2.5 text-left font-extrabold text-[#93c5fd] border-r border-[#243049] break-words">
                   Attack Type
                 </th>
-                <td className="px-3 py-2.5 font-bold text-[#e8eff8]">
+                <td className="px-2 sm:px-3 py-2 sm:py-2.5 font-bold text-[#e8eff8] break-words">
                   {sd?.attackType || 'Slash Damage'}
                 </td>
               </tr>

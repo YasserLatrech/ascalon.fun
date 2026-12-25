@@ -515,6 +515,7 @@ function buildAdsterraIframeSrcDoc(
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<meta name="color-scheme" content="dark" />
 <base target="_blank" />
 <style>
   html, body {
@@ -523,7 +524,7 @@ function buildAdsterraIframeSrcDoc(
     width: ${width}px;
     height: ${height}px;
     overflow: hidden;
-    background: transparent;
+    background: #0b101b;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -610,8 +611,8 @@ function AdIframe({ spec }: { spec: IframeSpec }) {
       scrolling="no"
       sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin"
       srcDoc={buildAdsterraIframeSrcDoc(spec.key, spec.width, spec.height, slotId)}
-      className="block border-0 bg-transparent"
-      style={{ width: spec.width, height: spec.height }}
+      className="block border-0 bg-[#0b101b]"
+      style={{ width: spec.width, height: spec.height, colorScheme: 'dark' }}
     />
   );
 }

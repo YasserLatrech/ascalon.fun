@@ -264,7 +264,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       });
       expect(CJK_REGEX.test(parsed.name)).toBe(false);
       expect(CJK_REGEX.test(parsed.effectSummary)).toBe(false);
-      expect(parsed.imageUrl).toContain('https://appmedia.jp/');
+      expect(parsed.imageUrl).toMatch(/^\/banners\/starsavior\/ext\//);
       expect(['Power', 'Health', 'Endurance', 'Focus', 'Protect']).toContain(parsed.staticData?.statTag);
     }
   });
@@ -2667,5 +2667,17 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(IndexNowSubmitBodySchema.safeParse({ scope: 'game', game: '../bad' }).success).toBe(false);
     expect(fs.existsSync(path.join(rootDir, 'src/app/api/indexnow/route.ts'))).toBe(true);
     expect(fs.existsSync(path.join(rootDir, 'scripts/submit-indexnow.mjs'))).toBe(true);
+  });
+
+  it('has zero external appmedia.jp or matomeroyal image hotlinks inside seed-data and appmedia-home-data', () => {
+    const rootDir = path.resolve(__dirname, '../../..');
+    for (const rel of [
+      'src/infrastructure/db/seed-data.ts',
+      'src/infrastructure/db/appmedia-home-data.ts',
+    ]) {
+      const content = fs.readFileSync(path.join(rootDir, rel), 'utf8');
+      expect(content).not.toMatch(/https?:\/\/appmedia\.jp\/wp-content\/[^\s"')<>]+\.(?:webp|png|jpg|jpeg|gif)/i);
+      expect(content).not.toMatch(/https?:\/\/tool\.matomeroyal\.com\/wp-content\/[^\s"')<>]+\.(?:webp|png|jpg|jpeg|gif)/i);
+    }
   });
 });

@@ -15,6 +15,7 @@ export const NTE_GAME = {
   developer: 'Hotta Studio / Perfect World',
   platforms: 'PC · PS5 · iOS · Android',
   patchLabel: 'Ver 1.4',
+  updatedAt: 'Dec 24, 2026',
 } as const;
 
 export const NTE_CHARACTERS: ReadonlyArray<NteCharacter> = [

@@ -42,7 +42,7 @@ function GuideBlock({ block }: { readonly block: WikiGuideBlock }) {
     case 'table':
       return (
         <div className="w-full overflow-x-auto rounded-none border border-[#232e47]">
-          <table className="w-full min-w-[320px] border-collapse text-[13px]">
+          <table className="w-full table-fixed border-collapse text-[12px] sm:text-[13px]">
             <tbody>
               {block.rows.map((row, r) => (
                 <tr key={r} className="border-b border-[#1e293b] last:border-b-0">
