@@ -9,8 +9,8 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
     publisher: 'GungHo Online Entertainment',
     genre: ['Match-3 Puzzle RPG', 'Team-Building Gacha', 'Endgame Dungeon RPG'],
     platforms: ['iOS', 'Android'],
-    patchLabel: 'Dec 22, 2026 · Naruto Collab & Christmas 2026',
-    updatedAt: 'Dec 22, 2026',
+    patchLabel: 'Dec 25, 2026 · NARUTO Collab & Christmas Finale',
+    updatedAt: 'Dec 25, 2026',
     iconUrl: '/banners/games/puzzle-and-dragons-icon.webp',
     bannerUrl: '/banners/games/puzzle-and-dragons-hero.webp',
     cardBannerUrl: '/banners/menu/puzzle-and-dragons/tier-list.webp',
@@ -22,7 +22,7 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
     roleLabel: 'Rank / LS Focus',
     weaponLabel: 'Origin / Pool',
     hubIntro:
-      'Complete English strategy wiki for Puzzle & Dragons (updated Dec 22, 2026). Covers SSS–A Strongest Leader rankings led by Magnard, Yuirin, Maomao & Jinshi, Uryu Ishida, Byakuya Kuchiki, and Mami Tomoe, Super Godfest 59.0% pickup rate breakdown, Naruto Collab (Sasuke Uchiha Descended & Tayuya), Christmas 2026 (through Dec 25), and December Thanksgiving rewards.',
+      'Complete English strategy wiki for Puzzle & Dragons (updated Dec 25, 2026). Covers SSS–A Strongest Leader rankings led by Magnard, Yuirin, Maomao & Jinshi, Uryu Ishida, Byakuya Kuchiki, and Mami Tomoe, Super Godfest 59.0% pickup rate breakdown, the live 10-Stone NARUTO Collab (Dec 25 – Jan 11: Naruto, Kakashi, Jiraiya & NARUTO Badge trio), Christmas 2026 (final day Dec 25), and December Thanksgiving rewards.',
     footerNote: 'Puzzle & Dragons Strategy Wiki, Leader Tier List, Super Godfest & Template Teams.',
   },
   menuBanners: [
@@ -70,13 +70,13 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
     },
     {
       id: 'pd-naruto-collab',
-      title: 'Naruto Collab (Sasuke Uchiha Descended & Tayuya)',
-      period: 'Active Dec 22, 2026',
-      priority: 'S',
-      bannerUrl: '/banners/gacha/puzzle-and-dragons/super-godfest.webp',
+      title: 'NARUTO Collab (10 Magic Stones · New Collab Machine)',
+      period: 'Dec 25, 2026 10:00 – Jan 11, 2027 09:59 JST',
+      priority: 'SS',
+      bannerUrl: '/banners/gacha/puzzle-and-dragons/naruto-collab.webp',
       summary:
-        'Replaces the concluded Trump Kingdom machine (ended Dec 21 09:59 JST). Features the Sasuke Uchiha Descended dungeon and newly evaluated collab assists including Tayuya and her flute equip.',
-      featuredNames: ['Sasuke Uchiha', 'Tayuya'],
+        'Live 10-Stone collab debut rated ★★★★★ for rerolling and ★★★★☆ overall. Grand Prizes are Naruto & Sasuke & Sakura (unlocks NARUTO Badge), Naruto Uzumaki (Light vertical-column loop, non-exchangeable), Kakashi Hatake (exchangeable), and Jiraiya (damage absorb + HP + cap loop). Includes free collab login pulls on Day 1, Day 5, and Day 10, plus Sasuke ¥3,600 bundle (30 Stones + Skin + Chibi Avatar).',
+      featuredNames: ['Naruto Uzumaki', 'Kakashi Hatake', 'Naruto & Sasuke & Sakura', 'Jiraiya'],
     },
     {
       id: 'pd-xmas-2026',
@@ -100,26 +100,26 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
     },
   ],
   rerollSummary:
-    'Start Puzzle & Dragons by completing the tutorial and claiming 50 free Magic Stones from in-game Mail, then roll on active 5-Stone Rare/Event machines (currently Trump Kingdom targeting Dain or Esper) or Super Godfest for multi-evolution staples. Modern endgame teams also utilize two copies for leader/skill-loop uptime.',
+    'Start Puzzle & Dragons by completing the tutorial and claiming 50 free Magic Stones from in-game Mail, then pull the live 10-Stone NARUTO Collab (Dec 25, 2026 – Jan 11, 2027, ★★★★★ reroll rating targeting non-exchangeable Naruto Uzumaki) or bi-weekly Super Godfest for multi-evolution staples. Remember to save stones for New Year announcements alongside the 100 free New Year login Magic Stones.',
   rerollPoints: [
     {
-      highlight: 'Day-1 Mail Bonus & Loop Targets',
-      text: 'Do not reset after the scripted mid-tutorial roll — reach your Mailbox to claim 50 Magic Stones, then roll Trump Kingdom (targeting S-rank Dain + low-rarity Diamos partner, or Esper).',
+      highlight: 'Day-1 Mail Bonus & Active NARUTO Collab Targets',
+      text: 'Do not reset after the scripted mid-tutorial roll — reach your Mailbox to claim 50 Magic Stones, then roll the live NARUTO Collab (10 Stones). Prioritize non-exchangeable Naruto Uzumaki (★★★★★ reroll core for Light vertical-column squads; pairs with a Friend copy + Kakashi / Hinata / Jiraiya).',
     },
     {
       highlight: 'Modern High-Difficulty Survival Meta',
       text: 'Endgame dungeons inflict heavy continuous damage plus the new "Raging Current" anti-autoheal mechanic (Coral Challenge), requiring active Max-HP Increase + Shield-Loop setups rather than Leader Skill mitigation alone.',
     },
     {
-      highlight: 'Monster Exchange & Bundle Strategy',
-      text: 'Avoid overspending Magic Stones on Christmas 2026: key ★10 cards like Xmas Melchis / Artorius & Elaine can be Monster Exchanged or unlocked via direct bundle packs while saving Stones for high-value New Year announcements.',
+      highlight: 'Exchange & New Year Saving Strategy',
+      text: 'Claim your free NARUTO Collab login pulls (Day 1, Day 5, Day 10) and skip going deep on Christmas 2026 (ending Dec 25, 23:59 JST). Use Monster Exchange for eligible dupes like Kakashi or Xmas Melchis, and keep stones balanced for New Year 2027 (plus the 100 free New Year login Magic Stones).',
     },
   ],
   pityHeaders: ['Machine / Event', 'Magic Stone Cost', 'Odds / Guaranteed Pool', 'Monster Exchange & Value Notes'],
   pityRows: [
+    ['NARUTO Collab Machine (Active)', '10 Magic Stones / roll', 'New Collab Lineup (Grand Prizes: Naruto Trio, Naruto, Kakashi, Jiraiya)', 'Best active reroll banner (★★★★★); Day 1/5/10 free login pulls; Kakashi exchangeable, Naruto is not'],
     ['Super Godfest (39 Featured)', '10 Magic Stones / roll', '59.0% Total PU (★10: 2.0%, ★9: 9.0%, ★8: 16.5%, ★7: 15.0%, ★6: 16.5%)', 'Zero troll silver/gold eggs; every drop arrives Lv Max, SLv Max, Awoken, +297'],
-    ['Trump Kingdom Rare Machine', '5 Magic Stones / roll', 'Featured Event Lineup (Dain, Esper, Kreis, Zephyr, Zeph/Valhart)', 'Best Dec reroll banner (★★★☆☆); Dain pairs cleanly with low-rarity Diamos'],
-    ['Christmas 2026 (Regular & ★7+)', '5 Stones / 7 Stones (★7+)', '★7+ 5-pull bonus drops Hatsume or Venus', 'High-rarity cards (Melchis, Artorius & Elaine) exchangeable; prioritize bundles over deep stone burns'],
+    ['Christmas 2026 (Ends Dec 25)', '5 Stones / 7 Stones (★7+)', '★7+ 5-pull bonus drops Hatsume or Venus', 'High-rarity cards (Melchis, Artorius & Elaine) exchangeable; avoid deep stone burns on final day'],
   ],
   units: [
     {
@@ -334,10 +334,10 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
       element: 'Wood / Water',
       role: 'S · 2.9x HP · 50% Shield · 150x · +5c',
       shortRole: 'Best Toshiro Hitsugaya Partner',
-      weaponOrClass: 'Trump Kingdom (Active)',
+      weaponOrClass: 'Trump Kingdom',
       portraitUrl: '/banners/portraits/puzzle-and-dragons/esper.webp',
       summary:
-        'S-rank active Trump Kingdom chase (★★★☆☆ reroll rating) supplying a single-slot Leader 40B cap + Void Pierce loop (jumping 1.5x against Water foes), soaring alongside Toshiro Hitsugaya.',
+        'S-rank Trump Kingdom chase (★★★☆☆ reroll rating) supplying a single-slot Leader 40B cap + Void Pierce loop (jumping 1.5x against Water foes), soaring alongside Toshiro Hitsugaya.',
       strengths: [
         'Single Esper sustains perpetual Leader 40B cap + Damage Void Pierce every turn.',
         'Top frontline leader pairing for Toshiro Hitsugaya, Isao Monobe, and Lance.',
@@ -377,10 +377,10 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
       element: 'Light',
       role: 'S · 83% Shield · 170x ATK · +4c · 15M FUA',
       shortRole: '#1 Active Reroll Target (Row-Autoplay)',
-      weaponOrClass: 'Trump Kingdom (Active)',
+      weaponOrClass: 'Trump Kingdom',
       portraitUrl: '/banners/portraits/puzzle-and-dragons/dain.webp',
       summary:
-        '#1 recommended reroll star (★★★★☆) in the active Trump Kingdom Rare Machine: 1-slot 45B Leader cap + Auto-Heal + Move-time loop that meshes seamlessly with low-rarity partner Diamos for ultra-easy row clearing.',
+        'Top Trump Kingdom chase (★★★★☆ on event reruns): 1-slot 45B Leader cap + Auto-Heal + Move-time loop that meshes seamlessly with low-rarity partner Diamos for ultra-easy row clearing.',
       strengths: [
         'Fastest beginner-friendly powerhouse: row generation from Diamos makes dungeon puzzles effortless.',
         'T-match awakening prevents Negative Orb debuffs while BLEACH/Light subs scale cleanly.',
@@ -419,7 +419,7 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
       element: 'Wood',
       role: 'S · 2.8x HP · 50% · 150x · 8x RCV · 12M FUA',
       shortRole: '8x RCV Tank + 45B Leader Loop',
-      weaponOrClass: 'Trump Kingdom (Active)',
+      weaponOrClass: 'Trump Kingdom',
       portraitUrl: '/banners/portraits/puzzle-and-dragons/kreis.webp',
       summary:
         'S-rank Trump Kingdom leader bringing an enormous 8x RCV multiplier, single-slot 45B cap + 35% active defense shield, and instant synergy with BLEACH’s Kisuke Urahara.',
@@ -662,17 +662,17 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
   ],
   codes: [],
   codesIntroNote:
-    'Puzzle & Dragons does not use external promo codes — instead, Dec 2026 hosts the Great Thanksgiving Oshi-Fest Present (pick 1 free ★9 Fest Exclusive), December Quest Dungeons, 50 Starter Mailbox Stones, and 4 type-locked Limit-Break Colosseums.',
+    'Puzzle & Dragons does not use external promo codes — instead, Dec 2026 hosts the Great Thanksgiving Oshi-Fest Present (pick 1 free ★9 Fest Exclusive), NARUTO Collab free login pulls (Day 1, 5, 10), December Quest Dungeons, 50 Starter Mailbox Stones, and 4 type-locked Limit-Break Colosseums.',
   redeemSteps: [
-    'Open in-game Mail immediately after completing the short tutorial to collect 50 free Magic Stones for Trump Kingdom or Super Godfest.',
+    'Open in-game Mail immediately after completing the short tutorial to collect 50 free Magic Stones for NARUTO Collab or Super Godfest.',
     'Claim your Great Thanksgiving Oshi-Fest Present (Dec 1+) by selecting one ★9 Fest Exclusive Monster free for your box.',
     'Clear December Quest Dungeons and Great Thanksgiving Limit-Break Colosseums (running through Dec 31, 23:59) for Magic Stones, +297s, and Super Limit Break materials.',
     'Keep duplicate ★6+ Super Godfest units (like Trial Dark Kali) rather than selling for MP — Monster Exchange fodder and Trial Evo loops define late-game upgrades.',
   ],
   faqs: [
     {
-      q: 'Should beginners pull Christmas 2026 or Trump Kingdom?',
-      a: 'Reroll and spend early stones on Trump Kingdom (Dec 7–21, 5 Magic Stones, Dain ★★★★☆ reroll rating) or wait for Super Godfest (10 Magic Stones, 59.0% ★6–★10 featured pool). Skip going deep on Christmas 2026 since few new cards were added; buy or exchange Xmas Melchis only if specifically desired.',
+      q: 'Should beginners pull NARUTO Collab or Christmas 2026?',
+      a: 'Reroll and spend early stones on the live 10-Stone NARUTO Collab (Dec 25 – Jan 11, ★★★★★ reroll rating targeting Naruto Uzumaki, plus Day 1/5/10 free login pulls) or wait for Super Godfest (59.0% ★6–★10 featured pool). Skip going deep on Christmas 2026 on its final day (Dec 25, 23:59 JST); exchange or buy Xmas Melchis only if specifically desired, and keep New Year 2027 in mind (100 free login stones).',
     },
     {
       q: 'What are Super Godfest rates in Puzzle & Dragons?',

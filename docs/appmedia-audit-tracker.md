@@ -1,10 +1,10 @@
 # AppMedia JP Audit & Alignment Tracker
 
-Last Updated: **2026-12-24**
+Last Updated: **2026-12-25**
 
 Tracks which of the 16 live English wikis on `ascalon.fun` have been audited and aligned 1:1 against live AppMedia JP (tiers, active banners, equipment/weapons, reroll rankings, teams, codes, layouts, and clean copy with zero added labels/mojibake).
 
-## Completed & Verified (13 / 16)
+## Completed & Verified (16 / 16)
 
 | # | Game | Route | Verified Date | Summary of Verified Alignment |
 |---|---|---|---|---|
@@ -21,9 +21,10 @@ Tracks which of the 16 live English wikis on `ascalon.fun` have been audited and
 | 11 | **Fate/Grand Order** | `/fate-grand-order` | Dec 24, 2026 | Replaced expired Dec 23 pre-release banners with live Dec 24 Christmas 2026 PU1–PU3 (`Jeanne d'Arc Alter Santa`, `B`-priority per AppMedia ★☆☆) and New Year 2027 saving notes. |
 | 12 | **Arknights** | `/arknights` | Dec 24, 2026 | Replaced expired Joint Operation w/ live Dec 24 banners (`Crystallized Chaos / Afriza`, `Standard / Mlynar & Baseline`, `Kernel / Eyjafjalla & Specter`); synced reroll A-tier (`Ch'en Red Blade`, `Lemuen`, `Mon3tr`, `Ines`). |
 | 13 | **Slime: ISEKAI Memories** | `/slime-isekai-memories` | Dec 24, 2026 | Updated all 5 live Dec 24 banners (`Demon Pirates Part.3 SS`, `Eminence in Shadow Collab Part.1 & Part.2 S` w/ official collab `.webp` art, `Demon Pirates Part.2 & Part.1 S`). |
+| 14 | **Puzzle & Dragons** | `/puzzle-and-dragons` | Dec 25, 2026 | All 21 leaders verified exact (`SSS–A`). Replaced stale concluded Trump Kingdom reroll/pity copy with the live 10-Stone **NARUTO Collab** (Dec 25 – Jan 11, official `naruto-collab.webp` banner, ★★★★★ reroll rating, Naruto/Kakashi/Jiraiya/Trio, Day 1/5/10 free pulls, 100 New Year login stones); Christmas 2026 marked final day Dec 25. |
+| 15 | **Pixel Heroes: Tales of Emond** | `/pixel-heroes` | Dec 25, 2026 | Aligned all 23 heroes 1:1 to live AppMedia JP (`SSS: 6, SS: 4 [Theodore], S: 4 [Roy/Izu/Tiamat/Suzaku], A: 4 [Elena/Kenshin/Hidarina/Lia], B: 5 [Demonized Jin/Calisto/Rhine/Greta/Alfhild]`); fixed `Dragon Undertaker` mislabel (Primal Sacred Artifact, not a hero); replaced codes with 27 verified permanent ASCII codes & exact rewards; fixed `· Lv.5–10 Relic Mats` spacing. |
+| 16 | **BanG Dream! Our Notes** | `/bang-dream-on` | Dec 25, 2026 | Aligned all 26 ranked cards to exact live AppMedia JP scale (`SS Tier 0: 10, S Tier 1: 16`); added new **SP Seal pity system** (`50 = Pickup SSR`, `100 = SSR Ticket` alongside `100/200 Gacha Pt`); removed stale active `Lumiere de Noel` wording (ended Dec 19); expanded expired serial code archive to all 4 (`924RELEASE`, `Abracadabra`, `READYON924`, `OURNOTES`). |
 
-## Pending Audit (3 / 16)
+## Pending Audit (0 / 16)
 
-- [ ] **Puzzle & Dragons** (`/puzzle-and-dragons`)
-- [ ] **Pixel Heroes** (`/pixel-heroes`)
-- [ ] **BanG Dream! Our Notes** (`/bang-dream-on`)
+All 16 English game wikis are audited, aligned, and verified.

@@ -946,7 +946,7 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
         thumbUrl: '/banners/menu/puzzle-and-dragons/tier-list.webp',
       },
       {
-        title: 'Trump Kingdom & Godfest Reroll',
+        title: 'NARUTO Collab & Godfest Reroll',
         href: '/puzzle-and-dragons/reroll',
         thumbUrl: '/banners/menu/puzzle-and-dragons/reroll.webp',
       },
@@ -987,7 +987,7 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
     quickGuides: [
       { label: 'Primal & Supreme Tier List', href: '/pixel-heroes/tier-list' },
       { label: 'Sun / Moon Stargaze Odds', href: '/pixel-heroes/reroll' },
-      { label: 'All 23 Active Gift Codes', href: '/pixel-heroes/codes' },
+      { label: 'All 27 Active Gift Codes', href: '/pixel-heroes/codes' },
     ],
     popularArticles: [
       {
@@ -1013,7 +1013,7 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
         thumbUrl: '/banners/menu/pixel-heroes/characters.webp',
       },
       {
-        title: '23 Permanent Gift Codes (vip3000)',
+        title: '27 Permanent Gift Codes (vip3000)',
         href: '/pixel-heroes/codes',
         thumbUrl: '/banners/menu/pixel-heroes/codes.webp',
       },
@@ -1035,7 +1035,7 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
       { label: 'Deep Blue Flex (Yuno / Tomoka)', href: '/bang-dream-on/teams#bd-deep-blue-crossband' },
     ],
     quickGuides: [
-      { label: 'Card Tier List (155% SSS Carry)', href: '/bang-dream-on/tier-list' },
+      { label: 'Card Tier List (155% SS Tier 0)', href: '/bang-dream-on/tier-list' },
       { label: '1-Min 33-Pull Reroll & Odds', href: '/bang-dream-on/reroll' },
       { label: 'Serial Codes & Miracle Ticket', href: '/bang-dream-on/codes' },
     ],
