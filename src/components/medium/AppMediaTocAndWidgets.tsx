@@ -89,23 +89,23 @@ const LATEST_UPDATE_TABS = [
   },
   {
     key: 'dress-lacy',
-    tabLabel: 'Dress Lacy (Extended Dec 25)',
-    title: 'Buffed & Extended: Lacy: Butterfly Dream Live Until Dec 25, 04:00 JST!',
-    badge: 'BUFFED · SSS',
+    tabLabel: 'Dress Lacy (Ended Dec 25)',
+    title: 'Ended Dec 25: Lacy: Butterfly Dream (SSS Limited — Watch for Rerun)',
+    badge: 'ENDED · SSS',
     description:
-      'Limited Sun Assassin was buffed on Dec 17 to SSS overall and her pickup was extended to Dec 25, 04:00 JST alongside S-Tier Power Arcana "A Dedication to You" (★★★★★).',
+      'Limited Sun Assassin was buffed on Dec 17 to SSS overall; her extended pickup concluded on Dec 25, 04:00 JST alongside S-Tier Power Arcana "A Dedication to You".',
     links: [
       { label: 'Lacy: Butterfly Dream Full Build & Skills', href: '/starsavior/characters/dress-lacy' },
-      { label: 'Active Gacha Priority Comparison', href: '/starsavior/guides/which-gacha-to-pull' },
+      { label: 'Strongest Character Ranking', href: '/starsavior/tier-list' },
     ],
   },
   {
     key: 'bunny-claire',
-    tabLabel: 'Bunny Claire (Until Dec 24)',
-    title: 'Bunnygirl Claire & "The Perfect Bunny Girl" Live (~Dec 24 JST)!',
-    badge: 'LIVE · GACHA',
+    tabLabel: 'Bunny Claire (Ended Dec 24)',
+    title: 'Ended Dec 24: Bunnygirl Claire & "The Perfect Bunny Girl"',
+    badge: 'ENDED · SS',
     description:
-      'SS-Tier Bunnygirl Claire and SS-Tier Power SSR Arcana "The Perfect Bunny Girl" (★★★★☆) run through Dec 24, 04:00 JST! Compare priority against Limited Dress Lacy before spending gems.',
+      'SS-Tier Bunnygirl Claire and SS-Tier Power SSR Arcana "The Perfect Bunny Girl" concluded on Dec 24, 04:00 JST. Focus current pulls on Dress Carnelia (through Jan 1 JST) or save for New Year.',
     links: [
       { label: 'Active Gacha Priority Comparison (Save or Pull?)', href: '/starsavior/guides/which-gacha-to-pull' },
       { label: 'Strongest Character Ranking', href: '/starsavior/tier-list' },

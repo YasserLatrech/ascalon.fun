@@ -81,7 +81,7 @@ export const BLUE_ARCHIVE_DATASET: GachaWikiDataset = {
     {
       id: 'ba-kurokage-kaiten',
       title: 'Grand Assault: KAITEN FX Mk.0 & Final Restriction Release: Chokmah',
-      period: 'Dec 16, 2026 Active Rotation',
+      period: 'Started Dec 16, 2026 (Active Raid Rotation)',
       priority: 'A',
       bannerUrl: '/banners/gacha/blue-archive/raid-schedule.webp',
       summary:

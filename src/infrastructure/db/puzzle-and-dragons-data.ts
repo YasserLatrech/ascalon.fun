@@ -9,8 +9,8 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
     publisher: 'GungHo Online Entertainment',
     genre: ['Match-3 Puzzle RPG', 'Team-Building Gacha', 'Endgame Dungeon RPG'],
     platforms: ['iOS', 'Android'],
-    patchLabel: 'Dec 25, 2026 · NARUTO Collab & Christmas Finale',
-    updatedAt: 'Dec 25, 2026',
+    patchLabel: 'Dec 27, 2026 · NARUTO Collab Live',
+    updatedAt: 'Dec 27, 2026',
     iconUrl: '/banners/games/puzzle-and-dragons-icon.webp',
     bannerUrl: '/banners/games/puzzle-and-dragons-hero.webp',
     cardBannerUrl: '/banners/menu/puzzle-and-dragons/tier-list.webp',
@@ -22,7 +22,7 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
     roleLabel: 'Rank / LS Focus',
     weaponLabel: 'Origin / Pool',
     hubIntro:
-      'Complete English strategy wiki for Puzzle & Dragons (updated Dec 25, 2026). Covers SSS–A Strongest Leader rankings led by Magnard, Yuirin, Maomao & Jinshi, Uryu Ishida, Byakuya Kuchiki, and Mami Tomoe, Super Godfest 59.0% pickup rate breakdown, the live 10-Stone NARUTO Collab (Dec 25 – Jan 11: Naruto, Kakashi, Jiraiya & NARUTO Badge trio), Christmas 2026 (final day Dec 25), and December Thanksgiving rewards.',
+      'Complete English strategy wiki for Puzzle & Dragons (updated Dec 27, 2026). Covers SSS–A Strongest Leader rankings led by Magnard, Yuirin, Maomao & Jinshi, Uryu Ishida, Byakuya Kuchiki, and Mami Tomoe, Super Godfest 59.0% pickup rate breakdown, the live 10-Stone NARUTO Collab (Dec 25 – Jan 11: Naruto, Kakashi, Jiraiya & NARUTO Badge trio), and December Thanksgiving rewards (Christmas 2026 ended Dec 25).',
     footerNote: 'Puzzle & Dragons Strategy Wiki, Leader Tier List, Super Godfest & Template Teams.',
   },
   menuBanners: [
@@ -79,16 +79,6 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
       featuredNames: ['Naruto Uzumaki', 'Kakashi Hatake', 'Naruto & Sasuke & Sakura', 'Jiraiya'],
     },
     {
-      id: 'pd-xmas-2026',
-      title: 'Christmas 2026 Machines (5-Stone Regular & 7-Stone ★7+)',
-      period: 'Dec 11, 10:00 – Dec 25, 23:59 JST',
-      priority: 'B',
-      bannerUrl: '/banners/gacha/puzzle-and-dragons/christmas-2026.webp',
-      summary:
-        'Two concurrent machines (★7+ Guaranteed at 7 Magic Stones ★☆☆☆☆–★★☆☆☆; Regular 5 Stones ★☆☆☆☆). Headlined by S-rank badge-unlock Xmas Melchis, Artorius & Elaine, and Odin & Frigga. Because few new drops arrived, exchange or buy Xmas Melchis bundle and hoard Stones for New Year.',
-      featuredNames: ['Xmas Melchis', 'Artorius & Elaine'],
-    },
-    {
       id: 'pd-thanksgiving-colosseum',
       title: 'Great Thanksgiving Event & Limit-Break Colosseums + ★9 Gift',
       period: 'Dec 1 – Dec 31, 23:59 JST',
@@ -119,7 +109,6 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
   pityRows: [
     ['NARUTO Collab Machine (Active)', '10 Magic Stones / roll', 'New Collab Lineup (Grand Prizes: Naruto Trio, Naruto, Kakashi, Jiraiya)', 'Best active reroll banner (★★★★★); Day 1/5/10 free login pulls; Kakashi exchangeable, Naruto is not'],
     ['Super Godfest (39 Featured)', '10 Magic Stones / roll', '59.0% Total PU (★10: 2.0%, ★9: 9.0%, ★8: 16.5%, ★7: 15.0%, ★6: 16.5%)', 'Zero troll silver/gold eggs; every drop arrives Lv Max, SLv Max, Awoken, +297'],
-    ['Christmas 2026 (Ends Dec 25)', '5 Stones / 7 Stones (★7+)', '★7+ 5-pull bonus drops Hatsume or Venus', 'High-rarity cards (Melchis, Artorius & Elaine) exchangeable; avoid deep stone burns on final day'],
   ],
   units: [
     {

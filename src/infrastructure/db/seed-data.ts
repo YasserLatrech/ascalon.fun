@@ -1265,7 +1265,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "When organizing Smile, it would be best to pair her with Bunnygirl Charlotte to specialize in single-target attacks.",
         "Smile uses a trigger skill to attack all enemies if the enemy's HP is less than half when attacking, but if that's not enough, you can replace Bunnygirl Charlotte' frame with Rosaria to increase the overall attack frame."
       ],
-      "arcanaDeckTitle": "Smile organization",
+      "arcanaDeckTitle": "Smile Formation",
       "journeyTrainingPoints": [
         "Prioritize strength training",
         "Since the character has a debuff, I want to get as much concentration as possible\n└Even if the probability of applying is 100%, I'm not relieved",
@@ -2094,7 +2094,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Basic Skill allows full attack",
         "This is almost a must-have performance in stages where all-out attacks are important\n└Tyria, Carnelia, etc."
       ],
-      "partyTitle": "Strongest strategy formation [Attack]",
+      "partyTitle": "Best PvP Offense Formation",
       "recommendedParty": [
         {
           "slug": "rosalia",
@@ -2129,11 +2129,9 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "In strategy attack battles, Asherah: Waltz of Starlight's ability to act fastest and pull up allies with her ultimate skill's Action Gauge reduction is extremely powerful.",
         "Since it is necessary to destroy half of the opponent's party with this one ally's action, it is recommended to use an all-out attack attacker who will not be hindered by pre-emptive defense in the three attacker slots.",
         "Let's go on the offensive with Rosaria, who has high firepower, as well as Luna, who can apply a debuff to all attacks, and Lyn, who can act twice in one turn.",
-        "Be careful of Roberta and Fei, who will counter your attacks.",
-        "Roberta has an Action Gauge increase when countered, and when countered, she may interrupt her allies, so there is a risk that the party's strategy will be disrupted.",
-        "There is no point worrying about Fei, so it would be safe to pray that she doesn't get evaded, or to fight a party that doesn't have these characters."
+        "Be careful of Roberta and Fei, who will counter your attacks."
       ],
-      "arcanaDeckTitle": "Caster organization",
+      "arcanaDeckTitle": "Caster Formation",
       "journeyTrainingPoints": [
         "Prioritize strength training",
         "I want to earn as much concentration as possible\n└Bound is unstable because it is only 75% (it becomes 100% with Nova Burst)",
@@ -4017,7 +4015,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "The recommended formation for Carmen is to pair her with Rosaria and Bunnygirl Charlotte, and use Asherah: Waltz of Starlight as a healer.",
         "Provocation allows you to focus attacks on yourself, so use your attackers to attack while protecting your allies."
       ],
-      "arcanaDeckTitle": "Carmen organization",
+      "arcanaDeckTitle": "Carmen Formation",
       "journeyTrainingPoints": [
         "OK with training centered on physical strength and patience",
         "I want to increase concentration to a certain extent to increase the probability of provocation.",
@@ -4861,7 +4859,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyTitle": "",
       "recommendedParty": [],
       "partyNotes": [],
-      "arcanaDeckTitle": "Supporter basic organization",
+      "arcanaDeckTitle": "Supporter basic Formation",
       "journeyTrainingPoints": [
         "OK with training centered on physical strength and patience",
         "Since she is not a character that can produce firepower, she basically does not use strength and concentration.",
@@ -7512,7 +7510,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "The barrier's durability value is extremely high and greatly contributes to the party's durability\n└It is also excellent for reducing damage taken by reducing the hit rate.",
         "Barrier and damage depend on defense power, so I want to prioritize defense, but I also want to have as much HP as possible because I will be taking on damage from my allies."
       ],
-      "partyTitle": "Strongest strategy formation [defense/durability]",
+      "partyTitle": "Best PvP Defense Formation (Durability)",
       "recommendedParty": [
         {
           "slug": "elisa",
@@ -7546,22 +7544,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyNotes": [
         "If you want to survive in a defensive battle, we recommend a composition that employs two defenders and two healers.",
         "Since Asherah: Waltz of Starlight can provide firepower through Cross Attacks, it is excellent in being able to reduce the opponent's strength while remaining durable, and in addition to that, it can destroy the party with lightning strikes on the stage.",
-        "Emilly is also excellent as a defender, so we recommend using characters you already have.",
-        "As for the composition dyed with Star Attribute, we recommend a composition centered around Smile: Sunshine Cat, and we would like to use Haydee for the durability frame.",
-        "For the other two slots, we are using Clarissa, who is good at delaying actions, and Lyn, who can pass jumping stacks, but there are multiple potential substitutes, such as Yoo Mina, who is excellent as an attacker, Bell Rhys, who can remove reinforcement, remove reinforcement, and inflict silence, and Roberta, who has a counter.",
-        "Therefore, it is recommended to hire an attacker who is well-developed among the characters you own.",
-        "Asherah: Waltz of Starlight may not work if the enemy counters depending on the number of attacks, so in that case it is recommended to use two defenders such as Haydee and Emilly in the front line.",
-        "Since there is no healer, it is important to keep the barrier intact, but Haydee and Emilly's barriers have high durability, and Emilly can be attached to others, so the ability to easily adjust the barrier's durability is also an excellent point.",
-        "As for the attackers, they will remain the same as usual, so let's use the characters that are growing, including Rosaria and Bunnygirl Charlotte.",
-        "A party that employs both Fei and Roberta to gain damage through counter attacks.",
-        "Although it depends on the battle environment buff, this party is quite effective against enemies like Demoligis: Beta that Revenge Attack with all-out attacks.",
-        "Since you want to increase the number of times Fei is attacked, it is recommended that you do not attach pre-emptive defense to the defender and place Fei in the vanguard position.",
-        "An anti-all attack formation that is useful against enemies that often use all-out attacks.",
-        "Another good point is that Roberta's counter is very powerful and can be obtained with distributed characters and flash points, making it a low hurdle to obtain.",
-        "As a countermeasure against general attacks, I would like to use Haydee's protection to reduce the damage taken by the attackers as much as possible, and use Asherah: Waltz of Starlight to recover.",
-        "It is recommended that the Assassin organization be centered around Bunnygirl Charlotte, with Kyra as the hidden personnel and Haydee as the tank.",
-        "If the enemy has high firepower or attacks frequently on all targets, it would be a good idea to change Kyra to Emilly or Asherah: Waltz of Starlight.",
-        "The way you fight will change greatly depending on whether Fei has a counter or not, so be careful when operating it manually."
+        "Emilly is also excellent as a defender, so we recommend using characters you already have."
       ],
       "arcanaDeckTitle": "Defender basic formation",
       "journeyTrainingPoints": [
@@ -8459,7 +8442,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyTitle": "",
       "recommendedParty": [],
       "partyNotes": [],
-      "arcanaDeckTitle": "Supporter basic organization",
+      "arcanaDeckTitle": "Supporter basic Formation",
       "journeyTrainingPoints": [
         "OK with training centered on physical strength and patience",
         "I want to increase concentration a little to increase the rate of applying debuffs.",
@@ -9367,7 +9350,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Excellent in PVP to slow down all enemies",
         "Can give speed increase to yourself when critical hit occurs\n└Increase own number of moves along with speed debuff"
       ],
-      "partyTitle": "Caster organization",
+      "partyTitle": "Caster Formation",
       "recommendedParty": [
         {
           "slug": "bunny-frey",
@@ -9402,11 +9385,9 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "The recommended caster formation is Frey: Noble Princess, who can give an overall Crit Rate of 30%, and Dana, who can give attack buffs to other allies, and can provide stable firepower to the entire enemy.",
         "If you want to focus on general attacks, we recommend replacing Dana with Luna, and if you want to focus on durability, use Lily.",
         "If you have the time, Frey: Noble Princess gives you a certain amount of leeway in Crit Rate, so if you prepare a destruction set, the firepower of the whole party will increase, so be selective.",
-        "A combination of Smile: Sunshine Cat and Dana.",
-        "Smile: Sunshine Cat's high number of moves and Dana's attack buff have synergy with each other, so it is possible to continuously deliver high firepower.",
-        "The supporter slot can be Asherah: Waltz of Starlight or Carmen: Eternal Promise, so it is recommended to use a character that is growing among the supporters you have."
+        "A combination of Smile: Sunshine Cat and Dana."
       ],
-      "arcanaDeckTitle": "Caster organization",
+      "arcanaDeckTitle": "Caster Formation",
       "journeyTrainingPoints": [
         "OK with training centered on strength and physical fitness",
         "Since it has a debuff, it is best to concentrate to some extent (Great)",
@@ -10300,7 +10281,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyTitle": "",
       "recommendedParty": [],
       "partyNotes": [],
-      "arcanaDeckTitle": "Caster organization",
+      "arcanaDeckTitle": "Caster Formation",
       "journeyTrainingPoints": [
         "The top priority is power, but since debuffs are important for this character, I also want to focus on it.",
         "If you have enough Crit Rate, change Vani Claire Lucana to Vani Flare Arcana.",
@@ -11156,7 +11137,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Contributes to durability by adding Effect RES and damage reduction to a single unit",
         "Especially powerful in PvP rather than PvE\n└ Mainly active in strategy defense battles"
       ],
-      "partyTitle": "Strongest strategy formation [defense/durability]",
+      "partyTitle": "Best PvP Defense Formation (Durability)",
       "recommendedParty": [
         {
           "slug": "elisa",
@@ -11192,7 +11173,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Since Asherah: Waltz of Starlight can provide firepower through Cross Attacks, it is excellent in being able to reduce the opponent's strength while remaining durable, and in addition to that, it can destroy the party with lightning strikes on the stage.",
         "Emilly is also excellent as a defender, so we recommend using characters you already have."
       ],
-      "arcanaDeckTitle": "Supporter basic organization",
+      "arcanaDeckTitle": "Supporter basic Formation",
       "journeyTrainingPoints": [
         "Since she is not a character that produces firepower, training that prioritizes physical strength and patience is OK.",
         "I don't want to be unable to move due to debuffs, so it's a good idea to have some protection (Great)",
@@ -13843,7 +13824,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyTitle": "",
       "recommendedParty": [],
       "partyNotes": [],
-      "arcanaDeckTitle": "Lydia organization",
+      "arcanaDeckTitle": "Lydia Formation",
       "journeyTrainingPoints": [
         "Since it is a debuffer, we recommend training with strength and concentration in mind\n└There is a debuff that lowers Effect RES, but in the end you want Effect Hit to apply that debuff.",
         "It is recommended that Stellar Archive has Power +2 to strengthen its power.",
@@ -14544,7 +14525,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
     "overallTier": "B",
     "rerollTier": "B",
     "score": "0",
-    "summary": "Defender who gives speed buff to all allies\n└Can also support durability with overall defense buff · Conditionally, but greatly increases own speed in rampage mode · Enemy's Action Gauge reduction - Possible to hinder enemy's actions by having multiple units. · Since firepower increases depending on speed, speed buff is actually a firepower buff",
+    "summary": "Defender who gives speed buff to all allies\n└Can also support durability with overall defense buff · Conditionally, but greatly increases own speed in rampage mode · Enemy's Action Gauge reduction - Possible to hinder enemy's actions by having multiple units. · Since firepower increases depending on speed buff is actually a firepower buff",
     "recommendedDupes": "★★☆ (LB1)",
     "baseStats": {
       "hp": 25109,
@@ -14741,7 +14722,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Defender who gives speed buff to all allies\n└Can also support durability with overall defense buff",
         "Conditionally, but greatly increases own speed in rampage mode",
         "Enemy's Action Gauge reduction - Possible to hinder enemy's actions by having multiple units.",
-        "Since firepower increases depending on speed, speed buff is actually a firepower buff"
+        "Since firepower increases depending on speed buff is actually a firepower buff"
       ],
       "partyTitle": "",
       "recommendedParty": [],
@@ -14869,7 +14850,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
           "title": "Many request statuses",
           "imageUrl": "",
           "paragraphs": [
-            "As mentioned above, speed is an important character, but since speed is not utilized in terms of durability, durability status such as HP needs to be improved with equipment or Stellar Archive.",
+            "As mentioned above, speed is an important character, but since speed is not utilized in terms of durability status such as HP needs to be improved with equipment or Stellar Archive.",
             "Although it has a defensive buff, it is not enough because the defender is hit by a lot of bullets. Please note that there are quite a lot of required statuses, so it will be difficult to train them."
           ]
         }
@@ -18304,7 +18285,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyTitle": "",
       "recommendedParty": [],
       "partyNotes": [],
-      "arcanaDeckTitle": "Caster organization",
+      "arcanaDeckTitle": "Caster Formation",
       "journeyTrainingPoints": [
         "There is no problem in prioritizing power, but since she has debuffs, I would like to concentrate to some extent.",
         "If you have enough Crit Rate, change Vani Claire Lucana to Vani Flare Arcana.",
@@ -20938,7 +20919,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "The firepower of special moves increases as the enemy has more buffs.",
         "I want to raise the Crit Rate because it is important to generate critical hits."
       ],
-      "partyTitle": "Moon-dyed formation",
+      "partyTitle": "Moon-Attribute Formation",
       "recommendedParty": [
         {
           "slug": "bride-carmen",
@@ -20972,11 +20953,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyNotes": [
         "Moon Attribute has a very powerful trigger configuration of Professor M triggering Bunnygirl Claire's Basic Skill → Special trigger.",
         "Bunnygirl Claire has self-buffs and has high stand-alone performance, making her an excellent partner for Professor M.",
-        "These two can deal a lot of damage, so you may be able to defeat them before they run out of durability, so in that case, make adjustments by using Emilly as another attacker.",
-        "If you can tolerate the luck factor, adding Fei will increase the firepower during the upswing, but if you want stability, this formation is recommended, so consult with your heart.",
-        "If you want to solidify your team with strikers, we recommend creating a formation centered around Lyn and Bunnygirl Claire.",
-        "Both are very good attackers, so they can be used in a wide range of stages, but if the enemy is a defender, change to Tyria, and if the enemy has multiple general attacks, change to Roberta, etc., and adjust accordingly.",
-        "Also, if you don't need durability due to battle environment buffs, etc., we recommend replacing Asherah: Waltz of Starlight with something like Tyria."
+        "These two can deal a lot of damage, so you may be able to defeat them before they run out of durability, so in that case, make adjustments by using Emilly as another attacker."
       ],
       "arcanaDeckTitle": "Striker formation",
       "journeyTrainingPoints": [
@@ -22786,7 +22763,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Contributes to firepower while being a supporter with special skills such as Cross Attacks and attacks.",
         "Please note that Base (LB0) has weak Unique Passive, and LB1 (+1) or higher is almost required."
       ],
-      "partyTitle": "PVE strongest formation",
+      "partyTitle": "Strongest PvE Formation",
       "recommendedParty": [
         {
           "slug": "bride-carmen",
@@ -22820,38 +22797,9 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyNotes": [
         "A formation that uses Professor M's pincer trigger to deal damage with Amora.",
         "In addition to the high firepower of Amora's Basic Skill, she can also deal high damage with her Special Skill, making her an excellent compatibility with Professor M.",
-        "Two people can provide more than enough firepower, so I want to use the other two as supporters to support the two attackers so they don't get destroyed.",
-        "In particular, these two supporters can also provide indirect firepower support by increasing their Action Gauge, so overall it can be said that this is a powerful party that requires a lot of work.",
-        "In strategy attack battles, Asherah: Waltz of Starlight's ability to act fastest and pull up allies with her ultimate skill's Action Gauge reduction is extremely powerful.",
-        "Since it is necessary to destroy half of the opponent's party with this one ally's action, it is recommended to use an all-out attack attacker who will not be hindered by pre-emptive defense in the three attacker slots.",
-        "Let's go on the offensive with Rosaria, who has high firepower, as well as Luna, who can apply a debuff to all attacks, and Lyn, who can act twice in one turn.",
-        "Be careful of Roberta and Fei, who will counter your attacks.",
-        "Roberta has an Action Gauge increase when countered, and when countered, she may interrupt her allies, so there is a risk that the party's strategy will be disrupted.",
-        "There is no point worrying about Fei, so it would be safe to pray that she doesn't get evaded, or to fight a party that doesn't have these characters.",
-        "If you want to survive in a defensive battle, we recommend a composition that employs two defenders and two healers.",
-        "Since Asherah: Waltz of Starlight can provide firepower through Cross Attacks, it is excellent in being able to reduce the opponent's strength while remaining durable, and in addition to that, it can destroy the party with lightning strikes on the stage.",
-        "Emilly is also excellent as a defender, so we recommend using characters you already have.",
-        "A party that employs both Fei and Roberta to gain damage through counter attacks.",
-        "Although it depends on the battle environment buff, this party is quite effective against enemies like Demoligis: Beta that Revenge Attack with all-out attacks.",
-        "Since you want to increase the number of times Fei is attacked, it is recommended that you do not attach pre-emptive defense to the defender and place Fei in the vanguard position.",
-        "An anti-all attack formation that is useful against enemies that often use all-out attacks.",
-        "Another good point is that Roberta's counter is very powerful and can be obtained with distributed characters and flash points, making it a low hurdle to obtain.",
-        "As a countermeasure against general attacks, I would like to use Haydee's protection to reduce the damage taken by the attackers as much as possible, and use Asherah: Waltz of Starlight to recover.",
-        "If you want to solidify your team with strikers, we recommend creating a formation centered around Lyn and Bunnygirl Claire.",
-        "Both are very good attackers, so they can be used in a wide range of stages, but if the enemy is a defender, change to Tyria, and if the enemy has multiple general attacks, change to Roberta, etc., and adjust accordingly.",
-        "Also, if you don't need durability due to battle environment buffs, etc., we recommend replacing Asherah: Waltz of Starlight with something like Tyria.",
-        "If you want to solidify your team with Rangers, we recommend creating a formation with Rosaria at the center.",
-        "In the other slot, we are using Yoo Mina, who can use bleeding to generate firepower, but there are many candidates, such as Bell Rhys, who has excellent debuffs such as silence and de-enhancement, and Lacy, who can also be used as a pseudo-tank.",
-        "Lugh and Lydia also have opportunities to play an active role in Cosmo Gate, so it would be a good idea to train them as widely as possible.",
-        "The recommended caster formation is Frey: Noble Princess, who can give an overall Crit Rate of 30%, and Dana, who can give attack buffs to other allies, and can provide stable firepower to the entire enemy.",
-        "If you want to focus on general attacks, we recommend replacing Dana with Luna, and if you want to focus on durability, use Lily.",
-        "If you have the time, Frey: Noble Princess gives you a certain amount of leeway in Crit Rate, so if you prepare a destruction set, the firepower of the whole party will increase, so be selective.",
-        "A formation that uses the powerful Epindel: Blessing in Bloom against enemies with barriers.",
-        "Asherah: Waltz of Starlight is a Cross Attack, and Bunnygirl Charlotte is a basic trigger that can earn you critical moves, so it's great to be able to give Epindel: Blessing in Bloom a large amount of ignition stacks.",
-        "Carmen: Eternal Promise's buff target changes depending on its attack power, so Bunnygirl Charlotte and Epindel: Blessing in Bloom should place the one with higher attack power in the vanguard.",
-        "We recommend placing Bunnygirl Charlotte in the vanguard if possible, as Bunnygirl Charlotte has higher durability as she can heal herself."
+        "Two people can provide more than enough firepower, so I want to use the other two as supporters to support the two attackers so they don't get destroyed."
       ],
-      "arcanaDeckTitle": "Asherah: Waltz of Starlight organization",
+      "arcanaDeckTitle": "Asherah: Waltz of Starlight Formation",
       "journeyTrainingPoints": [
         "Training is recommended, prioritizing physical fitness.",
         "Since it also serves as firepower, training prioritizes power as the runner-up.",
@@ -24729,7 +24677,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Support allies' durability by adding offensive and defensive buffs and barriers",
         "Burst dependence and standalone support are delicate in automatic operation"
       ],
-      "partyTitle": "Moon-dyed formation",
+      "partyTitle": "Moon-Attribute Formation",
       "recommendedParty": [
         {
           "slug": "bride-carmen",
@@ -24763,20 +24711,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyNotes": [
         "Moon Attribute has a very powerful trigger configuration of Professor M triggering Bunnygirl Claire's Basic Skill → Special trigger.",
         "Bunnygirl Claire has self-buffs and has high stand-alone performance, making her an excellent partner for Professor M.",
-        "These two can deal a lot of damage, so you may be able to defeat them before they run out of durability, so in that case, make adjustments by using Emilly as another attacker.",
-        "If you can tolerate the luck factor, adding Fei will increase the firepower during the upswing, but if you want stability, this formation is recommended, so consult with your heart.",
-        "Asherah: Waltz of Starlight may not work if the enemy counters depending on the number of attacks, so in that case it is recommended to use two defenders such as Haydee and Emilly in the front line.",
-        "Since there is no healer, it is important to keep the barrier intact, but Haydee and Emilly's barriers have high durability, and Emilly can be attached to others, so the ability to easily adjust the barrier's durability is also an excellent point.",
-        "As for the attackers, they will remain the same as usual, so let's use the characters that are growing, including Rosaria and Bunnygirl Charlotte.",
-        "If you want to solidify your team with strikers, we recommend creating a formation centered around Lyn and Bunnygirl Claire.",
-        "Both are very good attackers, so they can be used in a wide range of stages, but if the enemy is a defender, change to Tyria, and if the enemy has multiple general attacks, change to Roberta, etc., and adjust accordingly.",
-        "Also, if you don't need durability due to battle environment buffs, etc., we recommend replacing Asherah: Waltz of Starlight with something like Tyria.",
-        "If you want to solidify your team with Rangers, we recommend creating a formation with Rosaria at the center.",
-        "In the other slot, we are using Yoo Mina, who can use bleeding to generate firepower, but there are many candidates, such as Bell Rhys, who has excellent debuffs such as silence and de-enhancement, and Lacy, who can also be used as a pseudo-tank.",
-        "Lugh and Lydia also have opportunities to play an active role in Cosmo Gate, so it would be a good idea to train them as widely as possible.",
-        "The recommended caster formation is Frey: Noble Princess, who can give an overall Crit Rate of 30%, and Dana, who can give attack buffs to other allies, and can provide stable firepower to the entire enemy.",
-        "If you want to focus on general attacks, we recommend replacing Dana with Luna, and if you want to focus on durability, use Lily.",
-        "If you have the time, Frey: Noble Princess gives you a certain amount of leeway in Crit Rate, so if you prepare a destruction set, the firepower of the whole party will increase, so be selective."
+        "These two can deal a lot of damage, so you may be able to defeat them before they run out of durability, so in that case, make adjustments by using Emilly as another attacker."
       ],
       "arcanaDeckTitle": "Defender (firepower) formation",
       "journeyTrainingPoints": [
@@ -25689,7 +25624,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Attack buff and defense penetration provide firepower (Great)\nAttack buff applies to all allies, so firepower support is also possible",
         "You can also recover HP with the Ultimate Skill Nova Burst."
       ],
-      "partyTitle": "Sun-dyed organization",
+      "partyTitle": "Sun-Attribute Formation",
       "recommendedParty": [
         {
           "slug": "christel",
@@ -25721,18 +25656,8 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         }
       ],
       "partyNotes": [
-        "When it comes to knitting dyed with Sun Attribute, we recommend knitting around Bunnygirl Charlotte.",
-        "Other attackers will want to use Tyria and Cristelle to increase their firepower, but if you want overall firepower, try switching to Muriel.",
-        "Asherah: Waltz of Starlight may not work if the enemy counters depending on the number of attacks, so in that case it is recommended to use two defenders such as Haydee and Emilly in the front line.",
-        "Since there is no healer, it is important to keep the barrier intact, but Haydee and Emilly's barriers have high durability, and Emilly can be attached to others, so the ability to easily adjust the barrier's durability is also an excellent point.",
-        "As for the attackers, they will remain the same as usual, so let's use the characters that are growing, including Rosaria and Bunnygirl Charlotte.",
-        "It is recommended that the Assassin organization be centered around Bunnygirl Charlotte, with Kyra as the hidden personnel and Haydee as the tank.",
-        "If the enemy has high firepower or attacks frequently on all targets, it would be a good idea to change Kyra to Emilly or Asherah: Waltz of Starlight.",
-        "The way you fight will change greatly depending on whether Fei has a counter or not, so be careful when operating it manually.",
-        "A formation that uses the powerful Epindel: Blessing in Bloom against enemies with barriers.",
-        "Asherah: Waltz of Starlight is a Cross Attack, and Bunnygirl Charlotte is a basic trigger that can earn you critical moves, so it's great to be able to give Epindel: Blessing in Bloom a large amount of ignition stacks.",
-        "Carmen: Eternal Promise's buff target changes depending on its attack power, so Bunnygirl Charlotte and Epindel: Blessing in Bloom should place the one with higher attack power in the vanguard.",
-        "We recommend placing Bunnygirl Charlotte in the vanguard if possible, as Bunnygirl Charlotte has higher durability as she can heal herself."
+        "When it comes to knitting mono-Sun, we recommend knitting around Bunnygirl Charlotte.",
+        "Other attackers will want to use Tyria and Cristelle to increase their firepower, but if you want overall firepower, try switching to Muriel."
       ],
       "arcanaDeckTitle": "Assassin basic formation",
       "journeyTrainingPoints": [
@@ -26600,7 +26525,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "When 5 stacks of High Roller accumulate, Basic Skill damage increases by 100%.",
         "By combining with Moon Attribute, the number of moves will increase due to the increase in Action Gauge and high rollers will accumulate more easily\n└Especially compatible with Bunnygirl Claire(Great)"
       ],
-      "partyTitle": "Caster organization",
+      "partyTitle": "Caster Formation",
       "recommendedParty": [
         {
           "slug": "bunny-frey",
@@ -27506,7 +27431,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Activate the trigger skill when hit by an entire attack\n└The problem is that it depends on the enemy",
         "Powerful as a counter to Luna, Lacy, etc.\n└Excellent at removing special skill debuffs"
       ],
-      "partyTitle": "Strongest strategy formation [defense/firepower]",
+      "partyTitle": "Best PvP Defense Formation (Counter DPS)",
       "recommendedParty": [
         {
           "slug": "rosalia",
@@ -27540,15 +27465,9 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyNotes": [
         "If you have a formation that will bring in firepower in a defensive battle, we recommend a formation that uses Fei and Roberta.",
         "Rosaria, who has high overall firepower and HP +40% Guts, is also excellent, so protecting these three with Hilde's pre-emptive defense is quite powerful.",
-        "For better or worse, it depends on Fei's counters, but on the other hand, depending on the activation of evasion, it has the potential to take revenge on any opponent, so it can be said to be the perfect formation to entrust defensive battles to.",
-        "A party that employs both Fei and Roberta to gain damage through counter attacks.",
-        "Although it depends on the battle environment buff, this party is quite effective against enemies like Demoligis: Beta that Revenge Attack with all-out attacks.",
-        "Since you want to increase the number of times Fei is attacked, it is recommended that you do not attach pre-emptive defense to the defender and place Fei in the vanguard position.",
-        "An anti-all attack formation that is useful against enemies that often use all-out attacks.",
-        "Another good point is that Roberta's counter is very powerful and can be obtained with distributed characters and flash points, making it a low hurdle to obtain.",
-        "As a countermeasure against general attacks, I would like to use Haydee's protection to reduce the damage taken by the attackers as much as possible, and use Asherah: Waltz of Starlight to recover."
+        "For better or worse, it depends on Fei's counters, but on the other hand, depending on the activation of evasion, it has the potential to take revenge on any opponent, so it can be said to be the perfect formation to entrust defensive battles to."
       ],
-      "arcanaDeckTitle": "Roberta organization",
+      "arcanaDeckTitle": "Roberta Formation",
       "journeyTrainingPoints": [
         "Training that prioritizes strength and physical fitness is OK",
         "If you have enough Crit Rate, change Vani Claire Lucana to Roberta Arcana.",
@@ -27717,7 +27636,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
           "imageUrl": "/banners/starsavior/ext/154754_bz14l-dd8ba743.webp",
           "paragraphs": [
             "Characters with powerful gauntlets such as Lacy and Emilly often have full-scale attacks, and Roberta is also powerful as a counter to them.",
-            "Emilly has an attribute advantage, and against Lacy and Dana's general attacks with debuffs, debuffs can be removed by removing debuffs, and the compatibility is quite good, so it is recommended to use it as a countermeasure against the above characters."
+            "Emilly has an attribute advantage, and against Lacy and Dana's general attacks with debuffs can be removed by removing debuffs, and the compatibility is quite good, so it is recommended to use it as a countermeasure against the above characters."
           ]
         },
         {
@@ -29433,7 +29352,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Durability is quite high due to overlapping defense buffs and multiple methods of applying barriers.",
         "Excellent in situations such as PvP where the defender's grouping of enemies cannot be used\n└The number of active situations is decreasing with the advent of ignoring first defense."
       ],
-      "partyTitle": "Strongest strategy formation [defense/durability]",
+      "partyTitle": "Best PvP Defense Formation (Durability)",
       "recommendedParty": [
         {
           "slug": "elisa",
@@ -29467,12 +29386,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyNotes": [
         "If you want to survive in a defensive battle, we recommend a composition that employs two defenders and two healers.",
         "Since Asherah: Waltz of Starlight can provide firepower through Cross Attacks, it is excellent in being able to reduce the opponent's strength while remaining durable, and in addition to that, it can destroy the party with lightning strikes on the stage.",
-        "Emilly is also excellent as a defender, so we recommend using characters you already have.",
-        "If you have a formation that will bring in firepower in a defensive battle, we recommend a formation that uses Fei and Roberta.",
-        "Rosaria, who has high overall firepower and HP +40% Guts, is also excellent, so protecting these three with Hilde's pre-emptive defense is quite powerful.",
-        "For better or worse, it depends on Fei's counters, but on the other hand, depending on the activation of evasion, it has the potential to take revenge on any opponent, so it can be said to be the perfect formation to entrust defensive battles to.",
-        "When it comes to knitting dyed with Sun Attribute, we recommend knitting around Bunnygirl Charlotte.",
-        "Other attackers will want to use Tyria and Cristelle to increase their firepower, but if you want overall firepower, try switching to Muriel."
+        "Emilly is also excellent as a defender, so we recommend using characters you already have."
       ],
       "arcanaDeckTitle": "Defender (Defend Forward) formation",
       "journeyTrainingPoints": [
@@ -30367,7 +30281,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Special Skill triggers Basic Skill, Ultimate Skill increases Action Gauge and speed buff, making it easier to deal with.",
         "Although it is only used once, the insurance effect that HP does not fall below 40% covers the durability aspect.\n└I also like the attack buff that extends the duration of turns depending on the Limit Break."
       ],
-      "partyTitle": "Strongest strategy formation [Attack]",
+      "partyTitle": "Best PvP Offense Formation",
       "recommendedParty": [
         {
           "slug": "rosalia",
@@ -30402,21 +30316,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "In strategy attack battles, Asherah: Waltz of Starlight's ability to act fastest and pull up allies with her ultimate skill's Action Gauge reduction is extremely powerful.",
         "Since it is necessary to destroy half of the opponent's party with this one ally's action, it is recommended to use an all-out attack attacker who will not be hindered by pre-emptive defense in the three attacker slots.",
         "Let's go on the offensive with Rosaria, who has high firepower, as well as Luna, who can apply a debuff to all attacks, and Lyn, who can act twice in one turn.",
-        "Be careful of Roberta and Fei, who will counter your attacks.",
-        "Roberta has an Action Gauge increase when countered, and when countered, she may interrupt her allies, so there is a risk that the party's strategy will be disrupted.",
-        "There is no point worrying about Fei, so it would be safe to pray that she doesn't get evaded, or to fight a party that doesn't have these characters.",
-        "If you have a formation that will bring in firepower in a defensive battle, we recommend a formation that uses Fei and Roberta.",
-        "Rosaria, who has high overall firepower and HP +40% Guts, is also excellent, so protecting these three with Hilde's pre-emptive defense is quite powerful.",
-        "For better or worse, it depends on Fei's counters, but on the other hand, depending on the activation of evasion, it has the potential to take revenge on any opponent, so it can be said to be the perfect formation to entrust defensive battles to.",
-        "Asherah: Waltz of Starlight may not work if the enemy counters depending on the number of attacks, so in that case it is recommended to use two defenders such as Haydee and Emilly in the front line.",
-        "Since there is no healer, it is important to keep the barrier intact, but Haydee and Emilly's barriers have high durability, and Emilly can be attached to others, so the ability to easily adjust the barrier's durability is also an excellent point.",
-        "As for the attackers, they will remain the same as usual, so let's use the characters that are growing, including Rosaria and Bunnygirl Charlotte.",
-        "An anti-all attack formation that is useful against enemies that often use all-out attacks.",
-        "Another good point is that Roberta's counter is very powerful and can be obtained with distributed characters and flash points, making it a low hurdle to obtain.",
-        "As a countermeasure against general attacks, I would like to use Haydee's protection to reduce the damage taken by the attackers as much as possible, and use Asherah: Waltz of Starlight to recover.",
-        "If you want to solidify your team with Rangers, we recommend creating a formation with Rosaria at the center.",
-        "In the other slot, we are using Yoo Mina, who can use bleeding to generate firepower, but there are many candidates, such as Bell Rhys, who has excellent debuffs such as silence and de-enhancement, and Lacy, who can also be used as a pseudo-tank.",
-        "Lugh and Lydia also have opportunities to play an active role in Cosmo Gate, so it would be a good idea to train them as widely as possible."
+        "Be careful of Roberta and Fei, who will counter your attacks."
       ],
       "arcanaDeckTitle": "Ranger (all attack) formation",
       "journeyTrainingPoints": [
@@ -31307,7 +31207,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Special → Ultimate operation as main attacker\n└Crit DMG buff 50% to self, total attack buff 50%",
         "It has many roles and is very powerful, and there are few situations where it gets corrupted."
       ],
-      "partyTitle": "Strongest strategy formation [Attack]",
+      "partyTitle": "Best PvP Offense Formation",
       "recommendedParty": [
         {
           "slug": "rosalia",
@@ -31342,15 +31242,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "In strategy attack battles, Asherah: Waltz of Starlight's ability to act fastest and pull up allies with her ultimate skill's Action Gauge reduction is extremely powerful.",
         "Since it is necessary to destroy half of the opponent's party with this one ally's action, it is recommended to use an all-out attack attacker who will not be hindered by pre-emptive defense in the three attacker slots.",
         "Let's go on the offensive with Rosaria, who has high firepower, as well as Luna, who can apply a debuff to all attacks, and Lyn, who can act twice in one turn.",
-        "Be careful of Roberta and Fei, who will counter your attacks.",
-        "Roberta has an Action Gauge increase when countered, and when countered, she may interrupt her allies, so there is a risk that the party's strategy will be disrupted.",
-        "There is no point worrying about Fei, so it would be safe to pray that she doesn't get evaded, or to fight a party that doesn't have these characters.",
-        "As for the composition dyed with Star Attribute, we recommend a composition centered around Smile: Sunshine Cat, and we would like to use Haydee for the durability frame.",
-        "For the other two slots, we are using Clarissa, who is good at delaying actions, and Lyn, who can pass jumping stacks, but there are multiple potential substitutes, such as Yoo Mina, who is excellent as an attacker, Bell Rhys, who can remove reinforcement, remove reinforcement, and inflict silence, and Roberta, who has a counter.",
-        "Therefore, it is recommended to hire an attacker who is well-developed among the characters you own.",
-        "If you want to solidify your team with strikers, we recommend creating a formation centered around Lyn and Bunnygirl Claire.",
-        "Both are very good attackers, so they can be used in a wide range of stages, but if the enemy is a defender, change to Tyria, and if the enemy has multiple general attacks, change to Roberta, etc., and adjust accordingly.",
-        "Also, if you don't need durability due to battle environment buffs, etc., we recommend replacing Asherah: Waltz of Starlight with something like Tyria."
+        "Be careful of Roberta and Fei, who will counter your attacks."
       ],
       "arcanaDeckTitle": "Striker formation",
       "journeyTrainingPoints": [
@@ -32210,7 +32102,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Possesses a guaranteed hit that can ignore pre-emptive defense\n└Seems to be an essential character in strategy",
         "It is strong that you can aim for an upside with content such as Cosmo Gate that you can try many times."
       ],
-      "partyTitle": "Strongest strategy formation [defense/firepower]",
+      "partyTitle": "Best PvP Defense Formation (Counter DPS)",
       "recommendedParty": [
         {
           "slug": "rosalia",
@@ -32244,19 +32136,9 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyNotes": [
         "If you have a formation that will bring in firepower in a defensive battle, we recommend a formation that uses Fei and Roberta.",
         "Rosaria, who has high overall firepower and HP +40% Guts, is also excellent, so protecting these three with Hilde's pre-emptive defense is quite powerful.",
-        "For better or worse, it depends on Fei's counters, but on the other hand, depending on the activation of evasion, it has the potential to take revenge on any opponent, so it can be said to be the perfect formation to entrust defensive battles to.",
-        "A party that employs both Fei and Roberta to gain damage through counter attacks.",
-        "Although it depends on the battle environment buff, this party is quite effective against enemies like Demoligis: Beta that Revenge Attack with all-out attacks.",
-        "Since you want to increase the number of times Fei is attacked, it is recommended that you do not attach pre-emptive defense to the defender and place Fei in the vanguard position.",
-        "It is recommended that the Assassin organization be centered around Bunnygirl Charlotte, with Kyra as the hidden personnel and Haydee as the tank.",
-        "If the enemy has high firepower or attacks frequently on all targets, it would be a good idea to change Kyra to Emilly or Asherah: Waltz of Starlight.",
-        "The way you fight will change greatly depending on whether Fei has a counter or not, so be careful when operating it manually.",
-        "A formation that combines Fei, which increases evasion rate by 50%, and Amora, which can repeatedly decrease accuracy rate by 30%.",
-        "In order to inevitably focus your attacks on Fei, use Gwen, who has a stealth ability that cannot be canceled, and hit as many counters as possible.",
-        "I'm a little worried about Fei's durability, so I recommend setting her hard potential to XX2 so she can self-heal.",
-        "Asherah: Waltz of Starlight is also recommended for the Carmen: Eternal Promise slot, but be careful as the overall firepower is likely to decrease when you form a defender who absorbs enemy attacks."
+        "For better or worse, it depends on Fei's counters, but on the other hand, depending on the activation of evasion, it has the potential to take revenge on any opponent, so it can be said to be the perfect formation to entrust defensive battles to."
       ],
-      "arcanaDeckTitle": "Fei organization",
+      "arcanaDeckTitle": "Fei Formation",
       "journeyTrainingPoints": [
         "Training that prioritizes strength is OK",
         "There is an attack debuff, so it would be nice to be able to concentrate, but it's not enough to prioritize it\n└I only step on it for Potential Points.",
@@ -33078,7 +32960,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "The unique debuff doesn't depend on Effect Hit or Effect RES, so it's great that you don't have to worry about accidents.",
         "Demonstrates top-class strength against defenders"
       ],
-      "partyTitle": "Sun-dyed organization",
+      "partyTitle": "Sun-Attribute Formation",
       "recommendedParty": [
         {
           "slug": "christel",
@@ -33110,7 +32992,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         }
       ],
       "partyNotes": [
-        "When it comes to knitting dyed with Sun Attribute, we recommend knitting around Bunnygirl Charlotte.",
+        "When it comes to knitting mono-Sun, we recommend knitting around Bunnygirl Charlotte.",
         "Other attackers will want to use Tyria and Cristelle to increase their firepower, but if you want overall firepower, try switching to Muriel."
       ],
       "arcanaDeckTitle": "Striker formation",
@@ -34005,7 +33887,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "It is ideal to increase the number of moves by increasing the Action Gauge and recover the CT of the trigger skill as quickly as possible\n└It is also excellent to have multiple ways to increase the Action Gauge.",
         "You can give cooling to Moon Attribute allies\n└Compatibility with characters that require cooling such as Bunnygirl Claire and Frey: Noble Princess (Great)"
       ],
-      "partyTitle": "PVE strongest formation",
+      "partyTitle": "Strongest PvE Formation",
       "recommendedParty": [
         {
           "slug": "bride-carmen",
@@ -34039,24 +33921,9 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyNotes": [
         "A formation that uses Professor M's pincer trigger to deal damage with Amora.",
         "In addition to the high firepower of Amora's Basic Skill, she can also deal high damage with her Special Skill, making her an excellent compatibility with Professor M.",
-        "Two people can provide more than enough firepower, so I want to use the other two as supporters to support the two attackers so they don't get destroyed.",
-        "In particular, these two supporters can also provide indirect firepower support by increasing their Action Gauge, so overall it can be said that this is a powerful party that requires a lot of work.",
-        "Moon Attribute has a very powerful trigger configuration of Professor M triggering Bunnygirl Claire's Basic Skill → Special trigger.",
-        "Bunnygirl Claire has self-buffs and has high stand-alone performance, making her an excellent partner for Professor M.",
-        "These two can deal a lot of damage, so you may be able to defeat them before they run out of durability, so in that case, make adjustments by using Emilly as another attacker.",
-        "If you can tolerate the luck factor, adding Fei will increase the firepower during the upswing, but if you want stability, this formation is recommended, so consult with your heart.",
-        "A formation that uses the powerful Epindel: Blessing in Bloom against enemies with barriers.",
-        "Asherah: Waltz of Starlight is a Cross Attack, and Bunnygirl Charlotte is a basic trigger that can earn you critical moves, so it's great to be able to give Epindel: Blessing in Bloom a large amount of ignition stacks.",
-        "Carmen: Eternal Promise's buff target changes depending on its attack power, so Bunnygirl Charlotte and Epindel: Blessing in Bloom should place the one with higher attack power in the vanguard.",
-        "We recommend placing Bunnygirl Charlotte in the vanguard if possible, as Bunnygirl Charlotte has higher durability as she can heal herself.",
-        "A formation consisting of three highly durable members: Carmen: Eternal Promise, Asherah: Waltz of Starlight, and Haydee, plus one attacker.",
-        "Basically, the attacker can be anyone, but it will be more stable if you assemble a character with some kind of durability, such as Bunnygirl Charlotte who can heal herself, Rosaria who has guts, or Lacy who can recover after being hit.",
-        "A formation that combines Fei, which increases evasion rate by 50%, and Amora, which can repeatedly decrease accuracy rate by 30%.",
-        "In order to inevitably focus your attacks on Fei, use Gwen, who has a stealth ability that cannot be canceled, and hit as many counters as possible.",
-        "I'm a little worried about Fei's durability, so I recommend setting her hard potential to XX2 so she can self-heal.",
-        "Asherah: Waltz of Starlight is also recommended for the Carmen: Eternal Promise slot, but be careful as the overall firepower is likely to decrease when you form a defender who absorbs enemy attacks."
+        "Two people can provide more than enough firepower, so I want to use the other two as supporters to support the two attackers so they don't get destroyed."
       ],
-      "arcanaDeckTitle": "Carmen: Eternal Promise organization",
+      "arcanaDeckTitle": "Carmen: Eternal Promise Formation",
       "journeyTrainingPoints": [
         "We recommend training that prioritizes physical fitness first, followed by training for patience.",
         "I'm not good at producing firepower, so the minimum amount of power is OK.",
@@ -34976,7 +34843,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Carmen: Eternal Promise's buff target changes depending on its attack power, so Bunnygirl Charlotte and Epindel: Blessing in Bloom should place the one with higher attack power in the vanguard.",
         "We recommend placing Bunnygirl Charlotte in the vanguard if possible, as Bunnygirl Charlotte has higher durability as she can heal herself."
       ],
-      "arcanaDeckTitle": "Caster organization",
+      "arcanaDeckTitle": "Caster Formation",
       "journeyTrainingPoints": [
         "Training that prioritizes strength is OK",
         "It will affect the grant rate of Action Gauge reduction, so be sure to concentrate to some extent.",
@@ -35878,7 +35745,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Thanks to Carnelia's invulnerability buff, she can even deal with instant death attacks once, so when used in conjunction with Carmen, she can act as a quasi-tank.",
         "Bunnygirl Charlotte is used for its overall attack buff and single target firepower, but if you want overall firepower, it is recommended to change it to something like Rosaria and rearrange it as appropriate."
       ],
-      "arcanaDeckTitle": "Caster organization",
+      "arcanaDeckTitle": "Caster Formation",
       "journeyTrainingPoints": [
         "Training that prioritizes strength is OK",
         "If you can train for patience and sensitivity, I recommend you try it.",
@@ -36751,7 +36618,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Has high PvP interference performance by removing all buffs, lowering pre-emptive defense rate, and inhibiting actions. - Canceling all buffs is also useful in some stages other than PvP.",
         "Special → Ultimate rapid attack power is especially powerful in PvP"
       ],
-      "partyTitle": "Ceres organization",
+      "partyTitle": "Ceres Formation",
       "recommendedParty": [
         {
           "slug": "ceres",
@@ -38589,7 +38456,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Additional attack with trigger skill up to 3 times after using Ultimate Skill\n└Skill effect does not activate only damage",
         "Quite a lot of moves and excellent overall firepower"
       ],
-      "partyTitle": "Star-dyed formation",
+      "partyTitle": "Star-Attribute Formation",
       "recommendedParty": [
         {
           "slug": "swimsuit-smile",
@@ -38621,14 +38488,11 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         }
       ],
       "partyNotes": [
-        "As for the composition dyed with Star Attribute, we recommend a composition centered around Smile: Sunshine Cat, and we would like to use Haydee for the durability frame.",
-        "For the other two slots, we are using Clarissa, who is good at delaying actions, and Lyn, who can pass jumping stacks, but there are multiple potential substitutes, such as Yoo Mina, who is excellent as an attacker, Bell Rhys, who can remove reinforcement, remove reinforcement, and inflict silence, and Roberta, who has a counter.",
-        "Therefore, it is recommended to hire an attacker who is well-developed among the characters you own.",
-        "A composition that uses Dana as Smile: Sunshine Cat's partner.",
-        "Smile: Sunshine Cat's high number of moves and Dana's attack buff have synergy with each other, so it is possible to continuously deliver high firepower.",
-        "The supporter slot can be Asherah: Waltz of Starlight or Carmen: Eternal Promise, so it is recommended to use a character that is growing among the supporters you have."
+        "For a mono-Star lineup centered on Smile: Sunshine Cat, slot Haydee as the frontline tank.",
+        "For the other two slots, we are using Clarissa, who is good at delaying actions, and Lyn, who can grant bonus-turn stacks, but there are multiple potential substitutes, such as Yoo Mina, who is excellent as an attacker, Bell Rhys, who can remove buffs, and inflict silence, and Roberta, who has a counter.",
+        "Therefore, it is recommended to slot an attacker who is well-developed among the characters you own."
       ],
-      "arcanaDeckTitle": "Smile: Sunshine Cat organization",
+      "arcanaDeckTitle": "Smile: Sunshine Cat Formation",
       "journeyTrainingPoints": [
         "Training that prioritizes strength is OK",
         "Applying debuffs has a big impact on performance, so I want to concentrate to some extent.",
@@ -39461,7 +39325,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Valuable ignition support for solar allies",
         "Special firepower mainly weakened by chain damage & combustion"
       ],
-      "partyTitle": "Sun-dyed organization",
+      "partyTitle": "Sun-Attribute Formation",
       "recommendedParty": [
         {
           "slug": "christel",
@@ -39493,10 +39357,10 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         }
       ],
       "partyNotes": [
-        "When it comes to knitting dyed with Sun Attribute, we recommend knitting around Bunnygirl Charlotte.",
+        "When it comes to knitting mono-Sun, we recommend knitting around Bunnygirl Charlotte.",
         "Other attackers will want to use Tyria and Cristelle to increase their firepower, but if you want overall firepower, try switching to Muriel."
       ],
-      "arcanaDeckTitle": "Cristelle organization",
+      "arcanaDeckTitle": "Cristelle Formation",
       "journeyTrainingPoints": [
         "Training to gain concentration while aiming for maximum power",
         "Since there is a high dependence on debuffs, the priority of concentration is high.",
@@ -40388,7 +40252,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Although the compatibility with ↑ is delicate, reducing the hit rate itself is a very powerful effect\n└ Can indirectly support allies' durability by nullifying critical points and debuffs",
         "CT6's Ultimate Skill requires additional turns and a lot of steps to begin with, so you can experience it faster.\nI'm concerned about the fact that buff turns are consumed quickly."
       ],
-      "partyTitle": "PVE strongest formation",
+      "partyTitle": "Strongest PvE Formation",
       "recommendedParty": [
         {
           "slug": "bride-carmen",
@@ -40422,15 +40286,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyNotes": [
         "A formation that uses Professor M's pincer trigger to deal damage with Amora.",
         "In addition to the high firepower of Amora's Basic Skill, she can also deal high damage with her Special Skill, making her an excellent compatibility with Professor M.",
-        "Two people can provide more than enough firepower, so I want to use the other two as supporters to support the two attackers so they don't get destroyed.",
-        "In particular, these two supporters can also provide indirect firepower support by increasing their Action Gauge, so overall it can be said that this is a powerful party that requires a lot of work.",
-        "Strategy Formation Without Bride Carmen.",
-        "You'll need defenders, so hire defenders like Haydee and Emilly who can maintain a solid front line.",
-        "Also, the firepower and durability will be slightly lower, so it is recommended to use Blooming Clarissa to inhibit her actions while producing firepower.",
-        "A formation that combines Fei, which increases evasion rate by 50%, and Amora, which can repeatedly decrease accuracy rate by 30%.",
-        "In order to inevitably focus your attacks on Fei, use Gwen, who has a stealth ability that cannot be canceled, and hit as many counters as possible.",
-        "I'm a little worried about Fei's durability, so I recommend setting her hard potential to XX2 so she can self-heal.",
-        "Asherah: Waltz of Starlight is also recommended for the Carmen: Eternal Promise slot, but be careful as the overall firepower is likely to decrease when you form a defender who absorbs enemy attacks."
+        "Two people can provide more than enough firepower, so I want to use the other two as supporters to support the two attackers so they don't get destroyed."
       ],
       "arcanaDeckTitle": "Assassin (Special Skill) formation",
       "journeyTrainingPoints": [
@@ -41335,7 +41191,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "CT0 trigger skill makes it easy to generate firepower\n└Passive pincer to earn cooling and activate the trigger",
         "Adds a debuff that increases damage dealt to the enemy with Ultimate Skill\n└Indirect contribution to party firepower"
       ],
-      "partyTitle": "PVE strongest formation",
+      "partyTitle": "Strongest PvE Formation",
       "recommendedParty": [
         {
           "slug": "bride-carmen",
@@ -41369,20 +41225,9 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyNotes": [
         "A formation that uses Professor M's pincer trigger to deal damage with Amora.",
         "In addition to the high firepower of Amora's Basic Skill, she can also deal high damage with her Special Skill, making her an excellent compatibility with Professor M.",
-        "Two people can provide more than enough firepower, so I want to use the other two as supporters to support the two attackers so they don't get destroyed.",
-        "In particular, these two supporters can also provide indirect firepower support by increasing their Action Gauge, so overall it can be said that this is a powerful party that requires a lot of work.",
-        "Moon Attribute has a very powerful trigger configuration of Professor M triggering Bunnygirl Claire's Basic Skill → Special trigger.",
-        "Bunnygirl Claire has self-buffs and has high stand-alone performance, making her an excellent partner for Professor M.",
-        "These two can deal a lot of damage, so you may be able to defeat them before they run out of durability, so in that case, make adjustments by using Emilly as another attacker.",
-        "If you can tolerate the luck factor, adding Fei will increase the firepower during the upswing, but if you want stability, this formation is recommended, so consult with your heart.",
-        "In order to take advantage of Professor M's pincer trigger, Amora, which has excellent Basic Skill firepower, is used.",
-        "Not only does Professor M trigger Basic Skill, but Carmen: Eternal Promise also increases Action Gauge, which makes Amora's own high number of moves extremely powerful.",
-        "If you have enough recovery time, you can use Asherah: Waltz of Starlight as another attacker to increase your firepower, but be careful not to exceed Amora's attack power.",
-        "A formation that aims to reduce the enemy's Action Gauge by inducing Clarissa's Basic Skill with Professor M. Let's adjust it so that Clarissa's attack power is the highest.",
-        "If things go well, you can aim to clear the stage without making the enemy take any action, so it is recommended to focus on firepower rather than durability.",
-        "If adjusting the attack power is difficult due to Limit Break, etc., you may want to replace the attacker as appropriate, but it is recommended if the character has strong Special Skills, as you can take advantage of debuffs."
+        "Two people can provide more than enough firepower, so I want to use the other two as supporters to support the two attackers so they don't get destroyed."
       ],
-      "arcanaDeckTitle": "Professor M organization",
+      "arcanaDeckTitle": "Professor M Formation",
       "journeyTrainingPoints": [
         "Training that prioritizes strength is OK",
         "Since I have a debuff, I would like to concentrate to some extent\nAs a guide, it is around 250",
@@ -42322,11 +42167,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyNotes": [
         "A formation that combines Fei, which increases evasion rate by 50%, and Amora, which can repeatedly decrease accuracy rate by 30%.",
         "In order to inevitably focus your attacks on Fei, use Gwen, who has a stealth ability that cannot be canceled, and hit as many counters as possible.",
-        "I'm a little worried about Fei's durability, so I recommend setting her hard potential to XX2 so she can self-heal.",
-        "Asherah: Waltz of Starlight is also recommended for the Carmen: Eternal Promise slot, but be careful as the overall firepower is likely to decrease when you form a defender who absorbs enemy attacks.",
-        "A formation that uses Professor M to keep the allies moving and uses Gwen's Special Skill repeatedly.",
-        "Amora, who acts as a pincer, can be placed by any attacker, but since she will be the main firepower, you should place a character with high firepower.",
-        "Gwen can miss the enemy's target, so it's recommended to place her in the front line and focus her attacks on defenders."
+        "To shore up Fei's durability, take the XX2 potential node for self-healing."
       ],
       "arcanaDeckTitle": "Attacker (Special Skill) formation",
       "journeyTrainingPoints": [
@@ -43106,7 +42947,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "spOrEnergyCost": "Passive | Toughness: 1",
         "multiplierSummary": "Passive Effect",
         "scalingRows": [],
-        "exactDescription": "Lydia's attack power increases by 15%.\nAt the start of a battle, Lydia gives the ally with the highest attack power (excluding herself) a shift of responsibility (which cannot be removed).\nAt the start of an ally's turn in the Responsibility Transfer (cannot be removed) state, give Lydia 2 reminders to leave work (cannot be removed), and after that ally attacks on their turn, give Lydia up to 5 reminders to leave work (cannot be removed) for the number of targets attacked.\nAfter an ally with Responsibility Transfer (cannot be removed) attacks on their turn, if Lydia's Reminder to Leave (cannot be removed) stacks 5 or more, increase Lydia's Action Gauge by 30%.\nAction Gauge increase effect only occurs once per turn.\nWhen Lydia attacks, the Damage Dealt increases by 4% for each cooling stack on her own, and if there are 5 or more stacks of Reminder to Leave (cannot be removed), the Damage Dealt increases by an additional 30%.\nAfter Lydia's attack, if there are 5 or more stacks of reminders to leave work (cannot be removed), reduce reminders to leave work (cannot be removed) by 5.",
+        "exactDescription": "Lydia's attack power increases by 15%.\nAt the start of a battle, Lydia gives the ally with the highest attack power (excluding herself) a shift of responsibility (which cannot be removed).\nAt the start of an ally's turn in the Responsibility Transfer (cannot be removed) state, give Lydia 2 signature stacks (cannot be removed), and after that ally attacks on their turn, give Lydia up to 5 signature stacks (cannot be removed) for the number of targets attacked.\nAfter an ally with Responsibility Transfer (cannot be removed) attacks on their turn, if Lydia's Reminder to Leave (cannot be removed) stacks 5 or more, increase Lydia's Action Gauge by 30%.\nAction Gauge increase effect only occurs once per turn.\nWhen Lydia attacks, the Damage Dealt increases by 4% for each cooling stack on her own, and if there are 5 or more stacks of Reminder to Leave (cannot be removed), the Damage Dealt increases by an additional 30%.\nAfter Lydia's attack, if there are 5 or more stacks of signature stacks (cannot be removed), reduce signature stacks (cannot be removed) by 5.",
         "novaBurst": "",
         "tooltips": [
           {
@@ -43271,7 +43112,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "Increase Action Gauge and strengthen special/Ultimate Skill skill content with 5 or more stacks of reminder to leave work",
         "Reminder for work is consumed when attacking with Basic Skill when 5 or more stacks are used\n└Be careful of sudden attacks due to Cross Attack such as EX"
       ],
-      "partyTitle": "Amora formation",
+      "partyTitle": "Amora Formation",
       "recommendedParty": [
         {
           "slug": "maid-lydia",
@@ -43305,10 +43146,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyNotes": [
         "A formation that fights by assigning Maid Lydia's responsibility to Amora. In order to give Amora the ability to shift responsibility, let's adjust Amora's attack power to be the highest.",
         "Inevitably, Carmen: Eternal Promise's pledge of love will also be given to Amora, so placing Amora in the vanguard position will make her more susceptible to debuffs and will make it easier to maintain buffs, so it is recommended.",
-        "Since Amora has an additional turn and has a general attack, it is easy to accumulate Maid Lydia's reminders to leave work, so let's hit the enemy with a powerful general attack.",
-        "This is a configuration in which responsibility is transferred to Bunnygirl Charlotte.",
-        "Bunnygirl Charlotte does not have a general attack, but she can hit Basic Skill repeatedly on her own turn, so her advantage is that she can accumulate two stacks of Maid Lydia's reminder to leave work at once.",
-        "Since there is an additional turn, it is easy to use Maid Lydia's strengthening skills like Amora, and since Bunnygirl Charlotte has an overall attack buff, it is also excellent to increase Maid Lydia's firepower."
+        "Since Amora has an additional turn and has a general attack, it is easy to accumulate Maid Lydia's signature stacks, so let's hit the enemy with a powerful general attack."
       ],
       "arcanaDeckTitle": "Maid Lydia formation",
       "journeyTrainingPoints": [
@@ -43449,7 +43287,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "strengthsSections": [
         {
           "level": "h3",
-          "title": "Understand the conditions for granting/consumption of reminders to leave work",
+          "title": "Understand the conditions for granting/consumption of signature stacks",
           "imageUrl": "",
           "paragraphs": [
             "Maid Lydia is a character whose unique buff \"Reminding her to leave work\" is extremely important, but the conditions for granting and consuming this buff are complex, so it is necessary to thoroughly understand how this works.",
@@ -43711,7 +43549,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "iconUrl": "/banners/starsavior/ext/124525_4s1ew-99e40b71.webp",
         "rank": "A",
         "rankNote": "(Easy Clear)",
-        "effect": "At the start of the turn, give 3 reminders to leave work (cannot be canceled). When attacking, if you have 5 or more stacks of reminders to leave work (cannot be removed), don't attack the enemy with the highest maximum HP after attacking! Activates and restores all skill cooldowns for one turn."
+        "effect": "At the start of the turn, give 3 signature stacks (cannot be canceled). When attacking, if you have 5 or more stacks of signature stacks (cannot be removed), don't attack the enemy with the highest maximum HP after attacking! Activates and restores all skill cooldowns for one turn."
       },
       "resonancePotentials": [
         {
@@ -44284,13 +44122,9 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyNotes": [
         "A composition that employs characters who have a lot of work, such as Professor M, Amora, and Bunnygirl Charlotte, and collects Maid Ceres' dust traps.",
         "The attackers will move a lot before Maid Ceres takes action, so it's very easy to maintain dust capture.",
-        "However, if the enemy's single blow is quite heavy, the amount of recovery from Maid Ceres may not be able to keep up with it, so basically you want to be conscious of what you can do before you get hit.",
-        "A composition that combines Ceres, who is good at general recovery, and Carmen: Eternal Promise, who is good at single recovery.",
-        "Two supporters will reduce the party's firepower, so you'll want to use a character with a lot of moves like Professor M or Amora as your attacker.",
-        "The strategy itself takes a little time, so content with turn restrictions like Cosmo Gate will only take you to that point, but strategy content like Strategy and Interstellar Corridor allows for a fairly stable strategy.",
-        "It doesn't rely on bursts that much and is stable even in automatic operation, so it's recommended for those who want to proceed while leaving things alone."
+        "However, if the enemy's single blow is quite heavy, the amount of recovery from Maid Ceres may not be able to keep up with it, so basically you want to be conscious of what you can do before you get hit."
       ],
-      "arcanaDeckTitle": "Supporter basic organization",
+      "arcanaDeckTitle": "Supporter basic Formation",
       "journeyTrainingPoints": [
         "Training that prioritizes physical fitness is OK",
         "There is no debuff, so you don't need to concentrate\n└You can just step on it for Potential Points (same as protection)",
@@ -49631,7 +49465,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
       "partyTitle": "",
       "recommendedParty": [],
       "partyNotes": [],
-      "arcanaDeckTitle": "Supporter basic organization",
+      "arcanaDeckTitle": "Supporter basic Formation",
       "journeyTrainingPoints": [
         "OK with training centered on physical strength and patience",
         "I want to avoid being unable to move due to debuffs, so I want to add some protection.",
@@ -52880,7 +52714,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         "There are many effects that occur at critical points, and Crit Rate is very important.",
         "Speed buff and Action Gauge increase for yourself, speed debuff and Action Gauge decrease for opponent\n└In addition to increasing the number of moves for yourself, indirectly supports the actions of the party"
       ],
-      "partyTitle": "Star-dyed formation",
+      "partyTitle": "Star-Attribute Formation",
       "recommendedParty": [
         {
           "slug": "swimsuit-smile",
@@ -52912,9 +52746,9 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
         }
       ],
       "partyNotes": [
-        "As for the composition dyed with Star Attribute, we recommend a composition centered around Smile: Sunshine Cat, and we would like to use Haydee for the durability frame.",
-        "For the other two slots, we are using Clarissa, who is good at delaying actions, and Lyn, who can pass jumping stacks, but there are multiple potential substitutes, such as Yoo Mina, who is excellent as an attacker, Bell Rhys, who can remove reinforcement, remove reinforcement, and inflict silence, and Roberta, who has a counter.",
-        "Therefore, it is recommended to hire an attacker who is well-developed among the characters you own."
+        "For a mono-Star lineup centered on Smile: Sunshine Cat, slot Haydee as the frontline tank.",
+        "For the other two slots, we are using Clarissa, who is good at delaying actions, and Lyn, who can grant bonus-turn stacks, but there are multiple potential substitutes, such as Yoo Mina, who is excellent as an attacker, Bell Rhys, who can remove buffs, and inflict silence, and Roberta, who has a counter.",
+        "Therefore, it is recommended to slot an attacker who is well-developed among the characters you own."
       ],
       "arcanaDeckTitle": "Attacker basic formation",
       "journeyTrainingPoints": [
