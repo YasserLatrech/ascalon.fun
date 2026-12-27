@@ -104,7 +104,7 @@ export function AppMediaVisualItemStrip({
                   item.aspect === 'card'
                     ? 'w-full max-w-[150px] aspect-[2/1]'
                     : item.aspect === 'portrait'
-                    ? 'h-[112px] w-[90px]'
+                    ? 'h-[126px] w-[60px]'
                     : 'h-[50px] w-[50px] p-0.5'
                 }`}
               >

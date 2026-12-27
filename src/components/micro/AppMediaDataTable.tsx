@@ -53,12 +53,12 @@ export function AppMediaTocGrid({
                   >
                     <a
                       href={cell.href}
-                      className="flex items-start gap-1 px-2 py-2 text-left text-[11.5px] sm:text-[12px] font-bold leading-snug text-[#60a5fa] hover:bg-[#17223b] hover:text-[#93c5fd] transition-colors"
+                      className="flex min-w-0 items-start gap-1 px-1.5 sm:px-2 py-2 text-left text-[11px] sm:text-[12px] font-bold leading-snug text-[#60a5fa] hover:bg-[#17223b] hover:text-[#93c5fd] transition-colors"
                     >
                       <span className="mt-0.5 shrink-0 text-[10px] text-[#38bdf8]" aria-hidden="true">
                         ▾
                       </span>
-                      <span className="break-words">{cell.label}</span>
+                      <span className="min-w-0 [overflow-wrap:anywhere]">{cell.label}</span>
                     </a>
                   </td>
                 ) : (
@@ -123,11 +123,11 @@ export function AppMediaGachaTable({
               href={banner.href}
               className="group flex flex-col items-center justify-center p-2 text-center hover:bg-[#151e2e] transition-colors"
             >
-              <div className="aspect-video w-full overflow-hidden rounded-[2px] border border-[#2b3a57] bg-[#080b12]">
+              <div className="w-full overflow-hidden rounded-[2px] border border-[#2b3a57] bg-[#080b12]">
                 <img
                   src={banner.bannerUrl}
                   alt={banner.title}
-                  className="h-full w-full object-contain object-center"
+                  className="block w-full h-auto mx-auto"
                   loading="lazy"
                   decoding="async"
                 />
@@ -170,7 +170,7 @@ export function AppMediaGachaTable({
                         banner.featuredIconUrl.includes('/mystery-of-')
                           ? 'h-12 w-24 object-cover object-center'
                           : banner.featuredIconUrl.includes('/motives/')
-                          ? 'h-14 w-11 object-cover object-[50%_18%]'
+                          ? 'h-[63px] w-[30px] object-contain'
                           : 'h-10 w-10 object-cover object-top'
                       } rounded-[2px] border border-[#334155] bg-[#080b12]`}
                       loading="eager"

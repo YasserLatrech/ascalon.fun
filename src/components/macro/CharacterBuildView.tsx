@@ -430,7 +430,7 @@ export function CharacterBuildView({
             const isCard = w.imageAspect === 'card';
             const imgCls =
               w.imageAspect === 'portrait'
-                ? 'w-[116px] h-[145px] object-contain rounded bg-[#090d16]'
+                ? 'w-[70px] h-[147px] object-contain rounded bg-[#090d16]'
                 : isCard
                 ? 'w-[156px] h-[78px] object-contain rounded bg-[#090d16]'
                 : 'h-16 w-16 object-contain rounded bg-[#090d16] p-0.5';

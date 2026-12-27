@@ -281,14 +281,14 @@ export function EquipmentCatalogView({
                           href={`#${it.slug}`}
                           title={it.name}
                           className={`group flex flex-col items-center text-center transition-transform hover:-translate-y-0.5 ${
-                            isCard ? 'w-[144px] sm:w-[152px]' : isPortrait ? 'w-[100px] sm:w-[112px]' : 'w-[72px]'
+                            isCard ? 'w-[144px] sm:w-[152px]' : isPortrait ? 'w-[68px] sm:w-[76px]' : 'w-[72px]'
                           }`}
                         >
                           <div
                             className={`overflow-hidden rounded-lg border-2 ${getTierBorderClass(
                               it.tier,
                             )} bg-[#090d16] shadow-sm ${
-                              isCard ? 'w-full aspect-[2/1]' : isPortrait ? 'w-full aspect-[4/5]' : 'h-16 w-16 p-0.5'
+                              isCard ? 'w-full aspect-[2/1]' : isPortrait ? 'w-full aspect-[10/21]' : 'h-16 w-16 p-0.5'
                             }`}
                           >
                             <img
@@ -347,7 +347,7 @@ export function EquipmentCatalogView({
                         isCard
                           ? 'h-[75px] w-[150px] object-contain'
                           : isPortrait
-                          ? 'h-[140px] w-[112px] object-contain'
+                          ? 'h-[147px] w-[70px] object-contain'
                           : 'h-[56px] w-[56px] object-contain p-0.5'
                       } rounded border border-[#334155] bg-[#080b12]`}
                       loading="eager"

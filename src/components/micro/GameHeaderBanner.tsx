@@ -35,7 +35,7 @@ export function GameHeaderBanner({
 }: GameHeaderBannerProps) {
   if (variant === 'hub') {
     return (
-      <section className="relative min-h-[148px] sm:min-h-[205px] w-full overflow-hidden rounded-none border border-[#232e47] bg-[#0b111e]">
+      <section className="relative aspect-[1150/307] min-h-[130px] w-full overflow-hidden rounded-none border border-[#232e47] bg-[#0b111e]">
         <img
           src={bannerUrl}
           alt={bannerAlt}
@@ -44,7 +44,7 @@ export function GameHeaderBanner({
           decoding="async"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090d16] via-[#090d16]/45 to-transparent" />
-        <div className="relative flex min-h-[148px] sm:min-h-[205px] h-full flex-col justify-end p-3.5 sm:p-5">
+        <div className="relative flex h-full flex-col justify-end p-3.5 sm:p-5">
           <div className="flex flex-col items-start sm:flex-row sm:items-end justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0 max-w-full">
               {iconUrl && (
