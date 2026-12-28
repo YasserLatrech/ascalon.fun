@@ -20,9 +20,10 @@ import {
 } from '@/application/ga4-client';
 
 const GA4_ID = GA4_MEASUREMENT_ID;
-// Ads are ON by default; set the env var to '0' on the host to switch a group off.
+// Ads are ON by default; set the env var to '0' on the host to switch banners off.
 const ADSTERRA_BANNERS_ENABLED = process.env.NEXT_PUBLIC_ADSTERRA_ENABLED !== '0';
-const ADSTERRA_INTRUSIVE_ENABLED = process.env.NEXT_PUBLIC_ADSTERRA_ENABLE_INTRUSIVE !== '0';
+// Keep Social Bar + recovery popup OFF by default during Google AdSense review to avoid intrusive overlay rejections.
+const ADSTERRA_INTRUSIVE_ENABLED = process.env.NEXT_PUBLIC_ADSTERRA_ENABLE_INTRUSIVE === '1';
 // Popunder ("tab-under") scripts replace the current tab URL by design; keep OFF unless explicitly opted in.
 const ADSTERRA_POPUNDER_ENABLED = process.env.NEXT_PUBLIC_ADSTERRA_ENABLE_POPUNDER === '1';
 const ADSTERRA_BANNER_BASE_URL =

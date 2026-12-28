@@ -5,6 +5,9 @@ import { AnalyticsTelemetry } from '@/components/micro/AnalyticsAndAds';
 import { ScrollToTopButton } from '@/components/micro/ScrollToTopButton';
 import './globals.css';
 
+const ADSENSE_CLIENT_ID =
+  process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? 'ca-pub-4836075351959840';
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -82,6 +85,10 @@ export const metadata: Metadata = {
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
     : undefined,
+  other:
+    ADSENSE_CLIENT_ID && ADSENSE_CLIENT_ID !== '0'
+      ? { 'google-adsense-account': ADSENSE_CLIENT_ID }
+      : undefined,
 };
 
 export default function RootLayout({
@@ -98,6 +105,13 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
         />
+        {ADSENSE_CLIENT_ID && ADSENSE_CLIENT_ID !== '0' ? (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+            crossOrigin="anonymous"
+          />
+        ) : null}
       </head>
       <body className="font-sans antialiased">
         {children}

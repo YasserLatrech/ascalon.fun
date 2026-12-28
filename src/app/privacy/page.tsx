@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       path="/privacy"
       breadcrumbLabel="Privacy Policy"
       title="Privacy Policy &amp; Advertising Disclosure"
-      updatedLabel="Dec 17, 2026"
+      updatedLabel="Dec 28, 2026"
       intro="Ascalon.fun respects visitor privacy and operates with zero mandatory registration or account paywalls. This notice explains what technical data and cookies are processed when you browse our strategy guides."
       sections={[
         {
@@ -39,7 +39,8 @@ export default function PrivacyPage() {
           id: 'ads',
           heading: 'Third-Party Advertising & Cookies',
           paragraphs: [
-            'To keep all 17 wiki hubs free without subscriptions, Ascalon.fun displays third-party advertising placements across guide and portal layouts. Third-party ad partners may use standard browser cookies or non-identifying technical signals to serve and cap ad creatives in accordance with applicable privacy laws. Visitors can manage, block, or clear cookies anytime via their browser privacy controls.',
+            'To keep all 16 wiki hubs free without subscriptions, Ascalon.fun displays third-party advertising placements across guide and portal layouts. Third-party vendors, including Google, use cookies to serve ads based on a user\'s prior visits to this website or other websites. Google\'s use of advertising cookies enables it and its partners to serve ads based on visits to Ascalon.fun and other sites on the Internet.',
+            'Visitors may opt out of personalized advertising by visiting Google Ads Settings (https://adssettings.google.com) or AboutAds (https://www.aboutads.info/choices/), and can manage, block, or clear cookies anytime via their browser privacy controls.',
             'Security and CDN infrastructure logs are maintained strictly to protect origin uptime, mitigate automated abusive traffic, and allow legitimate search indexing crawlers access to public guide URLs. For privacy requests or data-handling questions, contact admin@ascalon.fun.',
           ],
         },
