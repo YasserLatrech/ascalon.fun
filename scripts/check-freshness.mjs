@@ -64,8 +64,23 @@ if (fs.existsSync(dbDir)) {
 }
 
 const liveResults = [];
+const seoEndpoints = ['sitemap.xml', 'sitemap-index.xml', 'robots.txt', 'llms.txt'];
+const seoResults = [];
 const mojiRe = /\u00e2\u20ac\u201d|\u00e2\u20ac\u201c|\u00c2\u00b7|\u00e2\u2020\u2019|\u00e2\u02dc\u2026|\u00e2\u02dc\u2020|\u00e2\u20ac\u00a2|\uFFFD/g;
 if (!SKIP_LIVE) {
+  await Promise.all(
+    seoEndpoints.map(async (ep) => {
+      try {
+        const res = await fetch(`${SITE_URL}/${ep}`, {
+          headers: { 'User-Agent': 'AscalonFreshnessWatchdog/1.0' },
+          signal: AbortSignal.timeout(15000),
+        });
+        seoResults.push({ ep, status: res.status });
+      } catch (err) {
+        seoResults.push({ ep, status: 0, error: String(err.message || err) });
+      }
+    }),
+  );
   await Promise.all(
     LIVE_SLUGS.map(async (slug) => {
       const url = `${SITE_URL}/${slug}`;
@@ -106,6 +121,13 @@ if (expiredAlerts.length === 0) {
 }
 
 if (!SKIP_LIVE) {
+  const seoOk = seoResults.filter((r) => r.status === 200).length;
+  lines.push(``, `## SEO Endpoints (${seoOk}/${seoEndpoints.length} OK)`, ``);
+  lines.push(`| Endpoint | HTTP |`);
+  lines.push(`|---|---|`);
+  for (const r of seoResults.sort((a, b) => a.ep.localeCompare(b.ep))) {
+    lines.push(`| \`/${r.ep}\` | ${r.status || 'ERR'} |`);
+  }
   const okCount = liveResults.filter((r) => r.status === 200 && r.moji === 0).length;
   lines.push(``, `## Live Hub Health (${okCount}/${LIVE_SLUGS.length} OK)`, ``);
   lines.push(`| Hub | HTTP | Latency | Mojibake |`);
@@ -125,7 +147,10 @@ if (WRITE_REPORT) {
   console.log(`Wrote ${outPath}`);
 }
 
-const hasLiveFail = !SKIP_LIVE && liveResults.some((r) => r.status !== 200 || r.moji > 0);
+const hasLiveFail =
+  !SKIP_LIVE &&
+  (liveResults.some((r) => r.status !== 200 || r.moji > 0) ||
+    seoResults.some((r) => r.status !== 200));
 if (hasLiveFail || expiredAlerts.length > 0) {
   process.exitCode = 1;
 }

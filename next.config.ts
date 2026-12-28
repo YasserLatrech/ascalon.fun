@@ -187,6 +187,41 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    const standardWikiSlugs = [
+      'blue-archive',
+      'wizardry-daphne',
+      'g-generation-eternal',
+      'fate-grand-order',
+      'arknights',
+      'slime-isekai-memories',
+      'puzzle-and-dragons',
+      'pixel-heroes',
+      'bang-dream-on',
+    ];
+    return [
+      {
+        source: '/apple-touch-icon-precomposed.png',
+        destination: '/apple-touch-icon.png',
+        permanent: true,
+      },
+      {
+        source: '/sitemap-ascalon.xml',
+        destination: '/sitemap.xml',
+        permanent: true,
+      },
+      {
+        source: '/sitemap-main.xml',
+        destination: '/sitemap.xml',
+        permanent: true,
+      },
+      ...standardWikiSlugs.map((slug) => ({
+        source: `/${slug}/guides`,
+        destination: `/${slug}`,
+        permanent: true,
+      })),
+    ];
+  },
 };
 
 export default nextConfig;
