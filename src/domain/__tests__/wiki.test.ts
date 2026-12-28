@@ -1546,9 +1546,11 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(shellSrc).toContain('<AdsterraSlot variant="sidebar" />');
     expect(shellSrc).toContain('<AdsterraSlot variant="skyscraper"');
     expect(shellSrc).toContain('<AdsterraSlot variant="leaderboard" />');
-    expect(shellSrc).toContain('<AdsterraSlot variant="midbanner" />');
     expect(shellSrc).toContain('<AdsterraSlot variant="native" />');
     expect(shellSrc).toContain('<AdsterraSlot variant="duo-box" />');
+    expect(shellSrc).toContain('href="/about"');
+    expect(shellSrc).toContain('href="/privacy"');
+    expect(shellSrc).toContain('href="/terms"');
 
     const homeSrc = fs.readFileSync(
       path.join(rootDir, 'src/components/macro/AscalonHomeMacro.tsx'),

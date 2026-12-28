@@ -161,7 +161,7 @@ export function WikiShell({
                   key={item.key}
                   prefetch={false}
                   href={item.href}
-                  className={`flex flex-1 min-w-[82px] items-center justify-center whitespace-nowrap rounded-none px-2.5 py-2 text-[12px] font-bold transition-colors ${
+                  className={`flex flex-1 min-w-0 sm:min-w-[82px] items-center justify-center whitespace-nowrap rounded-none px-1 sm:px-2.5 py-2 text-[11px] sm:text-[12px] font-bold transition-colors ${
                     isActive
                       ? 'bg-[#38bdf8] font-black text-[#04111f]'
                       : 'text-[#e2e8f0] hover:bg-[#151e2e] hover:text-[#38bdf8]'
@@ -306,18 +306,11 @@ export function WikiShell({
               ))}
             </div>
           </nav>
-
-          <div className="mt-4 hidden lg:flex justify-center">
-            <AdsterraSlot variant="half-skyscraper" />
-          </div>
         </aside>
 
         {/* Column 2: Flat Sharp Center Editorial Column */}
         <main className="order-1 lg:order-2 min-w-0 rounded-none border border-[#232e47] bg-[#101624] px-3.5 py-4 sm:px-4 sm:py-5 space-y-5 text-[14px] leading-[1.65]">
           {children}
-          <ReservedSlotFrame variant="midbanner" minHeightClass="min-h-[70px] sm:min-h-[90px]">
-            <AdsterraSlot variant="midbanner" />
-          </ReservedSlotFrame>
           <ReservedSlotFrame variant="native" minHeightClass="min-h-[110px]">
             <AdsterraSlot variant="native" />
           </ReservedSlotFrame>
@@ -336,10 +329,6 @@ export function WikiShell({
             footerHref={isPortal ? '/starsavior/guides' : '/starsavior'}
             footerLabel={isPortal ? 'View All Strategy Guides' : 'Star Savior Wiki Top'}
           />
-
-          <ReservedSlotFrame variant="sidebar" minHeightClass="min-h-[250px]">
-            <AdsterraSlot variant="sidebar" />
-          </ReservedSlotFrame>
 
           {/* Strategy Wikis AppMedia Underlined Heading + 3-Col Icon Grid */}
           <section className="space-y-2.5">
@@ -388,10 +377,6 @@ export function WikiShell({
               </div>
             </div>
           </section>
-
-          <ReservedSlotFrame variant="sidebar" minHeightClass="min-h-[250px]">
-            <AdsterraSlot variant="sidebar" />
-          </ReservedSlotFrame>
         </aside>
       </div>
 
@@ -442,6 +427,15 @@ export function WikiShell({
             </Link>
             <Link prefetch={false} href="/starsavior/arcana" className="px-3 py-0.5 hover:text-[#38bdf8]">
               Arcana (87)
+            </Link>
+            <Link prefetch={false} href="/about" className="px-3 py-0.5 hover:text-[#38bdf8]">
+              About
+            </Link>
+            <Link prefetch={false} href="/privacy" className="px-3 py-0.5 hover:text-[#38bdf8]">
+              Privacy Policy
+            </Link>
+            <Link prefetch={false} href="/terms" className="px-3 py-0.5 hover:text-[#38bdf8]">
+              Terms
             </Link>
           </div>
 

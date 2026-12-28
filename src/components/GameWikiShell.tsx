@@ -102,7 +102,7 @@ export function GameWikiShell({
                   prefetch={false}
                   href={item.href}
                   style={isActive ? { color: activeTextHex } : undefined}
-                  className={`flex flex-1 min-w-[92px] items-center justify-center whitespace-nowrap rounded-none px-2.5 py-2 text-[12px] font-bold transition-colors ${
+                  className={`flex flex-1 min-w-0 sm:min-w-[82px] items-center justify-center whitespace-nowrap rounded-none px-1.5 sm:px-2.5 py-2 text-[11px] sm:text-[12px] font-bold transition-colors ${
                     isActive
                       ? `${activePillClass} font-black`
                       : 'text-[#e2e8f0] hover:bg-[#151e2e] hover:text-[#38bdf8]'
@@ -241,16 +241,11 @@ export function GameWikiShell({
               ))}
             </div>
           </nav>
-
-          <div className="mt-4 hidden lg:flex justify-center">
-            <AdSlotBox variant="half-skyscraper" />
-          </div>
         </aside>
 
         {/* Column 2: Flat Sharp Center Editorial Column */}
         <main className="order-1 lg:order-2 min-w-0 rounded-none border border-[#232e47] bg-[#101624] px-3.5 py-4 sm:px-4 sm:py-5 space-y-5 text-[14px] leading-[1.65]">
           {children}
-          <AdSlotBox variant="midbanner" />
           <AdSlotBox variant="native" />
         </main>
 
@@ -265,8 +260,6 @@ export function GameWikiShell({
             footerHref={isHub ? (guidesHref ?? `${hubHref}/guides`) : hubHref}
             footerLabel={isHub ? (guidesLabel ?? 'View All Strategy Guides') : `${gameTitle} Top`}
           />
-
-          <AdSlotBox variant="sidebar" />
 
           {/* Strategy Wikis AppMedia Underlined Heading + 3-Col Icon Grid */}
           <section className="space-y-2.5">
@@ -316,8 +309,6 @@ export function GameWikiShell({
               </div>
             </div>
           </section>
-
-          <AdSlotBox variant="sidebar" />
         </aside>
       </div>
 
@@ -360,6 +351,15 @@ export function GameWikiShell({
             </Link>
             <Link prefetch={false} href="/#recommended-ranking" className="px-3 py-0.5 hover:text-[#38bdf8]">
               Top Games
+            </Link>
+            <Link prefetch={false} href="/about" className="px-3 py-0.5 hover:text-[#38bdf8]">
+              About
+            </Link>
+            <Link prefetch={false} href="/privacy" className="px-3 py-0.5 hover:text-[#38bdf8]">
+              Privacy Policy
+            </Link>
+            <Link prefetch={false} href="/terms" className="px-3 py-0.5 hover:text-[#38bdf8]">
+              Terms
             </Link>
           </div>
 
