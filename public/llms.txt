@@ -75,7 +75,7 @@ Star Savior (`スターセイヴァー`) is a Training RPG for PC (Steam), iOS, 
 - [ANANTA Best 4-Unit Squads](https://ascalon.fun/ananta/teams): ACD Nova City Core, Chongxiao & Strategy, Urban Traversal & District Ops.
 - [ANANTA Launch Prep & City Guides](https://ascalon.fun/ananta/guides): Jan 15 prep, Dual Cities guide, no-gacha unlock roadmap & cross-platform SSD tuning.
 - [ANANTA No-Gacha & Combat Systems](https://ascalon.fun/ananta/gameplay): Progression without character banners, stamina-free city swinging and vehicles, and 4-unit swap combat.
-- [ANANTA PC Specs & Platforms](https://ascalon.fun/ananta/pc-specs): Baseline PC hardware requirements (GTX 1060 6GB, 16 GB RAM, 40 GB SSD) plus Steam, PS5, iOS, and Android launch coverage.
+- [ANANTA PC Specs, Launch Time & Controller Support](https://ascalon.fun/ananta/pc-specs): Minimum (GTX 1060 6GB, 16 GB RAM, DX11, ~40 GB) vs. Recommended (RTX 3080, 32 GB RAM, ~100 GB SSD, DLSS), exact Jan 15, 2027 02:00 UTC timezone release chart (Jan 14 9 PM EST / 6 PM PST), Steam partial controller support & cross-save.
 - [ANANTA Launch Rewards & Codes](https://ascalon.fun/ananta/codes): Pre-registration cosmetic/vehicle perks and Jan 15 code watch.
 
 ## Arknights: Endfield Strategy Wiki (Live Global & Steam)

@@ -78,13 +78,25 @@ const LATEST_UPDATE_TABS = [
   {
     key: 'dress-carnelia',
     tabLabel: 'Dress Carnelia (Until Jan 1)',
-    title: 'Live Now: Carnelia: Nightfall’s Eve & Dance at Dawn (~Jan 1 JST)!',
+    title: 'Live Now: Carnelia: Nightfall’s Eve & Dance at Dawn (Until Dec 31 UTC / Jan 1 JST)!',
     badge: 'LIVE · NEW SSS',
     description:
-      'Non-limited Moon Striker (Mental Damage) is live through Jan 1, 2027 04:00 JST alongside her A-Tier Health Arcana "Dance at Dawn"! Earns provisional SSS for 5-Melody Ultimate resets and +75% self Crit DMG.',
+      'Non-limited Moon Striker (Mental Damage) is live through Dec 31 UTC (Jan 1, 2027 04:00 JST) alongside her A-Tier Health Arcana "Dance at Dawn"! Earns provisional SSS for 5-Melody Ultimate resets and +75% self Crit DMG.',
     links: [
       { label: 'Carnelia: Nightfall’s Eve Full Build & Skills', href: '/starsavior/characters/dress-carnelia' },
       { label: 'Dance at Dawn SSR Arcana Card', href: '/starsavior/arcana#arcana-80658079' },
+    ],
+  },
+  {
+    key: 'roberta-rerun',
+    tabLabel: 'Roberta Rerun (Until Jan 6)',
+    title: 'Live Rerun: Roberta (Star Striker) & Responsibility Atop a Pile of Paperwork!',
+    badge: 'LIVE · RERUN',
+    description:
+      'Roberta’s SSR Rerun banner is active Dec 24, 2026 – Jan 6, 2027 alongside her signature SSR Arcana "Responsibility Atop a Pile of Paperwork". Counter-heavy Star Striker useful in both PvE and Gauntlet (PvP).',
+    links: [
+      { label: 'Roberta Full Build & Counter Guide', href: '/starsavior/characters/roberta' },
+      { label: 'Active Gacha Priority (Pull or Save?)', href: '/starsavior/guides/which-gacha-to-pull' },
     ],
   },
   {

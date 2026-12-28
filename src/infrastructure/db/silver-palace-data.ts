@@ -28,7 +28,7 @@ export const SILVER_PALACE_GAME = {
   platforms: ['PC (Official Client & Epic Games Store)', 'PlayStation 5', 'iOS', 'Android'],
   iconUrl: '/banners/home/icons/portal_icon_087.webp',
   bannerUrl: '/banners/games/silver-palace-hero-detective.jpg',
-  updatedAt: 'Dec 24, 2026',
+  updatedAt: 'Dec 28, 2026',
   statusLabel: 'Global Launch Live · Dec 14, 2026',
 } as const;
 
@@ -629,5 +629,9 @@ export const SILVER_PALACE_FAQS: ReadonlyArray<SilverPalaceFaqItem> = [
   {
     q: 'How does the Silver Palace gacha pity system work?',
     a: 'Pulls are called Revelations across Repertoires (characters, 100-pull hard pity with 0.8% base / ~1.8% consolidated 5-star rate) and Monologues (Motives/weapons, 80-pull hard pity). Hitting the 100-pull ceiling guarantees the featured limited character, and pity carries over across limited banners.',
+  },
+  {
+    q: 'When does Silver Palace Version 1.1 release?',
+    a: 'Silver Palace Version 1.1 ("Of Bygone Dreams and First Snow") is scheduled for January 25, 2027, following the Dec 14 launch version ("Burned to Cinders").',
   },
 ];
