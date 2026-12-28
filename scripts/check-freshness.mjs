@@ -64,7 +64,7 @@ if (fs.existsSync(dbDir)) {
 }
 
 const liveResults = [];
-const seoEndpoints = ['sitemap.xml', 'sitemap-index.xml', 'robots.txt', 'llms.txt'];
+const seoEndpoints = ['sitemap.xml', 'sitemap-index.xml', 'robots.txt', 'llms.txt', 'ads.txt'];
 const seoResults = [];
 const mojiRe = /\u00e2\u20ac\u201d|\u00e2\u20ac\u201c|\u00c2\u00b7|\u00e2\u2020\u2019|\u00e2\u02dc\u2026|\u00e2\u02dc\u2020|\u00e2\u20ac\u00a2|\uFFFD/g;
 if (!SKIP_LIVE) {

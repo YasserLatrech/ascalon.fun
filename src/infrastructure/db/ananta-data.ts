@@ -27,14 +27,14 @@ export const ANANTA_GAME = {
   subtitle: 'Urban Open-World Action RPG (No Character Gacha)',
   developer: 'Naked Rain (NetEase Games)',
   publisher: 'NetEase Games',
-  launchDateLabel: 'January 15, 2027 (Global Launch)',
-  launchIso: '2027-01-15T00:00:00+09:00',
+  launchDateLabel: 'January 15, 2027 · 02:00 UTC (Global Launch)',
+  launchIso: '2027-01-15T02:00:00Z',
   platforms: ['PC (Steam & NetEase Launcher)', 'PlayStation 5', 'iOS', 'Android'],
   cities: ['Nova City', 'Chongxiao (Lingyun)'],
   iconUrl: '/banners/home/icons/portal_icon_116.webp',
   bannerUrl: '/banners/games/ananta-official-en.webp',
-  updatedAt: 'Dec 24, 2026',
-  statusLabel: 'Global Launch Hub · Jan 15, 2027 (31M+ Pre-Reg)',
+  updatedAt: 'Dec 28, 2026',
+  statusLabel: 'Global Launch Hub · Jan 15, 2027 · 02:00 UTC',
 } as const;
 
 export const ANANTA_GALLERY: ReadonlyArray<{ readonly src: string; readonly label: string }> = [
@@ -240,28 +240,64 @@ export const ANANTA_SYSTEMS: ReadonlyArray<AnantaSystemTopic> = [
 ];
 
 export const ANANTA_PC_SPECS: ReadonlyArray<AnantaPcSpecRow> = [
-  { label: 'Operating System', spec: 'Windows 10 / 11 (64-bit)' },
-  { label: 'Processor (CPU)', spec: 'Intel Core i5-9400F or AMD Ryzen 7 3700X' },
-  { label: 'Graphics (GPU)', spec: 'NVIDIA GeForce GTX 1060 (6GB VRAM)' },
-  { label: 'Memory (RAM)', spec: '16 GB RAM' },
-  { label: 'Storage', spec: '~40 GB available space (SSD strongly recommended for open-world asset streaming)' },
+  {
+    label: 'Operating System',
+    spec: 'Windows 10 (64-bit)',
+    recommended: 'Windows 10 / 11 (64-bit)',
+  },
+  {
+    label: 'Processor (CPU)',
+    spec: 'Intel Core i5-9400F / AMD Ryzen 7 3700X',
+    recommended: 'Intel Core i7-12700K / AMD Ryzen 9 9900X',
+  },
+  {
+    label: 'Graphics (GPU)',
+    spec: 'NVIDIA GeForce GTX 1060 (6GB VRAM)',
+    recommended: 'NVIDIA GeForce RTX 3080 (DLSS planned)',
+  },
+  {
+    label: 'Memory (RAM)',
+    spec: '16 GB RAM',
+    recommended: '32 GB RAM',
+  },
+  {
+    label: 'DirectX',
+    spec: 'Version 11',
+    recommended: 'Version 11',
+  },
+  {
+    label: 'Storage',
+    spec: '~40 GB available space (SSD recommended)',
+    recommended: '~100 GB available space (SSD recommended)',
+  },
+];
+
+export const ANANTA_LAUNCH_TIMES: ReadonlyArray<{
+  readonly region: string;
+  readonly localTime: string;
+}> = [
+  { region: 'UTC (Global)', localTime: 'Jan 15, 2027 · 02:00 UTC' },
+  { region: 'US East (EST)', localTime: 'Jan 14, 2027 · 9:00 PM EST' },
+  { region: 'US West (PST)', localTime: 'Jan 14, 2027 · 6:00 PM PST' },
+  { region: 'Europe (CET)', localTime: 'Jan 15, 2027 · 3:00 AM CET' },
+  { region: 'Japan / Korea (JST/KST)', localTime: 'Jan 15, 2027 · 11:00 AM JST' },
 ];
 
 export const ANANTA_FAQS: ReadonlyArray<AnantaFaqItem> = [
   {
     q: 'When does ANANTA (Project Mugen) launch globally?',
-    a: 'ANANTA is scheduled to launch globally on January 15, 2027 (with some Steam listings showing January 14 depending on local timezone) across PC, PlayStation 5, iOS, and Android.',
+    a: 'ANANTA launches globally on January 15, 2027 at 02:00 UTC (January 14 evening in US time zones: 9:00 PM EST / 6:00 PM PST) across PC (Steam & NetEase launcher), PlayStation 5, iOS, and Android.',
   },
   {
     q: 'Does ANANTA have character gacha banners?',
     a: 'No. Developers confirmed playable characters unlock naturally through story progression and exploration rather than character gacha pulls, with monetization focused on cosmetics, vehicles, and housing.',
   },
   {
-    q: 'What platforms support ANANTA at launch?',
-    a: 'ANANTA launches on Windows PC (Steam and NetEase launcher), PlayStation 5, iOS, and Android.',
+    q: 'What are the minimum and recommended PC requirements for ANANTA?',
+    a: 'Minimum specs list Windows 10 64-bit, i5-9400F / Ryzen 7 3700X, GTX 1060 6GB, 16 GB RAM, DirectX 11, and ~40 GB storage. Recommended specs list Windows 10/11 64-bit, i7-12700K / Ryzen 9 9900X, RTX 3080, 32 GB RAM, and ~100 GB SSD storage.',
   },
   {
-    q: 'What are the baseline PC requirements for ANANTA?',
-    a: 'Baseline specs list Windows 10/11 64-bit, Intel Core i5-9400F or Ryzen 7 3700X, GTX 1060 6GB GPU, 16 GB RAM, and ~40 GB of SSD storage.',
+    q: 'Does ANANTA support controllers and cross-save?',
+    a: 'Steam lists Partial Controller Support with Xbox, DualShock, and DualSense controllers supported (USB noted for PlayStation pads). Cross-platform play and progression tie to your NetEase account across PC, PS5, iOS, and Android.',
   },
 ];

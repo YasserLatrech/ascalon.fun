@@ -90,9 +90,9 @@ export default function AnantaGuidesPage() {
 
           <section className="rounded-xl border border-[#243049] bg-[#111726] p-3.5 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-black text-white">Verify PC &amp; SSD Readiness</h2>
+              <h2 className="text-sm font-black text-white">PC Specs, Launch Times &amp; Controller Guide</h2>
               <p className="text-xs text-[#cbd5e1]">
-                Confirm GTX 1060 6GB baseline specs and 40 GB SSD space before Jan 15 global pre-download.
+                Minimum GTX 1060 / 40 GB vs. Recommended RTX 3080 / 100 GB SSD, plus exact Jan 15, 2027 (02:00 UTC) regional release times.
               </p>
             </div>
             <Link

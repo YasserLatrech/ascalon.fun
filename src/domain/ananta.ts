@@ -28,6 +28,7 @@ export interface AnantaSystemTopic {
 export interface AnantaPcSpecRow {
   readonly label: string;
   readonly spec: string;
+  readonly recommended?: string;
 }
 
 export interface AnantaFaqItem {
