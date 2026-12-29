@@ -22,7 +22,7 @@ export const ARKNIGHTS_DATASET: GachaWikiDataset = {
     roleLabel: 'Branch / Role',
     weaponLabel: 'Rarity',
     hubIntro:
-      'Complete English strategy wiki for Arknights (updated Dec 24, 2026 · Crystallized Chaos, Standard Mlynar/Baseline & Kernel Eyjafjalla/Specter shops). Covers the top 24 SSS, SS+, and SS ★6 Operators led by Kal’tsit Esperanta, Wang, SilverAsh Alter, Tragodia, and Wiš’adel, exact 50/150/300/120-pull pity ceilings, meta squads, and Certificate Shop priorities.',
+      'Complete English strategy wiki for Arknights (updated Dec 29, 2026 · Crystallized Chaos, Standard Mlynar/Baseline & Kernel Hellagur/Mudrock rotation). Covers the top 24 SSS, SS+, and SS ★6 Operators led by Kal’tsit Esperanta, Wang, SilverAsh Alter, Tragodia, and Wiš’adel, exact 50/150/300/120-pull pity ceilings, meta squads, and Certificate Shop priorities.',
     footerNote: 'Arknights Strategy Wiki, Operator Tier List & Tactical Squad Formations.',
   },
   menuBanners: [
@@ -79,14 +79,14 @@ export const ARKNIGHTS_DATASET: GachaWikiDataset = {
       featuredNames: ['Mlynar', 'Baseline'],
     },
     {
-      id: 'ak-kernel-dec',
-      title: 'Kernel Headhunting (Eyjafjalla & Specter Exchange)',
-      period: 'Dec 15 – Dec 29, 2026 03:59 JST',
+      id: 'ak-kernel-dec29',
+      title: 'Kernel Headhunting (Hellagur & Mudrock Rerun)',
+      period: 'Dec 29, 2026 – Jan 12, 2027',
       priority: 'C',
       bannerUrl: '/banners/gacha/arknights/kernel-pool.webp',
       summary:
-        'Kernel Cert Shop features Eyjafjalla and Specter. Spend Kernel Certificates instead of Orundum and preserve pulls for quarterly Limited Headhunting banners (Jan/Apr/Jul/Oct).',
-      featuredNames: ['Eyjafjalla', 'Specter'],
+        'Kernel rotation featuring ★6 Hellagur and Mudrock alongside ★5 Andreana, Istina, and Ptilopsis. Spend Kernel Certificates rather than Orundum and save pulls for upcoming January Limited Headhunting.',
+      featuredNames: ['Hellagur', 'Mudrock', 'Andreana', 'Istina', 'Ptilopsis'],
     },
   ],
   rerollSummary:

@@ -22,7 +22,7 @@ export const SLIME_ISEKAI_MEMORIES_DATASET: GachaWikiDataset = {
     roleLabel: 'Class / Target',
     weaponLabel: 'Category',
     hubIntro:
-      'Complete English strategy wiki for That Time I Got Reincarnated as a Slime: ISEKAI Memories (updated Dec 24, 2026). Covers the top 20 SSS/SS/S Battle Characters + core SSS Protectors led by Blood-Severing Luminous, Labyrinth Veldora, 4.5th Anniv. Guy Crimson, and Pirate Carrera, both live The Eminence in Shadow Collab banners (Part.1 Alpha & Beta, Part.2 Shadow until Jan 31, 2027) and Demon Pirates On Stage! Part.1–3, plus 5-minute rerolling and promo codes.',
+      'Complete English strategy wiki for That Time I Got Reincarnated as a Slime: ISEKAI Memories (updated Dec 29, 2026). Covers the top 20 SSS/SS/S Battle Characters + core SSS Protectors led by Blood-Severing Luminous, Labyrinth Veldora, 4.5th Anniv. Guy Crimson, and Pirate Carrera, both live The Eminence in Shadow Collab banners (Part.1 Alpha & Beta, Part.2 Shadow until Jan 31, 2027) and Demon Pirates On Stage! Part.2–3, plus 5-minute rerolling and promo codes.',
     footerNote: 'Slime: Isekai Memories Strategy Wiki, Tier List, Protectors & Squad Builds.',
   },
   menuBanners: [
@@ -97,16 +97,6 @@ export const SLIME_ISEKAI_MEMORIES_DATASET: GachaWikiDataset = {
       summary:
         'SS-rank anti-Fire Water AoE powerhouse tailored for Valor Cup and Hero’s Cup high scores; optional skip if your roster already handles Fire stages.',
       featuredNames: ['Plunderer Esprit'],
-    },
-    {
-      id: 'slime-demon-pirates-1',
-      title: 'Demon Pirates On Stage! Part.1 (Agera & Azure Rain)',
-      period: 'Until Dec 28, 2026',
-      priority: 'S',
-      bannerUrl: '/banners/gacha/slime-isekai-memories/demon-pirates-part1.webp',
-      summary:
-        'Final days before Dec 28 close: features SSS Speed Protector Azure Rain (+100 max skill cost cap boost + Green/Omni conversion) alongside SS anti-Fire single-target nuker Agera.',
-      featuredNames: ['Azure Rain', 'Agera'],
     },
   ],
   rerollSummary:
