@@ -22,7 +22,7 @@ export const PIXEL_HEROES_DATASET: GachaWikiDataset = {
     roleLabel: 'Class / Role',
     weaponLabel: 'Hero Grade',
     hubIntro:
-      'Complete English strategy wiki for Pixel Heroes: Tales of Emond (updated Dec 25, 2026). Features full SSS–B Primal/Supreme/Radiant tier rankings led by Seki, Cain & Luna, Natsu, Lucy, Wendy, and Manti, Primal Sacred Artifact Dragon Undertaker notes, Wendy Rerun (Dec 17–30), Stargazing shard & Relic odds, 6 Formation guides, and 27 verified permanent Gift Codes.',
+      'Complete English strategy wiki for Pixel Heroes: Tales of Emond (updated Dec 31, 2026). Features full SSS–B Primal/Supreme/Radiant tier rankings led by Seki, Cain & Luna, Natsu, Lucy, Wendy, and Manti, Primal Sacred Artifact Dragon Undertaker notes, Ice & Snow Festival (until Jan 2), Stargazing shard & Relic odds, 6 Formation guides, and 27 verified permanent Gift Codes.',
     footerNote: 'Pixel Heroes Strategy Wiki, Tier List, Stargazing Guide & Redeem Codes.',
   },
   menuBanners: [
@@ -58,16 +58,6 @@ export const PIXEL_HEROES_DATASET: GachaWikiDataset = {
     },
   ],
   gachaBanners: [
-    {
-      id: 'px-wendy-rerun',
-      title: 'Primal Hero Wendy Rerun (Time-Limited Summon)',
-      period: 'Dec 17 – Dec 30, 2026 23:59',
-      priority: 'S',
-      bannerUrl: '/banners/gacha/pixel-heroes/wendy-rerun.webp',
-      summary:
-        'Targeted revival of Primal SSS AoE Attacker & Buffer/Debuffer Wendy (Dec 17 – Dec 30). Delivers wide AoE pressure alongside strong team buffs and enemy debuffs — skip only if finishing duplicate break points on Seki or Cain & Luna.',
-      featuredNames: ['Wendy'],
-    },
     {
       id: 'px-radiant-all6',
       title: 'Radiant Hero All-6 Simultaneous Revival Banner',

@@ -22,7 +22,7 @@ export const ARKNIGHTS_DATASET: GachaWikiDataset = {
     roleLabel: 'Branch / Role',
     weaponLabel: 'Rarity',
     hubIntro:
-      'Complete English strategy wiki for Arknights (updated Dec 29, 2026 · Crystallized Chaos, Standard Mlynar/Baseline & Kernel Hellagur/Mudrock rotation). Covers the top 24 SSS, SS+, and SS ★6 Operators led by Kal’tsit Esperanta, Wang, SilverAsh Alter, Tragodia, and Wiš’adel, exact 50/150/300/120-pull pity ceilings, meta squads, and Certificate Shop priorities.',
+      'Complete English strategy wiki for Arknights (updated Dec 31, 2026 · Dithyramb Unending Tragodia Rerun, Standard Mlynar/Baseline -> Titi/Reed Alter & Kernel Hellagur/Mudrock). Covers the top 24 SSS, SS+, and SS ★6 Operators led by Kal’tsit Esperanta, Wang, SilverAsh Alter, Tragodia, and Wiš’adel, exact 50/150/300/120-pull pity ceilings, meta squads, and Certificate Shop priorities.',
     footerNote: 'Arknights Strategy Wiki, Operator Tier List & Tactical Squad Formations.',
   },
   menuBanners: [
@@ -59,24 +59,24 @@ export const ARKNIGHTS_DATASET: GachaWikiDataset = {
   ],
   gachaBanners: [
     {
-      id: 'ak-crystallized-chaos',
-      title: 'Crystallized Chaos — Event Standard Headhunting (Afriza)',
-      period: 'Dec 17 – Dec 31, 2026 03:59 JST',
-      priority: 'A',
+      id: 'ak-dithyramb-rerun',
+      title: 'Dithyramb Unending — Tragodia Rerun',
+      period: 'Dec 26, 2026 – Jan 9, 2027',
+      priority: 'SS',
       bannerUrl: '/banners/gacha/arknights/crystallized-chaos.webp',
       summary:
-        'Single featured ★6 pickup for A-tier Bomber Caster ★6 Afriza (with ★5 Pedro & Cairn). Standard single-PU rule guarantees your next ★6 is Afriza if missed within 150 pulls.',
-      featuredNames: ['Afriza', 'Pedro', 'Cairn'],
+        'Active event rerun spotlighting SSS-tier ★6 Tragodia. High-value pull target for endgame CC and boss clears ahead of January’s Anniversary Limited banner.',
+      featuredNames: ['Tragodia'],
     },
     {
-      id: 'ak-standard-dec',
-      title: 'Standard Headhunting (Mlynar & Baseline Certificate Shop)',
-      period: 'Dec 18, 2026 – Jan 1, 2027 03:59 JST',
-      priority: 'B',
+      id: 'ak-standard-jan1',
+      title: 'Standard Headhunting (Titi & Reed the Flame Shadow Rerun)',
+      period: 'Jan 1 – Jan 15, 2027',
+      priority: 'S',
       bannerUrl: '/banners/gacha/arknights/joint-operation.webp',
       summary:
-        'Mlynar and Baseline are available in the Distinction Certificate Shop during this rotation — use gold certificates instead of Orundum and save pulls for quarterly Limited banners.',
-      featuredNames: ['Mlynar', 'Baseline'],
+        'Upcoming New Year Standard rotation spotlighting ★6 Titi and Reed the Flame Shadow. Consider saving Orundum for the expected Jan 11 Limited Anniversary banner.',
+      featuredNames: ['Titi', 'Reed the Flame Shadow'],
     },
     {
       id: 'ak-kernel-dec29',

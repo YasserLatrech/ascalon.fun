@@ -215,6 +215,11 @@ const nextConfig: NextConfig = {
         destination: '/sitemap.xml',
         permanent: true,
       },
+      {
+        source: '/starsavior/characters/wedding-carmen',
+        destination: '/starsavior/characters/bride-carmen',
+        permanent: true,
+      },
       ...standardWikiSlugs.map((slug) => ({
         source: `/${slug}/guides`,
         destination: `/${slug}`,
