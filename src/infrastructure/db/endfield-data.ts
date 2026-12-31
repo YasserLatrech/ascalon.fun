@@ -35,8 +35,8 @@ export const ENDFIELD_GAME = {
   platforms: ['PC (Steam, Official Client & Epic Games Store)', 'PlayStation 5', 'iOS', 'Android'],
   iconUrl: '/banners/home/icons/portal_icon_012.jpeg',
   bannerUrl: '/banners/games/endfield-hero.webp',
-  updatedAt: 'Dec 23, 2026',
-  statusLabel: 'Global & Steam · Ver 1.7',
+  updatedAt: 'Dec 31, 2026',
+  statusLabel: 'Global & Steam · Ver 2.0 Jan 7, 2027 (ENDFIELDV2)',
 } as const;
 
 export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
@@ -888,6 +888,13 @@ export const ENDFIELD_TEAMS: ReadonlyArray<EndfieldTeamComp> = [
 ];
 
 export const ENDFIELD_CODES: ReadonlyArray<EndfieldRedeemCode> = [
+  {
+    code: 'ENDFIELDV2',
+    status: 'Active',
+    rewards: 'Version 2.0 ("Pale End" · Jan 7, 2027) Broadcast Items & Commemorative Sticker',
+    deadline: 'Active · New Ver 2.0 Livestream Code (Dec 2026)',
+    platformNote: 'All Platforms',
+  },
   {
     code: 'ENDFIELDGIFT',
     status: 'Active',

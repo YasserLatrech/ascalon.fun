@@ -22,7 +22,7 @@ export const WIZARDRY_DAPHNE_DATASET: GachaWikiDataset = {
     roleLabel: 'Class',
     weaponLabel: 'Style',
     hubIntro:
-      'Complete English strategy wiki for Wizardry Variants Daphne (updated Dec 24, 2026). Covers the top 20 SSS, SS, and S Legendary Adventurers led by Alice, Lanavaille, Yuzunamiki, and Protagonist, active Monk class debut featuring Shamati (Closed-Eyed Sacred Fist) and Hadmun alongside the Anemone and 1.5th Anniv Abenius pickups, optimal 6-member Front/Back parties, and Tavern invite codes.',
+      'Complete English strategy wiki for Wizardry Variants Daphne (updated Dec 31, 2026). Covers the top 20 SSS, SS, and S Legendary Adventurers led by New Year Shrine Maiden Alice (SSS — top pull priority!), Alice, Lanavaille, Yuzunamiki, and Protagonist, active Monk class debut featuring Shamati alongside the Anemone pickup, optimal 6-member Front/Back parties, and Tavern invite codes.',
     footerNote: 'Wizardry Variants Daphne Strategy Wiki, Adventurer Tier List & Party Builds.',
   },
   menuBanners: [
@@ -59,14 +59,14 @@ export const WIZARDRY_DAPHNE_DATASET: GachaWikiDataset = {
   ],
   gachaBanners: [
     {
-      id: 'wd-anniv-abenius',
-      title: "Owen's Flash: 1.5th Anniversary Abenius Pickup",
-      period: 'Until Dec 31, 2026',
+      id: 'wd-new-year-alice',
+      title: 'New Year Shrine Maiden Alice (Snow-Sleeved Shrine Maiden) Pickup',
+      period: 'Active New Year 2027 Rotation',
       priority: 'SS',
-      bannerUrl: '/banners/gacha/wizardry-daphne/abenius-rerun.webp',
+      bannerUrl: '/banners/gacha/wizardry-daphne/which-banner.webp',
       summary:
-        'Top-priority active banner featuring SS-rank speed-farming powerhouse 1.5th Anniv Abenius with opening-turn preemptive strikes and follow-up attacks.',
-      featuredNames: ['1.5th Anniv Abenius', 'Abenius'],
+        'Top-priority New Year banner featuring SSS Priest/Mage New Year Alice: her inheritable passive refunds MP/SP on cast and merges with base Alice via Assimilation while adding damage-reduction utility for high-difficulty dungeons.',
+      featuredNames: ['New Year Alice', 'Alice'],
     },
     {
       id: 'wd-unfading-flower-anemone',
