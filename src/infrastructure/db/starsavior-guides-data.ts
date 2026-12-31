@@ -353,13 +353,13 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'promo-codes',
     title: 'Active Promo & Coupon Codes List and How to Redeem',
     category: 'Strategy',
-    updatedAt: 'Dec 23, 2026',
+    updatedAt: 'Dec 31, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_060.webp',
-    lead: 'Active Star Savior coupon code verified Dec 23, 2026: 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniversary Special Coins, valid until Jan 13, 2027 04:00 JST).',
+    lead: 'Active Star Savior coupon code verified Dec 31, 2026: 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniversary Special Coins, valid until Jan 13, 2027 14:59 UTC / 04:00 JST window).',
     sections: [
       {
         id: 'active-codes',
-        heading: 'Active Star Savior Coupon Code (Verified Dec 23, 2026)',
+        heading: 'Active Star Savior Coupon Code (Verified Dec 31, 2026)',
         paragraphs: [
           'Copy and redeem the active uppercase coupon code below before its JST expiration deadline:',
         ],
@@ -387,29 +387,41 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'dress-lacy-release-build',
     title: 'Lacy: Butterfly Dream (Buffed) & Carnelia: Nightfall\'s Eve Live Build & Pull Guide',
     category: 'Gacha',
-    updatedAt: 'Dec 23, 2026',
-    lead: 'Updated Dec 23 post-release guide for Limited Sun Assassin Lacy: Butterfly Dream (buffed Dec 17 to SSS, extended until Dec 25, 04:00 JST) and non-limited Moon Striker Carnelia: Nightfall\'s Eve (live until Jan 1, 2027, 04:00 JST): exact Mental Damage kit, stats, signature Arcanas & pull verdict.',
+    updatedAt: 'Dec 31, 2026',
+    lead: 'Updated Dec 31 Cafe Strega status: Dress Lacy ended Dec 25 and Dress Carnelia ends Jan 1, 2027 04:00 JST. Current featured pickup is SS Star Defender Sera (Dec 31 – Jan 15 JST) alongside the Roberta Rerun (Dec 24 – Jan 6).',
     sections: [
       {
         id: 'december-schedule',
-        heading: 'Live December 2026 New Year Pickup Schedule',
+        heading: 'December 2026 – January 2027 Pickup Schedule (Updated Dec 31)',
         paragraphs: [
-          'Following the Dec 17 balance update and maintenance, both headline December Saviors are live simultaneously alongside Bunnygirl Claire:',
+          'Following the Dec 31 Cafe Strega update, Sera & "Aah... My Mistake?" replace the concluded Dress Lacy and Bunnygirl Claire pickups alongside the ongoing Roberta Rerun:',
         ],
         table: {
           headers: ['Banner End Date (JST)', 'Featured Savior & Signature Arcana', 'Attribute / Class', 'Pool & Pull Priority'],
           rows: [
             [
-              'Dec 25, 2026 (Fri) 04:00',
-              'Lacy: Butterfly Dream + A Dedication to You (S-Tier)',
-              'Sun / Assassin (Elemental)',
-              'LIMITED (2nd Limited after Carmen: Eternal Promise!) · Extended after Dec 17 buff to SSS; #1 top priority (Char ★★★★★ / Arcana ★★★★★)',
+              'Jan 15, 2027 04:00 (LIVE)',
+              'Sera + Aah... My Mistake? (A-Tier Health)',
+              'Star / Defender (Mental)',
+              'Non-Limited · New SS Defender with party Barriers, AoE ATK Down, DEF Up & 75% Taunt (Pull 1 copy; skip Arcana)',
+            ],
+            [
+              'Jan 6, 2027 (LIVE RERUN)',
+              'Roberta + Responsibility Atop a Pile of Paperwork',
+              'Star / Striker',
+              'Rerun · Strong counter Star Striker; prioritize Sera first unless filling PvP/counter slots',
             ],
             [
               'Jan 1, 2027 (Fri) 04:00',
               'Carnelia: Nightfall\'s Eve + Dance at Dawn (A-Tier)',
               'Moon / Striker (Mental)',
-              'Non-Limited (joins Standard pool ~Feb 2027) · Provisional SSS Ultimate burst DPS (Char ★★★★★ / Arcana ★★★☆☆)',
+              'Ending — non-limited provisional SSS Ultimate burst DPS (joins Standard pool ~Feb 2027)',
+            ],
+            [
+              'Dec 25, 2026 (Ended)',
+              'Lacy: Butterfly Dream + A Dedication to You (S-Tier)',
+              'Sun / Assassin (Elemental)',
+              'LIMITED (2nd Limited) · Concluded Dec 25 after Dec 17 buff to SSS; watch future reruns',
             ],
             [
               'Dec 24, 2026 (Thu) 04:00',
@@ -1541,17 +1553,19 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'patch-notes',
     title: 'Latest Maintenance, Update & Balance Patch Notes Summary',
     category: 'Strategy',
-    updatedAt: 'Dec 23, 2026',
+    updatedAt: 'Dec 31, 2026',
     buttonBannerSrc: '/banners/starsavior/buttons/btn_061.webp',
-    lead: 'Chronological update log through Dec 23, 2026: Dec 18 Emergency Maint (Operation boss nerf + 100 Gems + Polaris Box), Dec 17 Update (Dress Carnelia, Dress Lacy buff & extension to Dec 25, Cosmo Gate P10, Sector 50, Interstellar 650 / Attribute 550), Dec 10 Maint (Bunny Claire, Maid Ceres Standard entry), and Dec 3 Dress Lacy launch.',
+    lead: 'Chronological update log through Dec 31, 2026: Dec 31 Cafe Strega Update (new SS Star Defender Sera, "Aah... My Mistake?" Arcana, "The Strega: La Vista Occulta" event & Hazel Jan 14 preview), Dec 24 Roberta Rerun, Dec 18 Emergency Maint & Dec 17 Update.',
     sections: [
       {
         id: 'recent-updates',
         heading: 'October – December 2026 Official Update & Maintenance Log',
         paragraphs: [
-          'Verified Star Savior live maintenance deployments, new events, compensation rewards, and bug fixes through December 23, 2026:',
+          'Verified Star Savior live maintenance deployments, new events, compensation rewards, and bug fixes through December 31, 2026:',
         ],
         bullets: [
+          'Dec 31, 2026 Cafe Strega Update (LIVE): Launched new non-limited SS Star Defender Sera (Mental Damage, #2 HP at 25,109, party-wide Barriers, AoE ATK Down, DEF Up & 75% AoE Taunt) and signature A-Tier Health Arcana "Aah... My Mistake?" (active Dec 31, 2026 – Jan 15, 2027 04:00 JST). Opened event "The Strega: La Vista Occulta" (Story & Assault stages under Battle > Candle Square > Event, through Jan 22, 2027 04:00 JST). Official dev notes & schedule preview upcoming Star Caster Hazel around Jan 14, 2027.',
+          'Dec 24, 2026 Pickup Rerun (LIVE): Launched Roberta SSR Rerun (Star Striker) alongside signature Arcana "Responsibility Atop a Pile of Paperwork" (active through Jan 6, 2027).',
           'Dec 18, 2026 Emergency Maintenance (15:30–16:30 JST): Compensation: Starlight Gems ×100 + Polaris Support Box ×1. Lowered stats and stage difficulty on select Operation bosses.',
           'Dec 17, 2026 Maintenance & Update (10:00–12:00 JST): Compensation: Starlight Gems ×100 + Standard Savior Observation Tickets ×2. Launched Carnelia: Nightfall\'s Eve (Moon Striker · Mental Damage) + Dance at Dawn Arcana (~Jan 1, 2027) + skin; buffed Lacy: Butterfly Dream (SSS) and extended her Limited pickup through Dec 25, 04:00 JST; launched Cosmo Gate P10 (Alpha / Orberos / Tilia); expanded Operations to Sector 50, Interstellar Corridor to Depth 650, Attribute Corridor to Depth 550, and Overload Cube content; improved Lacy: Butterfly Dream Extra Moment background quality.',
           'Dec 10, 2026 Scheduled Maintenance (10:00–13:00 JST): Compensation: Starlight Gems ×100 + Standard Savior Tickets ×3. Deployed Bunnygirl Claire & "The Perfect Bunny Girl" pickup (~Dec 24 JST) and added Maid Ceres to Standard Observation.',

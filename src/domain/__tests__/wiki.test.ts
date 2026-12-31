@@ -1732,7 +1732,8 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
 
     // Content freshness & Dec 23 2026 live parity + CTR/First-Mover SEO checks
     const patchGuide = getStarSaviorGuideBySlug('patch-notes');
-    expect(patchGuide?.updatedAt).toBe('Dec 23, 2026');
+    expect(patchGuide?.updatedAt).toBe('Dec 31, 2026');
+    expect(JSON.stringify(patchGuide)).toContain('Sera');
     expect(JSON.stringify(patchGuide)).toContain('Overload Cube');
     expect(JSON.stringify(patchGuide)).toContain('Intense Battle Requests');
     expect(JSON.stringify(patchGuide)).toContain('26THXCAPTAIN1ST');
@@ -1749,7 +1750,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(JSON.stringify(cosmoGuide)).toContain('Manifestation of Divergence');
 
     const dressLacyGuide = getStarSaviorGuideBySlug('dress-lacy-release-build');
-    expect(dressLacyGuide?.updatedAt).toBe('Dec 23, 2026');
+    expect(dressLacyGuide?.updatedAt).toBe('Dec 31, 2026');
     expect(indexableSlugs.has('dress-lacy-release-build')).toBe(true);
     expect(JSON.stringify(dressLacyGuide)).toContain('Dec 25, 2026');
     expect(JSON.stringify(dressLacyGuide)).toContain('Carnelia: Nightfall');
