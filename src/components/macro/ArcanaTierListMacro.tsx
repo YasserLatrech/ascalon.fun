@@ -111,7 +111,7 @@ export function ArcanaTierListMacro({ dataset }: { dataset: GameWikiDataset }) {
         />
 
         <p className="text-[13.5px] text-[#e8eff8] leading-relaxed">
-          This page presents the Star Savior Strongest Arcana Ranking (Tier List) and complete 87-card encyclopedia. Use this guide to check the best SSR, SR, and R Arcana Special Potentials, Training Tag bonuses (Power, Health, Endurance, Focus, Protect), and Rescue Journey event effects.
+          This page presents the Star Savior Strongest Arcana Ranking (Tier List) and complete 88-card encyclopedia. Use this guide to check the best SSR, SR, and R Arcana Special Potentials, Training Tag bonuses (Power, Health, Endurance, Focus, Protect), and Rescue Journey event effects.
         </p>
 
         {/* Top Ranking Switcher Table */}

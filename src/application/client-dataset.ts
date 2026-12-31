@@ -61,12 +61,22 @@ export function toTierListClientDataset(dataset: GameWikiDataset): GameWikiDatas
   };
 }
 
-/** Slim dataset DTO for `/starsavior/arcana`: omits heavy character kits while keeping footer icons. */
+/** Slim dataset DTO for `/starsavior/arcana`: omits heavy character kits and unused Arcana fields. */
 export function toArcanaClientDataset(dataset: GameWikiDataset): GameWikiDataset {
   return {
     game: dataset.game,
     characters: dataset.characters.map((c) => toSlimClientCharacter(c, {})),
-    arcana: dataset.arcana,
+    arcana: dataset.arcana.map((a) => ({
+      ...a,
+      bestHolderSlugs: [],
+      staticData: a.staticData
+        ? {
+            ...a.staticData,
+            cardArtUrl: undefined,
+            journeyEffects: [],
+          }
+        : undefined,
+    })),
     banners: [],
   };
 }

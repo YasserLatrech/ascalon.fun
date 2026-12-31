@@ -15,7 +15,7 @@ export const revalidate = 300;
 
 const PAGE_TITLE = 'Star Savior Arcana Tier List & All 88 Cards Database';
 const PAGE_DESC =
-  'Star Savior Strongest Arcana Tier List & complete 87-card SSR/SR/R encyclopedia. Filter by Power, Health, Endurance, Focus & Protect tags and Special Potentials.';
+  'Star Savior Strongest Arcana Tier List & complete 88-card SSR/SR/R encyclopedia (incl. "Aah... My Mistake?"). Filter by Power, Health, Endurance, Focus & Protect tags and Special Potentials.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -52,7 +52,7 @@ export default async function ArcanaTierListPage() {
           datasetSchema: {
             name: 'Star Savior All 88 Arcana Cards Dataset',
             description:
-              'Complete 87-card SSR, SR, and R Star Savior Arcana database covering Stat Tags (Power, Health, Endurance, Focus, Protect), tier rankings, and Special Potentials.',
+              'Complete 88-card SSR, SR, and R Star Savior Arcana database covering Stat Tags (Power, Health, Endurance, Focus, Protect), tier rankings, and Special Potentials.',
             variableMeasured: [
               'Arcana Tier',
               'Rarity',

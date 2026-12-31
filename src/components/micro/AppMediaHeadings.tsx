@@ -291,16 +291,16 @@ export function AppMediaIconCell({
       : 'h-[64px] w-[64px]';
   const maxW =
     size === 'lg'
-      ? 'w-[82px]'
+      ? 'w-[96px]'
       : size === 'sm'
-      ? 'w-[64px]'
+      ? 'w-[76px]'
       : size === 'xs'
-      ? 'w-full max-w-[64px] sm:max-w-[76px]'
-      : 'w-[72px]';
+      ? 'w-full max-w-[68px] sm:max-w-[80px]'
+      : 'w-[88px]';
   const labelCls =
     size === 'xs'
       ? 'mt-1 line-clamp-2 w-full text-[10px] sm:text-[10.5px] font-bold leading-tight text-[#e2e8f0] group-hover:text-[#60a5fa] break-words'
-      : 'mt-1 line-clamp-2 w-full text-[12.5px] font-bold leading-tight text-[#e2e8f0] group-hover:text-[#60a5fa]';
+      : 'mt-1.5 line-clamp-2 w-full text-[11.5px] font-bold leading-[1.2] text-[#e2e8f0] group-hover:text-[#60a5fa] break-words';
   const borderCls =
     rarity === 'SSR'
       ? 'border-[#eab308]/80 group-hover:border-[#fde047]'
