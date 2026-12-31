@@ -22,7 +22,7 @@ export const G_GENERATION_ETERNAL_DATASET: GachaWikiDataset = {
     roleLabel: 'Series',
     weaponLabel: 'Signature Trait',
     hubIntro:
-      'Complete English strategy wiki for SD Gundam G Generation Eternal (updated Dec 24, 2026). Covers the top 20 SSS and SS UR Mobile Suits led by God Gundam, Barbatos Lupus Rex, Wing Zero EW, 00 Raiser, V2 Assault-Buster, and Todesritter, Master League S19 (now live), Missing Link & Legend/Oberon banners ending Dec 31, and the Dec 31 New Year Limited URs (G-Self Perfect Pack, Destiny Gundam Spec II, Kabakali) alongside the Lacus/Destiny rerun.',
+      'Complete English strategy wiki for SD Gundam G Generation Eternal (updated Dec 31, 2026). Covers the top 20 SSS and SS UR Mobile Suits led by God Gundam, Barbatos Lupus Rex, Wing Zero EW, 00 Raiser, V2 Assault-Buster, and Todesritter, Master League S19 (now live), and the new Dec 31 New Year Limited URs (G-Self Perfect Pack, Destiny Gundam Spec II, Kabakali) alongside the Lacus/Destiny rerun.',
     footerNote: 'SD Gundam G Generation Eternal Strategy Wiki, UR Tier List & Master League Squads.',
   },
   menuBanners: [
@@ -59,33 +59,13 @@ export const G_GENERATION_ETERNAL_DATASET: GachaWikiDataset = {
   ],
   gachaBanners: [
     {
-      id: 'ggen-missing-link',
-      title: 'Missing Link Pickup: Limited UR Todesritter & Qubeley (ZZ)',
-      period: 'Until Dec 31, 2026 (11:29 JST)',
-      priority: 'S',
-      bannerUrl: '/banners/gacha/g-generation-eternal/missing-link.webp',
-      summary:
-        'Headlined by SSS Limited Attack UR Todesritter (Turn-1 Guaranteed Crit + Guts + Chloe Auto-CS double kills), alongside standard Quin Mantha (Annerose) and Limited Qubeley (ZZ) rerun.',
-      featuredNames: ['Todesritter', 'Qubeley (ZZ)', 'Quin Mantha'],
-    },
-    {
-      id: 'ggen-legend-oberon',
-      title: 'Legend Gundam & Oberon Pickup Assembly',
-      period: 'Until Dec 31, 2026 (11:29 JST)',
-      priority: 'B',
-      bannerUrl: '/banners/gacha/g-generation-eternal/legend-oberon.webp',
-      summary:
-        'Features standard UR Legend Gundam (S) and Support Oberon (S) alongside Large-Scale Offensive Vol. 3 and Destiny Impulse R Fierce Enemy Assault. Lower priority than Missing Link and the Dec 31 New Year Limited URs.',
-      featuredNames: ['Legend Gundam', 'Oberon'],
-    },
-    {
       id: 'ggen-master-league-19',
-      title: 'Dec 31 New Year Limited URs (G-Self / Destiny Spec II) & Master League S19',
-      period: 'Master League S19 Live · New URs Dec 31, 2026',
-      priority: 'S',
+      title: 'New Year Limited URs (G-Self / Destiny Spec II) & Master League S19',
+      period: 'Started Dec 31, 2026 · Master League S19 Live',
+      priority: 'SS',
       bannerUrl: '/banners/gacha/g-generation-eternal/livestream.webp',
       summary:
-        'Master League S19 is now live. Starting Dec 31, Limited UR G-Self (Perfect Pack), Limited UR Destiny Gundam Spec II, and permanent UR Kabakali debut alongside the Lacus & Destiny rerun — hold Diamonds for New Year Limited specs.',
+        'Live now following Dec 31 reset (Missing Link & Legend/Oberon pickups concluded): Limited UR G-Self (Perfect Pack), Limited UR Destiny Gundam Spec II, and permanent UR Kabakali debut alongside the Lacus & Destiny rerun.',
       featuredNames: ['Destiny Gundam Spec II', 'G-Self (Perfect Pack)', 'Kabakali'],
     },
   ],

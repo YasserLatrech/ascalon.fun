@@ -22,7 +22,7 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
     roleLabel: 'Rank / LS Focus',
     weaponLabel: 'Origin / Pool',
     hubIntro:
-      'Complete English strategy wiki for Puzzle & Dragons (updated Dec 27, 2026). Covers SSS–A Strongest Leader rankings led by Magnard, Yuirin, Maomao & Jinshi, Uryu Ishida, Byakuya Kuchiki, and Mami Tomoe, Super Godfest 59.0% pickup rate breakdown, the live 10-Stone NARUTO Collab (Dec 25 – Jan 11: Naruto, Kakashi, Jiraiya & NARUTO Badge trio), and December Thanksgiving rewards (Christmas 2026 ended Dec 25).',
+      'Complete English strategy wiki for Puzzle & Dragons (updated Dec 31, 2026). Covers SSS–A Strongest Leader rankings led by Magnard, Yuirin, Maomao & Jinshi, Uryu Ishida, Byakuya Kuchiki, and Mami Tomoe, Super Godfest 59.0% pickup rate breakdown, and the live 10-Stone NARUTO Collab (Dec 25 – Jan 11: Naruto, Kakashi, Jiraiya & NARUTO Badge trio).',
     footerNote: 'Puzzle & Dragons Strategy Wiki, Leader Tier List, Super Godfest & Template Teams.',
   },
   menuBanners: [
@@ -77,16 +77,6 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
       summary:
         'Live 10-Stone collab debut rated ★★★★★ for rerolling and ★★★★☆ overall. Grand Prizes are Naruto & Sasuke & Sakura (unlocks NARUTO Badge), Naruto Uzumaki (Light vertical-column loop, non-exchangeable), Kakashi Hatake (exchangeable), and Jiraiya (damage absorb + HP + cap loop). Includes free collab login pulls on Day 1, Day 5, and Day 10, plus Sasuke ¥3,600 bundle (30 Stones + Skin + Chibi Avatar).',
       featuredNames: ['Naruto Uzumaki', 'Kakashi Hatake', 'Naruto & Sasuke & Sakura', 'Jiraiya'],
-    },
-    {
-      id: 'pd-thanksgiving-colosseum',
-      title: 'Great Thanksgiving Event & Limit-Break Colosseums + ★9 Gift',
-      period: 'Dec 1 – Dec 31, 23:59 JST',
-      priority: 'A',
-      bannerUrl: '/banners/gacha/puzzle-and-dragons/colosseum-gift.webp',
-      summary:
-        'December Quest Dungeons + four type-locked Limit-Break Colosseums (Dragon/Atk, Machine/Balance, Devil/Physical, God/Healer) plus the Oshi-Fest Present letting players pick 1 free ★9 Fest Exclusive.',
-      featuredNames: ['Magnard', 'Yuirin', 'Trial Dark Kali'],
     },
   ],
   rerollSummary:
