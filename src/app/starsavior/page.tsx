@@ -9,9 +9,9 @@ import { JsonLd } from '@/components/micro/JsonLd';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Star Savior Wiki — Tier List, Reroll, Saviors & Arcana',
+  title: 'Star Savior Wiki — Tier List, Sera Banner, Saviors & Arcana',
   description:
-    'Complete Star Savior English strategy wiki (v2.4): Strongest Character & Arcana Tier Lists, Reroll Guide, Journey Event Checker, all 61 Saviors & 87 Arcana.',
+    'Complete Star Savior English strategy wiki (updated Dec 31): new SS Defender Sera banner, Roberta rerun, Tier Lists, Reroll Guide, Event Checker, 62 Saviors & 88 Arcana.',
   path: '/starsavior',
   ogImage: '/banners/starsavior/eyecatch/gameinfo_01.webp',
   ogImageAlt: 'Star Savior Complete English Strategy Wiki',

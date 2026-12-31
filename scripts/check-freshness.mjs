@@ -63,6 +63,18 @@ if (fs.existsSync(dbDir)) {
   }
 }
 
+// Also verify active LiveJstCountdown targets inside StarSaviorTopMacro.tsx (outside <details> archives)
+const topMacroPath = path.join(process.cwd(), 'src', 'components', 'macro', 'StarSaviorTopMacro.tsx');
+if (fs.existsSync(topMacroPath)) {
+  const macroSrc = fs.readFileSync(topMacroPath, 'utf8').replace(/<details[\s\S]*?<\/details>/g, '');
+  for (const m of macroSrc.matchAll(/targetIso="([^"]+)"/g)) {
+    const dt = new Date(m[1]);
+    if (!Number.isNaN(dt.getTime()) && dt.getTime() < today.getTime()) {
+      expiredAlerts.push({ file: 'StarSaviorTopMacro.tsx', period: m[1], expiredOn: dt.toISOString().slice(0, 10) });
+    }
+  }
+}
+
 const liveResults = [];
 const seoEndpoints = ['sitemap.xml', 'sitemap-index.xml', 'robots.txt', 'llms.txt', 'ads.txt'];
 const seoResults = [];
