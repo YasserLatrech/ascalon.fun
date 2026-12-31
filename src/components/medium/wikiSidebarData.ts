@@ -570,7 +570,7 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
     quickGuides: [],
     popularArticles: [
       {
-        title: 'Strongest Character Tier List (61 Ranked)',
+        title: 'Strongest Character Tier List (62 Ranked)',
         href: '/starsavior/tier-list',
         thumbUrl: '/banners/starsavior/eyecatch/rank_chars.webp',
       },
@@ -580,7 +580,7 @@ export const WIKI_SIDEBAR_METADATA: Record<string, WikiSidebarMetadata> = {
         thumbUrl: '/banners/starsavior/eyecatch/rank_reroll.webp',
       },
       {
-        title: 'Strongest Arcana Card Tier List (87 Cards)',
+        title: 'Strongest Arcana Card Tier List (88 Cards)',
         href: '/starsavior/arcana',
         thumbUrl: '/banners/starsavior/eyecatch/rank_arcana.webp',
       },
