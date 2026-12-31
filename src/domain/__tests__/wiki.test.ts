@@ -225,11 +225,11 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(parsed.shortcutsConfig).toHaveLength(4);
   });
 
-  it('validates all 61 Star Savior characters (53 SSR + 8 SR) with strict Zod schemas and 0 CJK in English fields', () => {
-    expect(STAR_SAVIOR_CHARACTERS_SEED.length).toBe(61);
+  it('validates all 62 Star Savior characters (54 SSR + 8 SR) with strict Zod schemas and 0 CJK in English fields', () => {
+    expect(STAR_SAVIOR_CHARACTERS_SEED.length).toBe(62);
     const ssrCount = STAR_SAVIOR_CHARACTERS_SEED.filter((c) => c.rarity === 'SSR').length;
     const srCount = STAR_SAVIOR_CHARACTERS_SEED.filter((c) => c.rarity === 'SR').length;
-    expect(ssrCount).toBe(53);
+    expect(ssrCount).toBe(54);
     expect(srCount).toBe(8);
 
     for (const [idx, c] of STAR_SAVIOR_CHARACTERS_SEED.entries()) {
@@ -249,9 +249,9 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     }
   });
 
-  it('validates all 87 real Arcana cards (52 SSR + 15 SR + 20 R) and 5 banners with 0 CJK in English fields', () => {
-    expect(STAR_SAVIOR_ARCANA_SEED.length).toBe(87);
-    expect(STAR_SAVIOR_ARCANA_SEED.filter((a) => a.rarity === 'SSR').length).toBe(52);
+  it('validates all 88 real Arcana cards (53 SSR + 15 SR + 20 R) and 5 banners with 0 CJK in English fields', () => {
+    expect(STAR_SAVIOR_ARCANA_SEED.length).toBe(88);
+    expect(STAR_SAVIOR_ARCANA_SEED.filter((a) => a.rarity === 'SSR').length).toBe(53);
     expect(STAR_SAVIOR_ARCANA_SEED.filter((a) => a.rarity === 'SR').length).toBe(15);
     expect(STAR_SAVIOR_ARCANA_SEED.filter((a) => a.rarity === 'R').length).toBe(20);
     expect(STAR_SAVIOR_BANNERS_SEED.length).toBe(5);
@@ -1772,7 +1772,10 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       const t = ch.staticData?.appMediaTier ?? ch.overallTier;
       ssCounts[t] = (ssCounts[t] ?? 0) + 1;
     }
-    expect(ssCounts).toEqual({ SSS: 8, SS: 13, S: 14, A: 12, B: 10, C: 4 });
+    expect(ssCounts).toEqual({ SSS: 8, SS: 14, S: 14, A: 12, B: 10, C: 4 });
+    expect(STAR_SAVIOR_BANNERS_SEED.some((b) => b.slug === 'sera-pickup-gacha')).toBe(
+      true
+    );
     expect(STAR_SAVIOR_BANNERS_SEED.some((b) => b.slug === 'dress-carnelia-pickup-gacha')).toBe(
       true
     );
@@ -1830,7 +1833,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
       STAR_SAVIOR_CHARACTERS_SEED.map((c) => c.slug),
       indexable.map((g) => g.slug)
     );
-    expect(sitemapEntries.length).toBe(214);
+    expect(sitemapEntries.length).toBe(215);
 
     const fullSitemapEntries = buildStarSaviorSitemapEntries(
       STAR_SAVIOR_CHARACTERS_SEED.map((c) => c.slug),
@@ -1856,7 +1859,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
         ].flatMap((w) => w.units.map((u) => `/${w.game.slug}/characters/${u.slug}`)),
       }
     );
-    expect(fullSitemapEntries.length).toBe(572);
+    expect(fullSitemapEntries.length).toBe(573);
     const fullSitemapXml = renderSitemapXml(fullSitemapEntries);
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/blue-archive/tier-list</loc>');
     expect(fullSitemapXml).toContain('<loc>https://ascalon.fun/wizardry-daphne/tier-list</loc>');
@@ -1942,7 +1945,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/teams</loc>');
     expect(xml).toContain('<loc>https://ascalon.fun/stella-sora/codes</loc>');
     expect(xml).toContain('<lastmod>2026-12-22</lastmod>');
-    expect([...xml.matchAll(/<loc>/g)].length).toBe(214);
+    expect([...xml.matchAll(/<loc>/g)].length).toBe(215);
 
     const sitemapIdxXml = renderSitemapIndexXml([
       { loc: 'https://ascalon.fun/sitemap.xml', lastmod: '2026-12-22' },

@@ -64,27 +64,27 @@ export function AppMediaTocBox({ items, title = 'Table of Contents' }: { items: 
 
 const LATEST_UPDATE_TABS = [
   {
-    key: 'coupons',
-    tabLabel: 'Active Code (Dec 23)',
-    title: 'Active Code Verified Dec 23: 26THXCAPTAIN1ST Live Until Jan 13!',
-    badge: 'UPDATED · DEC 23',
+    key: 'sera-banner',
+    tabLabel: 'Sera & Cafe Strega (Dec 31)',
+    title: 'LIVE NOW (Dec 31 – Jan 15 JST): Sera (SS Defender) & "Aah... My Mistake?"!',
+    badge: 'LIVE · NEW SS',
     description:
-      'Active: 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniversary Special Coins, valid until Jan 13, 2027 04:00 JST) — redeem via Account Settings → Coupon Entry.',
+      'Cafe Strega update is live! New non-limited Star Defender Sera (Mental Damage, #2 HP at 25,109) delivers frequent party Barriers, AoE ATK Down, DEF Up, and 75% AoE Taunt with +200% counter burst scaling (Pull 1 copy, LB0 ready!). Her A-Tier Health Arcana "Aah... My Mistake?" is skippable since Besta shares Indomitable Will. Event "The Strega: La Vista Occulta" runs through Jan 22, 04:00 JST!',
     links: [
-      { label: 'Active Coupon Code & Redeem Guide', href: '/starsavior/guides/promo-codes' },
-      { label: '10-Min Fast Reroll Guide & Tier List', href: '/starsavior/reroll' },
+      { label: 'Sera Full Build, Skills & Evaluation (SS)', href: '/starsavior/characters/sera' },
+      { label: '"Aah... My Mistake?" SSR Arcana Card', href: '/starsavior/arcana#arcana-80690539' },
     ],
   },
   {
-    key: 'dress-carnelia',
-    tabLabel: 'Dress Carnelia (Until Jan 1)',
-    title: 'Live Now: Carnelia: Nightfall’s Eve & Dance at Dawn (Until Dec 31 UTC / Jan 1 JST)!',
-    badge: 'LIVE · NEW SSS',
+    key: 'coupons',
+    tabLabel: 'Active Code (Jan 13)',
+    title: 'Active Code Verified: 26THXCAPTAIN1ST Live Until Jan 13!',
+    badge: 'ACTIVE CODE',
     description:
-      'Non-limited Moon Striker (Mental Damage) is live through Dec 31 UTC (Jan 1, 2027 04:00 JST) alongside her A-Tier Health Arcana "Dance at Dawn"! Earns provisional SSS for 5-Melody Ultimate resets and +75% self Crit DMG.',
+      'Active: 26THXCAPTAIN1ST (1,120 Starlight Gems + 300 1st Anniversary Special Coins, valid until Jan 13, 2027 14:59 UTC / 04:00 JST window) — redeem via Account Settings → Coupon Entry.',
     links: [
-      { label: 'Carnelia: Nightfall’s Eve Full Build & Skills', href: '/starsavior/characters/dress-carnelia' },
-      { label: 'Dance at Dawn SSR Arcana Card', href: '/starsavior/arcana#arcana-80658079' },
+      { label: 'Active Coupon Code & Redeem Guide', href: '/starsavior/guides/promo-codes' },
+      { label: '10-Min Fast Reroll Guide & Tier List', href: '/starsavior/reroll' },
     ],
   },
   {
@@ -100,6 +100,30 @@ const LATEST_UPDATE_TABS = [
     ],
   },
   {
+    key: 'dress-carnelia',
+    tabLabel: 'Dress Carnelia (Ends Jan 1)',
+    title: 'Ending / Concluded Jan 1: Carnelia: Nightfall’s Eve & Dance at Dawn!',
+    badge: 'ENDING · SSS',
+    description:
+      'Non-limited Moon Striker (Mental Damage) banner concludes Jan 1, 2027 04:00 JST alongside her A-Tier Health Arcana "Dance at Dawn". Expected to enter the Standard pool ~Feb 2027.',
+    links: [
+      { label: 'Carnelia: Nightfall’s Eve Full Build & Skills', href: '/starsavior/characters/dress-carnelia' },
+      { label: 'Dance at Dawn SSR Arcana Card', href: '/starsavior/arcana#arcana-80658079' },
+    ],
+  },
+  {
+    key: 'hazel-preview',
+    tabLabel: 'Hazel Preview (Jan 14)',
+    title: 'Upcoming Preview (Jan 14, 2027): Hazel (Star Caster · Cafe Strega)!',
+    badge: 'UPCOMING',
+    description:
+      'Dev notes & banner tracking point to Hazel (Cafe Strega Star Caster) arriving after Sera around Jan 14–15, 2027. Save remaining pulls if targeting her kit after picking up 1 copy of Sera.',
+    links: [
+      { label: 'Strongest Character Ranking (62 Saviors)', href: '/starsavior/tier-list' },
+      { label: 'Strongest Arcana Ranking (88 Cards)', href: '/starsavior/arcana' },
+    ],
+  },
+  {
     key: 'dress-lacy',
     tabLabel: 'Dress Lacy (Ended Dec 25)',
     title: 'Ended Dec 25: Lacy: Butterfly Dream (SSS Limited — Watch for Rerun)',
@@ -112,48 +136,12 @@ const LATEST_UPDATE_TABS = [
     ],
   },
   {
-    key: 'bunny-claire',
-    tabLabel: 'Bunny Claire (Ended Dec 24)',
-    title: 'Ended Dec 24: Bunnygirl Claire & "The Perfect Bunny Girl"',
-    badge: 'ENDED · SS',
-    description:
-      'SS-Tier Bunnygirl Claire and SS-Tier Power SSR Arcana "The Perfect Bunny Girl" concluded on Dec 24, 04:00 JST. Focus current pulls on Dress Carnelia (through Jan 1 JST) or save for New Year.',
-    links: [
-      { label: 'Active Gacha Priority Comparison (Save or Pull?)', href: '/starsavior/guides/which-gacha-to-pull' },
-      { label: 'Strongest Character Ranking', href: '/starsavior/tier-list' },
-    ],
-  },
-  {
-    key: 'dec-maintenance',
-    tabLabel: 'Dec 17–18 Patch & Maint',
-    title: 'Dec 18 Emergency Maint & Dec 17 Update (Cosmo Gate P10, Sector 50)!',
-    badge: 'PATCH · DEC 18',
-    description:
-      'Dec 18 Emergency Maint nerfed select Operation bosses (100 Gems + Polaris Box). Dec 17 launched Dress Carnelia, buffed & extended Dress Lacy, added Cosmo Gate P10 (Alpha/Orberos/Tilia), Sector 50, Interstellar Corridor 650, and Attribute Corridor 550.',
-    links: [
-      { label: 'Patch Notes & Maintenance Log', href: '/starsavior/guides/patch-notes' },
-      { label: 'Cosmo Gate Boss Guide', href: '/starsavior/guides/cosmo-gate' },
-    ],
-  },
-  {
-    key: 'custom-wishlist',
-    tabLabel: 'Custom Wishlist (+Gwen)',
-    title: 'Cosmic & Standard Custom Observation Updated (Gwen Added to Pool!)',
-    badge: 'GACHA',
-    description:
-      'Gwen has joined the Standard & Custom Observation pool! Lock in LB1+ Asherah: Waltz of Starlight alongside top Cosmic & standard SSRs using Standard Tickets.',
-    links: [
-      { label: 'Custom Observation Wishlist Priority', href: '/starsavior/guides/custom-observation' },
-      { label: 'Reroll Tier List & Stopping Line', href: '/starsavior/reroll' },
-    ],
-  },
-  {
     key: 'tier-update',
-    tabLabel: 'Strongest Ranking (Dec 23)',
-    title: 'Strongest Tier List (Dec 23 Verified) — All 8 SSS Saviors!',
-    badge: 'RECOMMENDED',
+    tabLabel: 'Tier List (Dec 31 · 62)',
+    title: 'Strongest Tier List (Dec 31 Updated) — 62 Saviors & 88 Arcana!',
+    badge: 'UPDATED · DEC 31',
     description:
-      '8 SSS Saviors: Carnelia: Nightfall’s Eve, Lacy: Butterfly Dream, Witch of Favoritism, Professor M, Amora, Smile: Sunshine Cat, Carmen: Eternal Promise, and Bunnygirl Charlotte!',
+      'Now updated with new SS Star Defender Sera (#2 HP 25,109) and her A-Tier Health Arcana "Aah... My Mistake?", joining the 8 SSS Saviors led by Carnelia: Nightfall’s Eve, Lacy: Butterfly Dream, Witch of Favoritism, Professor M, and Amora.',
     links: [
       { label: 'Strongest Character Ranking', href: '/starsavior/tier-list' },
       { label: 'Gauntlet (PvP) Strongest Ranking', href: '/starsavior/guides/pvp-tier-list' },

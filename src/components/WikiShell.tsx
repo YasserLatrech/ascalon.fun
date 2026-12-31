@@ -62,8 +62,8 @@ export function WikiShell({
     {
       heading: 'Database & Tools',
       links: [
-        { key: 'characters', label: 'All 61 Characters List', href: '/starsavior/characters', badge: '' },
-        { key: 'arcana-db', label: 'All 87 Arcana Cards List', href: '/starsavior/arcana#arcana-complete-database', badge: '' },
+        { key: 'characters', label: 'All 62 Characters List', href: '/starsavior/characters', badge: '' },
+        { key: 'arcana-db', label: 'All 88 Arcana Cards List', href: '/starsavior/arcana#arcana-complete-database', badge: '' },
         { key: 'event-checker', label: 'Journey Event Choice Checker', href: '/starsavior/guides/event-choice-checker', badge: '' },
         { key: 'char-stats', label: 'All Character Stats Table', href: '/starsavior/guides/character-stats-list', badge: '' },
       ],
@@ -423,10 +423,10 @@ export function WikiShell({
               Reroll Guide
             </Link>
             <Link prefetch={false} href="/starsavior/characters" className="px-3 py-0.5 hover:text-[#38bdf8]">
-              Characters (61)
+              Characters (62)
             </Link>
             <Link prefetch={false} href="/starsavior/arcana" className="px-3 py-0.5 hover:text-[#38bdf8]">
-              Arcana (87)
+              Arcana (88)
             </Link>
             <Link prefetch={false} href="/about" className="px-3 py-0.5 hover:text-[#38bdf8]">
               About

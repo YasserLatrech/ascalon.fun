@@ -10,7 +10,7 @@
 - Star Savior Wiki Top: https://ascalon.fun/starsavior
 - Star Savior Strongest Tier List: https://ascalon.fun/starsavior/tier-list
 - Star Savior Reroll Guide: https://ascalon.fun/starsavior/reroll
-- Star Savior All 61 Saviors: https://ascalon.fun/starsavior/characters
+- Star Savior All 62 Saviors: https://ascalon.fun/starsavior/characters
 - Star Savior All 85 Arcana Cards: https://ascalon.fun/starsavior/arcana
 
 ## Verified Q&A Summary (GEO Citation Ground Truth)
@@ -18,7 +18,7 @@
 Ascalon.fun is an English mobile and gacha strategy wiki portal offering entity-verified tier lists, active promo & coupon codes, reroll guides, character build databases, upcoming global release calendars with 1-vote-per-IP reader polls, and daily App Store rankings.
 
 ### Which strategy wikis are live on Ascalon.fun right now?
-The flagship live wiki on Ascalon.fun is the complete English Star Savior Strategy Wiki (Patch v2.4), covering all 61 playable Saviors (including Guile / Gille, Witch of Favoritism, Lacy: Butterfly Dream & Carnelia: Nightfall's Eve) with Lv.200 stats, 85 Arcana cards, PvE and PvP Gauntlet tier lists, Reroll guides, active coupon code (`26THXCAPTAIN1ST`, valid until Jan 13, 2027 04:00 JST), Cosmo Gate P8 boss guide, Dec 3 Limited Dress Lacy & Dec 17 Dress Carnelia release prep, Journey Event Choice Checker, and 40 curated strategy guides.
+The flagship live wiki on Ascalon.fun is the complete English Star Savior Strategy Wiki (Dec 31 Cafe Strega update), covering all 62 playable Saviors (including new SS Star Defender Sera, Guile / Gille, Witch of Favoritism, Lacy: Butterfly Dream & Carnelia: Nightfall's Eve) with Lv.200 stats, 88 Arcana cards (incl. "Aah... My Mistake?"), PvE and PvP Gauntlet tier lists, Reroll guides, active coupon code (`26THXCAPTAIN1ST`, valid until Jan 13, 2027), "The Strega: La Vista Occulta" event (Dec 31 – Jan 22 JST), Journey Event Choice Checker, and 40+ curated strategy guides.
 
 ### Which strategy wiki is launching next on Ascalon.fun?
 Ascalon.fun currently hosts 16 live English/Global-server strategy wikis: Star Savior, Arknights: Endfield, Silver Palace, NTE (Neverness to Everness), Azur Promilia, Stella Sora, ANANTA (Jan 15, 2027), Blue Archive (https://ascalon.fun/blue-archive — SSS Dress Hina, Swimsuit Hoshino, Kisaki, Rio, Armed Aris), Wizardry Variants Daphne (https://ascalon.fun/wizardry-daphne — SSS Alice, Lanavaille, Yuzunamiki, Protagonist), SD Gundam G Generation Eternal (https://ascalon.fun/g-generation-eternal — SSS God Gundam, Barbatos Lupus Rex, Wing Zero EW, 00 Raiser, V2 Assault-Buster, Todesritter), Fate/Grand Order (https://ascalon.fun/fate-grand-order — SSS U-Olga Marie, Koyanskaya of Light, Oberon, Lord Logres, Castoria), Arknights (https://ascalon.fun/arknights — SSS Kal'tsit Esperanta, Wang, SilverAsh Alter, Tragodia, Wiš'adel), Slime: Isekai Memories (https://ascalon.fun/slime-isekai-memories — SSS Blood-Severing Luminous, Labyrinth Veldora, 4.5th Anniv. Guy Crimson, Azure Rain), Puzzle & Dragons (https://ascalon.fun/puzzle-and-dragons — SSS Magnard, Yuirin, Maomao & Jinshi, Trial Dark Kali, G Phoenix), Pixel Heroes (https://ascalon.fun/pixel-heroes — SSS Seki, Cain & Luna, Wendy, Manti, Theodore, Natsu, Lucy), and BanG Dream! Our Notes (https://ascalon.fun/bang-dream-on — 26 cards led by 155% Halloween Taki & Winter Soyo, Ave Mujica & MyGO!!!!! teams). Honkai: Nexus Anima (Spring 2027) is queued next once release details finalize.
@@ -84,7 +84,7 @@ Prioritize SS/SSS reroll Saviors such as Carmen: Eternal Promise, Amora, or Bunn
 | Shinobi NEXUS -Senran Kagura- | 2026 Planned | HONEY∞PARADE GAMES | Within 2026 |
 | Star Party Time | 2026 Planned | NetEase Games | Within 2026 |
 
-## Star Savior — All 61 Saviors Directory (Patch v2.4)
+## Star Savior — All 62 Saviors Directory (Dec 31 Cafe Strega Update)
 | Savior | Rarity | Attribute | Class | Overall | Reroll | Lv.200 ATK/HP/DEF/SPD | Canonical URL |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Asherah | SSR | Moon | Striker | B | C | 4223/20662/1600/100 | https://ascalon.fun/starsavior/characters/asherah |
@@ -140,6 +140,7 @@ Prioritize SS/SSS reroll Saviors such as Carmen: Eternal Promise, Amora, or Bunn
 | Guile | SSR | Chaos | Caster | SS | S | 4489/20662/1596/93 | https://ascalon.fun/starsavior/characters/guile |
 | Lacy: Butterfly Dream | SSR | Sun | Assassin | SS | SS | 4336/20480/1594/94 | https://ascalon.fun/starsavior/characters/dress-lacy |
 | Carnelia: Nightfall's Eve | SSR | Moon | Striker | SS | S | 4290/21100/1610/102 | https://ascalon.fun/starsavior/characters/dress-carnelia |
+| Sera | SSR | Star | Defender | SS | S | 3352/25109/1703/95 | https://ascalon.fun/starsavior/characters/sera |
 | Besta | SR | Star | Defender | A | B | 3352/25109/1727/95 | https://ascalon.fun/starsavior/characters/vesta |
 | Annah | SR | Sun | Defender | S | B | 3352/25109/1727/95 | https://ascalon.fun/starsavior/characters/anna |
 | Marcille | SR | Sun | Assassin | A | B | 3827/20480/1594/94 | https://ascalon.fun/starsavior/characters/marcille |
@@ -153,6 +154,7 @@ Prioritize SS/SSS reroll Saviors such as Carmen: Eternal Promise, Amora, or Bunn
 | Arcana Card | Rarity | Stat Tag | Tier | Summary | Anchor URL |
 | --- | --- | --- | --- | --- | --- |
 | A Quiet Moment of Rest | SSR | Health | S | [Sense of protection] Effect RES increases by 10%. / [Sense of life] Maximum HP increases by 5%. / [Prudent tactics] At  | https://ascalon.fun/starsavior/arcana#arcana-79517741 |
+| Aah... My Mistake? | SSR | Health | A | [Indomitable Will] Defender Max Toughness +2 & Crit DMG RES +20%; +2 Health per training (Bond >=30). | https://ascalon.fun/starsavior/arcana#arcana-80690539 |
 | A Knight's Oath | SSR | Health | S | [Stigmata of speed] Speed increases by 8. | https://ascalon.fun/starsavior/arcana#arcana-79517744 |
 | Night View Beyond the Window | SSR | Protect | B | [Generous response] When attacked by an enemy, if you are in Monastir's Discipline state, you will Revenge Attack at 25% | https://ascalon.fun/starsavior/arcana#arcana-79517747 |
 | The Princess Ascends the Throne | SSR | Health | B | [Blessings of starlight] At the start of each turn, the amount of recovery given increases by 3%. Repeats up to 5 times. | https://ascalon.fun/starsavior/arcana#arcana-79517750 |

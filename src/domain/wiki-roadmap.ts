@@ -32,7 +32,7 @@ const PRIORITY_ROADMAP_BLUEPRINTS: ReadonlyArray<RoadmapBlueprint> = [
     launchWindow: 'LIVE NOW',
     publisher: 'STUDIOBSIDE',
     roadmapReason:
-      'Flagship active wiki on Ascalon.fun: 61 Saviors, 87 Arcana cards, Tier List, Reroll Guide, promo codes, Event Checker, and verified strategy guides.',
+      'Flagship active wiki on Ascalon.fun: 62 Saviors, 88 Arcana cards, Tier List, Reroll Guide, promo codes, Event Checker, and verified strategy guides.',
   },
   {
     id: 'arknights-endfield',

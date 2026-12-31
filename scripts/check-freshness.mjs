@@ -51,7 +51,7 @@ const dbDir = path.join(process.cwd(), 'src', 'infrastructure', 'db');
 if (fs.existsSync(dbDir)) {
   for (const name of fs.readdirSync(dbDir).filter((f) => f.endsWith('-data.ts')).sort()) {
     const content = fs.readFileSync(path.join(dbDir, name), 'utf8');
-    const periodMatches = [...content.matchAll(/period:\s*['"]([^'"]+)['"]/g)];
+    const periodMatches = [...content.matchAll(/(?:period|periodLabel|["']periodLabel["']):\s*['"]([^'"]+)['"]/g)];
     for (const m of periodMatches) {
       const p = m[1];
       if (/started |ended|expired|archive|concluded|bi-weekly|active standard|permanent|active dec \d{4}/i.test(p)) continue;

@@ -204,7 +204,7 @@ export const HOME_PORTAL_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: 'Which strategy wikis are live on Ascalon.fun right now?',
-    a: 'Ascalon.fun hosts 16 live English-server strategy wiki hubs: Star Savior (Patch v2.4, 61 Saviors, 87 Arcana), Arknights: Endfield (36 operators, AIC Factory guide), Azur Promilia (V1.0 tier list, 90/80 no-50/50 pity, Kibo & AZPR1126 code), NTE (Ver 1.4, 24 Espers & codes), Stella Sora (41 Trekkers, Star Tower Quiz & discs), Silver Palace (Dec 14 launch, 6 active codes, 20 builds & 4 meta teams), ANANTA (Jan 15 launch hub, 11 story-unlocked characters & PC specs), Blue Archive (20 SSS/SS Students, reroll & raid squads), Wizardry Variants Daphne (20 Legendary Adventurers, 6-member parties & invite codes), SD Gundam G Generation Eternal (20 UR Mobile Suits, Master League S19 squads & 500-Diamond codes), Fate/Grand Order (22 Servants & 90++ looping comps), Arknights (24 ★6 Operators & CC#5 squads), Slime: Isekai Memories (26 EX units & promo codes), Puzzle & Dragons (22 leaders/subs & 59% Super Godfest breakdown), Pixel Heroes (23 Primal/Supreme/Radiant heroes & 27 permanent gift codes), and BanG Dream! Our Notes (26 ranked cards led by 155% PERFECT+ Halloween Taki & Winter Soyo, 1-min 33-pull reroll & Ave Mujica builds).',
+    a: 'Ascalon.fun hosts 16 live English-server strategy wiki hubs: Star Savior (Dec 31 Sera update, 62 Saviors, 88 Arcana), Arknights: Endfield (36 operators, AIC Factory guide), Azur Promilia (V1.0 tier list, 90/80 no-50/50 pity, Kibo & AZPR1126 code), NTE (Ver 1.4, 24 Espers & codes), Stella Sora (41 Trekkers, Star Tower Quiz & discs), Silver Palace (Dec 14 launch, 6 active codes, 20 builds & 4 meta teams), ANANTA (Jan 15 launch hub, 11 story-unlocked characters & PC specs), Blue Archive (20 SSS/SS Students, reroll & raid squads), Wizardry Variants Daphne (20 Legendary Adventurers, 6-member parties & invite codes), SD Gundam G Generation Eternal (20 UR Mobile Suits, Master League S19 squads & 500-Diamond codes), Fate/Grand Order (22 Servants & 90++ looping comps), Arknights (24 ★6 Operators & CC#5 squads), Slime: Isekai Memories (26 EX units & promo codes), Puzzle & Dragons (22 leaders/subs & 59% Super Godfest breakdown), Pixel Heroes (23 Primal/Supreme/Radiant heroes & 27 permanent gift codes), and BanG Dream! Our Notes (26 ranked cards led by 155% PERFECT+ Halloween Taki & Winter Soyo, 1-min 33-pull reroll & Ave Mujica builds).',
   },
   {
     q: 'Which strategy wiki is launching next on Ascalon.fun?',
@@ -515,7 +515,7 @@ export function buildStarSaviorPortalJsonLd(patchVersion: string): Record<string
         name: 'Star Savior',
         alternateName: ['スターセイヴァー', 'StarSavior'],
         description:
-          'Star Savior is a Training RPG combining Rescue Journey character simulation, 87 Arcana training decks, and turn-based command battles across PC (Steam), iOS, and Android.',
+          'Star Savior is a Training RPG combining Rescue Journey character simulation, 88 Arcana training decks, and turn-based command battles across PC (Steam), iOS, and Android.',
         genre: ['Training RPG', 'Turn-Based RPG', 'Simulation RPG'],
         gamePlatform: ['PC (Steam)', 'iOS', 'Android'],
         operatingSystem: 'Windows, iOS, Android',
@@ -697,7 +697,7 @@ export const GUIDE_SPECIFIC_FAQS: Record<string, ReadonlyArray<{ q: string; a: s
   'event-choice-checker': [
     {
       q: 'How does the Star Savior Journey Event Choice Checker work?',
-      a: 'Search any of the 87 Arcana Events or 29 Rescue Journey Shared Events by title or card name to see exact stat gains, stamina costs, and skill hints for every dialogue choice before clicking in-game.',
+      a: 'Search any of the 88 Arcana Events or 29 Rescue Journey Shared Events by title or card name to see exact stat gains, stamina costs, and skill hints for every dialogue choice before clicking in-game.',
     },
   ],
 };
@@ -720,14 +720,14 @@ const PROMO_CODES_HOWTO_STEPS: ReadonlyArray<{ name: string; text: string }> = [
 export const STAR_SAVIOR_CHARACTERS_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   {
     q: 'How many playable Saviors are in the Star Savior database?',
-    a: 'Ascalon.fun indexes all 61 playable Star Savior units (53 SSR and 8 SR) with exact Lv.200 stats (ATK, HP, DEF, SPD), Attributes (Sun, Moon, Star, Order, Chaos), Classes, Resonance materials, and Voice Actors (CV).',
+    a: 'Ascalon.fun indexes all 62 playable Star Savior units (54 SSR and 8 SR) with exact Lv.200 stats (ATK, HP, DEF, SPD), Attributes (Sun, Moon, Star, Order, Chaos), Classes, Resonance materials, and Voice Actors (CV).',
   },
 ];
 
 export const STAR_SAVIOR_ARCANA_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   {
     q: 'How many Arcana cards exist in Star Savior and which stat tags matter most?',
-    a: 'There are 87 Arcana cards in Star Savior (52 SSR, 15 SR, and 20 R) categorized across Power, Health, Endurance, Focus, and Protect stat tags used to build Rescue Journey training decks.',
+    a: 'There are 88 Arcana cards in Star Savior (53 SSR, 15 SR, and 20 R) categorized across Power, Health, Endurance, Focus, and Protect stat tags used to build Rescue Journey training decks.',
   },
 ];
 
@@ -961,7 +961,7 @@ export function buildCharacterJsonLd(character: CharacterEntity): Record<string,
       buildBreadcrumbNode([
         { name: 'Ascalon.fun Home', path: '/' },
         { name: 'Star Savior Wiki', path: '/starsavior' },
-        { name: 'All 61 Characters', path: '/starsavior/characters' },
+        { name: 'All 62 Characters', path: '/starsavior/characters' },
         { name: displayName, path },
       ]),
       {

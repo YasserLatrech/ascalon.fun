@@ -54,7 +54,7 @@ export function buildGlobalSearchIndex(
     {
       id: 'hub:tier-list',
       category: 'Hub',
-      title: 'Strongest Character Tier List (All 61 Saviors)',
+      title: 'Strongest Character Tier List (All 62 Saviors)',
       subtitle: 'PvE, Boss & Gauntlet Meta Rankings (SSS – B Tier)',
       badge: 'TIER LIST',
       href: '/starsavior/tier-list',

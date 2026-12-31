@@ -46714,6 +46714,444 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
   },
   {
     "gameSlug": "starsavior",
+    "slug": "sera",
+    "name": "Sera",
+    "title": "Star Defender · Mental Damage",
+    "rarity": "SSR",
+    "element": "Star",
+    "role": "Defender",
+    "imageUrl": "/banners/starsavior/ext/184953_035y6-4a951ab4.webp",
+    "overallTier": "SS",
+    "rerollTier": "S",
+    "score": "0",
+    "summary": "SSR Star Defender (Mental Damage · Cafe Strega, Non-Limited) · Top-tier defensive sustain tank combining frequent full-party barriers (Special + Ultimate Counter) with AoE ATK Down, party DEF Up, and rare AoE Taunt · Stacks up to 50 Suspicious Opening (+2% DMG each) when hit, boosting her Counter Ultimate by +200% DMG at max stacks while Jump reduces all skill cooldowns.",
+    "recommendedDupes": "★☆☆ (Base LB0 Ready)",
+    "baseStats": {
+      "hp": 25109,
+      "hpRank": "2/62",
+      "hpBarPct": 99,
+      "spd": 95,
+      "spdRank": "34/62",
+      "spdBarPct": 82.6,
+      "atk": 3352,
+      "atkRank": "49/62",
+      "atkBarPct": 74.7,
+      "def": 1703,
+      "defRank": "11/62",
+      "defBarPct": 88.7,
+      "crit": 5,
+      "critRate": "5%",
+      "critDmg": "50%",
+      "effHit": "112%",
+      "effRes": "0%"
+    },
+    "skills": [
+      {
+        "name": "Joy of Pain",
+        "nameJp": "苦痛の喜悦",
+        "type": "Unique Passive",
+        "iconUrl": "/banners/starsavior/ext/151717_btz3q-dd94587b.webp",
+        "target": "Passive",
+        "cooldown": "",
+        "toughnessDamage": "0",
+        "novaForce": "0",
+        "spOrEnergyCost": "Passive",
+        "multiplierSummary": "Max HP +15% | Hit -> +1 Suspicious Opening (+4 if ST) & +1 Jump | Max Jump -> Barrier + All CD -1",
+        "scalingRows": [],
+        "exactDescription": "Increases Sera's Max HP by 15%. Whenever Sera is attacked, grants 1 unremovable Suspicious Opening stack (+4 extra when hit by a single-target attack = +5 total) and 1 Jump stack.\nAt turn start, if Jump is at maximum stacks, grants self a Barrier (15% Max HP) for 2 turns, reduces all skill cooldowns by 1 turn, and clears all Jump stacks.",
+        "novaBurst": "",
+        "tooltips": [
+          {
+            "title": "Suspicious Opening",
+            "detail": "Unremovable unique stack gained when attacked (+2% DMG per stack, up to 50 stacks)."
+          },
+          {
+            "title": "Jump",
+            "detail": "Boost stack (+1% DMG vs Moon per stack, up to 5 stacks); at max stacks triggers Barrier & All Skill CD -1 at turn start."
+          }
+        ]
+      },
+      {
+        "name": "Your Drink Is Ready",
+        "nameJp": "ご注文の飲み物になります",
+        "type": "Basic Skill",
+        "iconUrl": "/banners/starsavior/ext/151714_kgzo4-e30e8a10.webp",
+        "target": "Active Skill | Single Target",
+        "cooldown": "",
+        "toughnessDamage": "1",
+        "novaForce": "0",
+        "spOrEnergyCost": "Basic | Toughness: 1",
+        "multiplierSummary": "Damage: ATK 40% + HP 2.5% | +1 Jump",
+        "scalingRows": [
+          {
+            "category": "Damage",
+            "items": [
+              {
+                "value": "ATK 40% + HP 2.5%",
+                "iconUrl": "/banners/starsavior/ext/t-14039-20260318073733-8d660e9f.webp"
+              }
+            ]
+          }
+        ],
+        "exactDescription": "Spills a drink while attacking a single enemy (scales with Max HP) and grants 1 Jump stack to self.",
+        "novaBurst": "When attacking, temporarily increases own Fixed Toughness Damage by 1 and inflicts ATK Down (-30%) for 1 turn at 100% chance.",
+        "tooltips": [
+          {
+            "title": "ATK Down",
+            "detail": "Reduces target ATK by 30%."
+          }
+        ]
+      },
+      {
+        "name": "Today's Special Menu",
+        "nameJp": "今日のスペシャルメニュー",
+        "type": "Special Skill",
+        "iconUrl": "/banners/starsavior/ext/151715_jy3oh-a6059899.webp",
+        "target": "Active Skill | All Enemies",
+        "cooldown": "4 turns",
+        "toughnessDamage": "1",
+        "novaForce": "1",
+        "spOrEnergyCost": "CT: 4 turns | Toughness: 1",
+        "multiplierSummary": "Damage: ATK 40% + HP 2.375% | Party Barrier (2T) & AoE ATK Down (2T)",
+        "scalingRows": [
+          {
+            "category": "Damage",
+            "items": [
+              {
+                "value": "ATK 40% + HP 2.375%",
+                "iconUrl": "/banners/starsavior/ext/t-14039-20260318073733-8d660e9f.webp"
+              }
+            ]
+          }
+        ],
+        "exactDescription": "Throws a plate of mystery food at all enemies (scales with Max HP), granting all allies a Max HP-scaling Barrier for 2 turns, gaining 3 unremovable Suspicious Opening stacks, and inflicting AoE ATK Down (-30%) for 2 turns at 100% chance.",
+        "novaBurst": "When attacking, temporarily increases own Fixed Toughness Damage by 1.",
+        "tooltips": [
+          {
+            "title": "Barrier",
+            "detail": "Absorbs incoming damage in place of HP (scales with Sera Max HP)."
+          }
+        ]
+      },
+      {
+        "name": "Scolding Weather / Enough Fun for Now",
+        "nameJp": "叱り日和",
+        "type": "Ultimate Skill",
+        "iconUrl": "/banners/starsavior/ext/151716_w4ua9-57159fde.webp",
+        "target": "Active Skill | Self -> Counter",
+        "cooldown": "2 turns",
+        "toughnessDamage": "0",
+        "novaForce": "1",
+        "spOrEnergyCost": "CT: 2 turns | Self Counter",
+        "multiplierSummary": "Recover Toughness 3 | Barrier (HP 30%) + AoE Taunt (75%) | Counter: Party Barrier + DEF Up (3T) + DMG +200% at max stacks",
+        "scalingRows": [
+          {
+            "category": "Barrier",
+            "items": [
+              {
+                "value": "HP 30%",
+                "iconUrl": "/banners/starsavior/ext/t-14039-20260318073733-8d660e9f.webp"
+              }
+            ]
+          }
+        ],
+        "exactDescription": "Stumbles while serving and sits down: recovers 3 Toughness, grants self a Barrier (30% Max HP) and unremovable Peculiar Taste for 3 turns, and inflicts AoE Taunt (75% chance) for 1 turn, transforming Scolding Weather into [Enough Fun for Now].\n[Enough Fun for Now (Counter)]: After taking an attack while in Peculiar Taste, automatically counters — granting all allies Barrier + DEF Up (+30%) for 3 turns, adding 5 unremovable Suspicious Opening stacks, and clearing Peculiar Taste (increases DMG by +200% if Suspicious Opening is at max 50 stacks).",
+        "novaBurst": "Recovers 1 additional Toughness after using this skill.",
+        "tooltips": [
+          {
+            "title": "Peculiar Taste",
+            "detail": "Unremovable counter stance. Auto-triggers Enough Fun for Now after being attacked, then reverts to Scolding Weather on full cooldown."
+          },
+          {
+            "title": "Taunt",
+            "detail": "Forces affected enemies to use Basic Skills targeting the Taunt caster."
+          }
+        ]
+      }
+    ],
+    "bestArcanaSlugs": [
+      "arcana-80012824",
+      "arcana-79534223",
+      "arcana-79517741",
+      "arcana-79941760",
+      "arcana-80139832"
+    ],
+    "staticData": {
+      "nameJp": "セラ",
+      "pool": "Standard",
+      "attackType": "Mental Damage",
+      "attributeIconUrl": "/banners/starsavior/ext/t-27624-20251113062238-1c46f160.webp",
+      "classIconUrl": "/banners/starsavior/ext/t-9372-20251112031758-ba1bfde0.webp",
+      "illustUrl": "/banners/starsavior/ext/182407_ymta5-ab069650.webp",
+      "arkPointUrl": "/banners/starsavior/ext/153621_mihwo-e3ad0923.webp",
+      "pvpTier": "SS",
+      "pveTier": "SS",
+      "bossTier": "SS",
+      "appMediaTier": "SS",
+      "appMediaRerollTier": "S",
+      "evalBullets": [
+        "Star Defender providing rare, high-frequency party-wide Barriers alongside AoE ATK Down, party DEF Up (+30%), and 75% AoE Taunt",
+        "Counter-type Ultimate (\"Scolding Weather\" -> \"Enough Fun for Now\") recovers Toughness and auto-triggers party Barrier + DEF Up whenever attacked",
+        "Stacks up to 50 Suspicious Opening (+2% DMG each) when hit — granting +200% DMG on max-stack counter bursts as a strong sub-DPS",
+        "Jump max-stack reset reduces all skill cooldowns by 1 turn at turn start; zero duplicate dependency (fully effective at LB0, non-limited)"
+      ],
+      "partyTitle": "Offensive Defender Formation",
+      "recommendedParty": [
+        {
+          "slug": "sera",
+          "name": "Sera",
+          "nameJp": "セラ",
+          "iconUrl": "/banners/starsavior/ext/184953_035y6-4a951ab4.webp",
+          "position": "FRONT"
+        },
+        {
+          "slug": "emily",
+          "name": "Emilly",
+          "nameJp": "エミリー",
+          "iconUrl": "/banners/starsavior/ext/194443_qs2vo-ff5c04e7.webp",
+          "position": "FRONT"
+        },
+        {
+          "slug": "dress-carnelia",
+          "name": "Carnelia: Nightfall's Eve",
+          "nameJp": "ドレスカネリア",
+          "iconUrl": "/banners/starsavior/ext/225351_fs9ng-e02dfd57.webp",
+          "position": "BACK"
+        },
+        {
+          "slug": "bunny-charles",
+          "name": "Bunnygirl Charlotte",
+          "nameJp": "バニーシャルル",
+          "iconUrl": "/banners/starsavior/ext/182954_1clb6-7e9fc1f9.webp",
+          "position": "BACK"
+        }
+      ],
+      "partyNotes": [
+        "Sera requires zero strict team synergies — slot her into Operations, Corridors, or Gauntlet defenses whenever party-wide one-shot protection is needed.",
+        "Pair with Emilly for dual durable barriers or slot behind main DPS carriers like Carnelia: Nightfall's Eve and Bunnygirl Charlotte."
+      ],
+      "arcanaDeckTitle": "High-HP & Crit Counter Defender Deck",
+      "journeyTrainingPoints": [
+        "Prioritize Health training first so both Sera’s party-wide Barriers and Max HP-scaling attacks grow together.",
+        "Raise Power and Focus wherever possible for counter damage and 100% ATK Down / 75% Taunt landing consistency.",
+        "Pick Emilly’s Arcana (\"A Quiet Moment of Rest\") for Nova Force generation and Crit Rate potentials to maximize late-fight counter bursts."
+      ],
+      "substituteArcana": [],
+      "statPriorityMeters": [
+        {
+          "stat": "Power",
+          "statJp": "力",
+          "iconUrl": "/banners/starsavior/ext/102326_mpod4-e668e6f6.webp",
+          "segmentsOn": 3
+        },
+        {
+          "stat": "Health",
+          "statJp": "体力",
+          "iconUrl": "/banners/starsavior/ext/102325_nbx6e-e4714fa9.webp",
+          "segmentsOn": 5
+        },
+        {
+          "stat": "Endurance",
+          "statJp": "忍耐",
+          "iconUrl": "/banners/starsavior/ext/102325_nrs80-1149ab78.webp",
+          "segmentsOn": 2
+        },
+        {
+          "stat": "Focus",
+          "statJp": "集中",
+          "iconUrl": "/banners/starsavior/ext/102325_vmi62-55a6aa4f.webp",
+          "segmentsOn": 4
+        },
+        {
+          "stat": "Protect",
+          "statJp": "保護",
+          "iconUrl": "/banners/starsavior/ext/102326_03plv-58d602d6.webp",
+          "segmentsOn": 1
+        }
+      ],
+      "strengthsSections": [
+        {
+          "level": "h3",
+          "title": "High-Frequency Party Barriers & AoE Taunt",
+          "imageUrl": "",
+          "paragraphs": [
+            "Combines Special-skill party Barriers and AoE ATK Down with a counter Ultimate that refreshes party Barrier + DEF Up whenever Sera is struck, preventing team wipes across Operations and Cosmo Gate."
+          ]
+        },
+        {
+          "level": "h3",
+          "title": "Sub-DPS Counter Scaling (Up to +200% Max Stacks)",
+          "imageUrl": "",
+          "paragraphs": [
+            "Unlike pure tanks such as Haydee, Sera gains Suspicious Opening stacks on every hit (+5 per single-target attack) and unleashes massive counter bursts once stacked — keep HP first and supplement Crit Rate via substats."
+          ]
+        }
+      ],
+      "journeyStats": {
+        "power": 10,
+        "vitality": 180,
+        "endurance": 30,
+        "focus": 190,
+        "protection": 10
+      },
+      "equipment": {
+        "pveSets": [
+          "Health Set (4pc: Max HP%)",
+          "Barrier Set (2pc: HP / Eff RES)"
+        ],
+        "pvpSets": [
+          "Health Set (4pc: Max HP%)",
+          "Accuracy Set (2pc: Effect Hit)"
+        ],
+        "pveSetDetails": [
+          {
+            "name": "Health Set (4pc: Max HP%)",
+            "shortName": "Health",
+            "iconUrl": "/banners/starsavior/ext/191248_hgadx-5c100d9d.webp",
+            "effect": "HP"
+          },
+          {
+            "name": "Barrier Set (2pc: HP / Eff RES)",
+            "shortName": "Barrier",
+            "iconUrl": "/banners/starsavior/ext/191250_lq382-da03e33d.webp",
+            "effect": "HP Effect RES"
+          }
+        ],
+        "pvpSetDetails": [
+          {
+            "name": "Health Set (4pc: Max HP%)",
+            "shortName": "Health",
+            "iconUrl": "/banners/starsavior/ext/191248_hgadx-5c100d9d.webp",
+            "effect": "HP"
+          },
+          {
+            "name": "Accuracy Set (2pc: Effect Hit)",
+            "shortName": "Accuracy",
+            "iconUrl": "/banners/starsavior/ext/191249_9fv1i-59286813.webp",
+            "effect": "Effect Hit"
+          }
+        ],
+        "necklaceMain": "Speed",
+        "necklaceIconUrl": "/banners/starsavior/ext/190119_38kec-a1b1e0e2.webp",
+        "ringMain": "HP (%)",
+        "ringIconUrl": "/banners/starsavior/ext/190119_ncgp0-4739fdfc.webp",
+        "subStats": "Crit Rate / Crit DMG / HP(%) / Effect Hit"
+      },
+      "hardPotential": {
+        "name": "Starlight Trail BX2",
+        "iconUrl": "/banners/starsavior/ext/120713_nq5gy-1e0cc758.webp",
+        "effect": "Maximum HP increases by 12%. After receiving an attack, there is a 25% chance to recover HP proportional to Max HP (alternative: BX5 for HP +8% & Crit Rate +5%)."
+      },
+      "dupeRating": "★☆☆",
+      "dupeSummary": "★☆☆ (Complete at Base LB0 — dupes boost Passive Max HP & Barrier scaling from 5% to 15%; recommended to pull 1 copy, non-limited)",
+      "limitBreaks": [],
+      "skillPriority": [
+        {
+          "skillType": "Special Skill",
+          "priority": "★★☆",
+          "recLevel": "Lv.6｜Lv.8"
+        },
+        {
+          "skillType": "Ultimate Skill",
+          "priority": "★★☆",
+          "recLevel": "Lv.7｜Lv.10"
+        },
+        {
+          "skillType": "Basic Skill",
+          "priority": "★☆☆",
+          "recLevel": "Lv.7"
+        }
+      ],
+      "skillLevelProgression": {
+        "basic": [
+          {
+            "level": "7",
+            "effect": "Damage Dealt +2%"
+          }
+        ],
+        "special": [
+          {
+            "level": "6",
+            "effect": "Cooldown -1 turn"
+          },
+          {
+            "level": "8",
+            "effect": "ATK Down chance +15%"
+          }
+        ],
+        "ultimate": [
+          {
+            "level": "7",
+            "effect": "Damage Dealt +3%"
+          },
+          {
+            "level": "10",
+            "effect": "Barrier +3%"
+          }
+        ]
+      },
+      "preAwakeningSkills": [],
+      "resonancePotentials": [
+        {
+          "name": "Sense of Life",
+          "effect": "Max HP increases by 5%."
+        },
+        {
+          "name": "Sense of Focus",
+          "effect": "Effect Hit increases by 10%."
+        },
+        {
+          "name": "Skill of Life",
+          "effect": "Max HP increases by 2%."
+        }
+      ],
+      "resonanceStages": [],
+      "resonanceTotalMaterials": [
+        {
+          "name": "Ether Dust",
+          "count": 400,
+          "iconUrl": "/banners/starsavior/ext/140541_4s8yj-d44fa6b8.webp"
+        },
+        {
+          "name": "Shape-Memory Alloy",
+          "count": 24,
+          "iconUrl": "/banners/starsavior/ext/141907_l0qwx-168e9fd1.webp"
+        },
+        {
+          "name": "Crystal of Dawn Light I",
+          "count": 56,
+          "iconUrl": "/banners/starsavior/ext/152954_3o9p8-d80358d8.webp"
+        },
+        {
+          "name": "Breath of Life I",
+          "count": 28,
+          "iconUrl": "/banners/starsavior/ext/153116_8sdjg-6a2cdf4f.webp"
+        },
+        {
+          "name": "Crystal of Dawn Light II",
+          "count": 28,
+          "iconUrl": "/banners/starsavior/ext/170056_pcnou-8bf3a3e1.webp"
+        },
+        {
+          "name": "Breath of Life II",
+          "count": 14,
+          "iconUrl": "/banners/starsavior/ext/170047_z6qa7-8e13839e.webp"
+        }
+      ],
+      "gifts": [],
+      "profile": {
+        "cv": "Rie Tanaka",
+        "affiliation": "Cafe Strega",
+        "birthday": "May 12th",
+        "height": "162cm",
+        "origin": "Cafe Strega",
+        "obtain": "Pickup Observation (Dec 31, 2026 – Jan 15, 2027 04:00 JST) / Non-Limited",
+        "bio": "An obedient yet endearingly clumsy waitress working alongside Hazel at Cafe Strega. Her gentle smile hides a peculiar fondness for taking hits in battle."
+      }
+    }
+  },
+  {
+    "gameSlug": "starsavior",
     "slug": "vesta",
     "name": "Besta",
     "title": "Western Reclamation Force · Impact damage",
@@ -62933,6 +63371,151 @@ export const STAR_SAVIOR_ARCANA_SEED = ([
       "appMediaTier": "A",
       "rerollTier": "B"
     }
+  },
+  {
+    "gameSlug": "starsavior",
+    "slug": "arcana-80690539",
+    "name": "Aah... My Mistake?",
+    "rarity": "SSR",
+    "category": "SSR Arcana",
+    "subType": "Health · Defender Bonus",
+    "imageUrl": "/banners/starsavior/ext/185941_d7gj2-40745efd.webp",
+    "tier": "A",
+    "score": "0",
+    "effectSummary": "[Focus Proficiency] Effect Hit +4%. / [Indomitable Will] (Defender Only) Max Toughness +2; when attacked while not Toughness Broken, Crit DMG RES +20%. / [Focus Talent] Effect Hit +6%. / [Life Proficiency] Max HP +2%.",
+    "stats": {
+      "Tag": "Health",
+      "Class Bonus": "Defender Bonus",
+      "Stat Bonus": "Toughness Bonus",
+      "Featured Unit": "Sera"
+    },
+    "bestHolderSlugs": [
+      "sera"
+    ],
+    "staticData": {
+      "nameJp": "ああ…間違えちゃった",
+      "cardArtUrl": "/banners/starsavior/ext/185942_ulbm5-d2e9178c.webp",
+      "statTag": "Health",
+      "statTagIconUrl": "/banners/starsavior/ext/t-51607-20251118080315-c7ebfdc2.webp",
+      "characterName": "Sera",
+      "characterIconUrl": "/banners/starsavior/ext/184953_035y6-4a951ab4.webp",
+      "statBonusType": "Toughness Bonus",
+      "classBonus": "Defender Bonus",
+      "potentials": [
+        {
+          "name": "Focus Proficiency",
+          "effect": "Effect Hit increases by 4%."
+        },
+        {
+          "name": "Indomitable Will",
+          "effect": "Max Toughness +2. When attacked while not Toughness Broken, Crit DMG RES increases by 20%. (Defender Only)"
+        },
+        {
+          "name": "Focus Talent",
+          "effect": "Effect Hit increases by 6%."
+        },
+        {
+          "name": "Life Proficiency",
+          "effect": "Max HP increases by 2%."
+        }
+      ],
+      "uniqueEffect": {
+        "name": "Sweet Scolding",
+        "effect": "When Bond Points are 30 or higher, gain +2 extra Health stat during training.",
+        "unlockLevel": "Lv.35"
+      },
+      "journeyEffects": [
+        {
+          "label": "Initial Bond Points",
+          "value": "15"
+        },
+        {
+          "label": "Condition Effect",
+          "value": "6.08%"
+        },
+        {
+          "label": "Training Effect Up",
+          "value": "17.84%"
+        },
+        {
+          "label": "Extra Potential Points",
+          "value": "+4"
+        },
+        {
+          "label": "Hyper-Resonance Training Effect",
+          "value": "28.74%"
+        },
+        {
+          "label": "Resonance Training Rate",
+          "value": "380"
+        }
+      ],
+      "journeyEvents": [
+        {
+          "eventTitle": "Excuse Me, Actually I Am Sorry",
+          "choices": [
+            {
+              "choice": "Say Sera is at fault",
+              "outcomes": [
+                "Health +10",
+                "Condition +1"
+              ]
+            },
+            {
+              "choice": "Say Elisa is at fault",
+              "outcomes": [
+                "Focus +15",
+                "Protect +8"
+              ]
+            }
+          ]
+        },
+        {
+          "eventTitle": "Teach Me, Master!",
+          "choices": [
+            {
+              "choice": "No Choice Required",
+              "outcomes": [
+                "Health +8",
+                "Focus +15",
+                "[Focus Proficiency] Potential -10%"
+              ]
+            }
+          ]
+        },
+        {
+          "eventTitle": "Failure Went According to Plan",
+          "choices": [
+            {
+              "choice": "Say you did not see",
+              "outcomes": [
+                "Focus +15",
+                "Protect +12",
+                "Stamina +10",
+                "[Indomitable Will] Potential",
+                "[Focus Talent] Potential -10%"
+              ]
+            },
+            {
+              "choice": "Say you saw a little",
+              "outcomes": [
+                "Health +12",
+                "Stamina +10",
+                "[Indomitable Will] Potential",
+                "[Life Proficiency] Potential -10%"
+              ]
+            }
+          ]
+        }
+      ],
+      "evalBullets": [
+        "Solid Health-tag SSR Arcana with +4 Extra Potential Points and +2 Health per training (Bond >=30), making it strong statistically among Health decks.",
+        "Potentials mirror existing Besta Arcana (\"Indomitable Will\" Defender bonus), so it is skippable unless you specifically need extra Health-tag stats.",
+        "Crit-focused Defenders like Sera and Emilly often prefer Crit Rate decks over Toughness potentials."
+      ],
+      "appMediaTier": "A",
+      "rerollTier": "B"
+    }
   }
 ]).map((a) => ({
   ...a,
@@ -62943,47 +63526,32 @@ export const STAR_SAVIOR_ARCANA_SEED = ([
 export const STAR_SAVIOR_BANNERS_SEED = [
   {
     "gameSlug": "starsavior",
-    "slug": "dress-carnelia-pickup-gacha",
-    "title": "Carnelia: Nightfall's Eve & Dance at Dawn Pickup Observation",
-    "bannerType": "Character ★★★★★ · Arcana ★★★☆☆",
-    "imageUrl": "/banners/starsavior/ext/175836_dj0pm-2cb270bb.webp",
-    "periodLabel": "Active Until Jan 1, 2027 (Fri) 04:00 JST",
+    "slug": "sera-pickup-gacha",
+    "title": "Sera & Aah... My Mistake? Pickup Observation (Cafe Strega)",
+    "bannerType": "Character ★★★★★ · Arcana ★★☆☆☆",
+    "imageUrl": "/banners/starsavior/ext/182407_ymta5-ab069650.webp",
+    "periodLabel": "Active Dec 31, 2026 – Jan 15, 2027 04:00 JST",
     "verdict": "MUST PULL",
-    "reasoning": "Provisional SSS Moon Striker (Mental Damage) unleashing top-tier theoretical Ultimate burst with 5-Melody cooldown resets, +75% self Crit DMG, and 20% DEF Penetration alongside her A-Tier Health Arcana \"Dance at Dawn\". Non-limited (joins Standard pool ~Feb 2027).",
+    "reasoning": "New SS-Tier Star Defender (Mental Damage · Non-Limited) with rare high-frequency full-party Barriers, AoE ATK Down, party DEF Up, and 75% AoE Taunt. Pull 1 copy of Sera (fully functional at LB0); her A-Tier Health Arcana \"Aah... My Mistake?\" is skippable since Besta's Arcana shares the same Indomitable Will potential.",
     "featuredCharacterSlugs": [
-      "dress-carnelia",
-      "dress-lacy",
-      "bunny-charles"
+      "sera",
+      "emily",
+      "dress-carnelia"
     ]
   },
   {
     "gameSlug": "starsavior",
-    "slug": "dress-lacy-pickup-gacha",
-    "title": "Lacy: Butterfly Dream & A Dedication to You Limited Pickup (Extended)",
-    "bannerType": "Character ★★★★★ · Arcana ★★★★★",
-    "imageUrl": "/banners/starsavior/ext/181721_es64b-2b527665.webp",
-    "periodLabel": "Extended Until Dec 25 (Fri) 04:00 JST",
-    "verdict": "MUST PULL",
-    "reasoning": "Limited Sun Assassin buffed on Dec 17 to SSS overall, with her banner extended to Dec 25 JST. Unconditionally resets Ultimate cooldown with Extra Turn, stacks up to +90% Ultimate DMG, heals, and buffs team SPD alongside S-Tier Power Arcana \"A Dedication to You\" (+15% ATK, +30% Ult DMG).",
-    "featuredCharacterSlugs": [
-      "dress-lacy",
-      "dress-carnelia",
-      "bunny-charles"
-    ]
-  },
-  {
-    "gameSlug": "starsavior",
-    "slug": "bunny-claire-pickup-gacha",
-    "title": "Bunnygirl Claire & The Perfect Bunny Girl Pickup Observation",
-    "bannerType": "Character ★★★★★ · Arcana ★★★★☆",
-    "imageUrl": "/banners/starsavior/ext/112422_bgjhe-744ee15e.webp",
-    "periodLabel": "Active Until Dec 24 (Thu) 04:00 JST",
+    "slug": "roberta-rerun-pickup-gacha",
+    "title": "Roberta & Responsibility Atop a Pile of Paperwork (Rerun)",
+    "bannerType": "Character ★★★★☆ · Arcana ★★★☆☆",
+    "imageUrl": "/banners/starsavior/ext/201812_ic1f4-7e2c4157.webp",
+    "periodLabel": "Active Dec 24, 2026 – Jan 6, 2027",
     "verdict": "HIGH VALUE",
-    "reasoning": "SS-Tier Bunnygirl Claire pickup alongside SS-Tier Power SSR Arcana \"The Perfect Bunny Girl\" through Dec 24 JST. Strong pickup value, though prioritize Limited Lacy: Butterfly Dream before her extended Dec 25 deadline.",
+    "reasoning": "Targeted rerun of counter-heavy Star Striker Roberta alongside her signature SSR Arcana \"Responsibility Atop a Pile of Paperwork\". Prioritize securing 1 copy of new SS Defender Sera first unless rounding out Gauntlet/counter rosters.",
     "featuredCharacterSlugs": [
-      "bunny-claire",
-      "amora",
-      "professor-m"
+      "roberta",
+      "sera",
+      "bunny-charles"
     ]
   },
   {
@@ -62994,7 +63562,7 @@ export const STAR_SAVIOR_BANNERS_SEED = [
     "imageUrl": "/banners/starsavior/ext/ARCANA_KINGDOM_SHIELDER_SSR_01-59a4db87.webp",
     "periodLabel": "Permanent Observation Pool",
     "verdict": "HIGH VALUE",
-    "reasoning": "Select your priority SSR Saviors and Power/Endurance SSR Arcana cards to complete your 4-unit core formation.",
+    "reasoning": "Select your priority SSR Saviors and Power/Health SSR Arcana cards to complete your 4-unit core formation. Save limited tickets for Sera or Hazel (Jan 14 preview).",
     "featuredCharacterSlugs": [
       "amora",
       "professor-m",
@@ -63003,17 +63571,32 @@ export const STAR_SAVIOR_BANNERS_SEED = [
   },
   {
     "gameSlug": "starsavior",
-    "slug": "witch-of-favoritism-pickup-gacha",
-    "title": "1st Anniversary: Witch of Favoritism & Guile Pickup (Concluded)",
-    "bannerType": "Character ★★★★★ · Arcana ★★★★★",
-    "imageUrl": "/banners/starsavior/ext/210647_cnjo4-643a57ec.webp",
-    "periodLabel": "Concluded Dec 4 (Fri) 04:00 JST",
+    "slug": "dress-carnelia-pickup-gacha",
+    "title": "Carnelia: Nightfall's Eve & Dance at Dawn (Ending / Concluded)",
+    "bannerType": "Character ★★★★★ · Arcana ★★★☆☆",
+    "imageUrl": "/banners/starsavior/ext/175836_dj0pm-2cb270bb.webp",
+    "periodLabel": "Concluded Jan 1, 2027 04:00 JST",
     "verdict": "CONCLUDED",
-    "reasoning": "Concluded 1st Anniversary banners featuring SSS Order Striker Witch of Favoritism and Chaos Caster Guile alongside SSR Arcanas \"Faded Dream\" and \"Endless Dance\".",
+    "reasoning": "Provisional SSS Moon Striker (non-limited, expected to join Standard/Custom pool ~Feb 2027) alongside A-Tier Health Arcana \"Dance at Dawn\".",
     "featuredCharacterSlugs": [
-      "witch-of-favoritism",
-      "guile",
-      "professor-m"
+      "dress-carnelia",
+      "dress-lacy",
+      "bunny-charles"
+    ]
+  },
+  {
+    "gameSlug": "starsavior",
+    "slug": "dress-lacy-pickup-gacha",
+    "title": "Lacy: Butterfly Dream & A Dedication to You (Concluded)",
+    "bannerType": "Character ★★★★★ · Arcana ★★★★★",
+    "imageUrl": "/banners/starsavior/ext/181721_es64b-2b527665.webp",
+    "periodLabel": "Concluded Dec 25, 2026 04:00 JST",
+    "verdict": "CONCLUDED",
+    "reasoning": "Limited Sun Assassin buffed on Dec 17 to SSS overall. Watch future Limited reruns alongside S-Tier Power Arcana \"A Dedication to You\".",
+    "featuredCharacterSlugs": [
+      "dress-lacy",
+      "dress-carnelia",
+      "bunny-charles"
     ]
   }
 ];
