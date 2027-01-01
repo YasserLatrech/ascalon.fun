@@ -550,7 +550,7 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
           rows: [
             ['Sera & "Aah... My Mistake?" (Cafe Strega)', 'Jan 15, 2027 04:00', 'Char ★★★★★ / Arcana ★★☆☆☆', '#1 Priority: Pull 1 copy of SS Defender Sera (LB0 ready, non-limited); skip Arcana'],
             ['Roberta Rerun & Paperwork Arcana', 'Jan 6, 2027', 'Char ★★★★☆ / Arcana ★★★☆☆', '#2 Rerun: Strong counter Star Striker — pull after securing Sera if needed for PvP/PvE'],
-            ['Hazel (Cafe Strega Preview)', 'Starts ~Jan 14, 2027', 'Upcoming Star Caster', 'Hold spare pulls after Sera to evaluate Hazel\'s full release kit'],
+            ['Hazel (Cafe Strega Preview)', 'Starts Jan 14, 2027 (Wed)', 'Star Caster (CV Kanna Nakamura)', 'Boost Ultimate CD reset + heavy Bleed preview — hold spare pulls after Sera'],
             ['Custom / Standard Observation', 'Permanent', 'Wishlist Standard + Cosmic', 'Updated through Gwen — spend Standard Tickets only, save Starlight Gems'],
             ['Dress Carnelia / Dress Lacy / Bunnygirl Claire', 'Ended Jan 1 / Dec 25 / Dec 24', 'Archive', 'Concluded — watch Standard pool (~Feb 2027 for Dress Carnelia) or future reruns'],
           ],

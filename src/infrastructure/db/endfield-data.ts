@@ -35,8 +35,8 @@ export const ENDFIELD_GAME = {
   platforms: ['PC (Steam, Official Client & Epic Games Store)', 'PlayStation 5', 'iOS', 'Android'],
   iconUrl: '/banners/home/icons/portal_icon_012.jpeg',
   bannerUrl: '/banners/games/endfield-hero.webp',
-  updatedAt: 'Dec 31, 2026',
-  statusLabel: 'Global & Steam · Ver 2.0 Jan 7, 2027 (ENDFIELDV2)',
+  updatedAt: 'Jan 1, 2027',
+  statusLabel: 'Global & Steam · Ver 2.0 "The Pallid\'s End" Jan 7, 2027 (ENDFIELDV2)',
 } as const;
 
 export const ENDFIELD_OPERATORS: ReadonlyArray<EndfieldOperator> = [
@@ -891,9 +891,9 @@ export const ENDFIELD_CODES: ReadonlyArray<EndfieldRedeemCode> = [
   {
     code: 'ENDFIELDV2',
     status: 'Active',
-    rewards: 'Version 2.0 ("Pale End" · Jan 7, 2027) Broadcast Items & Commemorative Sticker',
-    deadline: 'Active · New Ver 2.0 Livestream Code (Dec 2026)',
-    platformNote: 'All Platforms',
+    rewards: 'T-Creds ×107,000 & 1st Anniversary Transparent Card Sticker (Ver 2.0 "The Pallid\'s End" · Jan 7, 2027)',
+    deadline: 'Redeem before Jan 7, 2027 Maintenance',
+    platformNote: 'All Platforms · Plus 2,000 Oroberyl via Official Ver 2.0 Pre-Reg',
   },
   {
     code: 'ENDFIELDGIFT',

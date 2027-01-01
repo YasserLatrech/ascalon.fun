@@ -65,7 +65,7 @@ export const FATE_GRAND_ORDER_DATASET: GachaWikiDataset = {
       priority: 'S',
       bannerUrl: '/banners/gacha/fate-grand-order/winter-camp.webp',
       summary:
-        'First-ever Caster headliner for an FGO New Year banner! Noble Phantasm "Garan-no-Dou (Unframed Scarred)" paired with an NP-consumption engine: drains 10% NP when under 100% on attacks/turn end to grant self 3-turn NP DMG Up, changes her NP card type to match a chosen ally, and consumes 20% NP to unlock her special empty-gauge NP state. Also features new NY CEs (★5 Yakuyoke no Isshi, ★4 Akiruru Toshi no Kochira kara, ★3 Kohitsutachi no Chinmoku).',
+        'First-ever Caster headliner for an FGO New Year banner! AoE Arts NP "Garan-no-Dou (Unframed Scarlet)" carries Sky-attribute Special Attack (OC) and adds AoE Buff Removal, NP Drain (+self NP), DEF Down, and Crit Stars while in Dark Deception state. S1 (Puppeteer EX) switches her NP card type to match a chosen ally (3T) + ATK Up/OC+2; S2 (Offensive Puppet A) grants target ally Q/A/B Up + Crit DMG + 30% NP charge; S3 (Bottomless Universe EX) enables 0% NP gauge firing or party NP support. Features new NY CEs (★5 Yakuyoke no Isshi, ★4 Akiruru Toshi no Kochira kara, ★3 Kohitsutachi no Chinmoku).',
       featuredNames: ['Aozaki Touko (Caster)'],
     },
     {

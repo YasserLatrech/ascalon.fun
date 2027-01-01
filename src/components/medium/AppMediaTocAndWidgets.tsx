@@ -114,10 +114,10 @@ const LATEST_UPDATE_TABS = [
   {
     key: 'hazel-preview',
     tabLabel: 'Hazel Preview (Jan 14)',
-    title: 'Upcoming Preview (Jan 14, 2027): Hazel (Star Caster · Cafe Strega)!',
+    title: 'Upcoming Preview (Jan 14, 2027): Hazel (Star Caster · CV Kanna Nakamura)!',
     badge: 'UPCOMING',
     description:
-      'Dev notes & banner tracking point to Hazel (Cafe Strega Star Caster) arriving after Sera around Jan 14–15, 2027. Save remaining pulls if targeting her kit after picking up 1 copy of Sera.',
+      'Confirmed Cafe Strega Star Caster arriving Jan 14, 2027 (Wed)! Kit preview highlights a Boost-triggered Ultimate cooldown reset for frequent Ultimate casting plus heavy Bleed application. Save spare pulls after grabbing 1 copy of Sera.',
     links: [
       { label: 'Strongest Character Ranking (62 Saviors)', href: '/starsavior/tier-list' },
       { label: 'Strongest Arcana Ranking (88 Cards)', href: '/starsavior/arcana' },
