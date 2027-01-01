@@ -9,8 +9,8 @@ export const FATE_GRAND_ORDER_DATASET: GachaWikiDataset = {
     publisher: 'Aniplex / LASENGLE',
     genre: ['Command Card RPG', 'Turn-Based RPG', 'Story RPG'],
     platforms: ['iOS', 'Android'],
-    patchLabel: 'Dec 24, 2026 · Christmas 2026 PU1–PU3 Live',
-    updatedAt: 'Dec 24, 2026',
+    patchLabel: 'Jan 1, 2027 · New Year 2027 (Aozaki Touko & 56-Pool GSSR)',
+    updatedAt: 'Jan 1, 2027',
     iconUrl: '/banners/games/fate-grand-order-icon.webp',
     bannerUrl: '/banners/games/fate-grand-order-hero.webp',
     cardBannerUrl: '/banners/menu/fate-grand-order/tier-list.webp',
@@ -22,7 +22,7 @@ export const FATE_GRAND_ORDER_DATASET: GachaWikiDataset = {
     roleLabel: 'NP Card Type',
     weaponLabel: 'Availability',
     hubIntro:
-      'Complete English strategy wiki for Fate/Grand Order (updated Dec 24, 2026 · Christmas 2026 PU1–PU3 Live). Covers the farming-weighted 90++ SSS/S/A Servant Tier List led by U-Olga Marie, Koyanskaya of Light, Oberon, and Lord Logres, active Christmas 2026 PU1–PU3 banners (★5 Lancer Jeanne d’Arc Alter Santa & Welfare Caster Amakusa Shirou Santa) following the Dec 23 close of pre-release pickups, full 330-pull pity rules, and New Year 2027 saving strategy.',
+      'Complete English strategy wiki for Fate/Grand Order (updated Jan 1, 2027 · New Year 2027 Campaign Live). Covers the farming-weighted 90++ SSS/S/A Servant Tier List led by U-Olga Marie, Koyanskaya of Light, Oberon, and Lord Logres, active New Year 2027 Pickup featuring limited ★5 Caster Aozaki Touko (first-ever New Year Caster!), the 56-pool Gender × NP Type GSSR (up to 2 pulls), the 1-time Unsummoned ★5 Guaranteed GSSR, and full 330-pull pity rules.',
     footerNote: 'Fate/Grand Order Strategy Wiki, Servant Tier List & System Loop Comps.',
   },
   menuBanners: [
@@ -59,34 +59,34 @@ export const FATE_GRAND_ORDER_DATASET: GachaWikiDataset = {
   ],
   gachaBanners: [
     {
-      id: 'fgo-xmas26-main-event',
-      title: "Christmas 2026 Pickup 1: Jeanne d'Arc Alter Santa (★5 Lancer)",
-      period: 'Live Now · Christmas 2026 Event',
-      priority: 'B',
-      bannerUrl: '/banners/gacha/fate-grand-order/christmas-2026.webp',
+      id: 'fgo-ny27-touko',
+      title: 'New Year 2027 Pickup: Aozaki Touko (★5 Limited Caster)',
+      period: 'Jan 1 – Jan 15, 2027 · 12:59 JST',
+      priority: 'S',
+      bannerUrl: '/banners/gacha/fate-grand-order/winter-camp.webp',
       summary:
-        'A~A+ Arts/Quick Wave-1 farmer with 30% party NP charge and Overcharge boost (Chaotic trait niche). Optional pull compared to holding Saint Quartz for New Year 2027 limited/GSSR summons.',
-      featuredNames: ["Jeanne d'Arc Alter Santa", 'Amakusa Shirou Santa'],
+        'First-ever Caster headliner for an FGO New Year banner! Noble Phantasm "Garan-no-Dou (Unframed Scarred)" paired with an NP-consumption engine: drains 10% NP when under 100% on attacks/turn end to grant self 3-turn NP DMG Up, changes her NP card type to match a chosen ally, and consumes 20% NP to unlock her special empty-gauge NP state. Also features new NY CEs (★5 Yakuyoke no Isshi, ★4 Akiruru Toshi no Kochira kara, ★3 Kohitsutachi no Chinmoku).',
+      featuredNames: ['Aozaki Touko (Caster)'],
     },
     {
-      id: 'fgo-xmas26-pu2',
-      title: 'Christmas 2026 Pickup 2',
-      period: 'Live Now · Christmas 2026 Event',
-      priority: 'B',
+      id: 'fgo-ny27-gssr-56',
+      title: 'New Year 2027 GSSR — 56 Pools (Gender × NP Type · Max 2 Pulls)',
+      period: 'Jan 1 – Jan 15, 2027 · 12:59 JST',
+      priority: 'SS',
       bannerUrl: '/banners/gacha/fate-grand-order/jeanne-atalante.webp',
       summary:
-        'Favorite-only pickup banner during Christmas 2026. Hold Saint Quartz for Jan 1 New Year 2027 banners unless targeting a specific featured Servant.',
-      featuredNames: ['Christmas 2026 PU2'],
+        '15 Paid Saint Quartz per 11-roll (+1 bonus Holy Grail each). Split into 56 tightly focused pools of just 3–4 limited ★5 Servants by Gender (Red/White) × NP Effect (AoE / Single Target / Support). You may pull up to 2 different pools (cannot pick the exact same pool twice).',
+      featuredNames: ['56 Limited Pools', '+1 Holy Grail'],
     },
     {
-      id: 'fgo-xmas26-pu3',
-      title: 'Christmas 2026 Pickup 3',
-      period: 'Live Now · Christmas 2026 Event',
-      priority: 'B',
+      id: 'fgo-ny27-unsummoned-gssr',
+      title: '2027 "First Time" ★5 Unsummoned Guaranteed GSSR (1 Pull)',
+      period: 'Jan 1 – Jan 15, 2027 · 12:59 JST',
+      priority: 'SS',
       bannerUrl: '/banners/gacha/fate-grand-order/christmas-2026.webp',
       summary:
-        'Third active Christmas 2026 banner rotation. Best treated as a skip for meta progression ahead of New Year 2027 limited and GSSR pools.',
-      featuredNames: ['Christmas 2026 PU3'],
+        '15 Paid Saint Quartz, strictly 1 time per Master (+1 bonus Holy Grail). Guarantees 1 ★5 Servant you have never summoned before from the Permanent, Story-Locked, and Limited pool released through 2026. Excludes Space Ereshkigal, Sodom’s Beast/Draco, U-Olga Marie, and new Aozaki Touko.',
+      featuredNames: ['Guaranteed New ★5', '+1 Holy Grail'],
     },
   ],
   rerollSummary:
@@ -917,6 +917,10 @@ export const FATE_GRAND_ORDER_DATASET: GachaWikiDataset = {
     {
       q: 'Does Fate/Grand Order’s 330-pull pity carry over?',
       a: 'No. Guaranteed Summon triggers on pull #330 (= 300 actual paid/free pulls = 900 Saint Quartz thanks to every 10-roll granting +1 bonus roll) per banner. It is repeatable post-9th Anniversary, resets if the featured ★5 drops early, and does NOT carry over across banners or daily PU shifts.',
+    },
+    {
+      q: 'How does the New Year 2027 56-Pool GSSR & Unsummoned ★5 GSSR work?',
+      a: 'From Jan 1 – Jan 15, 2027 (12:59 JST), FGO runs two separate Paid SQ banners (15 Paid SQ each, awarding +1 Holy Grail per roll). The main 2027 GSSR splits limited ★5 Servants into 56 pools (3–4 Servants each) by Gender × NP Type and allows up to 2 pulls across different pools. The separate "First Time" Unsummoned ★5 GSSR (1 pull only) guarantees an unowned ★5 released through 2026 (Permanent/Story/Limited), excluding Space Ereshkigal, Sodom’s Beast/Draco, U-Olga Marie, and Aozaki Touko.',
     },
     {
       q: 'Who should I pick with the Free Fuyuki ★5 Servant Selector?',

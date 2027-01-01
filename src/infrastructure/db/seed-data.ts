@@ -13091,7 +13091,7 @@ export const STAR_SAVIOR_CHARACTERS_SEED = ([
           "imageUrl": "/banners/starsavior/ext/165058_571ih-d77d20ee.webp",
           "paragraphs": [
             "Special Skill gives you a special buff called immunity, and you can also counter weakening effects such as attack debuffs and effects such as Action Gauge reduction.",
-            "You can't use it to remove reinforcements, so you can't rely on it anytime and anywhere, but it's great because it allows you to fight stably regardless of debuffs."
+            "You can't use it to dispel enemy buffs, so you can't rely on it anytime and anywhere, but it's great because it allows you to fight stably regardless of debuffs."
           ]
         },
         {
@@ -63572,7 +63572,7 @@ export const STAR_SAVIOR_BANNERS_SEED = [
   {
     "gameSlug": "starsavior",
     "slug": "dress-carnelia-pickup-gacha",
-    "title": "Carnelia: Nightfall's Eve & Dance at Dawn (Ending / Concluded)",
+    "title": "Carnelia: Nightfall's Eve & Dance at Dawn (Concluded)",
     "bannerType": "Character ★★★★★ · Arcana ★★★☆☆",
     "imageUrl": "/banners/starsavior/ext/175836_dj0pm-2cb270bb.webp",
     "periodLabel": "Concluded Jan 1, 2027 04:00 JST",

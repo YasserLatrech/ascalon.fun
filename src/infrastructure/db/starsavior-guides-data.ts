@@ -387,14 +387,14 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'dress-lacy-release-build',
     title: 'Lacy: Butterfly Dream (Buffed) & Carnelia: Nightfall\'s Eve Live Build & Pull Guide',
     category: 'Gacha',
-    updatedAt: 'Dec 31, 2026',
-    lead: 'Updated Dec 31 Cafe Strega status: Dress Lacy ended Dec 25 and Dress Carnelia ends Jan 1, 2027 04:00 JST. Current featured pickup is SS Star Defender Sera (Dec 31 – Jan 15 JST) alongside the Roberta Rerun (Dec 24 – Jan 6).',
+    updatedAt: 'Jan 1, 2027',
+    lead: 'Updated Jan 1, 2027 status: Dress Carnelia concluded Jan 1, 04:00 JST (Dress Lacy ended Dec 25). Active featured pickups are SS Star Defender Sera (Dec 31 – Jan 15 JST) and the Roberta Rerun (Dec 24 – Jan 6).',
     sections: [
       {
         id: 'december-schedule',
-        heading: 'December 2026 – January 2027 Pickup Schedule (Updated Dec 31)',
+        heading: 'December 2026 – January 2027 Pickup Schedule (Updated Jan 1)',
         paragraphs: [
-          'Following the Dec 31 Cafe Strega update, Sera & "Aah... My Mistake?" replace the concluded Dress Lacy and Bunnygirl Claire pickups alongside the ongoing Roberta Rerun:',
+          'Following the Dec 31 Cafe Strega update and the Jan 1, 04:00 JST close of Dress Carnelia, Sera & "Aah... My Mistake?" lead the active pool alongside the ongoing Roberta Rerun:',
         ],
         table: {
           headers: ['Banner End Date (JST)', 'Featured Savior & Signature Arcana', 'Attribute / Class', 'Pool & Pull Priority'],
@@ -412,10 +412,10 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
               'Rerun · Strong counter Star Striker; prioritize Sera first unless filling PvP/counter slots',
             ],
             [
-              'Jan 1, 2027 (Fri) 04:00',
+              'Jan 1, 2027 (Ended)',
               'Carnelia: Nightfall\'s Eve + Dance at Dawn (A-Tier)',
               'Moon / Striker (Mental)',
-              'Ending — non-limited provisional SSS Ultimate burst DPS (joins Standard pool ~Feb 2027)',
+              'Concluded Jan 1, 04:00 JST — non-limited provisional SSS Ultimate burst DPS (joins Standard pool ~Feb 2027)',
             ],
             [
               'Dec 25, 2026 (Ended)',
@@ -535,14 +535,14 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
     slug: 'which-gacha-to-pull',
     title: 'Which Gacha Banner Should You Pull Right Now? Priority Guide',
     category: 'Gacha',
-    updatedAt: 'Dec 31, 2026',
-    lead: 'Updated Dec 31 Cafe Strega banner priority: new SS Star Defender Sera (Dec 31 – Jan 15, 2027 JST — pull 1 copy, skip Arcana), Roberta Rerun (Dec 24 – Jan 6), Hazel preview (Jan 14), and Custom Observation (Permanent).',
+    updatedAt: 'Jan 1, 2027',
+    lead: 'Updated Jan 1, 2027 banner priority: new SS Star Defender Sera (Dec 31 – Jan 15, 2027 JST — pull 1 copy, skip Arcana), Roberta Rerun (Dec 24 – Jan 6), Hazel preview (Jan 14), and Custom Observation (Permanent). Dress Carnelia ended Jan 1.',
     sections: [
       {
         id: 'banner-comparison',
-        heading: 'Active Observation Banner Priority (Updated Dec 31, 2026)',
+        heading: 'Active Observation Banner Priority (Updated Jan 1, 2027)',
         paragraphs: [
-          'Focused Observation Records (mileage) carry over across Pickup banners! As of Dec 31, 2026, two main Pickup banners are active alongside Carnelia: Nightfall\'s Eve concluding Jan 1, 04:00 JST: new non-limited Star Defender Sera & "Aah... My Mistake?" (Dec 31 – Jan 15 JST) and the Roberta Rerun (Dec 24 – Jan 6, 2027).',
+          'Focused Observation Records (mileage) carry over across Pickup banners! As of Jan 1, 2027 (following Dress Carnelia\'s Jan 1, 04:00 JST conclusion), two main Pickup banners are active: new non-limited Star Defender Sera & "Aah... My Mistake?" (Dec 31 – Jan 15 JST) and the Roberta Rerun (Dec 24 – Jan 6, 2027).',
           'Prioritize securing 1 copy of SS-Tier Star Defender Sera first (fully functional at LB0, rare high-frequency full-party Barriers + AoE ATK Down + DEF Up + 75% AoE Taunt). Skip her A-Tier Health Arcana "Aah... My Mistake?" since Besta\'s Arcana shares the same Indomitable Will potential — save remaining gems for Hazel (Jan 14 Cafe Strega preview).',
         ],
         table: {
@@ -550,10 +550,9 @@ export const STAR_SAVIOR_GUIDES: StarSaviorGuideArticle[] = [
           rows: [
             ['Sera & "Aah... My Mistake?" (Cafe Strega)', 'Jan 15, 2027 04:00', 'Char ★★★★★ / Arcana ★★☆☆☆', '#1 Priority: Pull 1 copy of SS Defender Sera (LB0 ready, non-limited); skip Arcana'],
             ['Roberta Rerun & Paperwork Arcana', 'Jan 6, 2027', 'Char ★★★★☆ / Arcana ★★★☆☆', '#2 Rerun: Strong counter Star Striker — pull after securing Sera if needed for PvP/PvE'],
-            ['Carnelia: Nightfall\'s Eve & Dance at Dawn', 'Jan 1, 2027 04:00 (Ending)', 'Char ★★★★★ / Arcana ★★★☆☆', 'Ending — non-limited SSS Moon Striker joining Standard pool (~Feb 2027)'],
             ['Hazel (Cafe Strega Preview)', 'Starts ~Jan 14, 2027', 'Upcoming Star Caster', 'Hold spare pulls after Sera to evaluate Hazel\'s full release kit'],
             ['Custom / Standard Observation', 'Permanent', 'Wishlist Standard + Cosmic', 'Updated through Gwen — spend Standard Tickets only, save Starlight Gems'],
-            ['Lacy: Butterfly Dream / Bunnygirl Claire', 'Ended Dec 25 / Dec 24', 'Archive', 'Concluded — watch for future rerun announcements'],
+            ['Dress Carnelia / Dress Lacy / Bunnygirl Claire', 'Ended Jan 1 / Dec 25 / Dec 24', 'Archive', 'Concluded — watch Standard pool (~Feb 2027 for Dress Carnelia) or future reruns'],
           ],
         },
         featuredCharSlugs: ['sera', 'roberta', 'dress-carnelia'],

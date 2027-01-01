@@ -101,11 +101,11 @@ const LATEST_UPDATE_TABS = [
   },
   {
     key: 'dress-carnelia',
-    tabLabel: 'Dress Carnelia (Ends Jan 1)',
-    title: 'Ending / Concluded Jan 1: Carnelia: Nightfall’s Eve & Dance at Dawn!',
-    badge: 'ENDING · SSS',
+    tabLabel: 'Dress Carnelia (Ended Jan 1)',
+    title: 'Ended Jan 1: Carnelia: Nightfall’s Eve & Dance at Dawn!',
+    badge: 'ENDED · SSS',
     description:
-      'Non-limited Moon Striker (Mental Damage) banner concludes Jan 1, 2027 04:00 JST alongside her A-Tier Health Arcana "Dance at Dawn". Expected to enter the Standard pool ~Feb 2027.',
+      'Non-limited Moon Striker (Mental Damage) banner concluded Jan 1, 2027 04:00 JST alongside her A-Tier Health Arcana "Dance at Dawn". Expected to enter the Standard pool ~Feb 2027.',
     links: [
       { label: 'Carnelia: Nightfall’s Eve Full Build & Skills', href: '/starsavior/characters/dress-carnelia' },
       { label: 'Dance at Dawn SSR Arcana Card', href: '/starsavior/arcana#arcana-80658079' },
@@ -137,9 +137,9 @@ const LATEST_UPDATE_TABS = [
   },
   {
     key: 'tier-update',
-    tabLabel: 'Tier List (Dec 31 · 62)',
-    title: 'Strongest Tier List (Dec 31 Updated) — 62 Saviors & 88 Arcana!',
-    badge: 'UPDATED · DEC 31',
+    tabLabel: 'Tier List (Jan 1 · 62)',
+    title: 'Strongest Tier List (Jan 1 Updated) — 62 Saviors & 88 Arcana!',
+    badge: 'UPDATED · JAN 1',
     description:
       'Now updated with new SS Star Defender Sera (#2 HP 25,109) and her A-Tier Health Arcana "Aah... My Mistake?", joining the 8 SSS Saviors led by Carnelia: Nightfall’s Eve, Lacy: Butterfly Dream, Witch of Favoritism, Professor M, and Amora.',
     links: [

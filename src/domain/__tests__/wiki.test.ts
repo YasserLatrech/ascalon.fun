@@ -1750,7 +1750,7 @@ describe('Star Savior AppMedia-Style Wiki Domain & Seed Verification', () => {
     expect(JSON.stringify(cosmoGuide)).toContain('Manifestation of Divergence');
 
     const dressLacyGuide = getStarSaviorGuideBySlug('dress-lacy-release-build');
-    expect(dressLacyGuide?.updatedAt).toBe('Dec 31, 2026');
+    expect(dressLacyGuide?.updatedAt).toBe('Jan 1, 2027');
     expect(indexableSlugs.has('dress-lacy-release-build')).toBe(true);
     expect(JSON.stringify(dressLacyGuide)).toContain('Dec 25, 2026');
     expect(JSON.stringify(dressLacyGuide)).toContain('Carnelia: Nightfall');

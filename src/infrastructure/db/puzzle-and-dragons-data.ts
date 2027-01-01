@@ -92,7 +92,7 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
     },
     {
       highlight: 'Exchange & New Year Saving Strategy',
-      text: 'Claim your free NARUTO Collab login pulls (Day 1, Day 5, Day 10) and skip going deep on Christmas 2026 (ending Dec 25, 23:59 JST). Use Monster Exchange for eligible dupes like Kakashi or Xmas Melchis, and keep stones balanced for New Year 2027 (plus the 100 free New Year login Magic Stones).',
+      text: 'Claim your free NARUTO Collab login pulls (Day 1, Day 5, Day 10) and keep Magic Stones balanced for New Year 2027 (plus the 100 free New Year login Magic Stones). Christmas 2026 ended Dec 25, 2026.',
     },
   ],
   pityHeaders: ['Machine / Event', 'Magic Stone Cost', 'Odds / Guaranteed Pool', 'Monster Exchange & Value Notes'],
@@ -334,7 +334,7 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
       element: 'Fire / Water / Heal',
       role: 'S · 82% Shield · 100x ATK · +4c',
       shortRole: 'Xmas 2026 Badge Unlock + VDP Loop',
-      weaponOrClass: 'Christmas 2026 (Active · Bundle/Exchange)',
+      weaponOrClass: 'Christmas 2026 (Ended Dec 25 · Seasonal)',
       portraitUrl: '/banners/portraits/puzzle-and-dragons/xmas-melchis.webp',
       summary:
         'New December 2026 S-rank ★10 card unlocking the Water Vertical-Row badge while looping VDP + 30B L/F Cap + Shield Destruction — reaching full party cap uncap alongside Artorius & Elaine.',
@@ -583,7 +583,7 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
       element: 'Fire / Water',
       role: 'A · ★10 Xmas System Sub & Pair',
       shortRole: '25B Sub Uncap + 45% Shield Engine',
-      weaponOrClass: 'Christmas 2026 (Active · 3x System)',
+      weaponOrClass: 'Christmas 2026 (Ended Dec 25 · 3x System)',
       portraitUrl: '/banners/portraits/puzzle-and-dragons/artorius-and-elaine.webp',
       summary:
         'Headline Christmas 2026 ★10 duo card: 3 copies loop Fire/Water orb generation, 25B Sub Cap uncap, and 45% active shield behind S-rank Christmas Melchis.',
@@ -650,8 +650,8 @@ export const PUZZLE_AND_DRAGONS_DATASET: GachaWikiDataset = {
   ],
   faqs: [
     {
-      q: 'Should beginners pull NARUTO Collab or Christmas 2026?',
-      a: 'Reroll and spend early stones on the live 10-Stone NARUTO Collab (Dec 25 – Jan 11, ★★★★★ reroll rating targeting Naruto Uzumaki, plus Day 1/5/10 free login pulls) or wait for Super Godfest (59.0% ★6–★10 featured pool). Skip going deep on Christmas 2026 on its final day (Dec 25, 23:59 JST); exchange or buy Xmas Melchis only if specifically desired, and keep New Year 2027 in mind (100 free login stones).',
+      q: 'Should beginners pull the NARUTO Collab or wait for New Year 2027?',
+      a: 'Reroll and spend early stones on the live 10-Stone NARUTO Collab (Dec 25 – Jan 11, ★★★★★ reroll rating targeting Naruto Uzumaki, plus Day 1/5/10 free login pulls) or wait for Super Godfest (59.0% ★6–★10 featured pool). Christmas 2026 concluded on Dec 25, so keep Magic Stones balanced alongside the 100 free New Year 2027 login stones.',
     },
     {
       q: 'What are Super Godfest rates in Puzzle & Dragons?',

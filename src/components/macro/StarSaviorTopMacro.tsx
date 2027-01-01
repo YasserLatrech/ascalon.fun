@@ -97,7 +97,7 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
           <span className="font-semibold text-[#93c5fd]">
             Star Savior Wiki · {game.patchVersion}
           </span>
-          <span>Updated Dec 31, 2026 JST</span>
+          <span>Updated Jan 1, 2027 JST</span>
         </div>
 
         <div className="flex items-center gap-3.5">
@@ -421,60 +421,8 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
                 </div>
               </div>
             </div>
-
-            {/* Ending Soon: Carnelia: Nightfall's Eve Pickup Gacha */}
-            <div className="p-3.5 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
-                <Link prefetch={false}
-                  href="/starsavior/characters/dress-carnelia"
-                  className="text-[14.5px] font-extrabold text-[#60a5fa] hover:underline"
-                >
-                  Carnelia: Nightfall&apos;s Eve Pickup Gacha
-                </Link>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11.5px] font-semibold text-amber-200">
-                    Ends Jan 1, 2027 04:00 JST
-                  </span>
-                  <LiveJstCountdown targetIso="2027-01-01T04:00:00+09:00" prefix="Ends in" compact />
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-2 text-center text-[13.5px]">
-                <div className="rounded border border-[#243049] bg-[#131c2e] p-2">
-                  <div className="text-[11.5px] font-bold text-[#c8d4e6]">Character</div>
-                  <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★★★★</div>
-                </div>
-                <div className="rounded border border-[#243049] bg-[#131c2e] p-2">
-                  <div className="text-[11.5px] font-bold text-[#c8d4e6]">Arcana</div>
-                  <div className="mt-0.5 text-[14.5px] font-black text-[#fbbf24]">★★★☆☆</div>
-                </div>
-              </div>
-              <div>
-                <div className="text-[12.5px] font-bold text-[#93c5fd] mb-2">Pickup Targets:</div>
-                <div className="flex items-center gap-4">
-                  {dressCarnelia && (
-                    <AppMediaIconCell
-                      href={`/starsavior/characters/${dressCarnelia.slug}`}
-                      name={dressCarnelia.name}
-                      imageUrl={dressCarnelia.imageUrl}
-                      rarity="SSR"
-                      topLeftIconUrl={dressCarnelia.staticData?.attributeIconUrl}
-                      topRightIconUrl={dressCarnelia.staticData?.classIconUrl}
-                    />
-                  )}
-                  {danceAtDawn && (
-                    <AppMediaIconCell
-                      href={`/starsavior/arcana#${danceAtDawn.slug}`}
-                      name={danceAtDawn.name}
-                      imageUrl={danceAtDawn.imageUrl}
-                      rarity="SSR"
-                      topLeftIconUrl={danceAtDawn.staticData?.statTagIconUrl}
-                      badgeText="SSR"
-                    />
-                  )}
-                </div>
-              </div>
-            </div>
           </div>
+
           <div className="border-t border-[#28354e] bg-[#131d31] px-3 py-2.5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">
             <Link prefetch={false}
               href="/starsavior/guides/which-gacha-to-pull"
@@ -496,12 +444,53 @@ export function StarSaviorTopMacro({ dataset }: { dataset: GameWikiDataset }) {
         {/* Concluded Pickup Gachas Archive (Collapsed by Default so Active Section Stays Fresh) */}
         <details className="overflow-hidden rounded border border-[#243049] bg-[#0c1220]">
           <summary className="cursor-pointer select-none px-3.5 py-2.5 text-[12.5px] font-extrabold text-[#9fb3d1] hover:text-white flex items-center justify-between gap-2">
-            <span>Recently Concluded Gacha Banners (Archive — Dec &amp; Nov Pickups)</span>
+            <span>Recently Concluded Gacha Banners (Archive — Jan, Dec &amp; Nov Pickups)</span>
             <span className="rounded bg-slate-800/80 border border-slate-600/50 px-2 py-0.5 text-[10.5px] font-extrabold uppercase text-slate-300">
-              7 ENDED
+              8 ENDED
             </span>
           </summary>
           <div className="border-t border-[#243049] divide-y divide-[#28354e]">
+            {/* Carnelia: Nightfall's Eve (Concluded Jan 1, 2027 JST) */}
+            <div className="p-3.5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
+                <Link prefetch={false}
+                  href="/starsavior/characters/dress-carnelia"
+                  className="text-[14px] font-extrabold text-[#60a5fa] hover:underline"
+                >
+                  Carnelia: Nightfall&apos;s Eve Pickup Gacha
+                </Link>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="rounded bg-slate-700/60 border border-slate-500/40 px-2 py-0.5 text-[11px] font-bold text-slate-200">
+                    Concluded 2027/01/01 04:00 JST
+                  </span>
+                  <span className="rounded bg-slate-800/80 border border-slate-600/50 px-2 py-0.5 text-[10.5px] font-extrabold uppercase text-slate-300">
+                    ENDED
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                {dressCarnelia && (
+                  <AppMediaIconCell
+                    href={`/starsavior/characters/${dressCarnelia.slug}`}
+                    name={dressCarnelia.name}
+                    imageUrl={dressCarnelia.imageUrl}
+                    rarity="SSR"
+                    topLeftIconUrl={dressCarnelia.staticData?.attributeIconUrl}
+                    topRightIconUrl={dressCarnelia.staticData?.classIconUrl}
+                  />
+                )}
+                {danceAtDawn && (
+                  <AppMediaIconCell
+                    href={`/starsavior/arcana#${danceAtDawn.slug}`}
+                    name={danceAtDawn.name}
+                    imageUrl={danceAtDawn.imageUrl}
+                    rarity="SSR"
+                    topLeftIconUrl={danceAtDawn.staticData?.statTagIconUrl}
+                    badgeText="SSR"
+                  />
+                )}
+              </div>
+            </div>
             {/* Lacy: Butterfly Dream (Concluded Dec 25 JST) */}
             <div className="p-3.5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1e293b] pb-2">
